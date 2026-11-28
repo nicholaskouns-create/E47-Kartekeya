@@ -1,0 +1,169 @@
+{
+  "record": "https://www.hepdata.net/record/ins1768911",
+  "table": "Table 4a (combined normalized 1/\u03c3 d\u03c3/dpT^ll, Born, 13 TeV)",
+  "table_url": "https://www.hepdata.net/download/table/ins1768911/Table%204a/1/yaml",
+  "doi": "10.17182/hepdata.92377.v3/t4",
+  "n_bins": 44,
+  "pt_range_GeV": [
+    0.0,
+    2500.0
+  ],
+  "embedding": "linear interpolation in bin index onto 125 sites, lexicographic Z5^3 order; site digits x_i <-> m_i=2-x_i of V2\u2297V2\u2297V2",
+  "character_top": [
+    {
+      "k": [
+        0,
+        0,
+        0
+      ],
+      "power_fraction": 0.31675217991455284
+    },
+    {
+      "k": [
+        1,
+        0,
+        0
+      ],
+      "power_fraction": 0.1912432959058638
+    },
+    {
+      "k": [
+        4,
+        0,
+        0
+      ],
+      "power_fraction": 0.1912432959058638
+    },
+    {
+      "k": [
+        2,
+        0,
+        0
+      ],
+      "power_fraction": 0.10720164370267353
+    },
+    {
+      "k": [
+        3,
+        0,
+        0
+      ],
+      "power_fraction": 0.10720164370267353
+    },
+    {
+      "k": [
+        0,
+        4,
+        0
+      ],
+      "power_fraction": 0.01129385844809726
+    },
+    {
+      "k": [
+        0,
+        1,
+        0
+      ],
+      "power_fraction": 0.01129385844809726
+    },
+    {
+      "k": [
+        1,
+        1,
+        0
+      ],
+      "power_fraction": 0.008839419507830425
+    }
+  ],
+  "E47_weight_on_characters": {
+    "min": 0.017142857142857175,
+    "max": 0.47993317203725827,
+    "mean": 0.376,
+    "P47_translation_invariant": false
+  },
+  "central": {
+    "r_internal": 0.8313752714151934,
+    "r_coupled": 0.9498326828908976,
+    "rayleigh_K2_residual": 119576.12848256534,
+    "gamma_one_step_contraction": 0.8620868852885831,
+    "rayleigh_D_residual": 91615.47321459724,
+    "const_fraction": 0.3167521799145528
+  },
+  "mc_mean_std": {
+    "r_internal": [
+      0.8313746653006947,
+      5.3690181132009025e-05
+    ],
+    "r_coupled": [
+      0.9498324314621547,
+      1.3514578961121435e-05
+    ],
+    "rayleigh_K2_residual": [
+      119575.92082656687,
+      32.861007966232755
+    ],
+    "gamma_one_step_contraction": [
+      0.8620868378346254,
+      9.30967717862086e-06
+    ],
+    "rayleigh_D_residual": [
+      91615.23029351597,
+      30.425120032873355
+    ],
+    "const_fraction": [
+      0.3167527114298748,
+      9.380765355752826e-05
+    ]
+  },
+  "chi2_residual": {
+    "chi2": 4936004.1970727295,
+    "dof": 43,
+    "residual_fraction_outside_cov_support": 6.828483622410098e-08
+  },
+  "null_site_permutation_r_internal": {
+    "mean": 0.8568564800706574,
+    "std": 0.025603659277015505,
+    "p_value_le_data": 0.1586
+  },
+  "null_haar_r_internal": {
+    "mean": 0.7886748420960739,
+    "std": 0.03882798868592957,
+    "expected_sqrt_78_over_125": 0.7899367063252599
+  },
+  "heat_flow_gap_test": {
+    "t_max": 4.0,
+    "dt": 0.05,
+    "h0": 0.03798747492169047,
+    "max_step_ratio": 0.8127798807494242,
+    "bound_exp_minus_gamma_dt": 0.8127799244702734,
+    "rel_excess": -5.3791743392928026e-08,
+    "tail_rate": 4.145899109585212,
+    "tail_rate_minus_gamma": 1.0758348967243592e-06,
+    "pass_": true
+  },
+  "crosscheck_cern_spectral_z5lattice": {
+    "P47_maxdiff": 1.6653345369377348e-15,
+    "gamma_diff": 0.0,
+    "fcc_L_maxdiff": 0.0,
+    "char_coeff_maxdiff": 0.0,
+    "z5lattice_sha256": "eecdcd25a0b50be7936127a4168a3e0400e872d0302718bb277d817542826e1e"
+  },
+  "predicted": {
+    "GAP_K2": 11664.0,
+    "LAMBDA_MAX_K2": 186624.0,
+    "RHO_STAR": 0.8823529411764706,
+    "GAP_FCC": 4.145898033750315,
+    "GAP_D": 4.145898033750315
+  },
+  "gap_checks": {
+    "K2_rayleigh_in_band": true,
+    "gamma_contraction_le_rho": true,
+    "heat_flow_bound": true,
+    "D_rayleigh_ge_gap": true
+  },
+  "sha256": {
+    "data": "d76ba67f8b659c7685fedcfd8efd315db3084482197f8decc4f6acd4d594293e",
+    "script": "438c3811d5bf55d3876755e27bf0e65081925fb31aea0f343360040d8ca38308",
+    "z5cube_projectors": "c9a26396330e722756aebff483fa2001c82896eef4aaadc526dbe52abd8378a4"
+  }
+}

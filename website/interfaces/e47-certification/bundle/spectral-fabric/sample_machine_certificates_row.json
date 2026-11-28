@@ -1,0 +1,184 @@
+{
+  "certificate_code": "MC-E47-SPECTRAL-FABRIC-20261128-001",
+  "title": "E47 spectral fabric: distributed slice certification of D = L(x)I + I(x)K^2 (15625-dim)",
+  "commit_sha": "e9be2deefb3e188b2a552be235ab73af173433bf",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "host": "grok-bot-vm-421563648",
+    "method": "ARPACK shift-invert Lanczos (splu), residuals via row fabric",
+    "nodes": 4,
+    "code_sha256": "e2911d9590e90a4630d4327f4e5703d3cc79533f31ac38c1ad3d4d1fb4a94c36",
+    "source": "E47-Kartekeya website/interfaces/fcc-e47-spatial-lift/fcc_e47_validation.py",
+    "implementation": "classical simulation (numpy/scipy, multiprocessing)"
+  },
+  "residuals": {
+    "dimension": 15625,
+    "nnz": 401875,
+    "kernel_dimension": 47,
+    "gap": 4.1458980337502975,
+    "gap_abs_err": 1.7763568394002505e-14,
+    "gap_multiplicity": 376,
+    "max_slice_eig_err": 1.0546230555519287e-11,
+    "max_slice_residual": 7.808493637722817e-08,
+    "semigroup_max_rel_err": 4.8462919465727797e-14,
+    "full_spectrum_max_rel_err": 5.329070518200751e-15
+  },
+  "result": {
+    "status": "PASS",
+    "certificate": "MC-E47-SPECTRAL-FABRIC-20261128-001",
+    "operator_sha256": "760edb9786406d98b9658d6d934bad8858c057dd318a43e2108dc31990ace7a1",
+    "partition": {
+      "scheme": "contiguous row blocks of D_sym, one process per node",
+      "nodes": 4,
+      "row_blocks": [
+        [
+          0,
+          3906
+        ],
+        [
+          3906,
+          7812
+        ],
+        [
+          7812,
+          11718
+        ],
+        [
+          11718,
+          15625
+        ]
+      ],
+      "block_nnz": [
+        100403,
+        100519,
+        100528,
+        100425
+      ]
+    },
+    "slices": [
+      {
+        "code": "MC-E47-SPECTRAL-FABRIC-20261128-001-S1",
+        "slice": "E47-kernel",
+        "interval": [
+          -0.5,
+          0.5
+        ],
+        "found": 47,
+        "expected": 47,
+        "max_abs_error": 8.177328605918355e-12,
+        "max_residual": 6.460429901759747e-09,
+        "passed": true
+      },
+      {
+        "code": "MC-E47-SPECTRAL-FABRIC-20261128-001-S2",
+        "slice": "E47-gap",
+        "interval": [
+          4.0,
+          4.3
+        ],
+        "found": 376,
+        "expected": 376,
+        "max_abs_error": 1.0546230555519287e-11,
+        "max_residual": 7.808493637722817e-08,
+        "passed": true
+      },
+      {
+        "code": "MC-E47-SPECTRAL-FABRIC-20261128-001-S3",
+        "slice": "B-floor-11664",
+        "interval": [
+          11663.5,
+          11664.5
+        ],
+        "found": 28,
+        "expected": 28,
+        "max_abs_error": 7.275957614183426e-12,
+        "max_residual": 4.5538464792054985e-10,
+        "passed": true
+      },
+      {
+        "code": "MC-E47-SPECTRAL-FABRIC-20261128-001-S4",
+        "slice": "B-12544",
+        "interval": [
+          12543.5,
+          12544.5
+        ],
+        "found": 9,
+        "expected": 9,
+        "max_abs_error": 0.0,
+        "max_residual": 4.636327016054538e-11,
+        "passed": true
+      },
+      {
+        "code": "MC-E47-SPECTRAL-FABRIC-20261128-001-S5",
+        "slice": "singlet-FCC",
+        "interval": [
+          32399.5,
+          32416.0
+        ],
+        "found": 125,
+        "expected": 125,
+        "max_abs_error": 3.637978807091713e-12,
+        "max_residual": 2.5464509337937576e-10,
+        "passed": true
+      },
+      {
+        "code": "MC-E47-SPECTRAL-FABRIC-20261128-001-S6",
+        "slice": "B-top-186624",
+        "interval": [
+          186623.5,
+          186624.5
+        ],
+        "found": 13,
+        "expected": 13,
+        "max_abs_error": 0.0,
+        "max_residual": 2.088890006278822e-10,
+        "passed": true
+      }
+    ],
+    "semigroup": [
+      {
+        "t": 0.05,
+        "norm": 0.8127799244702734,
+        "exp_minus_gamma_t": 0.8127799244702734,
+        "rel_err": 0.0
+      },
+      {
+        "t": 0.1,
+        "norm": 0.6606112056219045,
+        "exp_minus_gamma_t": 0.6606112056219032,
+        "rel_err": 1.848659721019998e-15
+      },
+      {
+        "t": 0.25,
+        "norm": 0.35470298260147903,
+        "exp_minus_gamma_t": 0.35470298260147914,
+        "rel_err": 3.13000758122333e-16
+      },
+      {
+        "t": 0.5,
+        "norm": 0.12581420586638487,
+        "exp_minus_gamma_t": 0.1258142058663852,
+        "rel_err": 2.6472917354123295e-15
+      },
+      {
+        "t": 1.0,
+        "norm": 0.015829214397789098,
+        "exp_minus_gamma_t": 0.015829214397789157,
+        "rel_err": 3.726059721033861e-15
+      },
+      {
+        "t": 2.0,
+        "norm": 0.0002505640284511877,
+        "exp_minus_gamma_t": 0.00025056402845117555,
+        "rel_err": 4.8462919465727797e-14
+      }
+    ],
+    "z5cube_crosscheck": true,
+    "evidence_boundary": "Floating-point classical computation of a finite matrix spectrum; exact analytic spectrum lambda_FCC + ((c-6)(c-30))^2; not hardware evidence."
+  },
+  "valid": true,
+  "evidence_class": "E1",
+  "access_scope": "workspace"
+}

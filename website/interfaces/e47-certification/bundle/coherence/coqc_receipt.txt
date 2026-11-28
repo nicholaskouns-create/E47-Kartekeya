@@ -1,0 +1,78 @@
+=== coqc --version ===
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.3.0
+
+=== compile ===
+coqc -q E47FiveStageFilter.v
+exit 0
+
+=== Print Assumptions (all listed lemmas) ===
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+
+=== lemma count ===
+30
+=== lemmas in file ===
+91:Lemma K_values :
+97:Lemma K2_values :
+104:Lemma K_negative_at_12_and_20 : K 12 = -108 /\ K 20 = -140.
+108:Lemma kernel_vanishes : K 6 = 0 /\ K 30 = 0 /\ K2 6 = 0 /\ K2 30 = 0.
+112:Lemma lambdas_are_offkernel_K2 :
+117:Lemma lambdas_positive :
+122:Lemma dims_from_spin_blocks :
+128:Lemma dim_values :
+134:Lemma dim_total :
+139:Lemma dim_kernel : (dim 6 + dim 30 = 47)%nat.
+162:Lemma q_at_zero : (q_of 0 == 1)%Q.
+166:Lemma q_kills_each_lambda :
+172:Lemma p_on_kernel : (p_of 6 == 1 /\ p_of 30 == 1)%Q.
+176:Lemma p_off_kernel :
+185:Lemma p_is_kernel_indicator :
+193:Lemma Qle_bool_elim : forall x y : Q, Qle_bool x y = true -> (x <= y)%Q.
+199:Lemma inject_Z_le : forall n m : Z, (n <= m) -> (inject_Z n <= inject_Z m)%Q.
+206:Lemma factor_bounds :
+240:Lemma qabs_le_1_of_bounds :
+252:Lemma factor_abs_le_1 :
+264:Lemma K2_nonneg : forall c, 0 <= K2 c.
+290:Lemma restricted_stage_factors_abs_le_1 : check_restricted = true.
+304:Lemma restricted_stage_via_general_bound : check_restricted_two_lambda = true.
+325:Lemma prefix_products_abs_le_1 : check_prefixes = true.
+330:Lemma prefix_five_is_p :
+346:Lemma unrestricted_factor_J6_max :
+353:Lemma unrestricted_factor_J0_max :
+360:Lemma unrestricted_factor_J4_max :
+367:Lemma unrestricted_factor_J1_max :
+374:Lemma unrestricted_factor_J3_max :
+382:Lemma unrestricted_later_factors_exceed_two_lambda :
+397:Lemma five_stage_is_spectral_projector :
+405:Lemma five_stage_block_action :
+-rw-r--r-- 1 box box 17061 Nov  9 01:19 E47FiveStageFilter.v
+-rw-r--r-- 1 box box 28580 Nov  9 01:19 E47FiveStageFilter.vo
