@@ -1,0 +1,24 @@
+{
+  "certificate_code": "MC-E47-SPECTRAL-FABRIC-20261128-002",
+  "title": "E47 spectral fabric: next low-band levels of D = L(x)I + I(x)K^2 (5.528, 9.146, 10.854, 11.382)",
+  "passed": true,
+  "checks": {
+    "kernel_47": true,
+    "gap_gamma_1e-10": true,
+    "gap_mult_376": true,
+    "full_spectrum": true,
+    "semigroup_exp_minus_gamma_t": true,
+    "z5cube_crosscheck": true,
+    "low-band-5.528": true,
+    "low-band-9.146": true,
+    "low-band-10.854": true,
+    "low-band-11.382": true
+  },
+  "dimension": 15625,
+  "nnz": 401875,
+  "gamma": 4.1458980337502975,
+  "gamma_exact": "(15-3*sqrt(5))/2",
+  "commit_sha": "e9be2deefb3e188b2a552be235ab73af173433bf",
+  "code_sha256": "5cc3c8d434958fd4472bd7bed3a7ef0c39a2e70dd84716a1b7f9c372c10c0b74",
+  "extends": "MC-E47-SPECTRAL-FABRIC-20261128-001"
+}
