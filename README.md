@@ -214,6 +214,15 @@ That pattern is the point: **one object, multiple native views, preserved proven
 
 _Every repository above links back to this hub; this table is the single index of the E47 repository family. Last verified against the GitHub account listing on 2026-11-28._
 
+### Public catalogues
+
+| Catalogue | Role | URL |
+|---|---|---|
+| [Public App Index](https://gem-sunny-beacon-mountain.grok.me/) | Live index of 49 public addresses (City instruments, plus Glow Yonder and this GitHub repository) | https://gem-sunny-beacon-mountain.grok.me/ |
+| [Instruments](https://nicholaskouns-create.github.io/instruments/) | Recursive Intelligence instrument catalogue on the root Pages site. Distinct from the [Instrument Portal](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/instruments/) in this repository. | https://nicholaskouns-create.github.io/instruments/ |
+| [E47 Identity bulletin](https://nicholaskouns-create.github.io/e47-identity/) | Formal proof-status bulletin on the root Pages site | https://nicholaskouns-create.github.io/e47-identity/ |
+
+
 [License](LICENSE) · [Cite](https://nicholaskouns-create.github.io/E47-Kartekeya/cite/) · [Contribute](CONTRIBUTING.md)
 
 
