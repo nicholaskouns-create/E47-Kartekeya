@@ -1,0 +1,25 @@
+{
+  "certificate_code": "MC-E47-SPECTRAL-FABRIC-20261128-001",
+  "title": "E47 spectral fabric: distributed slice certification of D = L(x)I + I(x)K^2 (15625-dim)",
+  "passed": true,
+  "checks": {
+    "kernel_47": true,
+    "gap_gamma_1e-10": true,
+    "gap_mult_376": true,
+    "full_spectrum": true,
+    "semigroup_exp_minus_gamma_t": true,
+    "z5cube_crosscheck": true,
+    "E47-kernel": true,
+    "E47-gap": true,
+    "B-floor-11664": true,
+    "B-12544": true,
+    "singlet-FCC": true,
+    "B-top-186624": true
+  },
+  "dimension": 15625,
+  "nnz": 401875,
+  "gamma": 4.1458980337502975,
+  "gamma_exact": "(15-3*sqrt(5))/2",
+  "commit_sha": "e9be2deefb3e188b2a552be235ab73af173433bf",
+  "code_sha256": "e2911d9590e90a4630d4327f4e5703d3cc79533f31ac38c1ad3d4d1fb4a94c36"
+}
