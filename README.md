@@ -203,6 +203,25 @@ That pattern is the point: **one object, multiple native views, preserved proven
 | [E47-Electroweak-Identities](https://github.com/nicholaskouns-create/E47-Electroweak-Identities) | electroweak identity generator, mass-ladder audit, dedicated CI/Pages | [Electroweak instrument](https://nicholaskouns-create.github.io/electroweak/) |
 | [E47-Foundry-Lifetime-Intersection](https://github.com/nicholaskouns-create/E47-Foundry-Lifetime-Intersection) | Foundry lifetime algebra plus repo-native 38-check E47 intersection validator | [Repository](https://github.com/nicholaskouns-create/E47-Foundry-Lifetime-Intersection) |
 | [nicholaskouns-create.github.io](https://github.com/nicholaskouns-create/nicholaskouns-create.github.io) | personal atlas and cross-repository vestibule | [Root README Router](https://nicholaskouns-create.github.io/readme/) |
+| [Identity](https://github.com/nicholaskouns-create/Identity) | Research laboratory: Lean 4 / Coq proof certificates, LERI, Mnemosyne | [Lab front page](https://nicholaskouns-create.github.io/Identity/) |
+| [tower](https://github.com/nicholaskouns-create/tower) | Fibonacci–Lucas tower research environment (in-browser runner and receipts) | [Repository](https://github.com/nicholaskouns-create/tower) |
+| [Time](https://github.com/nicholaskouns-create/Time) | E47 Quantum Clock: phase readout, protected clock memory, networked dynamics | [Quantum Clock](https://nicholaskouns-create.github.io/Time/) |
+| [Radar](https://github.com/nicholaskouns-create/Radar) | Grid × Radar multimodal live observatory and optical–radar atlas | [Radar live map](https://nicholaskouns-create.github.io/Radar/doppler/) |
+| [auth-kernel](https://github.com/nicholaskouns-create/auth-kernel) | Authorization separation kernel (White Hats) | [Repository](https://github.com/nicholaskouns-create/auth-kernel) |
+| [bi-a7-semimetal-proofs](https://github.com/nicholaskouns-create/bi-a7-semimetal-proofs) | Bismuth A7 cell certificates and semimetal edge proof (Python-validated) | [Repository](https://github.com/nicholaskouns-create/bi-a7-semimetal-proofs) |
+| [Genesis](https://github.com/nicholaskouns-create/Genesis) | Open EEG intent-decoder benchmark | [Repository](https://github.com/nicholaskouns-create/Genesis) |
+| [Kiliani](https://github.com/nicholaskouns-create/Kiliani) | Critical dossier of the Passiones of St Kilian and the Killion–Kouns family archive | [Repository](https://github.com/nicholaskouns-create/Kiliani) |
+
+_Every repository above links back to this hub; this table is the single index of the E47 repository family. Last verified against the GitHub account listing on 2026-11-28._
+
+### Public catalogues
+
+| Catalogue | Role | URL |
+|---|---|---|
+| [Public App Index](https://gem-sunny-beacon-mountain.grok.me/) | Live index of 49 public addresses (City instruments, plus Glow Yonder and this GitHub repository) | https://gem-sunny-beacon-mountain.grok.me/ |
+| [Instruments](https://nicholaskouns-create.github.io/instruments/) | Recursive Intelligence instrument catalogue on the root Pages site. Distinct from the [Instrument Portal](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/instruments/) in this repository. | https://nicholaskouns-create.github.io/instruments/ |
+| [E47 Identity bulletin](https://nicholaskouns-create.github.io/e47-identity/) | Formal proof-status bulletin on the root Pages site | https://nicholaskouns-create.github.io/e47-identity/ |
+
 
 [License](LICENSE) · [Cite](https://nicholaskouns-create.github.io/E47-Kartekeya/cite/) · [Contribute](CONTRIBUTING.md)
 
