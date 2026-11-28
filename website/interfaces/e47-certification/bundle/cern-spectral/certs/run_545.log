@@ -1,0 +1,206 @@
+{
+  "schema": "cern-spectral-cert/1",
+  "tag": "dimuon_doublemu",
+  "timestamp": "2026-11-28T13:05:02-08:00",
+  "record": {
+    "recid": 545,
+    "title": "Datasets derived from the Run2011A SingleElectron, SingleMu, DoubleElectron, and DoubleMu primary datasets",
+    "doi": null,
+    "file": "Dimuon_DoubleMu.csv",
+    "url": "https://opendata.cern.ch/eos/opendata/cms/Run2011A/DoubleMu/CSV/12Oct2013-v1/Dimuon_DoubleMu.csv",
+    "size": 13935840,
+    "checksum_catalog": "adler32:5b87a72a",
+    "checksum_local": "adler32:5b87a72a",
+    "sha256": "58caa45c580f8bcf4b457281c8525a56de0e0b8eb0e0b29e86a9b655a8e64d35",
+    "license": {
+      "attribution": "CC0-1.0"
+    }
+  },
+  "embedding": {
+    "rule": "x=log10 M bin [0.3,300] GeV, y=rapidity bin [-2.4,2.4], z=phi bin [-pi,pi); pi=25x+5y+z",
+    "n_leptons": 2,
+    "n_events": 100000,
+    "max_abs_M_vs_csv_GeV": 0.8291972087026647,
+    "max_rel_M_vs_csv": 1.0,
+    "clipped_M": 24,
+    "clipped_Y": 0
+  },
+  "occupancy": {
+    "populated_sites": 125,
+    "empty_sites": 0,
+    "min": 64,
+    "max": 3409,
+    "median": 481.0,
+    "mean": 800.0,
+    "shannon_entropy_bits": 6.28070751858006,
+    "max_entropy_bits": 6.965784284662087,
+    "marginal_x_logM": [
+      6090,
+      19206,
+      48580,
+      20474,
+      5650
+    ],
+    "marginal_y_rapidity": [
+      7337,
+      25701,
+      34346,
+      25515,
+      7101
+    ],
+    "marginal_z_phi": [
+      20039,
+      19867,
+      19877,
+      19798,
+      20419
+    ],
+    "top5": [
+      {
+        "site": [
+          2,
+          2,
+          4
+        ],
+        "index": 64,
+        "count": 3409
+      },
+      {
+        "site": [
+          2,
+          2,
+          1
+        ],
+        "index": 61,
+        "count": 3385
+      },
+      {
+        "site": [
+          2,
+          2,
+          2
+        ],
+        "index": 62,
+        "count": 3282
+      },
+      {
+        "site": [
+          2,
+          2,
+          0
+        ],
+        "index": 60,
+        "count": 3242
+      },
+      {
+        "site": [
+          2,
+          2,
+          3
+        ],
+        "index": 63,
+        "count": 3132
+      }
+    ],
+    "histogram_of_counts": {
+      "2": 9,
+      "3": 94,
+      "4": 22
+    },
+    "histogram_bins_note": "keys: 0 -> 0 events, 1 -> 1-9, 2 -> 10-99, 3 -> 100-999, 4 -> 1000-9999, 5 -> >=10000"
+  },
+  "spectral": {
+    "constant_mode_weight": 0.4625836122770339,
+    "gap_mode_weight_spatial": 0.3811014352787019,
+    "E47_weight_internal": 0.15154672572185057
+  },
+  "continuous_D": {
+    "product_state": {
+      "P0_weight": 0.07010303181317054,
+      "initial_residual_norm": 0.9643116551130292,
+      "steps": 116,
+      "dt": 0.05,
+      "t_final": 5.800000000000001,
+      "final_residual_norm": 8.662791749790271e-12,
+      "max_step_ratio": 0.8127799262907777,
+      "bound_step_ratio_exp_minus_gamma_dt": 0.8127799244702734,
+      "min_rate_per_unit_t": 4.145897988953335,
+      "first_step_rate": 29.617613502686275,
+      "tail_median_rate": 4.145899071218518,
+      "loglinear_fit_rate_second_half": 4.145902183481477,
+      "gamma": 4.145898033750315,
+      "rate_minus_gamma_min": -4.479698034742796e-08,
+      "iterate_vs_spectral_max_rel_err": 9.569192336008748e-09,
+      "steps_checked": 83,
+      "max_rel_excess_over_bound_checked": -9.638065945338781e-08,
+      "max_rel_excess_over_bound_all_steps": 2.239848972962477e-09,
+      "check_floor": 1e-08,
+      "rel_tol": 1e-07,
+      "bound_holds": true
+    },
+    "diagonal_state": {
+      "P0_weight": 0.0012123738057748046,
+      "initial_residual_norm": 0.999393629254372,
+      "steps": 113,
+      "dt": 0.05,
+      "t_final": 5.65,
+      "final_residual_norm": 9.673574594470744e-12,
+      "max_step_ratio": 0.8127799157197614,
+      "bound_step_ratio_exp_minus_gamma_dt": 0.8127799244702734,
+      "min_rate_per_unit_t": 4.14589824907335,
+      "first_step_rate": 21.176219421807854,
+      "tail_median_rate": 4.145908394323165,
+      "loglinear_fit_rate_second_half": 4.145933805150836,
+      "gamma": 4.145898033750315,
+      "rate_minus_gamma_min": 2.153230349577484e-07,
+      "iterate_vs_spectral_max_rel_err": 1.311777828690483e-10,
+      "steps_checked": 80,
+      "max_rel_excess_over_bound_checked": -1.0338092277795141e-06,
+      "max_rel_excess_over_bound_all_steps": -1.076615174788742e-08,
+      "check_floor": 1e-08,
+      "rel_tol": 1e-07,
+      "bound_holds": true
+    }
+  },
+  "discrete_Gamma_internal": {
+    "E47_weight_of_f": 0.15154672572185057,
+    "Omega_c_reference": 0.376,
+    "steps": 202,
+    "max_step_ratio": 0.8823519371835249,
+    "bound_rho": 0.8823529411764706,
+    "max_rel_excess_over_bound": -1.1378586717292194e-06,
+    "bound_holds": true
+  },
+  "code": {
+    "script": "/workspace/cern-spectral/run_filter.py",
+    "script_sha256": "e867c779be8b667a538ee9455e42087d80e696dd36e359f2d1bfd2096146439a",
+    "module": "/workspace/cern-spectral/z5lattice.py",
+    "module_sha256": "eecdcd25a0b50be7936127a4168a3e0400e872d0302718bb277d817542826e1e",
+    "python": "3.13.5",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "sources": {
+    "repo": "nicholaskouns-create/E47-Kartekeya",
+    "commit": "e9be2deefb3e188b2a552be235ab73af173433bf",
+    "gamma_def": "website/interfaces/fcc-e47-spatial-lift/index.html (+ fcc_e47_validation.py)",
+    "gamma_citizen": "website/citizens/citizens.json civic_id 12 (machine_validated=false)",
+    "Gamma_discrete": "E47-Foundry-Lifetime-Intersection research/e47-invariant-transport-gradient-2026-11-20.md @ 0c6062a2"
+  },
+  "gap_conventions": {
+    "headline_gamma_fcc": 4.145898033750315,
+    "headline_gamma_formula": "(15-3*sqrt5)/2 = min nonzero eig of FCC (12-nbr) Laplacian on Z5^3",
+    "fcc_gap_numeric": 4.1458980337502975,
+    "cubic_gap_numeric": 1.3819660112501004,
+    "cubic_gap_formula": "(5-sqrt5)/2 = 2(1-cos(2pi/5))",
+    "ratio_fcc_over_cubic": 3.0,
+    "compressed_cubic_QtLQ_min": 1.7571797866107388,
+    "compressed_fcc_QtLQ_min": 4.804024745919559,
+    "note": "gamma_fcc = 3*(5-sqrt5)/2 exactly because the FCC gap modes w have a=3 directions s in S with w.s = +-1 mod 5, each contributing 2(1-cos 2pi/5); it is a different graph (12 neighbours), not a rescaling of the cubic L. Q^T L Q (approx 1.7572 for cubic L) is the E47-compressed Laplacian in the site==internal-basis identification; it is NOT the gap of D = L(x)I + I(x)B, whose gap is the bare spatial gap. Headline bound uses gamma_fcc."
+  },
+  "verdict": {
+    "pass_": true,
+    "meaning": "Numeric floating-point check that the observed per-step residual ratios never exceed exp(-gamma*dt) (and 15/17 for the discrete internal map). It instantiates a theorem already proved in the repo; it is not a proof, and passing it says nothing physical about the CMS data, which only sets the initial state."
+  }
+}
+EXIT 0

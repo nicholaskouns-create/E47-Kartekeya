@@ -1,0 +1,9 @@
+D 15625x15625 nnz=401875 nodes=4 layout=[(0, 3906), (3906, 7812), (7812, 11718), (11718, 15625)] matvec_err=0.0e+00 trace 428587500.0==428587500.0 frob_rel=0.0e+00 wall=62.5s
+structure: kernel=47 gap=4.1458980337502975 err=1.8e-14 mult=376 full_rel=5.3e-15 semigroup_max_rel=4.8e-14 PASS
+E47-kernel       [-0.5, 0.5] found   47/47   maxerr=8.18e-12 tol=1.0e-10 res=6.46e-09 resD=6.33e-09 complete=True PASS
+E47-gap          [4.0, 4.3] found  376/376  maxerr=1.05e-11 tol=4.3e-10 res=7.81e-08 resD=1.03e-07 complete=True PASS
+B-floor-11664    [11663.5, 11664.5] found   28/28   maxerr=7.28e-12 tol=1.2e-06 res=4.55e-10 resD=4.63e-10 complete=True PASS
+B-12544          [12543.5, 12544.5] found    9/9    maxerr=0.00e+00 tol=1.3e-06 res=4.64e-11 resD=7.52e-11 complete=True PASS
+singlet-FCC      [32399.5, 32416.0] found  125/125  maxerr=3.64e-12 tol=3.2e-06 res=2.55e-10 resD=3.23e-10 complete=True PASS
+B-top-186624     [186623.5, 186624.5] found   13/13   maxerr=0.00e+00 tol=1.9e-05 res=2.09e-10 resD=6.29e-10 complete=True PASS
+z5cube cross-check: True  ->  overall PASS  (MC-E47-SPECTRAL-FABRIC-20261128-001)
