@@ -96,27 +96,40 @@ def _epoch_continuous(raw, onsets_samples, labels, tmax_s):
     return X[:, :, :n], np.asarray(labels)[keep], ep.ch_names
 
 
-def load_ds005342(subjects):
+def iter_ds005342(subjects, **_):
+    """Yield, per subject, the PRIMARY unit (offline cues only, dataset key 'ds005342') and the SECONDARY unit
+    (all 240 cues incl. online, key 'ds005342_allcues').
+
+    Cue markers 1..4 open each 4 s imagery/idle block; 1,3 = MotorImagery, 2,4 = Idle. The session is two parts:
+    A (markers 1/2: sit-to-stand, 90 offline cues then 30 online) and B (markers 3/4: stand-to-sit, 90 offline then 30 online),
+    per the dataset README. Offline = the first 90 cues of each part, verified on subjects 1-3 against the BCI detection
+    markers 101-104, which only appear on the online cues."""
     import mne, openneuro
     target = DATA / "ds005342"
-    inc = ["dataset_description.json", "participants.tsv", "README"]
-    for s in subjects:
-        inc.append(f"sub-{s:03d}/eeg/*")
-    openneuro.download(dataset="ds005342", target_dir=str(target), include=inc, max_concurrent_downloads=4)
-    units = []
-    for s in subjects:
-        f = target / f"sub-{s:03d}" / "eeg" / f"sub-{s:03d}_task-sitstand_eeg.set"
+    for s_ in subjects:
+        openneuro.download(dataset="ds005342", target_dir=str(target), include=["dataset_description.json", "participants.tsv", "README", f"sub-{s_:03d}/eeg/*"],
+                           max_concurrent_downloads=4)
+        f = target / f"sub-{s_:03d}" / "eeg" / f"sub-{s_:03d}_task-sitstand_eeg.set"
         raw = mne.io.read_raw_eeglab(f, preload=True, verbose=False)
         ev, eid = mne.events_from_annotations(raw, verbose=False)
         inv = {v: k for k, v in eid.items()}
-        # cue markers 1..4 open the 4 s imagery/idle block; 1,3 = MotorImagery (sit-to-stand / stand-to-sit), 2,4 = Idle
         cues = [(e[0], inv[e[2]]) for e in ev if inv[e[2]] in ("1", "2", "3", "4")]
         samples = [c[0] for c in cues]
         labels = ["motor_imagery" if c[1] in ("1", "3") else "idle" for c in cues]
+        part = np.array([0 if c[1] in ("1", "2") else 1 for c in cues])
+        offline = np.zeros(len(cues), bool)
+        for pi in (0, 1):
+            idx = np.flatnonzero(part == pi)
+            offline[idx[:90]] = True
         X, y, ch = _epoch_continuous(raw, samples, labels, 4.0)
-        units.append(_unit("ds005342", s, "offline+online", X, y, ch, group="healthy", label="OpenNeuro ds005342 (sit-to-stand MI vs idle)",
-                           source="OpenNeuroDatasets/ds005342 v1.0.3, doi:10.18112/openneuro.ds005342.v1.0.3"))
-    return units
+        keep = np.arange(len(cues))[:len(y)]
+        if len(y) != len(cues):
+            raise RuntimeError(f"sub-{s_:03d}: {len(cues) - len(y)} epochs dropped, offline mask unreliable")
+        common = dict(ch_names=ch, group="healthy", source="OpenNeuroDatasets/ds005342 v1.0.3, doi:10.18112/openneuro.ds005342.v1.0.3")
+        yield _unit("ds005342", s_, "offline", X[offline], y[offline], label="OpenNeuro ds005342 offline cues only (PRIMARY)", analysis="primary",
+                    n_cues_total=len(cues), **common)
+        yield _unit("ds005342_allcues", s_, "offline+online", X, y, label="OpenNeuro ds005342 all 240 cues incl. online (SECONDARY)", analysis="secondary",
+                    n_cues_total=len(cues), **common)
 
 
 def _http(url, dest=None):
@@ -151,22 +164,25 @@ def fetch_nemar_edf(sub, ses):
     return dest, ev
 
 
-def load_nm000309(subjects, session="0pre"):
+def iter_nm000309(subjects, session="0pre", delete_raw=True, **_):
+    """Stream NEMAR nm000309: download one recording, yield it, delete the raw EDF afterwards (results are kept).
+    Group follows participants.tsv (all 18 = chronic MCA stroke); the dataset README instead calls sub-11..18 healthy controls
+    and sub-2 lost to follow-up, so that is kept in `readme_group`."""
     import mne
     parts = pd.read_csv(__import__("io").StringIO(_http(f"{NEMAR_RAW}/participants.tsv").decode()), sep="\t")
-    units = []
-    for s in subjects:
-        edf, ev = fetch_nemar_edf(s, session)
+    for s_ in subjects:
+        edf, ev = fetch_nemar_edf(s_, session)
         raw = mne.io.read_raw_edf(edf, preload=True, verbose=False)
         raw.pick("eeg") if "eeg" in raw.get_channel_types() else None
         samples = np.round(ev["onset"].values * raw.info["sfreq"]).astype(int)
         X, y, ch = _epoch_continuous(raw, samples, ev["trial_type"].values, 1.5)
-        grp = parts.loc[parts.participant_id == f"sub-{s}", "group"].iloc[0] if (parts.participant_id == f"sub-{s}").any() else "n/a"
-        readme_grp = "chronic MCA stroke" if s in (1, 3, 4, 5, 6, 7, 8, 9, 10) else "healthy control" if s >= 11 else "chronic MCA stroke (lost to follow-up)"
-        units.append(_unit("nm000309", s, session, X, y, ch, group=readme_grp, participants_tsv_group=grp,
-                           label="NEMAR nm000309 PardoGarcia2026 (pinch vs fist MI)",
-                           source="nemarDatasets/nm000309 v1.0.1, doi:10.82901/nemar.nm000309"))
-    return units
+        grp = parts.loc[parts.participant_id == f"sub-{s_}", "group"].iloc[0] if (parts.participant_id == f"sub-{s_}").any() else "n/a"
+        readme_grp = "healthy control" if s_ >= 11 else "chronic MCA stroke (lost to follow-up, no 0pre check)" if s_ == 2 else "chronic MCA stroke"
+        yield _unit("nm000309", s_, session, X, y, ch, group="chronic MCA stroke (participants.tsv)", participants_tsv_group=grp, readme_group=readme_grp,
+                    label="NEMAR nm000309 PardoGarcia2026 (pinch vs fist MI)", source="nemarDatasets/nm000309 v1.0.1, doi:10.82901/nemar.nm000309")
+        del raw
+        if delete_raw and edf.exists():
+            edf.unlink()
 
 
 # ----------------------------------------------------------------------------- scoring
@@ -244,7 +260,8 @@ def score_unit(u, n_jobs=-1):
     auc = float(roc_auc_score(yb, proba)) if len(np.unique(yb)) == 2 else float("nan")
     return dict(
         dataset=u["dataset"], subject=u["subject"], session=u["session"], label=u["label"], group=u.get("group"),
-        participants_tsv_group=u.get("participants_tsv_group"), source=u["source"], classes=classes,
+        participants_tsv_group=u.get("participants_tsv_group"), readme_group=u.get("readme_group"), analysis=u.get("analysis"),
+        n_cues_total=u.get("n_cues_total"), source=u["source"], classes=classes,
         n_trials=int(nt), n_channels=nch, trial_sec=round(T, 3), n_signature_features=int(d), subspace_dim=int(pr.k_),
         threshold=OMEGA_C, mean_occupancy=float(occ.mean()), median_occupancy=float(np.median(occ)),
         pass_rate=float(passed.mean()), passes_threshold_on_mean=bool(occ.mean() >= OMEGA_C),
@@ -254,7 +271,7 @@ def score_unit(u, n_jobs=-1):
         mean_occupancy_shuffled_labels=float(occ_sh.mean()), pass_rate_shuffled_labels=float((occ_sh >= OMEGA_C).mean()),
         mean_occupancy_by_class={str(c): float(occ[yb == i].mean()) for i, c in enumerate(classes)},
         n_cv_splits=n_splits,
-        trial_occupancy=np.round(occ, 4).tolist(), trial_class=yb.tolist(),
+        trial_occupancy=np.round(occ, 6).tolist(), trial_pass=passed.astype(int).tolist(), trial_class=yb.tolist(), trial_correct=correct.astype(int).tolist(),
         time_centers_s=centers, window_s=win_s,
         time_occupancy_by_class={str(c): np.round(occ_t[yb == i].mean(axis=0), 4).tolist() for i, c in enumerate(classes)},
         time_occupancy_all=np.round(occ_t.mean(axis=0), 4).tolist(),
@@ -263,40 +280,78 @@ def score_unit(u, n_jobs=-1):
 
 
 # ----------------------------------------------------------------------------- aggregate / plot
+DS_ORDER = ["BNCI2014_001", "ds005342", "ds005342_allcues", "nm000309", "synthetic"]
+DS_NAME = {"BNCI2014_001": "MOABB BNCI2014_001", "ds005342": "ds005342 offline cues (primary)", "ds005342_allcues": "ds005342 all cues (secondary)",
+           "nm000309": "nm000309 (stroke, ses-0pre)", "synthetic": "SYNTHETIC noise"}
+
+
+def _mean_fd(u, key):
+    return float(np.mean([np.mean(v) for v in u["channel_fractal"][key].values()]))
+
+
 def aggregate():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     OUT.mkdir(exist_ok=True)
-    runs = []
+    runs, fails = [], []
     for f in sorted((OUT / "runs").glob("*.json")):
-        runs += json.loads(f.read_text())["units"]
+        d = json.loads(f.read_text())
+        runs += d["units"]
+        fails += [dict(dataset=d["meta"]["dataset"], **x) for x in d["meta"].get("failures", [])]
     if not runs:
         print("no runs yet"); return
-    scalar = [k for k, v in runs[0].items() if not isinstance(v, (list, dict))]
-    df = pd.DataFrame([{k: r[k] for k in scalar} for r in runs])
-    df.to_csv(OUT / "results.csv", index=False)
-    (OUT / "viz_data.json").write_text(json.dumps({"threshold": 47 / 125, "units": runs}))
-    colors = {"BNCI2014_001": "#3b82f6", "ds005342": "#10b981", "nm000309": "#f59e0b", "synthetic": "#9ca3af"}
-    fig, ax = plt.subplots(1, 2, figsize=(14, 5.5), gridspec_kw={"width_ratios": [1.5, 1]})
-    for i, r in enumerate(runs):
-        c = colors.get(r["dataset"], "k")
-        occ = np.asarray(r["trial_occupancy"])
-        ax[0].scatter(np.full(occ.size, i) + np.random.default_rng(i).uniform(-.25, .25, occ.size), occ, s=5, alpha=.25, color=c)
-        ax[0].plot([i - .35, i + .35], [r["mean_occupancy"]] * 2, color=c, lw=3)
-        ax[0].plot([i], [r["mean_occupancy_shuffled_labels"]], "kx", ms=6)
-    ax[0].axhline(47 / 125, color="r", ls="--", label="47/125 = 0.376")
-    ax[0].set_xticks(range(len(runs)))
-    short = {"BNCI2014_001": "BNCI", "ds005342": "ds005342", "nm000309": "nm000309", "synthetic": "SYNTH"}
-    ax[0].set_xticklabels([f"{short.get(r['dataset'], r['dataset'])}\nS{r['subject']}\n{str(r['session'])[:6]}" for r in runs], fontsize=7)
-    ax[0].set_ylabel("out-of-fold occupancy |Px|²/|x|²"); ax[0].set_title("Per-trial occupancy (dots), mean (bar), label-shuffled mean (x)")
-    ax[0].legend(handles=[plt.Line2D([], [], color=c, lw=3, label=k) for k, c in colors.items()] + [plt.Line2D([], [], color="r", ls="--", label="47/125")], fontsize=8)
     for r in runs:
-        ax[1].plot(r["time_centers_s"], r["time_occupancy_all"], color=colors.get(r["dataset"], "k"), alpha=.8)
-    ax[1].axhline(47 / 125, color="r", ls="--"); ax[1].set_xlabel("window centre in trial (s)"); ax[1].set_title("Time-resolved occupancy"); ax[1].set_ylabel("occupancy")
-    fig.suptitle("Genesis EEG: occupancy vs 47/125 gate (synthetic = pure noise baseline)")
+        r["mean_higuchi_broad"] = _mean_fd(r, "higuchi|broad")
+        r["mean_katz_broad"] = _mean_fd(r, "katz|broad")
+        r["mean_dfa_broad"] = _mean_fd(r, "dfa|broad")
+        r["acc_gap_pass_minus_fail"] = (r["acc_when_pass"] - r["acc_when_fail"]) if (r["acc_when_pass"] == r["acc_when_pass"] and r["acc_when_fail"] == r["acc_when_fail"]) else float("nan")
+    runs.sort(key=lambda r: (DS_ORDER.index(r["dataset"]), int(r["subject"]), str(r["session"])))
+    scalar = [k for k, v in runs[0].items() if not isinstance(v, (list, dict))]
+    df = pd.DataFrame([{k: r.get(k) for k in scalar} for r in runs])
+    df.to_csv(OUT / "results.csv", index=False)
+    (OUT / "viz_data.json").write_text(json.dumps({"threshold": 47 / 125, "units": runs, "failures": fails}))
+    # per-dataset table
+    rows = []
+    for ds in DS_ORDER:
+        g = df[df.dataset == ds]
+        if g.empty: continue
+        gap = g.acc_gap_pass_minus_fail.dropna()
+        rows.append(dict(dataset=ds, units=len(g), subjects=g.subject.nunique(), mean_occupancy=g.mean_occupancy.mean(), occ_min=g.mean_occupancy.min(), occ_max=g.mean_occupancy.max(),
+                         units_at_or_above_0_376=int((g.mean_occupancy >= 47 / 125).sum()), mean_trial_pass_rate=g.pass_rate.mean(), mean_shuffled_occ=g.mean_occupancy_shuffled_labels.mean(),
+                         mean_auc=g.auc_oof.mean(), mean_higuchi_broad=g.mean_higuchi_broad.mean(), mean_katz_broad=g.mean_katz_broad.mean(),
+                         acc_gap_mean=gap.mean(), acc_gap_positive=int((gap > 0).sum()), acc_gap_negative=int((gap < 0).sum())))
+    tab = pd.DataFrame(rows); tab.to_csv(OUT / "summary_by_dataset.csv", index=False)
+    colors = {"BNCI2014_001": "#3b82f6", "ds005342": "#10b981", "ds005342_allcues": "#6ee7b7", "nm000309": "#f59e0b", "synthetic": "#9ca3af"}
+    fig, ax = plt.subplots(1, 3, figsize=(18, 5.6), gridspec_kw={"width_ratios": [2.2, 1, 1.2]})
+    xt, xl, x = [], [], 0
+    for ds in DS_ORDER:
+        g = df[df.dataset == ds]
+        if g.empty: continue
+        xs = np.arange(len(g)) + x
+        ax[0].scatter(xs, g.mean_occupancy, s=22, color=colors[ds], label=DS_NAME[ds], zorder=3)
+        ax[0].scatter(xs, g.mean_occupancy_shuffled_labels, s=16, marker="x", color="k", alpha=.55, zorder=2)
+        ax[0].hlines(g.mean_occupancy.mean(), xs[0] - .4, xs[-1] + .4, color=colors[ds], lw=2)
+        x = xs[-1] + 3
+    ax[0].axhline(47 / 125, color="r", ls="--", label="47/125 = 0.376")
+    ax[0].set_xticks([]); ax[0].set_ylabel("mean out-of-fold occupancy per recording"); ax[0].set_title("Occupancy per recording (dots), dataset mean (line), label-shuffled (x)")
+    ax[0].legend(fontsize=7, loc="upper right")
+    bp = [df[df.dataset == ds].mean_occupancy.values for ds in DS_ORDER if (df.dataset == ds).any()]
+    ax[1].boxplot(bp, tick_labels=[d.replace("_", "\n") for d in DS_ORDER if (df.dataset == d).any()], showfliers=True)
+    ax[1].axhline(47 / 125, color="r", ls="--"); ax[1].set_title("Distribution of recording means"); ax[1].tick_params(axis="x", labelsize=7)
+    for ds in DS_ORDER:
+        g = [r for r in runs if r["dataset"] == ds]
+        if not g: continue
+        L = min(len(r["time_occupancy_all"]) for r in g)
+        m = np.mean([r["time_occupancy_all"][:L] for r in g], axis=0)
+        ax[2].plot(g[0]["time_centers_s"][:L], m, color=colors[ds], marker="o", label=ds)
+    ax[2].axhline(47 / 125, color="r", ls="--"); ax[2].set_xlabel("window centre in trial (s)"); ax[2].set_title("Time-resolved occupancy (dataset mean)"); ax[2].legend(fontsize=7)
+    fig.suptitle("Genesis EEG: occupancy vs the 47/125 gate (synthetic = pure noise baseline; F-008: gating does not improve decoding)")
     fig.tight_layout(); fig.savefig(OUT / "summary.png", dpi=140)
-    print(df[["dataset", "subject", "session", "n_trials", "mean_occupancy", "pass_rate", "auc_oof", "mean_occupancy_shuffled_labels"]].to_string())
+    pd.set_option("display.width", 250)
+    print(tab.round(4).to_string())
+    if fails:
+        print("FAILURES:", fails)
 
 
 def main():
@@ -304,26 +359,49 @@ def main():
     ap.add_argument("--dataset", choices=["BNCI2014_001", "ds005342", "nm000309", "synthetic", "PhysionetMI"])
     ap.add_argument("--subjects", type=int, nargs="*", default=[1])
     ap.add_argument("--session", default="0pre", help="nm000309 only: 0pre or 1post")
+    ap.add_argument("--keep-raw", action="store_true", help="nm000309: keep downloaded EDFs (default: delete after scoring each subject)")
     ap.add_argument("--n-jobs", type=int, default=-1)
     ap.add_argument("--aggregate", action="store_true")
     a = ap.parse_args()
     if a.dataset:
-        t0 = time.time()
-        if a.dataset == "synthetic":
-            units = load_synthetic(a.subjects if a.subjects != [1] else None)
-        elif a.dataset == "ds005342":
-            units = load_ds005342(a.subjects)
-        elif a.dataset == "nm000309":
-            units = load_nm000309(a.subjects, a.session)
-        else:
-            units = load_moabb(a.dataset, a.subjects)
-        res = [score_unit(u, a.n_jobs) for u in units]
         import mne, moabb
-        meta = dict(dataset=a.dataset, subjects=a.subjects, run_at=time.strftime("%Y-%m-%d %H:%M %Z"), seconds=round(time.time() - t0, 1),
-                    python=platform.python_version(), moabb=moabb.__version__, mne=mne.__version__, threshold="47/125=0.376")
+        t0 = time.time()
         (OUT / "runs").mkdir(parents=True, exist_ok=True)
-        (OUT / "runs" / f"{a.dataset}.json").write_text(json.dumps({"meta": meta, "units": res}))
-        print(f"{a.dataset}: scored {len(res)} unit(s) in {meta['seconds']}s")
+        if a.dataset == "synthetic":
+            sources = [lambda: iter(load_synthetic(a.subjects if a.subjects != [1] else None))]
+        elif a.dataset == "ds005342":
+            sources = [(lambda s_=s_: iter_ds005342([s_])) for s_ in a.subjects]
+        elif a.dataset == "nm000309":
+            sources = [(lambda s_=s_: iter_nm000309([s_], a.session, delete_raw=not a.keep_raw)) for s_ in a.subjects]
+        else:
+            sources = [lambda: iter(load_moabb(a.dataset, a.subjects))]
+        res, failures = [], []
+        meta = dict(dataset=a.dataset, subjects=a.subjects, python=platform.python_version(), moabb=moabb.__version__, mne=mne.__version__, threshold="47/125=0.376")
+
+        def save():
+            meta.update(run_at=time.strftime("%Y-%m-%d %H:%M %Z"), seconds=round(time.time() - t0, 1), failures=failures)
+            out = {"meta": meta, "units": res}
+            # a dataset run may emit several dataset keys (ds005342 primary + allcues): store everything in one file per --dataset
+            (OUT / "runs" / f"{a.dataset}.json").write_text(json.dumps(out))
+
+        for mk in sources:                               # one bad subject must not stop the sweep
+            try:
+                it = mk()
+                while True:
+                    try:
+                        u = next(it)
+                    except StopIteration:
+                        break
+                    try:
+                        res.append(score_unit(u, a.n_jobs))
+                        print(f"scored {u['dataset']} S{u['subject']} {u['session']}: occ={res[-1]['mean_occupancy']:.3f} n={res[-1]['n_trials']}", flush=True)
+                    except Exception as e:
+                        failures.append(dict(subject=u["subject"], error=f"{type(e).__name__}: {e}")); print("FAILED to score:", failures[-1], flush=True)
+                    save()
+            except Exception as e:
+                failures.append(dict(error=f"{type(e).__name__}: {e}")); print("FAILED to load:", failures[-1], flush=True); save()
+        save()
+        print(f"{a.dataset}: scored {len(res)} unit(s), {len(failures)} failure(s) in {meta['seconds']}s")
     aggregate()
 
 
