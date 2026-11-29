@@ -1,5 +1,5 @@
-OPENQASM 2.0;
-include "qelib1.inc";
+OPENQASM 3.0;
+include "stdgates.inc";
 gate parity1 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
  z x0;
  z x2;
@@ -39,7 +39,7 @@ gate parity1 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
  cz x4,y3;
 }
 gate parity2 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
- // constant -1 phase omitted; irrelevant for single uncontrolled phase oracle
+ gphase(pi);
  z x2;
  z x3;
  z x4;
@@ -82,7 +82,7 @@ gate parity2 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
  cz x4,y5;
 }
 gate parity3 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
- // constant -1 phase omitted; irrelevant for single uncontrolled phase oracle
+ gphase(pi);
  z x2;
  z x5;
  z x6;
@@ -253,7 +253,7 @@ gate parity6 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
  cz x5,x7;
 }
 gate parity7 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
- // constant -1 phase omitted; irrelevant for single uncontrolled phase oracle
+ gphase(pi);
  z x1;
  z x4;
  z x6;
@@ -297,7 +297,7 @@ gate parity7 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
  cz x5,y0;
 }
 gate parity8 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
- // constant -1 phase omitted; irrelevant for single uncontrolled phase oracle
+ gphase(pi);
  z x0;
  z x1;
  z x4;
@@ -374,7 +374,7 @@ gate parity9 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
  cz x5,y2;
 }
 gate parity10 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
- // constant -1 phase omitted; irrelevant for single uncontrolled phase oracle
+ gphase(pi);
  z x0;
  z x1;
  z x3;
@@ -565,7 +565,7 @@ gate parity14 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
  cz x5,y7;
 }
 gate parity15 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
- // constant -1 phase omitted; irrelevant for single uncontrolled phase oracle
+ gphase(pi);
  z x0;
  z x1;
  z x2;
@@ -645,7 +645,7 @@ gate parity16 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
  cz x6,y0;
 }
 gate parity17 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
- // constant -1 phase omitted; irrelevant for single uncontrolled phase oracle
+ gphase(pi);
  z x0;
  z x1;
  z x3;
@@ -694,7 +694,7 @@ gate parity17 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
  cz x6,y1;
 }
 gate parity18 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
- // constant -1 phase omitted; irrelevant for single uncontrolled phase oracle
+ gphase(pi);
  z x0;
  z x2;
  z x5;
@@ -737,7 +737,7 @@ gate parity18 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
  cz x6,y2;
 }
 gate parity19 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
- // constant -1 phase omitted; irrelevant for single uncontrolled phase oracle
+ gphase(pi);
  z x0;
  z x1;
  z x2;
@@ -781,7 +781,7 @@ gate parity19 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
  cz x6,y3;
 }
 gate parity20 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
- // constant -1 phase omitted; irrelevant for single uncontrolled phase oracle
+ gphase(pi);
  z x0;
  z x2;
  z x5;
@@ -825,7 +825,7 @@ gate parity20 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
  cz x6,y4;
 }
 gate parity21 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
- // constant -1 phase omitted; irrelevant for single uncontrolled phase oracle
+ gphase(pi);
  z x0;
  z x4;
  z x5;
@@ -897,7 +897,7 @@ gate parity22 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
  cz x6,y6;
 }
 gate parity23 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
- // constant -1 phase omitted; irrelevant for single uncontrolled phase oracle
+ gphase(pi);
  z x0;
  z x3;
  z x4;
@@ -979,7 +979,7 @@ gate parity24 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
  cz x7,y0;
 }
 gate parity25 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
- // constant -1 phase omitted; irrelevant for single uncontrolled phase oracle
+ gphase(pi);
  z x0;
  z x1;
  z x2;
@@ -1179,7 +1179,7 @@ gate parity29 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
  cz x7,y5;
 }
 gate parity30 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
- // constant -1 phase omitted; irrelevant for single uncontrolled phase oracle
+ gphase(pi);
  z x1;
  z x2;
  z x3;
@@ -1255,7 +1255,7 @@ gate parity31 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
  cz x7,y7;
 }
 gate parity32 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
- // constant -1 phase omitted; irrelevant for single uncontrolled phase oracle
+ gphase(pi);
  z x0;
  z x1;
  z x2;
@@ -1358,7 +1358,7 @@ gate parity33 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
  cz y3,y5;
 }
 gate parity34 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
- // constant -1 phase omitted; irrelevant for single uncontrolled phase oracle
+ gphase(pi);
  z x1;
  z x2;
  z x3;
@@ -1408,7 +1408,7 @@ gate parity34 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
  cz y4,y5;
 }
 gate parity35 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
- // constant -1 phase omitted; irrelevant for single uncontrolled phase oracle
+ gphase(pi);
  z x0;
  z x2;
  z x3;
@@ -1466,7 +1466,7 @@ gate parity35 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
  cz y4,y6;
 }
 gate parity36 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
- // constant -1 phase omitted; irrelevant for single uncontrolled phase oracle
+ gphase(pi);
  z x1;
  z x4;
  z y0;
@@ -1520,7 +1520,7 @@ gate parity36 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
  cz y4,y7;
 }
 gate parity37 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
- // constant -1 phase omitted; irrelevant for single uncontrolled phase oracle
+ gphase(pi);
  z x1;
  z x3;
  z x4;
@@ -1576,7 +1576,7 @@ gate parity37 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
  cz y5,y6;
 }
 gate parity38 x0,x1,x2,x3,x4,x5,x6,x7,y0,y1,y2,y3,y4,y5,y6,y7 {
- // constant -1 phase omitted; irrelevant for single uncontrolled phase oracle
+ gphase(pi);
  z x3;
  z x4;
  z x6;
