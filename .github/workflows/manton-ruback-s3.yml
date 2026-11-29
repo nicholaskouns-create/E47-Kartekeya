@@ -1,0 +1,24 @@
+name: Manton-Ruback S3 Python and quantum validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'website/interfaces/skyrmion-s3/**'
+      - '.github/workflows/manton-ruback-s3.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numerical dependencies
+        run: python -m pip install numpy scipy sympy
+      - name: Independent S3 classical and quantum validation
+        run: python website/interfaces/skyrmion-s3/validate_manton_ruback.py
+      - name: Independently parse the OpenQASM 3 gates and verify statevector evolution
+        run: python website/interfaces/skyrmion-s3/validate_quantum_circuit.py
