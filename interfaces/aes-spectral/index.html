@@ -45,4 +45,10 @@ btn.addEventListener('click',async()=>{
   }catch(err){out.textContent+='\nUnable to read QASM: '+err.message;}
 });
 })();
-</script></body></html>
+</script><section class="panel" id="unified-finite-field"><h2>Unified ANF · CNF · quadratic ideal invariance</h2><pre>𝔽₂₈ = 𝔽₂[α]/(α⁸+α⁴+α³+α+1)
+S(x) = A x²⁵⁴ ⊕ 0x63
+𝒢 = {(x,S(x)) : x ∈ 𝔽₂⁸}
+𝔈₂₅₆ = span{|x,S(x)⟩}
+dim I₂(𝒢) = 137 − 98 = 39
+Γ⋆ = I − 2H/41
+‖Γ⋆ⁿ − P‖₂ = (27/41)ⁿ</pre><p>Each output ANF has degree 7; vectorial nonlinearity is 112; differential uniformity is 4. For each nonzero input difference the DDT has 129 zero entries, 126 entries equal to 2 and one equal to 4. The full quadratic nullspace has dimension 39; a 24-relation bilinear presentation requires its own basis specification.</p><p>Exact CNF correction: exhaustive projection of the graph onto every subset of up to five variables gives no forbidden assignments at widths 1–4 and exactly one at width 5: (x₂,x₃,x₆,y₃,y₅)=(0,1,0,1,0). The valid prime clause is x₂ ∨ ¬x₃ ∨ x₆ ∨ ¬y₃ ∨ y₅. Minimum width is 5, not 8. This does not certify a globally minimum CNF.</p><p>Residuals at n=34,50,67,83: 6.787609564×10⁻⁷, 8.491714258×10⁻¹⁰, 6.996064398×10⁻¹³, 8.752503991×10⁻¹⁶. For a finite Hermitian PSD operator with positive spectral endpoints Δ,L, the optimal stationary contraction is ε⋆=2/(L+Δ), ρ=(L−Δ)/(L+Δ). E₄₇ and E₂₅₆ instantiate this same identity on distinct carriers.</p><p>The ordinary complex circulant with integer coefficients (2,3,1,1) has eigenvalues 7, −1, 1±2i and modulus separation 7−√5. Actual AES MixColumns acts over GF(2⁸), where its characteristic polynomial is (t+1)⁴. The complex separation is not an AES round diffusion-rate theorem.</p></section></body></html>
