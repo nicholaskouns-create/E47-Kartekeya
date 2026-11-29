@@ -29,6 +29,10 @@ The 39-equation nonzero spectrum and gap are **specific to this selected constra
 - [Identity formal archive](https://github.com/nicholaskouns-create/Identity/tree/main/leri/universal-invariant)
 - [All 256 graph rows](https://github.com/nicholaskouns-create/Identity/blob/main/leri/universal-invariant/finite_field_39_points.csv)
 
+## QASM source versions
+
+The current Pages copy is **OpenQASM 3** and uses `gphase(pi)` for the 20 constant-one quadrics. The archived Identity version is **OpenQASM 2** and records those constants using `// global phase -1 omitted` comments. The Python and browser parsers explicitly accept both encodings; dropping these constants changes the solution set.
+
 ## Engineering scope
 
 The C program is an educational **AES-128 single-block reference**, not authenticated file encryption, nor a production constant-time AES. For real confidential storage use a standard audited AES-256-GCM implementation. The QASM contains diagonal phase-oracle circuits; the Python program simulates quantum basis permutations and statevectors classically. No QPU execution or performance advantage is asserted. The 125→47 E₄₇ projector and 65,536→256 AES projector are independent models of the same general finite spectral-projection construction; they have not been physically coupled.
