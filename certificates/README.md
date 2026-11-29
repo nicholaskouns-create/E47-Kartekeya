@@ -2,6 +2,8 @@
 
 [Repository home](../README.md) · [Reproduce](../docs/reproducibility.md) · [Provenance](../docs/provenance.md)
 
+**Schema and index:** [SCHEMA.md](SCHEMA.md) defines the one machine-certificate shape (the Supabase `machine_certificates` table), and [INDEX.md](INDEX.md) links the certificates held here, in [Identity](https://github.com/nicholaskouns-create/Identity) and in the [Pages repository](https://github.com/nicholaskouns-create/nicholaskouns-create.github.io).
+
 | Record | Contents |
 |---|---|
 | [e47_pipeline.json](e47_pipeline.json) | E47 pipeline snapshot |

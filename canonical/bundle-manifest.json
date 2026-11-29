@@ -1,0 +1,587 @@
+{
+  "schema": "e47-template-bundle-manifest/1",
+  "hub": "E47-Kartekeya",
+  "min_repos": 6,
+  "entries": [
+    {
+      "path": "KKPR_G47_RESEARCH_LINK.md",
+      "git_blob": "e3a099c9c3d6c6cf12d04fa55e3b25a731b5dd2d",
+      "bytes": 739,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "Genesis",
+        "Kiliani",
+        "Radar",
+        "Time",
+        "auth-kernel",
+        "bi-a7-semimetal-proofs",
+        "nicholaskouns-create.github.io",
+        "tower"
+      ],
+      "canonical_path_in_hub": "canonical/template-bundle/KKPR_G47_RESEARCH_LINK.md",
+      "hub_copy_added_by_consolidation": true
+    },
+    {
+      "path": "docs/KKP_R_ALPHA_FROM_OMEGA_2026-11-22.md",
+      "git_blob": "c557113c692dc06e0c5c8c1b680f9b6cf5f7bd92",
+      "bytes": 3091,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "Genesis",
+        "Identity",
+        "Kiliani",
+        "Radar",
+        "Time",
+        "auth-kernel",
+        "bi-a7-semimetal-proofs",
+        "nicholaskouns-create.github.io",
+        "tower"
+      ],
+      "canonical_path_in_hub": "docs/KKP_R_ALPHA_FROM_OMEGA_2026-11-22.md",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "docs/MONORAIL_OPERATIONS_REFERENCE.md",
+      "git_blob": "01a337826d0953e13e3986e3bcfb8e5a3cb553d5",
+      "bytes": 1221,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "Genesis",
+        "Kiliani",
+        "Radar",
+        "Time",
+        "auth-kernel",
+        "bi-a7-semimetal-proofs",
+        "tower"
+      ],
+      "canonical_path_in_hub": "docs/MONORAIL_OPERATIONS_REFERENCE.md",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "e47-geometry/index.html",
+      "git_blob": "aaca022eb7d9eea8beb24b359d14b8260b99a5e3",
+      "bytes": 15826,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "Genesis",
+        "Identity",
+        "Kiliani",
+        "Radar",
+        "Time",
+        "auth-kernel",
+        "bi-a7-semimetal-proofs",
+        "tower"
+      ],
+      "canonical_path_in_hub": "e47-geometry/index.html",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "e47-harmonic-validation-20261017/results.json",
+      "git_blob": "a43f150bf5e80becced2ac0b2409c9664b716016",
+      "bytes": 8808,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "auth-kernel",
+        "bi-a7-semimetal-proofs",
+        "nicholaskouns-create.github.io"
+      ],
+      "canonical_path_in_hub": "e47-harmonic-validation-20261017/results.json",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "e47-harmonic-validation-20261017/validate.py",
+      "git_blob": "34414e00afa3d42b406a31ed9fbb8bc5b12b6f33",
+      "bytes": 5360,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "auth-kernel",
+        "bi-a7-semimetal-proofs",
+        "nicholaskouns-create.github.io"
+      ],
+      "canonical_path_in_hub": "e47-harmonic-validation-20261017/validate.py",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "e47-harmonic-validation-20261017/validation.md",
+      "git_blob": "08e0b539cafecba9f54b37a9b511310ca0255fc6",
+      "bytes": 5626,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "auth-kernel",
+        "bi-a7-semimetal-proofs",
+        "nicholaskouns-create.github.io"
+      ],
+      "canonical_path_in_hub": "e47-harmonic-validation-20261017/validation.md",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "e47-spectral-kernel/E47-spectral-kernel.pdf",
+      "git_blob": "c8b67ac11fa08644864a97c016f684d870453b79",
+      "bytes": 42098,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "Genesis",
+        "Identity",
+        "Radar",
+        "Time",
+        "auth-kernel",
+        "nicholaskouns-create.github.io"
+      ],
+      "canonical_path_in_hub": "website/e47-spectral-kernel/E47-spectral-kernel.pdf",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "e47-spectral-kernel/E47-spectral-kernel.svg",
+      "git_blob": "cd8d20bf7e5d1e4f23dbe43a38c6c81965ebae10",
+      "bytes": 8392,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "Genesis",
+        "Identity",
+        "Radar",
+        "Time",
+        "auth-kernel",
+        "nicholaskouns-create.github.io"
+      ],
+      "canonical_path_in_hub": "website/e47-spectral-kernel/E47-spectral-kernel.svg",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "e47-spectral-kernel/README.md",
+      "git_blob": "dc21783922525bb48f6659d9f0a8428fc41beefd",
+      "bytes": 3254,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "Genesis",
+        "Identity",
+        "Radar",
+        "Time",
+        "auth-kernel",
+        "nicholaskouns-create.github.io"
+      ],
+      "canonical_path_in_hub": "website/e47-spectral-kernel/README.md",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "e47-spectral-kernel/verify.py",
+      "git_blob": "eb0034ff61cdeb47a85906bd469b970215d044c8",
+      "bytes": 1775,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "Genesis",
+        "Identity",
+        "Radar",
+        "Time",
+        "auth-kernel",
+        "nicholaskouns-create.github.io"
+      ],
+      "canonical_path_in_hub": "website/e47-spectral-kernel/verify.py",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "evidence/E47_IDENTITY_CITADEL_BULLETIN_20261023.md",
+      "git_blob": "f069fa48cdb5711255a299285af6dc5c2839517c",
+      "bytes": 2480,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "Genesis",
+        "Radar",
+        "Time",
+        "auth-kernel",
+        "bi-a7-semimetal-proofs",
+        "tower"
+      ],
+      "canonical_path_in_hub": "canonical/template-bundle/evidence/E47_IDENTITY_CITADEL_BULLETIN_20261023.md",
+      "hub_copy_added_by_consolidation": true
+    },
+    {
+      "path": "omega-ba/README.md",
+      "git_blob": "7395cc9e98633d2897d5c752e72d85810b55acac",
+      "bytes": 4069,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "Genesis",
+        "Identity",
+        "Kiliani",
+        "Radar",
+        "Time",
+        "auth-kernel",
+        "bi-a7-semimetal-proofs",
+        "nicholaskouns-create.github.io",
+        "tower"
+      ],
+      "canonical_path_in_hub": "omega-ba/README.md",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "omega-ba/index.html",
+      "git_blob": "198bc6568ac1ea3a4d00841eba85489712d3ad63",
+      "bytes": 7969,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "Genesis",
+        "Identity",
+        "Kiliani",
+        "Radar",
+        "Time",
+        "auth-kernel",
+        "bi-a7-semimetal-proofs",
+        "nicholaskouns-create.github.io",
+        "tower"
+      ],
+      "canonical_path_in_hub": "omega-ba/index.html",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "omega-ba/omega_ba_validation.py",
+      "git_blob": "1a69d276b8e0c1b4ad9110b4feb52ac24e591954",
+      "bytes": 1438,
+      "identical_in": [
+        "E47-Kartekeya",
+        "Genesis",
+        "Identity",
+        "Radar",
+        "Time",
+        "auth-kernel",
+        "nicholaskouns-create.github.io",
+        "tower"
+      ],
+      "canonical_path_in_hub": "omega-ba/omega_ba_validation.py",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "proofs/kkp-r-heron/Heron.lean",
+      "git_blob": "a2d78ab2048dc06f28094d0857dbb561605a1411",
+      "bytes": 4273,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "Genesis",
+        "Identity",
+        "Kiliani",
+        "Radar",
+        "Time",
+        "auth-kernel",
+        "bi-a7-semimetal-proofs",
+        "nicholaskouns-create.github.io",
+        "tower"
+      ],
+      "canonical_path_in_hub": "proofs/kkp-r-heron/Heron.lean",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "proofs/kkp-r-heron/Heron.v",
+      "git_blob": "03783100b276affc7382a249fbdd394a8de3126e",
+      "bytes": 4209,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "Genesis",
+        "Identity",
+        "Kiliani",
+        "Radar",
+        "Time",
+        "auth-kernel",
+        "bi-a7-semimetal-proofs",
+        "nicholaskouns-create.github.io",
+        "tower"
+      ],
+      "canonical_path_in_hub": "proofs/kkp-r-heron/Heron.v",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "proofs/kkp-r-heron/KKP_R_Heron_proofs.zip",
+      "git_blob": "fd19a21d44fb8165a0cce038d0601b86df251aaa",
+      "bytes": 5571,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "Genesis",
+        "Identity",
+        "Kiliani",
+        "Radar",
+        "Time",
+        "auth-kernel",
+        "bi-a7-semimetal-proofs",
+        "nicholaskouns-create.github.io",
+        "tower"
+      ],
+      "canonical_path_in_hub": "proofs/kkp-r-heron/KKP_R_Heron_proofs.zip",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "proofs/kkp-r-heron/Pip_Heron.svg",
+      "git_blob": "039e24e60584c3e95e9da93e25111f947cd31218",
+      "bytes": 27986,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "Genesis",
+        "Identity",
+        "Kiliani",
+        "Radar",
+        "Time",
+        "auth-kernel",
+        "bi-a7-semimetal-proofs",
+        "nicholaskouns-create.github.io",
+        "tower"
+      ],
+      "canonical_path_in_hub": "proofs/kkp-r-heron/Pip_Heron.svg",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "proofs/kkp-r-heron/README.md",
+      "git_blob": "09572bb9a2ba0b2544c813e9922713b79f7998cc",
+      "bytes": 1066,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "Genesis",
+        "Identity",
+        "Kiliani",
+        "Radar",
+        "Time",
+        "auth-kernel",
+        "bi-a7-semimetal-proofs",
+        "nicholaskouns-create.github.io",
+        "tower"
+      ],
+      "canonical_path_in_hub": "proofs/kkp-r-heron/README.md",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "proofs/kkp-r-heron/SHA256SUMS",
+      "git_blob": "461ee10ac42c47bcbbfabc62605c5714c1c07dc9",
+      "bytes": 385,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "Genesis",
+        "Identity",
+        "Kiliani",
+        "Radar",
+        "Time",
+        "auth-kernel",
+        "bi-a7-semimetal-proofs",
+        "nicholaskouns-create.github.io",
+        "tower"
+      ],
+      "canonical_path_in_hub": "proofs/kkp-r-heron/SHA256SUMS",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "proofs/kkp-r-heron/check.py",
+      "git_blob": "ecd5408750c0df87c39e90c1da2aea77dc1e6815",
+      "bytes": 712,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "Genesis",
+        "Identity",
+        "Kiliani",
+        "Radar",
+        "Time",
+        "auth-kernel",
+        "bi-a7-semimetal-proofs",
+        "nicholaskouns-create.github.io",
+        "tower"
+      ],
+      "canonical_path_in_hub": "proofs/kkp-r-heron/check.py",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "proofs/kkp-r-heron/verification.txt",
+      "git_blob": "120cebe415613f8c53dd0ae7564fb399c60c191e",
+      "bytes": 817,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "Genesis",
+        "Identity",
+        "Kiliani",
+        "Radar",
+        "Time",
+        "auth-kernel",
+        "bi-a7-semimetal-proofs",
+        "nicholaskouns-create.github.io",
+        "tower"
+      ],
+      "canonical_path_in_hub": "proofs/kkp-r-heron/verification.txt",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "research/e47-invariant-transport-gradient-2026-11-20.md",
+      "git_blob": "cb88faa34a0418178b69fcf670161c00044166d7",
+      "bytes": 6002,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "Genesis",
+        "Identity",
+        "Kiliani",
+        "Radar",
+        "Time",
+        "auth-kernel",
+        "bi-a7-semimetal-proofs",
+        "nicholaskouns-create.github.io",
+        "tower"
+      ],
+      "canonical_path_in_hub": "research/e47-invariant-transport-gradient-2026-11-20.md",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "research/e47/validation/E47_HAMILTONIAN_OPEN_SYSTEM_20261109.md",
+      "git_blob": "9114574c6635a8d715752c2f93aae07a7cfa161b",
+      "bytes": 2928,
+      "identical_in": [
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "Genesis",
+        "Identity",
+        "Time",
+        "bi-a7-semimetal-proofs",
+        "tower"
+      ],
+      "canonical_path_in_hub": "research/e47/validation/E47_HAMILTONIAN_OPEN_SYSTEM_20261109.md",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "research/e47/validation/e47_hamiltonian_open_system_20261109.py",
+      "git_blob": "8dd25b2f11949a77b6004ddcc10151483d185795",
+      "bytes": 6012,
+      "identical_in": [
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "Genesis",
+        "Identity",
+        "Time",
+        "bi-a7-semimetal-proofs",
+        "tower"
+      ],
+      "canonical_path_in_hub": "research/e47/validation/e47_hamiltonian_open_system_20261109.py",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "research/e47/validation/e47_hamiltonian_open_system_20261109_comparison.png",
+      "git_blob": "83f107a79afde0da8a167bcb39247e43806e77fa",
+      "bytes": 157422,
+      "identical_in": [
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "Genesis",
+        "Identity",
+        "Time",
+        "bi-a7-semimetal-proofs",
+        "tower"
+      ],
+      "canonical_path_in_hub": "research/e47/validation/e47_hamiltonian_open_system_20261109_comparison.png",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "research/e47/validation/e47_hamiltonian_open_system_20261109_results.json",
+      "git_blob": "edce3feda07f933471c0cf5363480bad37377cdd",
+      "bytes": 2431,
+      "identical_in": [
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "Genesis",
+        "Identity",
+        "Time",
+        "bi-a7-semimetal-proofs",
+        "tower"
+      ],
+      "canonical_path_in_hub": "research/e47/validation/e47_hamiltonian_open_system_20261109_results.json",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "research/e47_quantum_neural/e47_spectral_core.py",
+      "git_blob": "c8db598c2fc6a06713d80f93a9bdb3068fc065c1",
+      "bytes": 1849,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "auth-kernel",
+        "bi-a7-semimetal-proofs",
+        "nicholaskouns-create.github.io"
+      ],
+      "canonical_path_in_hub": "research/e47_quantum_neural/e47_spectral_core.py",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "research/history/igu_invariant_grammar_pre_correction_formalism_2026-11-20.md",
+      "git_blob": "c656f44a3672043ebe8d7409b7c11333a8269406",
+      "bytes": 10896,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "Genesis",
+        "Identity",
+        "Kiliani",
+        "Radar",
+        "Time",
+        "auth-kernel",
+        "bi-a7-semimetal-proofs",
+        "nicholaskouns-create.github.io",
+        "tower"
+      ],
+      "canonical_path_in_hub": "research/history/igu_invariant_grammar_pre_correction_formalism_2026-11-20.md",
+      "hub_copy_added_by_consolidation": false
+    },
+    {
+      "path": "research/history/igu_original_plate_sha256_manifest_2026-11-20.csv",
+      "git_blob": "156524438a9a523578ed8e160a26b5f4082e1137",
+      "bytes": 2189,
+      "identical_in": [
+        "E47-Electroweak-Identities",
+        "E47-Foundry-Lifetime-Intersection",
+        "E47-Kartekeya",
+        "Genesis",
+        "Identity",
+        "Kiliani",
+        "Radar",
+        "Time",
+        "auth-kernel",
+        "bi-a7-semimetal-proofs",
+        "nicholaskouns-create.github.io",
+        "tower"
+      ],
+      "canonical_path_in_hub": "research/history/igu_original_plate_sha256_manifest_2026-11-20.csv",
+      "hub_copy_added_by_consolidation": false
+    }
+  ],
+  "total_bytes_all_copies": 2931411,
+  "redundant_bytes": 2584517
+}
