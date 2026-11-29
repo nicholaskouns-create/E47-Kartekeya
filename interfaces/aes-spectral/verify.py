@@ -27,7 +27,7 @@ if len(sys.argv)>1:
     q=Path(sys.argv[1]).read_text(); h=np.zeros(65536,dtype=int)
     gates=re.findall(r'gate\s+parity(\d+)\s+[^\{]*\{(.*?)\}',q,re.S);assert len(gates)==39
     for _,body in gates:
-        v=np.full(65536,int('global phase -1 omitted' in body),dtype=int)
+        v=np.full(65536,int(('global phase -1 omitted' in body) or bool(re.search(r'\bgphase\s*\(\s*pi\s*\)\s*;',body))),dtype=int)
         for _,a,b in re.findall(r'\b(cz|z)\s+([xy][0-7])(?:,([xy][0-7]))?;',body):
             mask=1<<(int(a[1])+8*(a[0]=='y'))
             if b:mask|=1<<(int(b[1])+8*(b[0]=='y'))
