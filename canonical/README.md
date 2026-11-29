@@ -15,16 +15,17 @@ Ten repositories carried this file in ten different versions. The canonical vers
 
 `python canonical/sync_canonical.py --repos-dir <dir of checkouts> --check` lists any repository whose copy has drifted from canonical body plus its boundary line. `--write` fixes it.
 
-## 2. `CITATION.cff` and `NOTICE`: deliberately not synced
+## 2. `CITATION.cff` and `NOTICE`
 
-**`CITATION.cff`** exists in four repositories (hub, Identity, Kiliani, E47-Electroweak-Identities). These are four different citations for four different works (the Kartekeya Isolation Lock, the Identity formal layer, the Kiliani hagiography dossier, the electroweak instrument), not drifted copies of one file. Overwriting one with another would make each repository cite the wrong work, so each stays as it is. What they do share is the author block, and it has drifted: affiliation wording and `name-suffix: DO` differ, and an email address appears in only two. That is a choice for the author; it is listed here and not changed.
+**Decision (2026-11-28):** Nick chose to make `NOTICE` and `CITATION.cff` match the all-rights-reserved [`LICENSE`](../LICENSE). The files were not replaced with a single shared copy, because they are not drifted copies of one file.
 
-**`NOTICE`** exists in six repositories (hub, Pages repo, E47-Electroweak-Identities, E47-Foundry-Lifetime-Intersection, auth-kernel, bi-a7-semimetal-proofs). The hub's is the most complete (the others are subsets of it). It was **not** copied around, because it is now out of step with the current [`LICENSE`](../LICENSE):
+**`CITATION.cff`** exists in four repositories (hub, Identity, Kiliani, E47-Electroweak-Identities). These are four different citations for four different works (the Kartekeya Isolation Lock, the Identity formal layer, the Kiliani hagiography dossier, the electroweak instrument). Overwriting one with another would make each repository cite the wrong work, so each stays as its own citation. What they do share is the author block, and it has drifted: affiliation wording and `name-suffix: DO` differ, and an email address appears in only two. That is a choice for the author; it is listed here and not changed.
 
-- `NOTICE` (commit 2026-10-13) says the repository is licensed under CC BY 4.0 and that the legal text is in `LICENSE`.
-- `LICENSE` (changed 2026-11-10, identical in all 12 repositories) is "All rights reserved. No new license granted", and the READMEs say the same.
+The hub, Electroweak and Kiliani files had `license: CC-BY-4.0`. Citation File Format has no standard SPDX identifier for all-rights-reserved, so that field was removed and replaced with `license-url` pointing at each repository's `LICENSE` (Identity already used `license-url` and was left as it is).
 
-Syncing `NOTICE` would have spread a CC BY 4.0 statement that the current `LICENSE` contradicts. The same applies to `license: "CC-BY-4.0"` in the hub's and E47-Electroweak-Identities' `CITATION.cff` and Kiliani's `license: CC-BY-4.0`. Which statement is right is a licensing decision for the copyright holder, so it is left open.
+**`NOTICE`** exists in six repositories (hub, Pages repo, E47-Electroweak-Identities, E47-Foundry-Lifetime-Intersection, auth-kernel, bi-a7-semimetal-proofs). They were not collapsed into one file. In each, the licence statement was rewritten to match `LICENSE` ("all rights reserved, no new license granted") and the rest of the notice was kept. Where a "Prior dedication" paragraph recorded the earlier CC0 and CC BY 4.0 offers, that history was kept and the closing sentence was updated so it no longer says the repository is still offered under CC BY 4.0. The 2026-11-10 `LICENSE` change is the point from which no new license is granted.
+
+Earlier licences for earlier versions remain as `LICENSE` already states: the 2026-10-13 CC BY 4.0 grant and any pre-2026-10-13 CC0 dedications are not clawed back.
 
 ## 3. Shared template bundle
 
