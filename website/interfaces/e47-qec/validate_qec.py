@@ -6,7 +6,7 @@ j=2; m=np.arange(2,-3,-1); I5=np.eye(5); I=np.eye(125,dtype=complex)
 Jz=np.diag(m).astype(complex); Jp=np.zeros((5,5),complex)
 for k,x in enumerate(m):
     if x<j: Jp[k-1,k]=np.sqrt(j*(j+1)-x*(x+1))
-Jx=(Jp+Jp.conj().T)/2; Jy=(Jp-Jp.conj().T)/(2j*1j) if False else (Jp-Jp.conj().T)/(2*1j)
+Jx=(Jp+Jp.conj().T)/2; Jy=(Jp-Jp.conj().T)/(2*1j)
 def emb(A,i):
     ops=[I5,I5,I5];ops[i]=A
     return np.kron(np.kron(*ops[:2]),ops[2])
