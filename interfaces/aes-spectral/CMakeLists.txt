@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.10)
+project(AesEncryptor C)
+set(CMAKE_C_STANDARD 99)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+add_executable(aes_encryptor aes.c)
+enable_testing()
+add_test(NAME known_answer COMMAND aes_encryptor)
