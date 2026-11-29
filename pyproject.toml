@@ -8,7 +8,6 @@ version = "0.1.0"
 description = "Finite-dimensional algebraic validation package for the E47 spectral kernel."
 readme = "README.md"
 requires-python = ">=3.12"
-license = "CC-BY-4.0"
 license-files = ["LICENSE"]
 keywords = ["e47", "spectral-kernel", "su2", "quantum", "validation"]
 classifiers = [

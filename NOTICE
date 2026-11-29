@@ -1,11 +1,8 @@
 Copyright (c) 2025-2026 Nicholas Shane Kouns
 AIMS Research Institute (aims.healthcare)
 
-This repository is licensed under the Creative Commons Attribution 4.0
-International License (CC BY 4.0). The legal text is in LICENSE.
-https://creativecommons.org/licenses/by/4.0/
-
-SPDX-License-Identifier: CC-BY-4.0
+This repository is all rights reserved. No new license is granted.
+The legal text is in LICENSE.
 
 Attribution
   Nicholas Shane Kouns, AIMS Research Institute
@@ -25,5 +22,7 @@ Prior dedication
   Commits published before 2026-10-13 that carried a CC0 1.0 Universal
   dedication remain under that dedication. CC0 is irrevocable. This
   change does not claw back copies already received under CC0, including
-  the E47-v1.0 release where that dedication was published. From this
-  commit forward, the repository is offered under CC BY 4.0.
+  the E47-v1.0 release where that dedication was published. Versions first
+  made available from 2026-10-13 until the 2026-11-10 LICENSE change were
+  offered under CC BY 4.0. From 2026-11-10 forward, the repository is all
+  rights reserved and no new license is granted. See LICENSE.

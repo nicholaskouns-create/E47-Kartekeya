@@ -5,7 +5,7 @@ short-title: "The Kartekeya Isolation Lock"
 version: "E47-v1.0"
 date-released: "2026-09-21"
 type: software
-license: "CC-BY-4.0"
+license-url: "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/LICENSE"
 repository-code: "https://github.com/nicholaskouns-create/E47-Kartekeya"
 url: "https://nicholaskouns-create.github.io/E47-Kartekeya/cite/"
 identifiers:
