@@ -404,3 +404,10 @@ A mathematical three-stage alignment → binding → commitment map (𝒪=A∘B�
 [Gauge and matter derivation](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/standard-model/) · [Runnable Python validation](interfaces/standard-model/validate.py) · [Read the page source](interfaces/standard-model/index.html)
 
 Pair exchange gives the gauge subgroup. Choosing the exterior-square matter module recovers one generation’s gauge representations. The page includes the assumptions, anomaly sums, Yukawa charge checks, and executed Python output.
+
+
+<!-- E47-QEC-LINK-20261129 -->
+### E₄₇ quantum error correction · linked research
+
+[Canonical QEC proof and Python validator](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/e47-qec/) · [Repository evidence](https://github.com/nicholaskouns-create/E47-Kartekeya/tree/main/research/e47-qec) · [Identity mirror](https://nicholaskouns-create.github.io/Identity/research/e47-qec/). Exact 47-dimensional spectral sector, an explicitly correctable isometric error family, and deterministic CPTP recovery for that specified channel. Numerical simulation, not hardware evidence; this reference is additive and independent.
+<!-- /E47-QEC-LINK-20261129 -->
