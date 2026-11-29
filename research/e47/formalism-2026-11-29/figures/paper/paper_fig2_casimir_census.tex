@@ -1,0 +1,33 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf, ItalicFont=lmroman10-italic.otf, SmallCapsFont=lmromancaps10-regular.otf]
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{xcolor}
+\definecolor{kkaccent}{HTML}{2F6DB5}
+\definecolor{kkaccentlight}{HTML}{EAF1FA}
+\definecolor{kkgray}{HTML}{F1F0EC}
+\definecolor{kkline}{HTML}{BEBBB3}
+\definecolor{kkbar}{HTML}{DCD9D1}
+\definecolor{kkmuted}{HTML}{66655F}
+\definecolor{kkarrow}{HTML}{9A988F}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=0.125cm, font=\small]
+  \foreach \i/\lam/\sp/\d/\k in {0/0/0/1/0, 1/2/1/9/0, 2/6/2/25/1, 3/12/3/28/0, 4/20/4/27/0, 5/30/5/22/1, 6/42/6/13/0} {
+    \pgfmathsetmacro{\xc}{\i*2.1}
+    \ifnum\k=1
+      \fill[kkaccent, rounded corners=1.2pt] (\xc-0.62, 0) rectangle (\xc+0.62, \d);
+      \node[above=1pt, text=kkaccent] at (\xc, \d) {\textbf{\d}};
+      \node[below=3pt, text=kkaccent] at (\xc, 0) {$\lambda = \lam$};
+    \else
+      \fill[kkbar, rounded corners=1.2pt] (\xc-0.62, 0) rectangle (\xc+0.62, \d);
+      \node[above=1pt, text=kkmuted] at (\xc, \d) {\d};
+      \node[below=3pt] at (\xc, 0) {$\lambda = \lam$};
+    \fi
+    \node[below=3pt, text=kkmuted, font=\footnotesize] at (\xc, -3.4) {spin \sp};
+  }
+  \draw[kkline, line width=0.6pt] (-0.9, 0) -- (6*2.1+0.9, 0);
+\end{tikzpicture}
+\end{document}

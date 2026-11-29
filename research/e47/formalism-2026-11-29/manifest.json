@@ -1,0 +1,85 @@
+{
+  "schema": "KKP-FORMALISM-BUNDLE/1.0",
+  "date": "2026-11-29",
+  "page": "https://nicholaskouns-create.github.io/e47-formalism/",
+  "authors": {
+    "framework_and_kernel": "Nicholas Shane Kouns",
+    "proof_scripts_typesetting_diagrams": "Claude (Anthropic)"
+  },
+  "runs": [
+    {
+      "script": "paper/verify_distilled.py",
+      "passed": 91,
+      "total": 91,
+      "seconds": 16.0,
+      "class": "E0/E1"
+    },
+    {
+      "script": "quantum-energy/e47_quantum_energy_proof.py",
+      "passed": 56,
+      "total": 56,
+      "exact": 49,
+      "float": 7,
+      "seconds": 2.4,
+      "class": "E0/E1"
+    },
+    {
+      "script": "field-layer/arrival_check.py",
+      "passed": 17,
+      "total": 17,
+      "seconds": 1.8,
+      "class": "E0/E1"
+    },
+    {
+      "script": "field-layer/accordant_check.py",
+      "passed": 5,
+      "total": 5,
+      "seconds": 0.8,
+      "class": "E0"
+    },
+    {
+      "script": "field-layer/accordant_check2.py",
+      "passed": 12,
+      "total": 12,
+      "seconds": 13.1,
+      "class": "E0/E1"
+    },
+    {
+      "script": "moment-ladder/e47_moment_ladder_certificate.py",
+      "passed": 18,
+      "total": 18,
+      "seconds": 12.8,
+      "class": "E0/E1",
+      "note": "default run, rungs <= 6; PARI optional and unavailable"
+    },
+    {
+      "script": "aes-spectrum/aes_spectrum.py",
+      "states": 65536,
+      "relations": 39,
+      "kernel": 256,
+      "gap": 7,
+      "max": 34,
+      "eps": "2/41",
+      "ratio": "27/41",
+      "projector_degree": 28,
+      "projector_error": 0.0,
+      "class": "E1"
+    },
+    {
+      "script": "aes-spectrum/verify_sbox_graph.py",
+      "passed": 1,
+      "total": 1,
+      "statement": "{E = 0} = graph of the AES S-box",
+      "class": "E1"
+    }
+  ],
+  "totals": {
+    "checks_passed": 200,
+    "checks_total": 200
+  },
+  "open": [
+    "poster factoring and key-replacement statements (pqc/): no factorization is executed in this bundle"
+  ],
+  "files": 38,
+  "companion": "research/e47-quantum-energy/ (variational certificate; Lean/Coq lemmas uncompiled per its README)"
+}

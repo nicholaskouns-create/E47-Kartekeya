@@ -1,0 +1,28 @@
+{
+  "schema": "MC-E47-MOMENT-LADDER/1.0",
+  "status": "PASS",
+  "checks": {
+    "ladder_rational_sigma_iff_pell_to_n300000": true,
+    "ladder_sigma_equals_y_c": true,
+    "chain_upper_root_is_next_lower_root": true,
+    "chain_s_equals_one_plus_u_over_two": true,
+    "chain_s_factors_as_u_times_x": true,
+    "moment_lemma_from_exact_characters_n3_25_243_2401": true,
+    "rung2_j2_kernel_is_spin5_sector_only": true,
+    "rung2_n25_no_double_landing_proof": true,
+    "rung3_rung4_441_wall": true,
+    "every_rung_k_ge_2_is_genus_one": true,
+    "cube_rung_is_genus_zero": true,
+    "class_enumeration_matches_bruteforce_to_20000": true,
+    "rungs_2_to_6_no_double_landing_below_10^1000": true,
+    "rational_spin_98_over_1501_lands_both_on_rung2": true,
+    "cube_upper_multiplicity_F_k_minus_2_from_characters_k3_to_k15": true,
+    "cube_count_F_k_sq_plus_F_k_minus_2_L_k_to_k121": true,
+    "cube_count_47_equals_5sq_plus_2x11": true,
+    "family_F_k_omega_tends_to_3_over_phi": true
+  },
+  "optional_pari": {
+    "pari": "unavailable: ModuleNotFoundError"
+  },
+  "seconds": 12.4
+}

@@ -1,0 +1,2 @@
+91 / 91 checks passed
+median = 0.375998, d-theta mean = 0.3751893, crossings = 14, MGG min lambda2 (n<=15) = 1.946784 vs 0.928932

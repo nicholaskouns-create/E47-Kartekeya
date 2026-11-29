@@ -1,0 +1,40 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf, ItalicFont=lmroman10-italic.otf, SmallCapsFont=lmromancaps10-regular.otf]
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{xcolor}
+\definecolor{kkaccent}{HTML}{2F6DB5}
+\definecolor{kkaccentlight}{HTML}{EAF1FA}
+\definecolor{kkgray}{HTML}{F1F0EC}
+\definecolor{kkline}{HTML}{BEBBB3}
+\definecolor{kkbar}{HTML}{DCD9D1}
+\definecolor{kkmuted}{HTML}{66655F}
+\definecolor{kkarrow}{HTML}{9A988F}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\begin{document}
+\begin{tikzpicture}[
+  font=\small,
+  stage/.style={draw=kkline, rounded corners=3pt, line width=0.6pt, fill=white,
+                minimum width=2.66cm, minimum height=1.32cm, align=center, inner sep=3pt},
+  goal/.style={stage, draw=kkaccent, fill=kkaccentlight, line width=1pt},
+  arr/.style={-{Stealth[length=2.1mm,width=1.6mm]}, draw=kkarrow, line width=0.6pt}]
+  \node[stage] (c1) at (0,0) {Carrier $V_2^{\otimes 3}$\\[2pt]{\footnotesize\color{kkmuted}125 states}};
+  \node[stage, right=0.5cm of c1] (c2) {Casimir $C$\\[2pt]{\footnotesize\color{kkmuted}7 sectors}};
+  \node[stage, right=0.5cm of c2] (c3) {Moments $\mu \mp \sigma$\\[2pt]{\footnotesize\color{kkmuted}$18 \mp 12 = 6,\ 30$}};
+  \node[stage, right=0.5cm of c3] (c4) {Kernel of $K$\\[2pt]{\footnotesize\color{kkmuted}$25 + 22 = 47$}};
+  \node[goal, right=0.5cm of c4] (c5) {{\color{kkaccent}$\Omega_c = 47/125$}\\[2pt]{\footnotesize\color{kkmuted}0.376 exactly}};
+  \foreach \a/\b in {c1/c2,c2/c3,c3/c4,c4/c5} \draw[arr] (\a) -- (\b);
+  \node[draw=kkline, fill=kkgray, rounded corners=3pt, line width=0.6pt, align=left, anchor=south west,
+        inner xsep=7pt, inner ysep=6pt] (forced) at ([yshift=0.8cm]c1.north west)
+        {\textsc{Forced by arithmetic}\\[3pt]
+         $n = 3$: the first tensor order where $\sigma$ is rational\\[1pt]
+         $j = 2$: the first proper spin where $\mu + \sigma$ is a sector};
+  \draw[arr] (forced.south -| c1.north) -- (c1.north);
+  \node[draw=kkline, dashed, rounded corners=3pt, line width=0.6pt, align=center, anchor=north,
+        inner xsep=10pt, inner ysep=6pt] (def) at ([yshift=-0.8cm]c3.south)
+        {\textsc{One definition}\\[2pt]{\footnotesize\color{kkmuted}the selector rule (S)}};
+  \draw[arr] (def.north) -- (c3.south);
+\end{tikzpicture}
+\end{document}

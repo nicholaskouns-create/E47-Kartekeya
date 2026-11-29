@@ -1,0 +1,6 @@
+PASS KG polar form = corrected Galilean L + O(1/c^2) (rest energy cancels)
+PASS delta/delta psi: lambda = -2 beta (Lambda_K - psi)
+PASS delta/delta S: d_t rho + div(rho grad(S - 2 beta psi)) = 0
+PASS (1 - 2 beta div rho grad) psi_C = f - d_t rho, given psi_C = f + div(rho grad S)
+PASS delta/delta rho, with S = St + 2 beta psi: quantum HJ for St with V_C = 2 beta d_t psi - 2 beta^2 |grad psi|^2
+5 / 5

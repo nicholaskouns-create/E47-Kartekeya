@@ -1,0 +1,13 @@
+PASS identity map: energy density = 3/a^2 + 3/a^4 at 24 sample points
+PASS E_Sk(a) = 6 pi^2 (a + 1/a), minimum 12 pi^2 at a = 1
+PASS charge density = +-(1/2 pi^2) sin^2 chi sin theta at 18 points
+PASS so |Q| = (1/2pi^2) * 2 pi^2 = 1
+PASS R/(16 pi G) = alpha e  =>  a^2 = 8 pi alpha G/(1 - 8 pi alpha G)
+PASS round S^3 of radius a: R = 6/a^2
+PASS weak field h = (1 - 2 Phi/c^2) delta: R = 4 lap Phi / c^2 + O(c^-4)
+PASS 4 lap Phi / c^2 = 16 pi G m rho / c^2  <=>  lap Phi = 4 pi G m rho
+PASS coherence: g* = (2 - d_C)/A, beta' = -(2 - d_C): stable iff d_C < 2
+PASS alpha at D = 10: alpha* = (D_c - 10)/B, beta' = -(D_c - 10): stable iff D_c > 10
+PASS displayed D_c = 4: alpha* = 0 attracts (beta'(0) = -6)
+PASS D(l) = 10 + (D0 - 10) e^{-sigma l} solves dD/dl = sigma (10 - D)
+12 / 12

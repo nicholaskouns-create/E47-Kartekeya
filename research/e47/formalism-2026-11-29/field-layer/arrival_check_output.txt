@@ -1,0 +1,18 @@
+PASS 0.376412 - 47/125 = 103/250000
+PASS lambda_9
+PASS lambda_10
+PASS lambda_11
+PASS ratio D=10 = (lambda+1)^2 = 4.30880476111762
+PASS all ratios > 4, min at D=100 = 4.028011613090
+PASS lambda_2 = golden ratio, lambda_3 = plastic number
+PASS x^D - x - 1 irreducible over Q for D = 2..40
+PASS delta/deltaS = continuity iff a = -1
+PASS a = +1 does not give continuity
+PASS delta/deltarho gives dS/dt + |S'|^2/2 + U'(rho) - 2 kappa rho'' = 0
+PASS Fisher term gives the quantum Hamilton-Jacobi equation
+PASS continuity + quantum HJ is the nonlinear Schrodinger equation
+PASS alpha* = 0 attracts (beta' = -6), alpha* = -6/B repels (beta' = +6)
+PASS with D_c > 10: alpha* = (D_c-10)/B, beta' = -(D_c-10) < 0
+PASS eps=0.1, 50 steps: 0.3792159557293677
+PASS eps=0.05, 200 steps: 0.3760218728637392
+17 / 17

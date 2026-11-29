@@ -1,0 +1,482 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper, textwidth=6.1in, top=1.05in, bottom=1.1in, headsep=0.3in, centering]{geometry}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+  BoldFont = lmroman10-bold.otf,
+  ItalicFont = lmroman10-italic.otf,
+  BoldItalicFont = lmroman10-bolditalic.otf,
+  SlantedFont = lmromanslant10-regular.otf,
+  SmallCapsFont = lmromancaps10-regular.otf]
+\newfontfamily\kkfb{latinmodern-math.otf}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage[protrusion=true]{microtype}
+\usepackage{xcolor}
+\definecolor{kkaccent}{HTML}{2F6DB5}
+\definecolor{kkaccentlight}{HTML}{EAF1FA}
+\definecolor{kkgray}{HTML}{F1F0EC}
+\definecolor{kkline}{HTML}{BEBBB3}
+\definecolor{kkbar}{HTML}{DCD9D1}
+\definecolor{kkmuted}{HTML}{66655F}
+\definecolor{kkarrow}{HTML}{9A988F}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage{float}
+\usepackage[font=small, labelfont=sc, labelsep=period, margin=0.8cm]{caption}
+\usepackage{enumitem}
+\setlist{itemsep=3pt, topsep=5pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.9em, label=\arabic*.}
+\setlist[itemize]{leftmargin=1.5em, label={\color{kkaccent}\raisebox{0.1ex}{\scriptsize$\bullet$}}}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\raggedright}{\color{kkaccent}\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{3.2ex plus 1ex minus .2ex}{1.3ex plus .2ex}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{kkmuted}\textsc{The Kouns--Killion Paradigm — distilled}}
+\fancyhead[R]{\footnotesize\color{kkmuted}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\color{kkmuted}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\usepackage[hidelinks=false]{hyperref}
+\hypersetup{colorlinks=true, linkcolor=kkaccent, urlcolor=kkaccent, citecolor=kkaccent,
+  pdftitle={The Kouns–Killion Paradigm — distilled}, pdfauthor={Nicholas Shane Kouns},
+  pdfsubject={The formalism, each result titled by what it achieves}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{8pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 3pt minus 3pt}
+\linespread{1.06}
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{21}{26}\selectfont The Kouns--Killion Paradigm — distilled\par}
+\vspace{7pt}
+{\large\itshape The formalism, each result titled by what it achieves\par}
+\vspace{11pt}
+{\normalsize Nicholas Shane Kouns\quad{\color{kkmuted}·}\quad 29 November 2026\par}
+\vspace{6pt}
+{\color{kkline}\rule{0.22\textwidth}{0.5pt}}
+\end{center}
+\vspace{4pt}
+
+\section{\texorpdfstring{Three lines generate the whole construction}{Three lines generate the whole construction}}
+
+Every E47 result below follows from three definitions. No parameter is fitted anywhere.
+% CB .239
+\[
+\begin{aligned}
+&\textbf{(D1)}\quad V = V_j^{\otimes n}\\
+&\textbf{(D2)}\quad C = \Big(\textstyle\sum_i J_i\Big)^2,\qquad \mu = \tau(C),\qquad \sigma^2 = \tau(C^2) - \tau(C)^2,\qquad \tau = \tfrac{1}{\dim V}\operatorname{Tr}\\
+&\textbf{(S)}\quad K = \big(C - (\mu-\sigma)I\big)\big(C - (\mu+\sigma)I\big)
+\end{aligned}
+\]
+\noindent Rationality of {\kkfb σ} first occurs on the tensor cube, n~= 3, and no other order through n~= 2401 lands both roots. A second Pell equation makes spin j~= 2 its first proper solution. The rest is consequence: K~= (C~− 6I)(C~− 30I), a 47-dimensional kernel inside 125 states, and the occupancy Ω\(_{\text{c}}\)~= 47/125.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  stage/.style={draw=kkline, rounded corners=3pt, line width=0.6pt, fill=white,
+                minimum width=2.66cm, minimum height=1.32cm, align=center, inner sep=3pt},
+  goal/.style={stage, draw=kkaccent, fill=kkaccentlight, line width=1pt},
+  arr/.style={-{Stealth[length=2.1mm,width=1.6mm]}, draw=kkarrow, line width=0.6pt}]
+  \node[stage] (c1) at (0,0) {Carrier $V_2^{\otimes 3}$\\[2pt]{\footnotesize\color{kkmuted}125 states}};
+  \node[stage, right=0.5cm of c1] (c2) {Casimir $C$\\[2pt]{\footnotesize\color{kkmuted}7 sectors}};
+  \node[stage, right=0.5cm of c2] (c3) {Moments $\mu \mp \sigma$\\[2pt]{\footnotesize\color{kkmuted}$18 \mp 12 = 6,\ 30$}};
+  \node[stage, right=0.5cm of c3] (c4) {Kernel of $K$\\[2pt]{\footnotesize\color{kkmuted}$25 + 22 = 47$}};
+  \node[goal, right=0.5cm of c4] (c5) {{\color{kkaccent}$\Omega_c = 47/125$}\\[2pt]{\footnotesize\color{kkmuted}0.376 exactly}};
+  \foreach \a/\b in {c1/c2,c2/c3,c3/c4,c4/c5} \draw[arr] (\a) -- (\b);
+  \node[draw=kkline, fill=kkgray, rounded corners=3pt, line width=0.6pt, align=left, anchor=south west,
+        inner xsep=7pt, inner ysep=6pt] (forced) at ([yshift=0.8cm]c1.north west)
+        {\textsc{Forced by arithmetic}\\[3pt]
+         $n = 3$: the first tensor order where $\sigma$ is rational\\[1pt]
+         $j = 2$: the first proper spin where $\mu + \sigma$ is a sector};
+  \draw[arr] (forced.south -| c1.north) -- (c1.north);
+  \node[draw=kkline, dashed, rounded corners=3pt, line width=0.6pt, align=center, anchor=north,
+        inner xsep=10pt, inner ysep=6pt] (def) at ([yshift=-0.8cm]c3.south)
+        {\textsc{One definition}\\[2pt]{\footnotesize\color{kkmuted}the selector rule (S)}};
+  \draw[arr] (def.north) -- (c3.south);
+\end{tikzpicture}
+\caption{From three particles to one number, with nothing fitted. The generating chain: 2~forced choices, 1~definition, 5~stages.}
+\end{figure}
+
+
+Arithmetic fixes the carrier, the selector rule is the only definition, and every stage to its right follows.
+
+Each heading below names what one result achieves. The formal statement follows, then how it is known.
+\section{\texorpdfstring{Three spin-2 particles leave exactly 47 of their 125 states}{Three spin-2 particles leave exactly 47 of their 125 states}}
+
+Coupling three spin-2 particles gives 125 states in seven Casimir sectors. The selector keeps two of them: 25~+ 22~= 47.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=0.125cm, font=\small]
+  \foreach \i/\lam/\sp/\d/\k in {0/0/0/1/0, 1/2/1/9/0, 2/6/2/25/1, 3/12/3/28/0, 4/20/4/27/0, 5/30/5/22/1, 6/42/6/13/0} {
+    \pgfmathsetmacro{\xc}{\i*2.1}
+    \ifnum\k=1
+      \fill[kkaccent, rounded corners=1.2pt] (\xc-0.62, 0) rectangle (\xc+0.62, \d);
+      \node[above=1pt, text=kkaccent] at (\xc, \d) {\textbf{\d}};
+      \node[below=3pt, text=kkaccent] at (\xc, 0) {$\lambda = \lam$};
+    \else
+      \fill[kkbar, rounded corners=1.2pt] (\xc-0.62, 0) rectangle (\xc+0.62, \d);
+      \node[above=1pt, text=kkmuted] at (\xc, \d) {\d};
+      \node[below=3pt] at (\xc, 0) {$\lambda = \lam$};
+    \fi
+    \node[below=3pt, text=kkmuted, font=\footnotesize] at (\xc, -3.4) {spin \sp};
+  }
+  \draw[kkline, line width=0.6pt] (-0.9, 0) -- (6*2.1+0.9, 0);
+\end{tikzpicture}
+\caption{The selector keeps two of the seven Casimir sectors: $25 + 22 = 47$ of $125$ states, an occupancy of $0.376$. Clebsch--Gordan census of $V_2^{\otimes 3}$, recomputed in exact arithmetic: 7~sectors, 125~states.}
+\end{figure}
+
+
+The kept sectors are the third and fourth largest, and together they hold just over a third of the carrier.
+% CB .1048
+\[
+V = V_2^{\otimes 3} \cong V_0 \oplus 3V_1 \oplus 5V_2 \oplus 4V_3 \oplus 3V_4 \oplus 2V_5 \oplus V_6, \qquad \dim V = 125
+\]
+% CB .1170
+\[
+\operatorname{spec}(C) = \{0,\,2,\,6,\,12,\,20,\,30,\,42\}, \qquad \dim E_\lambda = (1,\,9,\,25,\,28,\,27,\,22,\,13)
+\]
+% CB .1287
+\[
+\ker K = E_6 \oplus E_{30} \cong 5V_2 \oplus 2V_5, \qquad \dim \ker K = 47, \qquad \Omega_c = \frac{\dim\ker K}{\dim V} = \frac{47}{125} = 0.376
+\]
+\noindent K is Hermitian, with eigenvalues 180, 112, 0, −108, −140, 0, 432 on the seven sectors. It is sign-indefinite, so the dynamics below run on K\(^{\text{2}}\). No other pair of sectors holds 47 states.
+
+\textsc{Evidence}: E0, the Clebsch–Gordan census. E1, rebuilt from the spin-2 generators, with residuals below 10\(^{\text{−12}}\). In Coq, ker K is the image of an explicit injective map {\kkfb ℤ}\(^{\text{47}}\)~→ {\kkfb ℤ}\(^{\text{125}}\).
+\section{\texorpdfstring{The spectrum chooses its own selector}{The spectrum chooses its own selector}}
+
+The two kept eigenvalues are the mean and spread of the Casimir spectrum itself: {\kkfb μ}~− {\kkfb σ}~= 6 and {\kkfb μ}~+ {\kkfb σ}~= 30.
+% CB .1920
+\[
+\mu = \tau(C) = n\,j(j+1), \qquad \sigma^2 = \tau(C^2) - \tau(C)^2 = \frac{2n(n-1)}{3}\,\big[j(j+1)\big]^2 \qquad (n \ge 2)
+\]
+\noindent {\kkfb σ} is rational only when 2n(n~− 1)/3 is a square, which is the Pell equation (2n~− 1)\(^{\text{2}}\)~− 6m\(^{\text{2}}\)~= 1, with orders n~= 3, 25, 243, 2401, …. Its first rung is the cube, where {\kkfb σ}~= 2j(j~+ 1), so the lower root {\kkfb μ}~− {\kkfb σ}~= j(j~+ 1) is always in the spectrum. The cube is fixed before any spin is chosen.
+% CB .2334
+\[
+n = 3:\quad \mu \mp \sigma = j(j+1),\ 5j(j+1); \qquad j = 2:\quad \mu = 18,\ \sigma = 12,\ \mu \mp \sigma = 6,\ 30
+\]
+\noindent A second derivation shares no machinery with the first. With the pair exchange X~= J\(_{\text{1}}\)·J\(_{\text{2}}\)~+ J\(_{\text{2}}\)·J\(_{\text{3}}\)~+ J\(_{\text{3}}\)·J\(_{\text{1}}\), the Casimir is C~= 18I~+ 2X and the selector is K~= 4(X\(^{\text{2}}\)~− 36I). Since {\kkfb ⟨}X\(^{\text{2}}\){\kkfb ⟩}~= n(n~− 1)C\(_{\text{1}}^{\text{2}}\)/6, the moment rule X\(^{\text{2}}\)~= {\kkfb ⟨}X\(^{\text{2}}\){\kkfb ⟩} and the balance rule X\(^{\text{2}}\)~= C\(_{\text{1}}^{\text{2}}\) meet only at n~= 3.
+
+The rule (S) is a definition. The sectors it lands on are forced.
+
+\textsc{Evidence}: E0, the moment formula and the Pell condition. E1, moments recomputed in exact rationals for n~= 2–5 and j~= 1–3, and K~= 4(X\(^{\text{2}}\)~− 36I) to 10\(^{\text{−13}}\).
+\section{\texorpdfstring{Only spin 2 on the cube carries the family, and 47/125 is its largest member}{Only spin 2 on the cube carries the family, and 47/125 is its largest member}}
+
+On the cube the upper root 5j(j~+ 1) is in the spectrum only along a Fibonacci–Lucas ladder, and spin 2 is its first proper rung.
+% CB .3151
+\[
+J(J+1) = 5\,j(j+1) \iff (2J+1)^2 - 5(2j+1)^2 = -4 \iff (2j+1,\ 2J+1) = (F_k,\ L_k),\quad k \text{ odd}
+\]
+\noindent Integer spins give (2j~+ 1, 2J~+ 1)~= (5, 11), (13, 29), (89, 199), …, so j~= 2, 6, 44, …. The kernel and the carrier grow along the tower, and the share falls at every step:
+% CB .3429
+\[
+\dim\ker K = F_k^2 + F_{k-2}L_k, \qquad \dim V = F_k^3, \qquad \frac{47}{125} > \frac{314}{2197} > \frac{14687}{704969} > \cdots
+\]
+\noindent So 0.376 is the largest proper occupancy in the family. Spin 2 is also the only member with 3j~− J~= 1, where the upper sector is the carrier's next-to-top spin.
+
+The next three Pell orders never land both roots. This is proved for n~= 25, 243 and 2401; every later rung allows at most finitely many spins, and through the ninth rung there are none below 10\(^{\text{1000}}\).
+
+The mechanism is general; the forcing is not. At A\(_{\text{5}}\), the projector onto the trivial and five-dimensional sectors (rank 26 of 60) is reached at rate ½, but there the moments give {\kkfb μ}~+ {\kkfb σ}~{\kkfb ≈} 4.995, not 5. For any projector P, K~= I~− P has kernel im P, so what sets E47 apart is that both roots of K come from the spectrum's own moments.
+
+\textsc{Evidence}: E0, the Pell reduction, the tower identities and the ladder proofs through n~= 2401. E1, the occupancies for j~= 2, 6, 44 and the search beyond 2401. Coq and Lean check that n~= 5 is the only tower index below 31 whose two spins are both kernel spins.
+\section{\texorpdfstring{One degree-six polynomial is the projector, and it travels}{One degree-six polynomial is the projector, and it travels}}
+
+The orthogonal projector onto the 47 states is an explicit polynomial in C, so no eigensolver is ever needed.
+% CB .4679
+\begin{align*}
+P_E(C) &= \frac{C\,(C-2)(C-12)(C-20)(C-42)(C-31)}{1\,814\,400}\\
+&= \frac{C^6 - 107C^5 + 4088C^4 - 66940C^3 + 430848C^2 - 624960\,C}{1\,814\,400}
+\end{align*}
+\noindent It equals 1 on the sectors 6 and 30 and 0 on the other five. Hence P\(_{\text{E}}^{\text{2}}\)~= P\(_{\text{E}}\)~= P\(_{\text{E}}^{\dagger}\), KP\(_{\text{E}}\)~= 0 and Tr P\(_{\text{E}}\)~= 47. In Horner form it costs six multiply–adds and one division by 1,814,400~= 2\(^{\text{7}}\)·3\(^{\text{4}}\)·5\(^{\text{2}}\)·7~= 10!/2.
+
+A second closed form uses K\(^{\text{2}}\) alone, one factor for each nonzero K\(^{\text{2}}\) eigenvalue:
+% CB .5106
+\[
+P_E = \prod_{\lambda \in \{11664,\ 12544,\ 19600,\ 32400,\ 186624\}} \Big(I - \frac{K^2}{\lambda}\Big)
+\]
+\noindent The kernel's symmetries are fixed by representation theory. Spin 2 occurs five times and spin 5 twice, so the commutant is M\(_{\text{5}}\)({\kkfb ℂ})~{\kkfb ⊕} M\(_{\text{2}}\)({\kkfb ℂ}), of dimension 29, with 5·5~+ 2·11~= 47.
+% CB .5386
+\[
+T\,C = C'\,T \;\Longrightarrow\; T\,P_E = P_{E'}\,T, \qquad T\,K = K'\,T
+\]
+\noindent Any linear map that commutes with the Casimir carries the kernel with it. Substrate independence is a consequence here, not a postulate.
+
+\textsc{Evidence}: E0, interpolation and functional calculus. E1, both closed forms against the eigenprojector, and the commutant's dimension 29 computed directly. On the integer 125~× 125 model, Coq proves that the numerator N~= C(C~− 2)(C~− 12)(C~− 20)(C~− 31)(C~− 42) satisfies N\(^{\text{2}}\)~= 1814400·N, Tr N~= 47·1814400 and KN~= 0.
+\section{\texorpdfstring{47/125 is the average share of a random state and the exact median along the character curve}{47/125 is the average share of a random state and the exact median along the character curve}}
+
+For a Haar-random state the kernel's share has mean exactly 47/125. Along the su(2) character curve, 47/125 is the exact median, by a symmetry argument.
+% CB .6088
+\[
+\eta_E(x) = \frac{\|P_E x\|^2}{\|x\|^2} \sim \mathrm{Beta}(47,\,78), \qquad \mathbb{E}[\eta_E] = \frac{47}{125}, \qquad \mathrm{sd} = 0.04315
+\]
+\noindent Admission thresholds therefore come from the Beta tail, not from Ω\(_{\text{c}}\) itself. A false-accept rate of 10\(^{\text{−6}}\) needs {\kkfb η}\(_{\text{E}}\)~{\kkfb ≥} 0.58715.
+
+On the curve a\(_{\text{j}}\)({\kkfb θ})~= √d\(_{\text{j}}\)~· {\kkfb χ}\(_{\text{j}}\)({\kkfb θ}), set x~= cos {\kkfb θ}. Each character becomes a Chebyshev polynomial, {\kkfb χ}\(_{\text{j}}\)~= U\(_{\text{2j}}\)(x), so the share is a rational function N/D. The difference R~= 47D~− 125N is even, R(x)~= S(x\(^{\text{2}}\)), and S factors with a mirror symmetry:
+% CB .6601
+\begin{gather*}
+S(u) = 16\,u\,(2u-1)\,q(u), \qquad q(1-u) = q(u),\\
+S(u)\,S(1-u) = -256\,u(1-u)(2u-1)^2\,q(u)^2 \le 0
+\end{gather*}
+\noindent So {\kkfb θ}~{\kkfb ↦} {\kkfb π}/2~− {\kkfb θ} swaps the set where {\kkfb η}\(_{\text{E}}\)~> 47/125 with the set where {\kkfb η}\(_{\text{E}}\)~< 47/125, and it preserves d{\kkfb θ}. The median is therefore exactly 47/125.
+
+The level set has fifteen points in (0, {\kkfb π}). Fourteen are crossings; at {\kkfb θ}~= {\kkfb π}/2, where R has a double root at x~= 0, the curve touches 47/125 from above. The mean along the curve is not 47/125 (0.37519 for d{\kkfb θ}), because the involution does not preserve the Haar density.
+
+\textsc{Evidence}: E0, the factorization and the involution argument. E1, each identity checked exactly at more points than its degree; numerical median 0.37600, with fourteen sign changes.
+\section{\texorpdfstring{The kernel removes errors exactly, over {\kkfb ℂ} and over every prime above 42}{The kernel removes errors exactly, over {\kkfb ℂ} and over every prime above 42}}
+
+Anything added from the image of K vanishes on projection, and the whole construction survives reduction modulo every prime q~> 42.
+% CB .7503
+\[
+P_E(x + e) = P_E(x) \qquad \text{for all } x \in V,\ e \in \operatorname{im} K
+\]
+\noindent The removal is an identity, not a probabilistic bound, and costs no extra dimension. The commitment c~= P\(_{\text{E}}\)(x) fixes x exactly modulo ker P\(_{\text{E}}\).
+
+In the hybrid scheme, the session key comes from ML-KEM and the projected payload is sealed with an AEAD. The security bound then splits cleanly:
+% CB .7871
+\[
+\mathrm{Adv}^{\mathrm{Hybrid}}_{\mathrm{IND\text{-}CCA}}(\mathcal{A}) \le \mathrm{Adv}^{\mathrm{ML\text{-}KEM}}_{\mathrm{IND\text{-}CCA}}(\mathcal{B}_1) + \mathrm{Adv}^{\mathrm{AEAD}}_{\mathrm{IND\text{-}CCA}}(\mathcal{B}_2) + \mathrm{Adv}^{\mathrm{PRF}}_{H}(\mathcal{B}_3)
+\]
+\noindent Hardness rests on MLWE alone. The kernel layer contributes exact error removal.
+
+For every prime q~> 42 the seven eigenvalues stay distinct mod q, 1,814,400 is a unit, and P\(_{\text{E}}\) is an idempotent of rank 47. So ker K is a [125, 47] linear code over {\kkfb 𝔽}\(_{\text{q}}\). The bound 42 is the largest difference between two eigenvalues.
+
+The code's weight depends on the basis. In the isotypic basis ker K is a coordinate subspace, with minimum distance 1. The uncoupled basis needs 6 to be a square mod q, as at q~= 43, 47, 53, 67, 71, 73. At q~= 47 the trace reads 0, so rank is the check there.
+
+\textsc{Evidence}: E0, the annihilation identity, the reduction theorem and the standard hybrid argument. E1, the reduction verified at q~= 43, 47, 101, 1009 and 65537.
+\section{\texorpdfstring{Symmetry narrows 125~→ 47~→ 5}{Symmetry narrows 125 → 47 → 5}}
+
+Keeping only states symmetric under exchange of the three particles leaves exactly one copy of spin 2 inside the kernel.
+% CB .9019
+\[
+\mathrm{Sym}^3(V_2) \cong V_0 \oplus V_2 \oplus V_3 \oplus V_4 \oplus V_6, \qquad \operatorname{rank} P_{\mathrm{sym}} = \tbinom{7}{3} = 35
+\]
+% CB .9159
+\[
+P_{\mathrm{can}} = P_E P_{\mathrm{sym}} = P_6 P_{\mathrm{sym}}, \qquad P_{30} P_{\mathrm{sym}} = 0, \qquad \operatorname{rank} P_{\mathrm{can}} = 5, \qquad \mathbb{C}^{125} \supset E_{47} \supset E_{\mathrm{can}}
+\]
+\noindent The selector takes one sector from each permutation class. {\kkfb λ}~= 6 carries the kernel's whole symmetric part, and {\kkfb λ}~= 30 carries none. For any c~> 0, K\(^{\text{2}}\)~+ c(I~− P\(_{\text{sym}}\)) is positive semidefinite with kernel exactly E\(_{\text{can}}\).
+
+What the kernel protects is now exact. E47~{\kkfb ≅} (V\(_{\text{2}}\)~{\kkfb ⊗} {\kkfb ℂ}\(^{\text{5}}\))~{\kkfb ⊕} (V\(_{\text{5}}\)~{\kkfb ⊗} {\kkfb ℂ}\(^{\text{2}}\)), so {\kkfb ℂ}\(^{\text{5}}\) and {\kkfb ℂ}\(^{\text{2}}\) are noiseless subsystems for the collective su(2) action.
+
+Projection is a selective operation, not a channel. X~{\kkfb ↦} P\(_{\text{E}}\) X P\(_{\text{E}}\) is completely positive but loses trace, with a fixed space of 47\(^{\text{2}}\)~= 2209. Its dephasing completion P\(_{\text{E}}\) X P\(_{\text{E}}\)~+ QXQ is a channel, with a fixed space of 47\(^{\text{2}}\)~+ 78\(^{\text{2}}\)~= 8293.
+
+\textsc{Evidence}: E0, [C, U\(_{\text{{\kkfb σ}}}\)]~= 0 for every permutation and the plethysm of Sym\(^{\text{3}}\)(V\(_{\text{2}}\)). E1, every rank recomputed numerically.
+\section{\texorpdfstring{Every route to the kernel lands on the same projector, and the best step contracts by 15/17}{Every route to the kernel lands on the same projector, and the best step contracts by 15/17}}
+
+Gradient flow, explicit iteration and the polynomial all give P\(_{\text{E}}\). The optimal explicit step converges at exactly (15/17)\(^{\text{n}}\), and Coq proves the rate is attained.
+
+The functional {\kkfb 𝓛}(x)~= ½‖Kx‖\(^{\text{2}}\) has gradient K\(^{\text{2}}\)x, so the flow \.{x}~= −K\(^{\text{2}}\)x gives d{\kkfb 𝓛}/dt~= −‖K\(^{\text{2}}\)x‖\(^{\text{2}}\)~{\kkfb ≤} 0. Its zero set is exactly E47. The nonzero K\(^{\text{2}}\) spectrum is \{11664, 12544, 19600, 32400, 186624\}, so {\kkfb γ}~= 108\(^{\text{2}}\) and Λ~= 432\(^{\text{2}}\)~= 16{\kkfb γ}.
+% CB .10578
+\[
+\big\|(I - P_E)\,e^{-tK^2}x_0\big\| \le e^{-\gamma t}\big\|(I-P_E)\,x_0\big\|, \qquad \gamma = 11664
+\]
+% CB .10679
+\[
+\Gamma = I - \varepsilon^\star K^2, \quad \varepsilon^\star = \frac{2}{\gamma + \Lambda} = \frac{1}{99144}, \qquad \|\Gamma^n - P_E\| = \Big(\frac{\Lambda - \gamma}{\Lambda + \gamma}\Big)^n = \Big(\frac{15}{17}\Big)^n
+\]
+\noindent The rate depends only on the spread {\kkfb κ}~= Λ/{\kkfb γ}, as ({\kkfb κ}~− 1)/({\kkfb κ}~+ 1), not on the kernel's size. Continuous flow, the convex step B~= (1~− Ω\(_{\text{c}}\))I~+ Ω\(_{\text{c}}\) P\(_{\text{E}}\) at rate 78/125, and the polynomial all reach the same operator; the polynomial does it in one pass.
+
+A single quartic stage Q\(_{\text{4}}\)(A)~= I~− (2176/353)A\(^{\text{2}}\)~+ (2048/353)A\(^{\text{4}}\), with A~= K/432, contracts at exactly (225/353)\(^{\text{n}}\). The scalar flow d{\kkfb ρ}/dt~= (Ω\(_{\text{c}}^{\text{2}}\)~− {\kkfb ρ}\(^{\text{2}}\))/(2{\kkfb ρ}) has the closed form {\kkfb ρ}(t)~= √(Ω\(_{\text{c}}^{\text{2}}\)~− (Ω\(_{\text{c}}^{\text{2}}\)~− {\kkfb ρ}(0)\(^{\text{2}}\))e\(^{\text{−t}}\)), and its Newton step reaches 47/125 quadratically.
+
+The gap survives spatial coupling. On the Margulis–Gabber–Galil expanders over {\kkfb ℤ}\(_{\text{n}}^{\text{2}}\), D\(_{\text{n}}\)~= L\(_{\text{n}}\)~{\kkfb ⊗} I~+ I~{\kkfb ⊗} K\(^{\text{2}}\) has a 47-dimensional kernel for every n, and its convergence rate does not depend on n:
+% CB .11602
+\[
+\big\|e^{-tD_n} - \Pi_n\big\|_2 = e^{-t\,\Delta(D_n)} \le e^{-t\,(8 - 5\sqrt{2})}, \qquad \Pi_n = \tfrac{1}{n^2}\,\mathbf{1}\mathbf{1}^{\top} \otimes P_E
+\]
+\noindent \textsc{Evidence}: E0, spectral calculus, with the expander bound from Gabber–Galil. Coq proves ‖(Γ\(^{\text{n}}\)~− P)x‖\(_{\text{W}}\)~{\kkfb ≤} (15/17)\(^{\text{n}}\)‖x‖\(_{\text{W}}\) for every n, with equality at an explicit vector. E1, both contraction rates reproduced to 10\(^{\text{−10}}\), and {\kkfb λ}\(_{\text{2}}\)(L\(_{\text{n}}\))~{\kkfb ≥} 1.946 for n~{\kkfb ≤} 15.
+\section{\texorpdfstring{Every spectral gap gets a certificate a machine can check (Theorem G)}{Every spectral gap gets a certificate a machine can check (Theorem G)}}
+
+Theorem G turns any finite spectral gap into a native residual: a polynomial in the operator as stored, with no eigensolver, whose size measures distance from the selected subspace.
+
+Setting: A is self-adjoint for {\kkfb ⟨}x, y{\kkfb ⟩}\(_{\text{W}}\), and Λ is a proper set of its eigenvalues, separated from the rest by a gap g~> 0. Let P~= 1\(_{\text{Λ}}\)(A) and r~= rank P.
+% CB .12409
+\[
+K = q(A):\qquad \gamma\,\|(I-P)x\| \le \|Kx\|, \qquad \|Kx\|^2 \le \eta^2\|Px\|^2 + \kappa^2\|(I-P)x\|^2
+\]
+\noindent Here {\kkfb η} is the largest |q| on Λ, and {\kkfb γ} and {\kkfb κ} are the smallest and largest |q| on the rest.
+\begin{enumerate}
+\item \textbf{Exact branch.} If A is rational and Λ is closed under Galois conjugation, q~= {\kkfb ∏}(z~− {\kkfb λ}) is rational and {\kkfb η}~= 0. An integer certificate then exists whose acceptance proves dim ker K~= r in Coq.
+\item \textbf{General branch.} Otherwise exact inertia counts certify rational values of {\kkfb η}, {\kkfb γ} and {\kkfb κ}.
+\item \textbf{Transfer.} For a perturbed Â with {\kkfb ε}~= ‖Â~− A‖~< g/2, exactly r eigenvalues stay within g/2 of Λ, and g/2 is sharp. The subspace and the flow move by bounded amounts:
+% CB .13049
+\[
+\|\hat P - P\| \le \Big(\sum_k \Big(\frac{\varepsilon}{\delta_k - \varepsilon}\Big)^2\Big)^{1/2}, \qquad \big\|e^{-t\,s(\hat A)^2} - \hat P\big\| \le \max\big(1 - e^{-t\eta_s^2},\ e^{-t\gamma_s^2}\big)
+\]
+\end{enumerate}
+
+\begin{enumerate}[start=4]
+\item \textbf{Certified auditor.} Accepting at s({\kkfb ε}\(_{\text{0}}\))~+ {\kkfb ρ} raises no alarm on in-envelope substrates whose replicas err by at most {\kkfb ρ}, and lets through nothing that deviates further.
+\end{enumerate}
+
+
+On E47 the buoy p~= (z~− 18)\(^{\text{2}}\)~− 144 gives ‖\^{K}~− K‖~{\kkfb ≤} (48~+ {\kkfb ε}){\kkfb ε}, attained by Ĉ~= C~+ {\kkfb ε}I. The Casimir-level window is exact for {\kkfb ε}~< 2, and 2 is sharp. The E47 instance is a second derivation of dim ker K~= 47, by Bezout and row reduction, sharing no machinery with the first.
+
+The auditor was then measured. Across 2 carriers, 9 fault classes and 600 trials each, it passed 0 of 3,346 harmful common-mode outputs (95\% upper bound 0.11\%). Voting passed 100\% of them, validated residuals 71.8\%, and anomaly detection 38.6\%.
+
+A companion guarantee: the accept-or-reset cycle keeps every output in E47 and below its energy threshold, for every input and every number of cycles.
+
+\textsc{Evidence}: the exact half is machine-checked in Coq, 8 of 8, on three operators (E47, the Professor's Cube cluster, a random 20~× 20). The kernel certificate's 16 theorems also close, giving explicit eigenspace bases and the sharp rate. The transfer half is E0 on paper and survived 61,150 randomized checks with 0 violations. The benchmark is E2: the numerics are real and the faults are synthetic.
+\section{\texorpdfstring{A symmetric clock on the kernel shows at most seven of its forty-seven hours}{A symmetric clock on the kernel shows at most seven of its forty-seven hours}}
+
+The 47 states split into 25 and 22 under a signed grading of index 3. Symmetry forbids any pairing of the two sides and limits a symmetric clock to seven distinct hours. This is A Dial of Forty-Seven Hours (26 November).
+% CB .14761
+\[
+S = \frac{(18I - C)\,P_E}{12} = -\frac{X P_E}{6}, \qquad S^2 = P_E, \qquad P_\pm = \tfrac12\,(P_E \pm S), \qquad \operatorname{Tr} S = 25 - 22 = 3
+\]
+\begin{enumerate}
+\item \textbf{Pairing leaves three.} \{S, D\}~= 0 exactly when D(u, v)~= (A\(^{\dagger}\)v, Au) for some A from the 25-state side to the 22-state side. Then dim ker D~= 47~− 2 rank A~{\kkfb ≥} 3. When AA\(^{\dagger}\)~= I\(_{\text{22}}\), D has eigenvalues −1, 0, +1 with multiplicities 22, 3, 22.
+\item \textbf{Symmetry forbids pairing.} If D commutes with SU(2), it commutes with S; with \{D, S\}~= 0 this forces D~= DS\(^{\text{2}}\)~= 0.
+\item \textbf{Seven hours at most.} U commutes with SU(2) exactly when U~= (B~{\kkfb ⊗} I\(_{\text{5}}\))~{\kkfb ⊕} (F~{\kkfb ⊗} I\(_{\text{11}}\)), so it has at most 5~+ 2~= 7 distinct eigenvalues.
+\item \textbf{Two clocks.} With {\kkfb ζ}~= e\(^{\text{2{\kkfb π}i/47}}\), U\(_{\text{0}}\)~= {\kkfb ζ}I\(_{\text{25}}\)~{\kkfb ⊕} I\(_{\text{22}}\) has order 47 and commutes with SU(2). U\(_{\text{1}}\)~= diag(1, {\kkfb ζ}, …, {\kkfb ζ}\(^{\text{46}}\)) keeps E47 but shows 47~> 7 hours, so it cannot.
+\end{enumerate}
+
+
+The index runs along the whole Fibonacci–Lucas tower: F\(_{\text{k}}^{\text{2}}\)~− F\(_{\text{k−2}}\)L\(_{\text{k}}\)~= F\(_{\text{k−3}}\)F\(_{\text{k−1}}\), giving 0, 3, 24, 168, 1155, 7920.
+
+\textsc{Evidence}: E0, rank–nullity, Schur's lemma and integer identities. E1, twelve checks on the Quantum Clock's own engine and an independent NumPy replay. Not claimed: any physical identification of the dial.
+\section{\texorpdfstring{Seven proved statements replace the 2025 Vallée–Puthoff bridge}{Seven proved statements replace the 2025 Vallée–Puthoff bridge}}
+
+Each 2025 bridge statement now has a proved form, and the analogy that cannot hold is shown false by example.
+
+I. \textbf{Modulated contraction.} Let T(x)~= Ł(x)R(C(x)), with C non-expansive, R L-Lipschitz, |Ł|~{\kkfb ≤} {\kkfb λ}, Ł Λ-Lipschitz and ‖R{\kkfb ∘}C‖~{\kkfb ≤} B. The 2025 constant q~= {\kkfb λ}L is the case Λ~= 0, a constant Ł.
+% CB .16235
+\[
+q = \lambda L + \Lambda B < 1 \;\Longrightarrow\; T \text{ has a unique fixed point } x^\star, \qquad \|x_n - x^\star\| \le q^n\,\|x_0 - x^\star\|
+\]
+\noindent II. \textbf{The new hypotheses are necessary.} On [0, 1], Ł(x)~= 2x/(x~+ 1), R(u)~= (u~+ 1)/2 and C~= id give {\kkfb λ}L~= ½, yet T~= id and every point is fixed. Here q~= 5/2, so Theorem I rightly declines to apply.
+
+III. \textbf{A fixed point is not an invariant subspace.} Γ\(_{\text{{\kkfb ε}}}\)~= I~− {\kkfb ε}K\(^{\dagger}\)K fixes exactly ker K and converges to its projector at the optimal rate (Λ\(_{\text{A}}\)~− {\kkfb γ})/(Λ\(_{\text{A}}\)~+ {\kkfb γ}). It is non-expansive, not a strict contraction, and its limit depends on x\(_{\text{0}}\).
+
+IV. \textbf{Aharonov–Bohm is a holonomy.} The observable is exp((ie/ħ){\kkfb ∮}A), a homomorphism from H\(_{\text{1}}\)(U; {\kkfb ℤ}) to U(1). An effect needs H\(_{\text{dR}}^{\text{1}}\)(U)~{\kkfb ≠} 0.
+
+V. \textbf{A positive scalar field gives no holonomy.} {\kkfb ω}~= d log Ł is exact, so {\kkfb ∮}\(_{\text{{\kkfb γ}}}\) {\kkfb ω}~= 0 on every loop. The analogue needs a closed, non-exact 1-form, which makes the bridge a well-posed question: what is {\kkfb ω}, and what is H\(^{\text{1}}\) of the informational manifold?
+
+VI. \textbf{Two structure groups.} Both operations multiply a line-bundle section by a nowhere-zero function. U(1) is compact and {\kkfb ℝ}\(_{\text{>0}}\) is not, and compactness is what produces interference.
+
+VII. \textbf{Dimensional repair.} G(Ω\(_{\text{c}}\)~− C)/({\kkfb δ}C/{\kkfb δ}r) carries one extra power of length. The repair G\(_{\text{eff}}\)~= G/F(C) is Brans–Dicke scalar–tensor gravity, bounded by the Cassini measurement at {\kkfb ω}\(_{\text{BD}}\)~{\kkfb ≳} 4~× 10\(^{\text{4}}\).
+
+\textsc{Evidence}: E0, Theorems I and III–VI proved. II is an explicit counterexample. VII is a repair with one free function F still to specify.
+\section{\texorpdfstring{The UMVP field is a self-gravitating Schrödinger field, and its constraints balance}{The UMVP field is a self-gravitating Schrödinger field, and its constraints balance}}
+
+This is the Arrival Math field layer in final form. Its shift term encodes spatial diffeomorphism invariance, so the theory carries a geometric partner: a spatial metric h\(_{\text{ij}}\) with momentum {\kkfb π}\(^{\text{ij}}\). Units are m~= 1, so J~= {\kkfb ρ}{\kkfb ∇}S, and D\(_{\text{i}}\) is the covariant derivative of h\(_{\text{ij}}\).
+% CB .22730
+\begin{multline*}
+\mathcal{S} = \int dt\!\int_\Sigma d^3x\,\Big[\pi^{ij}\partial_t h_{ij} - \sqrt{h}\,\rho\,\partial_t S - N\mathcal{H}_\perp - N^i\mathcal{H}_i\\
++ \sqrt{h}\,\lambda_\psi\big(\psi_C - f - D_i(\rho D^i S)\big)\Big] + \lambda_Q(Q-1) + \lambda_D(D-10)
+\end{multline*}
+% CB .22976
+\[
+\mathcal{H}_i = -2\,h_{ik}D_j\pi^{jk} - \sqrt{h}\,\rho\,\partial_i S, \qquad \mathcal{H}_\perp = \frac{16\pi G}{\sqrt{h}}\Big(\pi_{ij}\pi^{ij} - \tfrac12\pi^2\Big) - \frac{\sqrt{h}}{16\pi G}\,(R - 2\Lambda) + \sqrt{h}\,\mathcal{E}
+\]
+% CB .23207
+\[
+\mathcal{E} = \tfrac12\rho\,|DS|^2 + U(\rho) + \frac{\hbar^2}{8}\,\frac{|D\rho|^2}{\rho} + \alpha\,e_{\mathrm{Sk}} + V(C) + \beta\,(\Lambda_K - \psi_C)^2 + \gamma\,\Theta
+\]
+\noindent The source f enters as a scalar field, because a fixed function of position would break the invariance the shift encodes. The clipped Θ is carried as an unknown scalar density, not reconstructed.
+
+\textbf{1. One parent forces both corrections.} Read Ψ~= √{\kkfb ρ} e\(^{\text{iS/{\kkfb ℏ}}}\) as a relativistic complex scalar and set S~= −mc\(^{\text{2}}\)t~+ s. The rest energy cancels, and the 1/c limit leaves exactly the corrected Lagrangian:
+% CB .23774
+\[
+\mathcal{L} = -\rho\,\partial_t s - \frac{\rho\,|\nabla s|^2}{2m} - \frac{\hbar^2}{8m}\,\frac{|\nabla\rho|^2}{\rho} + O(c^{-2})
+\]
+\noindent So the −{\kkfb ρ}{\kkfb ∂}\(_{\text{t}}\)S sign and the Fisher gradient term are not choices. The Euler–Lagrange equations are the Schrödinger equation i{\kkfb ℏ}{\kkfb ∂}\(_{\text{t}}\)Ψ~= −({\kkfb ℏ}\(^{\text{2}}\)/2m){\kkfb ∇}\(^{\text{2}}\)Ψ~+ U\('\)(|Ψ|\(^{\text{2}}\))Ψ.
+
+\textbf{2. The closure smooths itself, and the field stays Schrödinger.} On flat slices with N~= 1 and N\(^{\text{i}}\)~= 0, varying {\kkfb ψ}\(_{\text{C}}\) gives {\kkfb λ}\(_{\text{{\kkfb ψ}}}\)~= −2{\kkfb β}(Λ\(_{\text{K}}\)~− {\kkfb ψ}\(_{\text{C}}\)). The conserved current is then {\kkfb ρ}{\kkfb ∇}(S~− 2{\kkfb β}{\kkfb ψ}\(_{\text{C}}\)), and the closure identity becomes:
+% CB .24267
+\[
+\big(1 - 2\beta\,\nabla\!\cdot\rho\,\nabla\big)\,\psi_C = f - \partial_t\rho
+\]
+\noindent At {\kkfb β}~= 0 this is {\kkfb ψ}\(_{\text{C}}\)~= f~− {\kkfb ∂}\(_{\text{t}}\){\kkfb ρ}. For {\kkfb β}~> 0 the operator is the identity plus a positive operator, hence invertible, so {\kkfb ψ}\(_{\text{C}}\) is a smoothed f~− {\kkfb ∂}\(_{\text{t}}\){\kkfb ρ}. In the shifted phase S~− 2{\kkfb β}{\kkfb ψ}\(_{\text{C}}\) the field still obeys the Schrödinger equation, with one added potential, 2{\kkfb β}{\kkfb ∂}\(_{\text{t}}\){\kkfb ψ}\(_{\text{C}}\)~− 2{\kkfb β}\(^{\text{2}}\)|{\kkfb ∇}{\kkfb ψ}\(_{\text{C}}\)|\(^{\text{2}}\).
+
+\textbf{3. Flow is balanced, not frozen.} The momentum constraint ties the informational current to gravitational momentum:
+% CB .24731
+\[
+\mathcal{H}_i = 0 \iff -2\,h_{ik}D_j\pi^{jk} = \sqrt{h}\,\rho\,\partial_i S
+\]
+\noindent On time-symmetric slices, where {\kkfb π}\(^{\text{ij}}\)~= 0, this returns the static-current theorem: {\kkfb ∇}S~= 0 wherever {\kkfb ρ}~> 0. Off them, flow is allowed and balanced.
+
+\textbf{4. The Q~= 1 sector is inhabited.} The curvature term can balance a skyrmion's energy, which no nonnegative matter term can. Witness: Σ~= S\(^{\text{3}}\) of radius a, the compactification Q already needs, with {\kkfb π}\(^{\text{ij}}\)~= 0, {\kkfb ρ}~= 0, f~= Λ\(_{\text{K}}\), Λ~= 0 and U, V and Θ vanishing. Take the identity map G, which has Q~= 1 and uniform Skyrme density 3/a\(^{\text{2}}\)~+ 3/a\(^{\text{4}}\). The Hamiltonian constraint R/16{\kkfb π}G~= {\kkfb α}e\(_{\text{Sk}}\) then holds pointwise when:
+% CB .25357
+\[
+a^2 = \frac{8\pi\alpha G}{1 - 8\pi\alpha G}, \qquad 8\pi\alpha G < 1
+\]
+\noindent Its Skyrme energy is 6{\kkfb π}\(^{\text{2}}\)(a~+ 1/a), at least 12{\kkfb π}\(^{\text{2}}\), with equality at a~= 1.
+
+\textbf{5. Gravity is Newtonian at leading order.} With h\(_{\text{ij}}\)~= (1~− 2Φ/c\(^{\text{2}}\)){\kkfb δ}\(_{\text{ij}}\), R~= 4{\kkfb ∇}\(^{\text{2}}\)Φ/c\(^{\text{2}}\)~+ O(c\(^{\text{−4}}\)), so the time-symmetric Hamiltonian constraint becomes {\kkfb ∇}\(^{\text{2}}\)Φ~= 4{\kkfb π}Gm{\kkfb ρ}. In the 1/c expansion the informational field obeys the Schrödinger–Newton system, which places the layer in that literature:
+% CB .25784
+\[
+i\hbar\,\partial_t\Psi = -\frac{\hbar^2}{2m}\nabla^2\Psi + U'(|\Psi|^2)\,\Psi + m\,\Phi\,\Psi, \qquad \nabla^2\Phi = 4\pi G m\,|\Psi|^2
+\]
+\noindent \textbf{6. The constraint algebra closes for the parent.} With Ψ and the Skyrme field minimally coupled as relativistic fields, {\kkfb ℋ}\(_{\text{{\kkfb ⊥}}}\) and {\kkfb ℋ}\(_{\text{i}}\) close as the hypersurface-deformation algebra, and both are first class. The one term outside this statement is the closure term, whose spatial divergence picks out a foliation.
+
+\textbf{7. The clock and the flows.} d{\kkfb τ}~= {\kkfb ψ}\(_{\text{C}}\) dt gives d/d{\kkfb τ}~= {\kkfb ψ}\(_{\text{C}}^{\text{−1}}\) d/dt, a closure clock wherever {\kkfb ψ}\(_{\text{C}}\)~> 0. D({\kkfb ℓ})~= 10~+ (D\(_{\text{0}}\)~− 10)e\(^{\text{−{\kkfb σ}{\kkfb ℓ}}}\) tends to 10 for {\kkfb σ}~> 0. Writing the coupling flow as d{\kkfb α}/d{\kkfb ℓ}~= (D\(_{\text{c}}\)~− D){\kkfb α}~− B{\kkfb α}\(^{\text{2}}\), a positive stable {\kkfb α}\(^{*}\)~= (D\(_{\text{c}}\)~− 10)/B exists at D~= 10 exactly when D\(_{\text{c}}\)~> 10 and B~> 0. The displayed D\(_{\text{c}}\)~= 4 sends {\kkfb α} to 0. Likewise g\(_{\text{Ω}}^{*}\)~= (2~− d\(_{\text{C}}\))/A is positive and stable exactly when d\(_{\text{C}}\)~< 2 and A~> 0.
+
+\textbf{8. Two exact numbers.} For every integer D~{\kkfb ≥} 2, {\kkfb λ}\(_{\text{D}}^{\text{D}}\)~= {\kkfb λ}\(_{\text{D}}\)~+ 1 makes the complexity ratio C\(_{\text{rem}}\)/C\(_{\text{for}}\)~= {\kkfb λ}\(_{\text{D}}^{\text{2D}}\)~= ({\kkfb λ}\(_{\text{D}}\)~+ 1)\(^{\text{2}}\) exceed 4, not only from D~= 10. Here {\kkfb λ}\(_{\text{2}}\) is the golden ratio, {\kkfb λ}\(_{\text{3}}\) the plastic number, and x\(^{\text{D}}\)~− x~− 1 is Selmer's trinomial; at D~= 10 the ratio is 4.3088. Separately, 0.376412~− 47/125~= 103/250000 exactly, so Ω\(_{\text{c}}\)~= 47/125 stays canonical.
+
+\textbf{9. The stationary set is reached by contraction.} M\(^{\star}\)~= \{{\kkfb δ}{\kkfb 𝒮}/{\kkfb δ}Φ~= 0, Q~= 1, Ω~{\kkfb ≥} Ω\(_{\text{c}}\), {\kkfb ℋ}\(_{\text{{\kkfb ⊥}}}\)~= 0, {\kkfb ℋ}\(_{\text{i}}\)~= 0\}/Diff(Σ) is a zero locus, with kernel language kept for its Hessian H\(^{\star}\). On the slice transverse to the diffeomorphism orbits, (I~− {\kkfb ε}H\(^{\star}\))\(^{\text{n}}\) converges to the projector onto ker H\(^{\star}\) for 0~< {\kkfb ε}~< 2/{\kkfb λ}\(_{\text{max}}\), at best rate ({\kkfb κ}~− 1)/({\kkfb κ}~+ 1). The E47 flow is the quadratic case S\(_{\text{E}}\)~= ½‖Kx‖\(^{\text{2}}\) with H\(^{\star}\)~= K\(^{\text{2}}\), where the local theorem is global and {\kkfb κ}~= 16 gives 15/17.
+
+\textsc{Evidence}: E0 for items 1–5 and 7–8, each checked symbolically here. Item 6 imports the hypersurface-deformation algebra (Dirac; Hojman–Kuchař–Teitelboim), and item 9 is conditional on H\(^{\star}\) being self-adjoint and nonnegative on the slice. Item 5's Schrödinger–Newton step imports Giulini and Großardt's 1/c expansion, made under spherical symmetry. E1: 34 symbolic and numerical checks for this section, all passing.
+\section{\texorpdfstring{The finite core is machine-checked, and every number here was recomputed}{The finite core is machine-checked, and every number here was recomputed}}
+
+The integer core is proved in Coq and Lean, with no axiom that originates in the corpus. The analytic results are checked numerically, and each class of evidence is labelled where it is used.
+\begin{itemize}
+\item \textbf{Coq, on the integer 125~× 125 model.} The sl2 relations, the minimal polynomial, the projector identities and the multiplicities. Then the kernel certificate (16 of 16 theorems: explicit eigenspace bases, ker K as the image of {\kkfb ℤ}\(^{\text{47}}\), the sharp (15/17)\(^{\text{n}}\) rate) and Theorem G's exact half (8 of 8).
+\item \textbf{Lean 4, core only, no Mathlib.} The weight algebra, the scalar identities, the tower kernel and a sparse part of the matrix layer, with at most Lean's built-in propext, Classical.choice and Quot.sound. The dense 125~× 125 identities are Coq-only, because the Lean kernel runs out of memory on them.
+\item \textbf{The wider Coq tree, compiled 13 November.} 28 of 33 modules built. Of their 390 results, 342 close under the global context and 24 rest only on Coq's standard classical-reals axioms. Of the five that did not build, one was a typo, one timed out, one ran out of memory, one has an open lia goal, and one declares itself unproved.
+\item \textbf{Standard steps taken as input, not mechanized.} Rank equals trace for an idempotent; the W\(^{\text{½}}\) passage from the integer model to the Hermitian one; lifting sampled polynomial identities to identities; the Lebesgue step of the median theorem.
+\item \textbf{This document.} 125 independent checks, all passing: exact rationals for the arithmetic, NumPy for the linear algebra and SymPy for the field layer. One refinement came out of them and is folded into the median section: {\kkfb θ}~= {\kkfb π}/2 is a tangency, not a crossing.
+\end{itemize}
+
+\section{\texorpdfstring{What stays open}{What stays open}}
+
+Eight problems remain. The first is the agreed next move, because it would turn the selector from a definition into a theorem.
+\begin{enumerate}
+\item \textbf{A variational selector.} Find a functional J(P; C), plausibly {\kkfb τ}(PC\(^{\text{2}}\))~− {\kkfb λ}{\kkfb τ}(PC) with an entropy term, whose stationary projectors are exactly P\(_{\text{6}}\)~+ P\(_{\text{30}}\).
+\item \textbf{Minimum distance.} The distance of ker K in the uncoupled basis, for primes q where 6 is a square.
+\item \textbf{The lattice residual.} Whether annihilation stays exact under the mod-q embedding MLWE uses. A bound would turn the hybrid reduction into a decryption-failure theorem.
+\item \textbf{Topological independence.} Whether the labelled 5~× 5~× 5 polyhedral realization selects \{6, 30\} by itself. The cube's graph Laplacian does not: its kernel is the constant mode, rank 1.
+\item \textbf{Wider selectors.} Which (n, j, k) make {\kkfb μ}~± k{\kkfb σ}, or a third-moment rule, land on the spectrum.
+\item \textbf{Forced selectors on finite groups.} For which G the first two moments of a natural central element pick an isotypic set exactly.
+\item \textbf{The Haar defect.} Ω\(_{\text{c}}\)~− {\kkfb 𝔼}\(_{\text{Haar}}\)[{\kkfb η}\(_{\text{E}}\)]~= 7.4236226339603274234~× 10\(^{\text{−4}}\), computable to any precision, with no known closed form.
+\item \textbf{The symmetric split.} Whether {\kkfb μ}~{\kkfb ∓} {\kkfb σ} forces the selected pair to split across the S\(_{\text{3}}\) classes, here and along the tower.
+\end{enumerate}
+
+
+The bridges to physics stay open by the corpus's own records. {\kkfb α}\(_{\text{KKP}}\)~= Ω\(_{\text{c}}\) {\kkfb φ}\(^{\text{−2}}\)~= (141~− 47√5)/250 is exact as a definition; its uniqueness, and any physical length, are untested claims.
+
+Some questions are already settled by test. The tensor-squaring conjecture and the Φ fixed-point claim failed their pre-registered kill conditions. Ω\(_{\text{c}}\)~= {\kkfb φ}\(^{\text{−5}}\) and {\kkfb α}\(^{\text{−1}}\)~= {\kkfb φ}\(^{\text{107.5}}\)/(60{\kkfb π}) failed the corpus's own audits, and the selector carried onto EEG motor-intent decoding returned null.
+
+The field layer keeps its own docket, narrowed by the results above:
+\begin{itemize}
+\item \textbf{Closure covariance.} A covariant form of the closure term, the last open piece of the constraint algebra (OBS-ARR-04).
+\item \textbf{The stationary set.} Whether M\(^{\star}\) is nonempty. The S\(^{\text{3}}\) witness meets the constraints, not yet every stationarity condition.
+\item \textbf{Coherence and mass.} Q~= 1~{\kkfb ⇔} Ω~{\kkfb ≥} Ω\(_{\text{c}}\) (OBS-ARR-02), and m\(_{\text{eff}}\)~→ 0 (OBS-ARR-03).
+\item \textbf{Convergence and uniqueness.} Global nonlinear convergence (OBS-ARR-06), and scalar uniqueness at this derivative order (OBS-ARR-07).
+\item \textbf{Missing inputs.} The clipped Θ term (OBS-ARR-08), and a source equation for 0.376412 (OBS-ARR-01).
+\item \textbf{The intertwiner.} By the transport theorem, OBS-ARR-05 needs only an invertible T with T·C\(_{\text{phys}}\)~= C\(_{\text{cog}}\)·T.
+\item \textbf{The critical dimension D\(_{\text{c}}\).} Its value decides whether {\kkfb α} survives at D~= 10.
+\end{itemize}
+
+\section*{Sources}\pdfbookmark[1]{Sources}{sources}
+\small
+\begin{itemize}
+\item \href{https://claude.ai/artifact/6udBhUkycehgJxcUTNAv1c}{The E47 Kernel}, the clean paper: carrier, selector, projector, dynamics, median, mod q, symmetric core, open problems
+\item \href{https://claude.ai/artifact/Jie44JbVxhMLtoRrESYDK9}{The Moment Ladder}: the Pell orders beyond the cube
+\item \href{https://claude.ai/artifact/RHZWuBeL9W1ZnTS6WaYJ1x}{SU(2) Representation Theory~— E47 Machine Certificate, Rev. B}: the balance rule K~= 4(X\(^{\text{2}}\)~− 36I)
+\item \href{https://claude.ai/artifact/Y6g6fibjjvrJPsBbqGb9vU}{E47: the kernel certificate, Theorem G, and the common-mode auditor}
+\item \href{https://nicholaskouns-create.github.io/Time/dial/}{A Dial of Forty-Seven Hours} and its \href{https://github.com/nicholaskouns-create/Time/blob/main/dial/README.md}{proof notes}
+\item \href{https://claude.ai/artifact/DNAaEXshwYPvdY8Q9biDPv}{Corrected Formalism: the Vallée–Puthoff Bridge}
+\item \href{https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/docs/E47_MGG_INFINITE_EXPANDER_2026-11-28.md}{E47~× Margulis–Gabber–Galil expander note}, \href{https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/casimir_quartic_filter_20261121.md}{quartic filter}, \href{https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/kkpr_certainty_reset_invariant_2026-11-20.md}{certainty–reset invariant}, \href{https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/docs/KKP_R_ALPHA_FROM_OMEGA_2026-11-22.md}{{\kkfb α} from Ω\(_{\text{c}}\)}
+\item \href{https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/docs/validation_scope.md}{Evidence classes E0–E4} and the \href{https://github.com/nicholaskouns-create/Identity/blob/main/formal/README.md}{formal layer's scope}
+\item Arrival Math, the canonical monograph (credential family ARR-MATH-20260727, certificate SHA-256 906117b5…): the source of the field layer
+\item \href{https://arxiv.org/abs/1206.4250}{Giulini and Großardt, the Schrödinger–Newton equation as non-relativistic limit of self-gravitating Klein–Gordon and Dirac fields (2012)}
+\item \href{https://arxiv.org/abs/2210.10103}{Introduction to the ADM formalism}, for the hypersurface-deformation algebra and Hojman–Kuchař–Teitelboim
+\item N. S. Manton, Geometry of Skyrmions, Commun. Math. Phys. 111 (1987) 469–478, for the identity-map skyrmion
+\end{itemize}
+
+\end{document}

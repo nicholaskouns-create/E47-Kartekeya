@@ -1,0 +1,1 @@
+39 relations · 256 zero-energy states · {E = 0} = {(x, S(x))} = graph of the AES S-box  ✓
