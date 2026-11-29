@@ -23,19 +23,44 @@
     {
       "id": "scripts/crawl_city_site.py --live",
       "path": "scripts/crawl_city_site.py",
-      "args": ["--live"],
+      "args": [
+        "--live"
+      ],
       "needs_network": true
     },
     {
       "path": "research/e47/validation/density_sensitivity_tomography.py",
-      "args": ["research/e47/validation/data/density_sensitivity_seed_20260925.json", "--output", "{tmp}/density.json"]
+      "args": [
+        "research/e47/validation/data/density_sensitivity_seed_20260925.json",
+        "--output",
+        "{tmp}/density.json"
+      ]
     },
     {
       "path": "research/e47/validation/sensitivity_boundary_mapper.py",
-      "args": ["--registry", "research/e47/validation/sensitivity_boundary_hypothesis.json", "--demo", "--output", "{tmp}/sensitivity-boundary-demo.json"]
+      "args": [
+        "--registry",
+        "research/e47/validation/sensitivity_boundary_hypothesis.json",
+        "--demo",
+        "--output",
+        "{tmp}/sensitivity-boundary-demo.json"
+      ]
     },
     {
       "path": "research/e47/validation/ri_qegt_live_cross_platform_graph_20260925.py"
+    },
+    {
+      "id": "AES E256: 16-qubit quantum statevector and 39-quadrics Hamiltonian",
+      "path": "website/interfaces/aes-spectral/verify.py",
+      "args": [
+        "website/interfaces/aes-spectral/aes_parity.qasm"
+      ],
+      "timeout": 300
+    },
+    {
+      "id": "AES-128 reference GCC / Make / CMake",
+      "path": "website/interfaces/aes-spectral/verify_native.py",
+      "timeout": 180
     }
   ],
   "exclude": []
