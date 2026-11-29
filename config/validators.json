@@ -50,7 +50,7 @@
       "path": "research/e47/validation/ri_qegt_live_cross_platform_graph_20260925.py"
     },
     {
-      "id": "AES E256: 16-qubit quantum statevector and 39-quadrics Hamiltonian",
+      "id": "AES-E256-Quantum-Statevector-39-Quadrics",
       "path": "website/interfaces/aes-spectral/verify.py",
       "args": [
         "website/interfaces/aes-spectral/aes_parity.qasm"
@@ -58,7 +58,7 @@
       "timeout": 300
     },
     {
-      "id": "AES-128 reference GCC / Make / CMake",
+      "id": "AES128-GCC-Make-CMake",
       "path": "website/interfaces/aes-spectral/verify_native.py",
       "timeout": 180
     }
