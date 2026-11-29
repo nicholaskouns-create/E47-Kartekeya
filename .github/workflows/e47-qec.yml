@@ -1,0 +1,22 @@
+name: E47 Spectral QEC — Knill-Laflamme and Recovery
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/e47-qec/**'
+      - 'website/interfaces/e47-qec/**'
+      - '.github/workflows/e47-qec.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  numerical-recovery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy
+      - name: Build 125-dimensional code and validate deterministic recovery
+        run: python research/e47-qec/validate_qec.py
