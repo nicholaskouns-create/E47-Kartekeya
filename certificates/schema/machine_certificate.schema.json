@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/certificates/schema/machine_certificate.schema.json",
+  "title": "E47 machine certificate (public.machine_certificates row)",
+  "description": "One record of the Supabase table public.machine_certificates. Column names, types, nullability and enumerations follow the live table. Columns the database fills in itself are optional here, so the same schema validates both a row to be inserted and a row read back.",
+  "type": "object",
+  "required": ["certificate_code", "title"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "format": "uuid", "description": "Primary key. Database default gen_random_uuid()."},
+    "certificate_code": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "description": "Unique certificate code (UNIQUE constraint). Convention for new certificates: MC-<FAMILY>-<TOPIC>-<YYYYMMDD>-<NNN>. Older rows use other prefixes (CITY-, CERT-, PF-, RUB5-, ...), which stay valid."
+    },
+    "title": {"type": "string", "minLength": 1, "description": "Human-readable title. NOT NULL."},
+    "source_artifact_id": {"type": ["string", "null"], "format": "uuid", "description": "Foreign key to public.source_artifacts(id). Nullable."},
+    "commit_sha": {"type": ["string", "null"], "pattern": "^[0-9a-f]{7,40}$", "description": "Git commit of the code or data certified. Nullable."},
+    "environment": {"type": "object", "description": "Run environment: interpreter and library versions, host, method, code hash, source. NOT NULL, default {}."},
+    "residuals": {"type": "object", "description": "Numerical residuals and error measures. NOT NULL, default {}. Measured values are recorded as measured."},
+    "result": {"type": "object", "description": "Outcome of the run, for example status, per-check results and slices. NOT NULL, default {}."},
+    "valid": {"type": "boolean", "description": "True only if the certificate passed. NOT NULL, default false."},
+    "evidence_class": {
+      "type": "string",
+      "pattern": "^E[0-9](\\s?\\+\\s?E[0-9])*$",
+      "description": "Evidence class: E0 exact or formal, E1 locally executed computation, E2 classical snapshot, or a combination such as E0+E1. Default E1. The table holds both 'E0 + E1' and 'E0+E1'; prefer the form without spaces."
+    },
+    "created_at": {"type": "string", "format": "date-time", "description": "Database default now()."},
+    "updated_at": {"type": "string", "format": "date-time", "description": "Database default now()."},
+    "workspace_id": {"type": ["string", "null"], "format": "uuid", "description": "Foreign key to public.city_workspaces(id). Default city_security.default_workspace_id()."},
+    "owner_user_id": {"type": ["string", "null"], "format": "uuid", "description": "Foreign key to auth.users(id). Default auth.uid()."},
+    "created_by_user_id": {"type": ["string", "null"], "format": "uuid", "description": "Foreign key to auth.users(id). Default auth.uid()."},
+    "updated_by_user_id": {"type": ["string", "null"], "format": "uuid", "description": "Foreign key to auth.users(id). Default auth.uid()."},
+    "access_scope": {"type": "string", "enum": ["private", "workspace", "public"], "description": "CHECK constraint machine_certificates_access_scope_check. Default workspace."},
+    "row_version": {"type": "integer", "minimum": 1, "description": "Optimistic version counter. Default 1."}
+  }
+}
