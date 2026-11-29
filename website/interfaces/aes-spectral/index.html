@@ -30,7 +30,7 @@ function parseQasm(qasm){
   if(gates.length!==39)throw Error('Expected exactly 39 parity gates; found '+gates.length);
   return gates.map(g=>{const block=g[2],terms=[...block.matchAll(/\b(cz|z)\s+([xy][0-7])(?:,([xy][0-7]))?;/g)]
     .map(m=>{const bit=s=>1<<(Number(s[1])+(s[0]==='y'?8:0));return bit(m[2])|(m[3]?bit(m[3]):0);});
-    return {id:Number(g[1]),constant:Number(block.includes('global phase -1 omitted')),terms};});
+    return {id:Number(g[1]),constant:Number(block.includes('global phase -1 omitted')||/\bgphase\s*\(\s*pi\s*\)\s*;/.test(block)),terms};});
 }
 let parsed;
 btn.addEventListener('click',async()=>{
