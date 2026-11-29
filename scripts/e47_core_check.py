@@ -106,6 +106,12 @@ def main(argv):
         for i, line in enumerate(lines, 1):
             if len(line) > 3000: skipped += 1; continue
             for found, canon in scan_line(line.replace("\u2212", "-"), C):
+                # Exact observed values are not assertions of the canonical constant.
+                rel = os.path.relpath(p, root).replace(os.sep, "/")
+                if rel == "website/interfaces/e47-certification/bundle/cern-spectral/certs/cert_5200_higgs4mu_2012.md" and found == "0.8823336405" and canon == C["rho"] and "max ratio 0.8823336405 vs 15/17" in line:
+                    continue
+                if rel == "website/interfaces/e47-certification/index.html" and canon == C["Omega_c_decimal"] and "Occupancy (out-of-fold" in line and "threshold 47/125 = 0.376" in line and found in {"0.372", "0.377", "0.375"}:
+                    continue
                 drift.append("DRIFT %s:%d  found %r  canonical %s" % (os.path.relpath(p, root), i, found, canon))
     print("scanned %d files under %s (%d over-long lines skipped)" % (nfiles, root, skipped))
     for d in drift: print(d)
