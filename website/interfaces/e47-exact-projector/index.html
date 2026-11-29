@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E₄₇ — Dual Formal Verification of the Exact Spectral Projector</title>
+<meta name="description" content="E47 finite polynomial projector: exact Bezout identity, Lean 4, Coq 8.18, SymPy verification, generalized inverse and quantum reflection.">
+<link rel="canonical" href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/e47-exact-projector/">
+<meta property="og:title" content="E₄₇ — Dual Formal Verification of the Exact Spectral Projector"><meta property="og:description" content="Exact 47-dimensional Casimir projector, polynomial certificate, Lean and Coq sources, finite quantum reflection.">
+<meta property="og:url" content="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/e47-exact-projector/">
+<style>:root{color-scheme:dark}*{box-sizing:border-box}body{background:#0b1119;color:#e8edf3;margin:0;font:16px/1.65 system-ui,sans-serif}main{max-width:970px;margin:auto;padding:22px 24px 80px}a{color:#90e6dc}nav{display:flex;gap:15px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #415166}h1{font:normal clamp(29px,5vw,48px)/1.15 Georgia,serif;max-width:20ch}h2{font:normal 25px Georgia,serif;color:#c6ebdf;margin-top:32px}.ey{color:#c4b08b;font-size:12px;letter-spacing:.15em;text-transform:uppercase}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#121f2c;padding:18px;border:1px solid #355568;border-radius:10px}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}.tile{border:1px solid #365367;border-radius:9px;padding:14px;background:#11202a}.tile strong{display:block;color:#a5f5d4;font:30px ui-monospace,monospace}table{border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{border-bottom:1px solid #344654;text-align:left;padding:9px 14px}th{color:#c4dbd5}.source{display:flex;gap:12px;flex-wrap:wrap}.source a{border:1px solid #3c6471;padding:10px 14px;border-radius:8px;text-decoration:none}small,.muted{color:#b2c1ca}.plot{display:flex;align-items:end;gap:clamp(8px,3vw,24px);padding:20px;background:#101923;border-radius:12px}.bar{text-align:center;flex:1;min-width:0;font:12px ui-monospace,monospace}.bar b{display:block;background:#718493;height:5px;margin:auto auto 8px;border-radius:5px}.bar.selected b{height:92px;background:#82e5bf}.bar span{display:block}.status{border-left:3px solid #d4b378;padding:10px 16px;background:#17202a}</style>
+</head><body><main><nav aria-label="Related research"><a href="../quantum-physics/">Quantum Physics Portal</a><a href="../e47-qec/">E₄₇ Quantum Error Correction</a><a href="../e47-first-principles/">First Principles</a><a href="../e47-quantum-energy/">Quantum Energy</a><a href="../formalism-atlas/">Formalism Atlas</a></nav>
+<p class="ey">AIMS Research Institute · Exact algebra · Dual formal verification</p>
+<h1>E₄₇ — Dual Formal Verification of the Exact Spectral Projector</h1>
+<p>A finite polynomial construction of the exact rank-47 Casimir projector and its complement, alongside the established asymptotic spectral contraction. Sources are provided for core Lean 4, Coq 8.18 and independently replayable exact SymPy arithmetic.</p>
+<div class="tiles"><div class="tile">Carrier<strong>125</strong></div><div class="tile">Selected<strong>47</strong>37.6%</div><div class="tile">Complement<strong>78</strong>62.4%</div><div class="tile">Denominator<strong>1814400</strong></div></div>
+<h2>Ⅰ · Spectral selection</h2>
+<pre>ℋ = V₂ ⊗ V₂ ⊗ V₂, dim ℋ = 125
+σ(C) = {0, 2, 6, 12, 20, 30, 42}
+m(C) = {1, 9, 25, 28, 27, 22, 13}
+K = (C − 6I)(C − 30I), ker K ≅ 5V₂ ⊕ 2V₅
+ε⋆ = 1/99144
+P₄₇ = limₙ→∞ (I − ε⋆K²)ⁿ
+     = Nₚ(C) / 1814400
+Nₚ(λ) = λ(λ−2)(λ−12)(λ−20)(λ−31)(λ−42)</pre>
+<div class="plot" role="img" aria-label="Exact projector values: zero at 0, 2, 12, 20, 42; one at 6 and 30.">
+<div class="bar "><span>0</span><b></b><span>0</span></div><div class="bar "><span>0</span><b></b><span>2</span></div><div class="bar selected"><span>1</span><b></b><span>6</span></div><div class="bar "><span>0</span><b></b><span>12</span></div><div class="bar "><span>0</span><b></b><span>20</span></div><div class="bar selected"><span>1</span><b></b><span>30</span></div><div class="bar "><span>0</span><b></b><span>42</span></div></div>
+<p class="muted">Exact spectral values P(λ) over the seven Casimir sectors; the multiplicity-weighted trace is 47.</p>
+<h2>Ⅱ · Exact polynomial division and auxiliary root</h2>
+<pre>D = 10! / 2 = 1814400
+R(λ) = −λ⁴ + 71λ³ − 1352λ² + 5488λ + 10080
+D − Nₚ(λ) = (λ−6)(λ−30)R(λ)
+Q(λ) = λ(λ−2)(λ−12)(λ−20)(λ−42)
+Q(6) = −72576,  Q(30) = −1814400
+Q⁻¹ mod K = (λ−31)/D
+P₄₇² = P₄₇ = P₄₇†,  KP₄₇ = 0</pre>
+<p>The root 31 is an auxiliary normalization root, not another Casimir eigenvalue: (6−r)Q(6)=(30−r)Q(30) implies r=31.</p>
+<h2>Ⅲ · Exact complement and generalized inverse</h2>
+<pre>G(C) = R(C)/D
+I = P₄₇ + KG = P₄₇ + GK
+K⁺ = G(I−P₄₇)
+KK⁺ = K⁺K = I−P₄₇
+KK⁺K = K, K⁺KK⁺ = K⁺
+U₄₇ = 2P₄₇ − I = exp(iπ(I−P₄₇))
+U₄₇² = I, U₄₇†U₄₇ = I</pre>
+<p>On the specified self-adjoint Casimir carrier, K⁺ is the Moore–Penrose pseudoinverse. The reflection is an abstract spectral phase oracle; gate synthesis and physical execution are separate tasks.</p>
+<h2>Ⅳ · Reproducible sources</h2>
+<div class="source"><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/exact_projector/E47VariationalAndProjector.lean">Lean 4 source</a><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/exact_projector/E47VariationalAndProjector.v">Coq 8.18 source</a><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/exact_projector/validate_exact_projector.py">Exact Python validator</a><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/exact_projector/README.md">Certificate README</a></div>
+<h2>Ⅴ · Verification status</h2>
+<table><thead><tr><th>Claim</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>Universal polynomial division</td><td>Exact SymPy expansion: zero remainder</td></tr>
+<tr><td>Seven-sector selector and rank</td><td>Exact symbolic evaluation; weighted trace 47</td></tr>
+<tr><td>Bézout, complement, pseudoinverse, reflection</td><td>Eight exact polynomial-mod-minimal-polynomial checks passed</td></tr>
+<tr><td>Lean 4 core source</td><td>Published source; compiler run not performed in this session</td></tr>
+<tr><td>Coq 8.18 standard-library mirror</td><td>Published source; compiler run not performed in this session</td></tr>
+<tr><td>Quantum hardware</td><td>Not executed; spectral-unitary identity only</td></tr>
+</tbody></table>
+<p class="status">Evidence classes remain separate: exact polynomial computation is demonstrated; compiler acceptance and axiom-printout need actual Lean/Coq execution; no quantum hardware claims are made.</p>
+<footer><a href="../quantum-physics/">Return to quantum formalism</a> · <a href="../e47-qec/">E₄₇ quantum information</a> · <a href="../../">Mathematical City</a></footer></main></body></html>
