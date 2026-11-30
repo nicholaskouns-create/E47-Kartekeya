@@ -18,6 +18,7 @@
     "interfaces/kouns-core/bridge.html": "embedded field-bridge panel used inside kouns-core",
     "interfaces/mathematical-city/index.html": "legacy redirect to site root (noindex)",
     "interfaces/visualizers/index.html": "retired route, redirect to instruments/",
-    "interfaces/runtime-e47-bridge/index.html": "direct-link instrument page (E47 Runtime Instrument Bridge, #155/#156); not yet linked from City navigation"
+    "interfaces/runtime-e47-bridge/index.html": "direct-link instrument page (E47 Runtime Instrument Bridge, #155/#156); not yet linked from City navigation",
+    "share/sovereign-veritas/index.html": "share link for a friend: carries the Sovereign Veritas card and links out to a ChatGPT library file"
   }
 }
