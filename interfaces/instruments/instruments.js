@@ -17,6 +17,7 @@
     { n: '30', name: 'FOLD · LEVINTHAL', sector: 'spectral', blurb: 'Levinthal’s paradox by spectral depth. Live contraction against the q∗ⁿ bound, exact first-passage times, measured fast folders.', evidence: 'e1', open: '/interfaces/levinthal/', source: '/website/interfaces/levinthal' },
     { n: '31', name: 'EMERGE · HALF-OCCUPANCY', sector: 'spectral', blurb: 'Spacetime signature from coherence occupancy. g₀₀ = p̈/4, so the metric turns Lorentzian exactly at half occupancy. Lean and Coq, axiom-free.', evidence: 'e1', open: '/interfaces/emergent-spacetime/', source: '/website/interfaces/emergent-spacetime' },
     { n: '32', name: 'F7 GATE', sector: 'code', blurb: 'Footnote 7 admission gate for frontier-model runs. Live waiting-window runs signed in the browser, 56 conformance vectors, and an evaluator who replays the ledger.', evidence: 'e1', open: '/interfaces/f7-gate/', source: '/website/interfaces/f7-gate' },
+    { n: '33', name: 'SPECTRAL LEDGER', sector: 'spectral', blurb: 'Cross-model validation ledger. Grok and Claude recomputed the exact E₄₇ and AES invariants; your browser recomputes them a third time. One contraction law, two spectra.', evidence: 'e1', open: '/interfaces/spectral-ledger/', source: '/website/interfaces/spectral-ledger' },
   ];
   const EVIDENCE_LABEL = { e0: 'E0 · exact', e1: 'E1 · machine', e2: 'E2 · simulation', e3: 'E3 · observation' };
   const grid = document.getElementById('grid');
