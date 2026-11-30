@@ -1,0 +1,373 @@
+{
+ "schema": "e47-aes-independent-validation/1",
+ "model": "Claude Opus 5.5 (Anthropic)",
+ "date": "2026-11-30",
+ "checks": [
+  {
+   "label": "C is real symmetric in the uncoupled basis (Hermitian, no similarity transform)",
+   "passed": true
+  },
+  {
+   "label": "C commutes with total J_z: block-diagonal in M = m₁+m₂+m₃",
+   "passed": true
+  },
+  {
+   "label": "μ = tr C / 125 = 18",
+   "passed": true
+  },
+  {
+   "label": "σ² = tr C² / 125 − μ² = 144",
+   "passed": true
+  },
+  {
+   "label": "selector roots μ ∓ σ = 6, 30",
+   "passed": true
+  },
+  {
+   "label": "weight census, copies of J = 0..6: (1, 3, 5, 4, 3, 2, 1)",
+   "passed": true
+  },
+  {
+   "label": "on every M-block, ∏(C − J(J+1)) = 0 exactly: C is diagonalizable with spectrum {0,2,6,12,20,30,42}",
+   "passed": true
+  },
+  {
+   "label": "eigenvalue multiplicities (exact ranks): (1, 9, 25, 28, 27, 22, 13)",
+   "passed": true
+  },
+  {
+   "label": "P = P₆ + P₃₀ satisfies P² = P, KP = 0 and Pᵀ = P exactly (an orthogonal projector)",
+   "passed": true
+  },
+  {
+   "label": "protected dimension: tr P = rank P = 47",
+   "passed": true
+  },
+  {
+   "label": "Q = K²: gap Δ = 11664 = 108², top Λ = 186624 = 432²",
+   "passed": true
+  },
+  {
+   "label": "η = Δ/2 = 5832;  tr[P(Q − η)] = −47η = -274104",
+   "passed": true
+  },
+  {
+   "label": "η is sharp: dropping a ground direction costs η, adding a Δ direction costs Δ − η = η, per unit ‖P − P⋆‖²",
+   "passed": true
+  },
+  {
+   "label": "κ = 16,  ε⋆ = 2/(Λ+Δ) = 1/99144,  ρ⋆ = max|1 − ε⋆q| = 15/17",
+   "passed": true
+  },
+  {
+   "label": "any other step size does worse (ε⋆ ± 1% both exceed 15/17)",
+   "passed": true
+  },
+  {
+   "label": "exact projector is a polynomial of degree 5 in Q (one factor per nonzero level)",
+   "passed": true
+  },
+  {
+   "label": "𝔼‖Pψ‖² over random unit states = tr P / 125 = 47/125 = Ω_c",
+   "passed": true
+  },
+  {
+   "label": "S-box from log tables + FIPS-197 affine map; FIPS-197 spot values and bijectivity",
+   "passed": true
+  },
+  {
+   "label": "quadratic relations vanishing on the graph: dimension 39 (of 137 monomials); bi-affine: 23",
+   "passed": true
+  },
+  {
+   "label": "the 39 listed relations vanish on the graph and are independent (rank 39): a basis of that space",
+   "passed": true
+  },
+  {
+   "label": "zero set over all 2¹⁶ pairs is exactly the 256-point graph {(x, S(x))} (basis-free)",
+   "passed": true
+  },
+  {
+   "label": "listed basis: Δ = 7, λmax = 34, ε⋆ = 2/41, ρ⋆ = 27/41, exact-projector degree 28",
+   "passed": true
+  },
+  {
+   "label": "Δ and λmax move with the choice of basis, while the 256-point zero set does not",
+   "passed": true
+  },
+  {
+   "label": "every off-graph pair violates some relation, hence exactly 2³⁸ of the 2³⁹ in the space: spectrum {0, 2³⁸}",
+   "passed": true
+  }
+ ],
+ "passed": 24,
+ "total": 24,
+ "e47": {
+  "n": 125,
+  "mu": 18,
+  "var": 144,
+  "sigma": 12,
+  "roots": [
+   6,
+   30
+  ],
+  "copies": [
+   1,
+   3,
+   5,
+   4,
+   3,
+   2,
+   1
+  ],
+  "spectrum_C": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    9
+   ],
+   [
+    6,
+    25
+   ],
+   [
+    12,
+    28
+   ],
+   [
+    20,
+    27
+   ],
+   [
+    30,
+    22
+   ],
+   [
+    42,
+    13
+   ]
+  ],
+  "spectrum_Q": [
+   [
+    32400,
+    1
+   ],
+   [
+    12544,
+    9
+   ],
+   [
+    0,
+    25
+   ],
+   [
+    11664,
+    28
+   ],
+   [
+    19600,
+    27
+   ],
+   [
+    0,
+    22
+   ],
+   [
+    186624,
+    13
+   ]
+  ],
+  "dim": 47,
+  "gap": 11664,
+  "top": 186624,
+  "eta": 5832,
+  "kappa": 16,
+  "eps": "1/99144",
+  "rho": "15/17",
+  "levels": 5,
+  "omega_c": "47/125",
+  "chebyshev_rate": 0.6
+ },
+ "aes": {
+  "n": 65536,
+  "dim": 256,
+  "relations": 39,
+  "relation_space_dim": 39,
+  "biaffine_dim": 23,
+  "census": [
+   [
+    0,
+    256
+   ],
+   [
+    7,
+    3
+   ],
+   [
+    8,
+    22
+   ],
+   [
+    9,
+    47
+   ],
+   [
+    10,
+    135
+   ],
+   [
+    11,
+    306
+   ],
+   [
+    12,
+    588
+   ],
+   [
+    13,
+    1064
+   ],
+   [
+    14,
+    1893
+   ],
+   [
+    15,
+    3044
+   ],
+   [
+    16,
+    4613
+   ],
+   [
+    17,
+    5974
+   ],
+   [
+    18,
+    7270
+   ],
+   [
+    19,
+    8178
+   ],
+   [
+    20,
+    8096
+   ],
+   [
+    21,
+    7422
+   ],
+   [
+    22,
+    5940
+   ],
+   [
+    23,
+    4312
+   ],
+   [
+    24,
+    2926
+   ],
+   [
+    25,
+    1760
+   ],
+   [
+    26,
+    940
+   ],
+   [
+    27,
+    438
+   ],
+   [
+    28,
+    192
+   ],
+   [
+    29,
+    84
+   ],
+   [
+    30,
+    21
+   ],
+   [
+    31,
+    7
+   ],
+   [
+    32,
+    3
+   ],
+   [
+    33,
+    1
+   ],
+   [
+    34,
+    1
+   ]
+  ],
+  "gap": 7,
+  "top": 34,
+  "eps": "2/41",
+  "rho": "27/41",
+  "levels": 28,
+  "kappa": "34/7",
+  "listed_basis": "reduced echelon form, quadratic monomials pivoted first (verified by set equality)",
+  "alternatives": {
+   "RREF, pivots low-degree first": {
+    "gap": 1,
+    "top": 32,
+    "rho": "31/33",
+    "zero_set": 256
+   },
+   "RREF, pivots high-degree first": {
+    "gap": 7,
+    "top": 34,
+    "rho": "27/41",
+    "zero_set": 256
+   },
+   "random basis 1": {
+    "gap": 7,
+    "top": 32,
+    "rho": "25/39",
+    "zero_set": 256
+   },
+   "random basis 2": {
+    "gap": 7,
+    "top": 34,
+    "rho": "27/41",
+    "zero_set": 256
+   },
+   "random basis 3": {
+    "gap": 7,
+    "top": 33,
+    "rho": "13/20",
+    "zero_set": 256
+   },
+   "random basis 4": {
+    "gap": 7,
+    "top": 32,
+    "rho": "25/39",
+    "zero_set": 256
+   }
+  },
+  "off_graph": {
+   "states": 65280,
+   "mean": 19.4078,
+   "variance": 10.1494,
+   "binomial_mean": 19.5,
+   "binomial_variance": 9.75,
+   "total_variation": 0.0115
+  },
+  "chebyshev_rate": 0.375759361
+ }
+}
