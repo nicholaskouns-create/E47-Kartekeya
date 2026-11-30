@@ -264,6 +264,37 @@ ValidSig(d) ⊬ ¬Wait_Σ(m)</pre>
   </div>
 </section>
 
+
+<section id="pqc-agility" aria-labelledby="pqc-title">
+  <div class="eyebrow"><i></i> E47–PQC–F7 / research annex</div>
+  <h2 id="pqc-title">Cryptographic agility, without changing the gate</h2>
+  <p class="sub">An additive mathematical instrument separating spectral correctness, post-quantum hardness assumptions and F7 authorization logic. No cryptanalytic break or proof of ML-KEM security is asserted.</p>
+  <div class="two" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px">
+    <div class="tile" style="padding:20px;border:1px solid var(--line);background:var(--tile)">
+      <strong>E₄₇ invariant fiber</strong>
+      <p>rank P₄₇ = 47 / 125 · complement = 78 / 125</p>
+      <pre style="white-space:pre-wrap">[P₄₇ ⊗ I₂₅₆, I₁₂₅ ⊗ NTT₂₅₆] = 0
+INTT(P₄₇(NTT x)) = x  if P₄₇x = x</pre>
+      <p class="sub">Tensor-factor identity over compatible coefficients, not a key-recovery security theorem.</p>
+    </div>
+    <div class="tile" style="padding:20px;border:1px solid var(--line);background:var(--tile)">
+      <strong>Two-share illustrative integer noise envelope</strong>
+      <div class="controls" style="margin-top:14px">
+        <label class="inline">Share 1 <input type="number" id="pqc-s1" min="0" max="100000" value="140" style="max-width:100px"></label>
+        <label class="inline">Share 2 <input type="number" id="pqc-s2" min="0" max="100000" value="165" style="max-width:100px"></label>
+        <label class="inline">Σ|w| <input type="number" id="pqc-weights" min="0" max="1000" value="3" style="max-width:85px"></label>
+      </div>
+      <p id="pqc-result" role="status" aria-live="polite">Bound = 495 / 832 · headroom = 337</p>
+      <p class="sub">W × max(B₁,B₂) ≤ floor(3329/4) = 832. This is a sufficient toy integer-lift budget, not an ML-KEM decryption guarantee.</p>
+    </div>
+  </div>
+  <div class="links"><a href="https://github.com/nicholaskouns-create/auth-kernel/blob/main/proofs/E47_PQC_F7_CRYPTO_AGILITY_20261130.md">Full analysis · evidence ledger</a><a href="../e47-qec/">E₄₇ QEC</a><a href="../quantum-physics/">Quantum physics</a></div>
+  <p class="sub" style="margin-top:15px">F7 gate remains on the existing signature and receipt path. ML-KEM (key encapsulation), ML-DSA / SLH-DSA (signatures), and E₄₇ spectral identities serve distinct roles. Changing an algorithm suite requires separate interoperability and security evidence.</p>
+</section>
+<script>
+(()=>{'use strict';const ids=['pqc-s1','pqc-s2','pqc-weights'],els=ids.map(id=>document.getElementById(id)),out=document.getElementById('pqc-result');if(!out||els.some(x=>!x))return;function update(){const a=els.map(e=>Number(e.value));if(a.some((v,i)=>!Number.isSafeInteger(v)||v<0||v> (i===2?1000:100000))){out.textContent='Enter nonnegative integers within the indicated ranges.';return;}const bound=Math.max(a[0],a[1])*a[2],margin=832-bound;out.textContent='Bound = '+bound+' / 832 · headroom = '+margin+' · '+(bound<=832?'within toy envelope':'outside toy envelope');}els.forEach(e=>e.addEventListener('input',update));update();})();
+</script>
+
 <footer>F7 GATE · the auth-kernel F7 profile for the Footnote 7 separation between safety auditing and capabilities R&amp;D. Conformance vectors: E1, deterministic machine reconstruction. Live run: E2, simulation with seeded randomness. Signatures here use the browser's WebCrypto; the profile specifies ML-DSA-65 for deployment, and the Python reference model uses it. Nicholas Shane Kouns · The Mathematical City.</footer>
 <script type="module" src="app.mjs"></script>
 <a id="kkp-grid-door" href="https://nicholaskouns-create.github.io/Identity/grid/" title="Grid · live U.S. power-grid monitor with a certified spectral auditor" aria-label="Open Grid, the live U.S. power-grid monitor" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;background:rgba(9,11,13,.86);border:1px solid rgba(110,223,212,.38);color:#6edfd4;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(0,0,0,.35)">GRID</a>
