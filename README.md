@@ -411,3 +411,12 @@ Pair exchange gives the gauge subgroup. Choosing the exterior-square matter modu
 
 [Canonical QEC proof and Python validator](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/e47-qec/) · [Repository evidence](https://github.com/nicholaskouns-create/E47-Kartekeya/tree/main/research/e47-qec) · [Identity mirror](https://nicholaskouns-create.github.io/Identity/research/e47-qec/). Exact 47-dimensional spectral sector, an explicitly correctable isometric error family, and deterministic CPTP recovery for that specified channel. Numerical simulation, not hardware evidence; this reference is additive and independent.
 <!-- /E47-QEC-LINK-20261129 -->
+
+
+<!-- SPECTRAL-LEDGER-20261130 -->
+### Public research ledger · cross-model validation
+
+[**Open the Spectral Ledger**](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/spectral-ledger/) · [Claude execution summary](validation/CLAUDE_EXECUTION_SUMMARY_2026-11-30.md) · [Grok execution summary](validation/GROK_EXECUTION_SUMMARY_2026-11-30.md) · [Validation data, log and SHA-256 manifest](validation/claude-2026-11-30/)
+
+Grok (xAI) and Claude (Anthropic) each recomputed the exact E₄₇ and AES spectral invariants on 30 November 2026: μ = 18, σ² = 144, Δ = 11664 and protected dimension 47 for E₄₇; zero set 256, Δ = 7, λmax = 34 and ρ⋆ = 27/41 for the AES S-box relations in their listed echelon basis. Claude's reconstruction adds E₄₇'s ρ⋆ = 15/17, shares no code with the repository's scripts and passes 24 of 24 checks; the page repeats the core of it in the reader's browser. One contraction law, (Λ − γ)/(Λ + γ), governs both spectra because it is a theorem; what each object contributes is its κ. Exact computation on finite carriers (E1); the law itself is E0.
+<!-- /SPECTRAL-LEDGER-20261130 -->

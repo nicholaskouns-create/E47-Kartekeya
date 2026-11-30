@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPECTRAL LEDGER · cross-model validation of E₄₇ and AES</title>
+<meta name="theme-color" content="#0b0c0e">
+<link rel="canonical" href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/spectral-ledger/">
+<!-- city-share:start · Mathematical City link-share card (generated) -->
+<meta name="description" content="Grok and Claude recomputed the same exact invariants of E₄₇ and the AES S-box, and this page recomputes them again in your browser. One contraction law, two spectra: 15/17 and 27/41.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Mathematical City">
+<meta property="og:title" content="SPECTRAL LEDGER · cross-model validation of E₄₇ and AES">
+<meta property="og:description" content="Grok and Claude recomputed the same exact invariants of E₄₇ and the AES S-box, and this page recomputes them again in your browser. One contraction law, two spectra: 15/17 and 27/41.">
+<meta property="og:url" content="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/spectral-ledger/">
+<meta property="og:image" content="https://nicholaskouns-create.github.io/E47-Kartekeya/assets/og/interfaces-spectral-ledger.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Share card for SPECTRAL LEDGER · cross-model validation of E₄₇ and AES, showing a view of the page">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SPECTRAL LEDGER · cross-model validation of E₄₇ and AES">
+<meta name="twitter:description" content="Grok and Claude recomputed the same exact invariants of E₄₇ and the AES S-box, and this page recomputes them again in your browser. One contraction law, two spectra: 15/17 and 27/41.">
+<meta name="twitter:image" content="https://nicholaskouns-create.github.io/E47-Kartekeya/assets/og/interfaces-spectral-ledger.jpg">
+<meta name="twitter:image:alt" content="Share card for SPECTRAL LEDGER · cross-model validation of E₄₇ and AES, showing a view of the page">
+<!-- city-share:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a ledger: three executions, one set of exact numbers, every source a link.
+   IDEA: two spectra obey one law because the law is a theorem; what each object brings is κ.
+   COLOUR and TYPE: City grammar: near-black ground; cyan for E₄₇, copper for AES, mint for protected states; Newsreader over IBM Plex. */
+:root{color-scheme:dark;--bg:#0b0c0e;--tile:#101215;--panel:#0e1013;--line:#23272b;--ink:#eeede9;--body:#a0a4a7;--faint:#74787b;--cyan:#6edfd4;--mint:#c1e8ce;--copper:#c98f5d;--red:#e58c84}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--cyan)}
+.band{position:relative;max-width:1240px;margin:0 auto;padding:clamp(26px,4vw,48px) max(4vw,16px) 0}
+.grid-bg{position:absolute;inset:0 0 auto 0;height:420px;pointer-events:none;background-image:linear-gradient(to right,rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.045) 1px,transparent 1px);background-size:47px 47px;-webkit-mask-image:radial-gradient(ellipse 70% 90% at 30% 20%,#000 20%,transparent 80%);mask-image:radial-gradient(ellipse 70% 90% at 30% 20%,#000 20%,transparent 80%)}
+.top{position:relative}
+.home{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0 8px;color:var(--faint);font:400 13px 'IBM Plex Mono',monospace;text-decoration:none}.home:hover{color:var(--ink)}
+.eyebrow{display:flex;align-items:center;gap:10px;font:500 13px/1.4 'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+.eyebrow i{width:9px;height:9px;border:1.5px solid var(--cyan);transform:rotate(45deg);flex:none}
+h1{font:500 clamp(38px,6.4vw,64px)/1.02 'Newsreader',Georgia,serif;font-variation-settings:'opsz' 72;letter-spacing:-.01em;margin:16px 0 12px}
+h2{font:500 clamp(24px,3vw,32px)/1.15 'Newsreader',Georgia,serif;font-variation-settings:'opsz' 48;margin:0 0 8px}
+.lede{max-width:70ch;color:var(--body);font-size:17px;margin:0}
+.lede strong{color:var(--ink);font-weight:500}
+.law{margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;padding:12px 14px;border-left:2px solid var(--copper);background:rgba(201,143,93,.06);font:500 12.5px/1.6 'IBM Plex Mono',monospace;letter-spacing:.04em;color:var(--ink)}
+.law span{white-space:nowrap}.law .c{color:var(--cyan)}.law .k{color:var(--copper)}
+@media (max-width:720px){.law span{white-space:normal}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;border-radius:4px;border:1px solid var(--line);color:var(--faint)}
+.tag.e0{color:var(--mint);border-color:rgba(193,232,206,.4)}.tag.e1{color:var(--cyan);border-color:rgba(110,223,212,.4)}.tag.e2{color:var(--copper);border-color:rgba(201,143,93,.45)}
+section{max-width:1240px;margin:0 auto;padding:44px max(4vw,16px) 0}
+.num{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:var(--faint);margin-bottom:6px}
+.sub{color:var(--body);margin:0 0 16px;max-width:74ch}
+.sub strong{color:var(--ink);font-weight:500}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px 'IBM Plex Sans',sans-serif;cursor:pointer}
+.btn:hover{border-color:rgba(110,223,212,.55)}
+.btn.primary{border-color:rgba(110,223,212,.65);background:rgba(110,223,212,.1)}
+.btn[aria-pressed=true]{border-color:rgba(201,143,93,.7);background:rgba(201,143,93,.12)}
+.status{font:400 13px 'IBM Plex Mono',monospace;color:var(--faint)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);background:#0c0e10}
+td.v{font-family:'IBM Plex Mono',monospace;font-size:13.5px;color:var(--ink);white-space:nowrap}
+td.v.none{color:var(--faint)}
+td.live.ok{color:var(--mint)}td.live.ok::after{content:' ✓';color:var(--mint)}
+td.live.bad{color:var(--red)}td.live.bad::after{content:' ✗'}
+tr.group td{font:500 11.5px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);background:rgba(110,223,212,.04)}
+tr.group.aes td{color:var(--copper);background:rgba(201,143,93,.05)}
+.entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+.entry{border:1px solid var(--line);border-radius:8px;background:var(--tile);padding:16px 18px}
+.entry b{display:block;font:500 19px/1.3 'Newsreader',Georgia,serif;margin-bottom:4px}
+.entry p{margin:0 0 10px;color:var(--body);font-size:14.5px}
+.links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14.5px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px}
+figure{margin:0;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:14px 14px 10px}
+figure canvas{display:block;width:100%}
+figcaption{margin-top:8px;color:var(--faint);font-size:13.5px;line-height:1.5}
+.readout{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 14px;font:400 13.5px/1.6 'IBM Plex Mono',monospace;color:var(--body)}
+.readout b{color:var(--ink);font-weight:500}
+.readout .c{color:var(--cyan)}.readout .k{color:var(--copper)}.readout .m{color:var(--mint)}
+label.range{display:flex;align-items:center;gap:12px;font:400 13.5px 'IBM Plex Mono',monospace;color:var(--body);flex:1 1 320px}
+input[type=range]{flex:1;accent-color:var(--cyan);min-height:44px}
+.history{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;font:400 12.5px 'IBM Plex Mono',monospace}
+.history span{padding:5px 8px;border:1px solid var(--line);border-radius:4px;color:var(--body)}
+.history span.listed{border-color:rgba(201,143,93,.6);color:var(--copper)}
+.corrected{border-left:2px solid var(--mint);background:rgba(193,232,206,.06);padding:12px 14px;margin:0 0 16px;max-width:80ch;color:var(--ink);font-size:16px}
+.corrected small{display:block;margin-top:6px;color:var(--faint);font-size:13px}
+.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:6px 22px}
+.checks li{display:flex;gap:10px;font-size:14.5px;color:var(--body);padding:6px 0;border-bottom:1px solid var(--line)}
+.checks li i{font-style:normal;color:var(--faint);flex:none;width:16px}
+.checks li.ok i{color:var(--mint)}.checks li.bad i{color:var(--red)}
+.checks li .sys{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--cyan);flex:none;width:34px;padding-top:3px}
+.checks li .sys.aes{color:var(--copper)}
+pre{margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:#08090b;color:var(--body);font:400 13px/1.6 'IBM Plex Mono',monospace;overflow-x:auto}
+@media (max-width:640px){
+  table{min-width:0}
+  thead{display:none}
+  tbody,tr,td{display:block}
+  tr[data-row]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  tr[data-row] td{border:0;padding:0}
+  tr[data-row] td:first-child{grid-column:1/-1;color:var(--ink);margin-bottom:6px}
+  td.v{white-space:normal;font-size:13px;overflow-wrap:anywhere}
+  td.v::before{content:attr(data-label);display:block;font:500 10px/1.4 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+  tr.group td{padding:10px 14px}
+}
+footer{max-width:1240px;margin:56px auto 0;padding:22px max(4vw,16px) 90px;border-top:1px solid var(--line);color:var(--faint);font-size:13.5px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="band"><div class="grid-bg"></div><div class="top">
+  <a class="home" href="../../">← The Mathematical City</a>
+  <div class="eyebrow"><i></i> Public research ledger · cross-model validation</div>
+  <h1>Spectral Ledger</h1>
+  <p class="lede"><strong>Two AI systems from two organizations recomputed the same exact invariants, and this page recomputes them a third time, in your browser.</strong> E₄₇ and the AES S-box are different objects with different spectra. One theorem fixes how fast each can be contracted onto its protected states; what each object brings is its own κ.</p>
+  <div class="law"><span>ρ⋆ = (Λ − γ)/(Λ + γ)</span><span class="c">E₄₇ · (186624 − 11664)/(186624 + 11664) = 15/17</span><span class="k">AES · (34 − 7)/(34 + 7) = 27/41</span></div>
+  <div class="chips"><span class="tag e1">E1 · exact reconstruction</span><span class="tag e0">E0 · contraction law</span><span class="tag e2">E2 · random-state sampling</span></div>
+</div></div>
+
+<section id="ledger" aria-labelledby="ledger-title">
+  <div class="num">01</div>
+  <h2 id="ledger-title">The ledger</h2>
+  <p class="sub">Grok (xAI) re-executed the repository's validation scripts. Claude (Anthropic) re-executed the same scripts, then rebuilt both objects from their definitions with code that shares nothing with them. <strong>The last column is computed now, in this browser,</strong> by exact integer arithmetic.</p>
+  <div class="controls"><button class="btn primary" id="run" type="button">Run again in this browser</button><span class="status" id="runStatus" role="status" aria-live="polite">Waiting for the engine…</span></div>
+  <div class="tbl"><table id="ledgerTable">
+    <thead><tr><th>Invariant</th><th>Grok · xAI</th><th>Claude · Anthropic</th><th>This browser</th></tr></thead>
+    <tbody>
+      <tr class="group"><td colspan="4">E₄₇ · three spin-2 particles, 125 states</td></tr>
+      <tr data-row="mu"><td>Casimir mean μ</td><td class="v" data-label="Grok">18</td><td class="v" data-label="Claude">18</td><td class="v live" data-label="This browser">—</td></tr>
+      <tr data-row="var"><td>Casimir variance σ²</td><td class="v" data-label="Grok">144</td><td class="v" data-label="Claude">144</td><td class="v live" data-label="This browser">—</td></tr>
+      <tr data-row="mult"><td>Multiplicities of C = 0, 2, 6, 12, 20, 30, 42</td><td class="v none" data-label="Grok">—</td><td class="v" data-label="Claude">(1, 9, 25, 28, 27, 22, 13)</td><td class="v live" data-label="This browser">—</td></tr>
+      <tr data-row="dim"><td>Protected dimension, tr P = rank P</td><td class="v" data-label="Grok">47</td><td class="v" data-label="Claude">47</td><td class="v live" data-label="This browser">—</td></tr>
+      <tr data-row="gap"><td>Spectral gap Δ of Q = K²</td><td class="v" data-label="Grok">11664</td><td class="v" data-label="Claude">11664</td><td class="v live" data-label="This browser">—</td></tr>
+      <tr data-row="top"><td>Top Λ of Q</td><td class="v none" data-label="Grok">—</td><td class="v" data-label="Claude">186624</td><td class="v live" data-label="This browser">—</td></tr>
+      <tr data-row="eta"><td>Coercivity η = Δ/2</td><td class="v" data-label="Grok">5832</td><td class="v" data-label="Claude">5832</td><td class="v live" data-label="This browser">—</td></tr>
+      <tr data-row="eps47"><td>Optimal step ε⋆ = 2/(Λ + Δ)</td><td class="v none" data-label="Grok">—</td><td class="v" data-label="Claude">1/99144</td><td class="v live" data-label="This browser">—</td></tr>
+      <tr data-row="rho47"><td>Contraction ρ⋆</td><td class="v none" data-label="Grok">—</td><td class="v" data-label="Claude">15/17</td><td class="v live" data-label="This browser">—</td></tr>
+      <tr class="group aes"><td colspan="4">AES · 39 quadratic S-box relations over GF(2)¹⁶</td></tr>
+      <tr data-row="reldim"><td>Relations vanishing on the S-box graph</td><td class="v none" data-label="Grok">—</td><td class="v" data-label="Claude">39 (23 bi-affine)</td><td class="v live" data-label="This browser">—</td></tr>
+      <tr data-row="zeroset"><td>Zero set of the relations</td><td class="v" data-label="Grok">256 = graph</td><td class="v" data-label="Claude">256 = graph</td><td class="v live" data-label="This browser">—</td></tr>
+      <tr data-row="aesgap"><td>Gap Δ, listed basis</td><td class="v" data-label="Grok">7</td><td class="v" data-label="Claude">7</td><td class="v live" data-label="This browser">—</td></tr>
+      <tr data-row="aestop"><td>Top λmax, listed basis</td><td class="v" data-label="Grok">34</td><td class="v" data-label="Claude">34</td><td class="v live" data-label="This browser">—</td></tr>
+      <tr data-row="aeseps"><td>Optimal step ε⋆</td><td class="v" data-label="Grok">2/41</td><td class="v" data-label="Claude">2/41</td><td class="v live" data-label="This browser">—</td></tr>
+      <tr data-row="aesrho"><td>Contraction ρ⋆</td><td class="v" data-label="Grok">27/41</td><td class="v" data-label="Claude">27/41</td><td class="v live" data-label="This browser">—</td></tr>
+      <tr data-row="aesdeg"><td>Exact projector degree</td><td class="v none" data-label="Grok">—</td><td class="v" data-label="Claude">28</td><td class="v live" data-label="This browser">—</td></tr>
+    </tbody>
+  </table></div>
+  <div class="entries">
+    <div class="entry"><b>Grok · xAI</b><p>Re-ran <code>validate.py</code> and the AES spectrum, and filed its results on 30 November 2026.</p>
+      <div class="links"><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/validation/GROK_EXECUTION_SUMMARY_2026-11-30.md">Execution summary</a><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/commit/5468dd0">Recorded commit</a></div></div>
+    <div class="entry"><b>Claude · Anthropic</b><p>Re-ran the same scripts, matched every recorded output, then passed 24 of 24 independent checks.</p>
+      <div class="links"><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/validation/CLAUDE_EXECUTION_SUMMARY_2026-11-30.md">Execution summary</a><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/tree/main/validation/claude-2026-11-30">Data, log and hashes</a></div></div>
+    <div class="entry"><b>This browser</b><p>Rebuilds the Casimir over ℤ[√6] and the S-box census over all 65,536 pairs each time the page loads.</p>
+      <div class="links"><a href="engine.mjs">The engine</a><a href="#checks">Its 17 checks</a></div></div>
+  </div>
+</section>
+
+<section id="law" aria-labelledby="law-title">
+  <div class="num">02</div>
+  <h2 id="law-title">One law, two spectra</h2>
+  <p class="sub">Step by ε toward the protected states and each nonzero level λ shrinks by |1 − ελ|. The worst level is always one of the two ends, so the best step balances them: ε⋆ = 2/(Λ + γ), giving <strong>(κ − 1)/(κ + 1)</strong> with κ = Λ/γ. Any positive semidefinite operator obeys this; E₄₇ brings κ = 16 and AES brings κ = 34/7.</p>
+  <div class="controls">
+    <label class="range" for="eps">ε / ε⋆ <input type="range" id="eps" min="0" max="200" value="100" step="1"><output id="epsOut">1.00</output></label>
+    <button class="btn" type="button" id="epsStar">Set ε = ε⋆</button>
+  </div>
+  <div class="readout" id="lawOut" role="status" aria-live="polite"></div>
+  <div class="two">
+    <figure><canvas id="rateCanvas" aria-label="Contraction rate against step size for E47 and AES"></canvas><figcaption>Rate against step for both systems. Each dips to its minimum at ε = ε⋆; above the dashed line the iteration diverges.</figcaption></figure>
+    <figure><canvas id="levelsCanvas" aria-label="Contraction factor at each nonzero level"></canvas><figcaption>The factor |1 − ελ| at every nonzero level. At ε⋆ the first and last bars tie; every level in between does better. <span class="controls" style="display:inline-flex;margin:6px 0 0"><button class="btn" type="button" data-sys="e47" aria-pressed="true">E₄₇</button><button class="btn" type="button" data-sys="aes" aria-pressed="false">AES</button></span></figcaption></figure>
+  </div>
+  <figure style="margin-top:18px"><canvas id="convCanvas" aria-label="Error against number of steps"></canvas><figcaption>Error after n steps. Solid: the fixed step ε⋆, (κ − 1)/(κ + 1) per step. Dashed: the Chebyshev filter, 1/cosh(n·arccosh((κ + 1)/(κ − 1))). Since both spectra are finite, a polynomial of degree 5 (E₄₇) or 28 (AES) reaches the protected states exactly.</figcaption></figure>
+</section>
+
+<section id="basis" aria-labelledby="basis-title">
+  <div class="num">03</div>
+  <h2 id="basis-title">What the AES numbers belong to</h2>
+  <p class="sub">The 256 zero-energy states and the 39-dimensional space of relations belong to the S-box itself. The census of violated relations also depends on which 39 relations are listed. The file in the repository is exactly the reduced echelon basis that pivots on quadratic terms first, and for that basis Δ = 7 and λmax = 34 are exact. <strong>Change the basis and watch what moves.</strong></p>
+  <div class="controls">
+    <button class="btn" type="button" data-basis="listed" aria-pressed="true">Listed basis</button>
+    <button class="btn" type="button" data-basis="low" aria-pressed="false">Echelon, low degree first</button>
+    <button class="btn primary" type="button" data-basis="random">Draw a random basis</button>
+  </div>
+  <div class="readout" id="basisOut" role="status" aria-live="polite"></div>
+  <figure><canvas id="censusCanvas" aria-label="Census of violated relations over all 65536 pairs"></canvas><figcaption>Census over all 65,536 pairs (x, y), log scale. Mint: the 256 states with every relation satisfied, which are the S-box graph in every basis. Cyan line: Binomial(39, ½), what 39 fair coins would give off the graph.</figcaption></figure>
+  <div class="history" id="history" aria-label="Bases drawn so far"></div>
+</section>
+
+<section id="filter" aria-labelledby="filter-title">
+  <div class="num">04</div>
+  <h2 id="filter-title">The filter, read correctly</h2>
+  <p class="corrected">The success probability converges to ‖Pψ‖², whose mean over random states is Ω<sub>c</sub> = 47/125; the surviving state converges to the protected subspace.<small>This wording now stands in the Grok entry. In <code>validate.py</code>'s own run, the seed-47 state has ‖Pψ‖² = 0.329700, and its surviving state reaches occupancy 0.99999999997 at t = 12.</small></p>
+  <div class="controls">
+    <button class="btn primary" type="button" id="drawOne">Draw a random state</button>
+    <button class="btn" type="button" id="drawMany">Draw 4,000 more</button>
+  </div>
+  <div class="readout" id="filterOut" role="status" aria-live="polite"></div>
+  <div class="two">
+    <figure><canvas id="filterCanvas" aria-label="Success probability and ground occupancy under the imaginary-time filter"></canvas><figcaption>One random state under e<sup>−tQ/Δ</sup>. Copper: the success probability, falling to ‖Pψ‖². Mint: the occupancy of the protected subspace among the surviving amplitude, rising to 1.</figcaption></figure>
+    <figure><canvas id="histCanvas" aria-label="Distribution of the protected weight over random states"></canvas><figcaption>‖Pψ‖² over every state drawn. Cyan curve: Beta(47, 78), the exact law for a uniformly random state. Mint line: its mean, Ω<sub>c</sub> = 47/125. Copper line: the seed-47 state in <code>validate.py</code>.</figcaption></figure>
+  </div>
+</section>
+
+<section id="checks" aria-labelledby="checks-title">
+  <div class="num">05</div>
+  <h2 id="checks-title">The checks, run here</h2>
+  <p class="sub">The browser engine repeats the core of the independent reconstruction: ten exact checks on E₄₇ and seven on AES. The Python reconstruction adds seven more, and its record is linked below.</p>
+  <ol class="checks" id="checkList"></ol>
+</section>
+
+<section id="files" aria-labelledby="files-title">
+  <div class="num">06</div>
+  <h2 id="files-title">Entries, data and how to re-run</h2>
+  <p class="sub">Every input and output of the Claude entry is pinned by SHA-256, so anyone can re-run it and compare. The two ledger entries link to each other and to this page.</p>
+  <div class="links" style="margin-bottom:14px">
+    <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/validation/CLAUDE_EXECUTION_SUMMARY_2026-11-30.md">Claude execution summary</a>
+    <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/validation/GROK_EXECUTION_SUMMARY_2026-11-30.md">Grok execution summary</a>
+    <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/validation/claude-2026-11-30/independent_validation.py">Independent validator</a>
+    <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/validation/claude-2026-11-30/results.json">Results JSON</a>
+    <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/validation/claude-2026-11-30/validation_log_2026-11-30.txt">Full log</a>
+    <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/validation/claude-2026-11-30/MANIFEST.sha256">SHA-256 manifest</a>
+    <a href="ledger.json">This page's data</a>
+    <a href="../aes-spectral/">AES Constraint Spectrum</a>
+    <a href="../e47-quantum-energy/">E₄₇ quantum energy</a>
+    <a href="https://nicholaskouns-create.github.io/e47-formalism/">The E₄₇ formalism</a>
+  </div>
+<pre>python3 validation/claude-2026-11-30/independent_validation.py \
+        research/e47/formalism-2026-11-29/aes-spectrum/aes_sbox_mq.txt --json results.json
+python3 research/e47-quantum-energy/validate.py
+cd research/e47/formalism-2026-11-29/aes-spectrum && python3 verify_sbox_graph.py && python3 aes_spectrum.py</pre>
+</section>
+
+<footer>SPECTRAL LEDGER · cross-model validation of the E₄₇ kernel of Nicholas Shane Kouns and of the AES S-box relations, 30 November 2026. Exact reconstruction: E1, deterministic machine reconstruction. The contraction law: E0, a theorem about positive semidefinite operators. Random states: E2, seeded sampling. No physical, cryptanalytic or security claim is made or tested.</footer>
+<script type="module" src="app.mjs"></script>
+<a id="kkp-grid-door" href="https://nicholaskouns-create.github.io/Identity/grid/" title="Grid · live U.S. power-grid monitor with a certified spectral auditor" aria-label="Open Grid, the live U.S. power-grid monitor" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;background:rgba(9,11,13,.86);border:1px solid rgba(110,223,212,.38);color:#6edfd4;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(0,0,0,.35)">GRID</a>
+</body>
+</html>
