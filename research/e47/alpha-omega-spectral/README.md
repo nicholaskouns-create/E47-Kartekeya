@@ -22,6 +22,16 @@ p(t)=t(t−2)(t−12)(t−20)(t−31)(t−42)/1814400.
 Tr(P₄₇)/125=47/125; P₄₇Γⁿ=ΓⁿP₄₇=P₄₇ for Γ=I−K²/99144.
 These statements do **not** specify the electromagnetic kinetic term or its normalization.
 
+## Spectral–geometric response: two sectors and recursion (added 30 November 2026)
+
+- 𝒵 = I/(4π) + (π/250)Q has exactly two eigenvalues: 1/(4π) on the 47 protected states and 1/(4π) + π/250 on the 78 others. So α_model⁻¹ = 4πTr(𝒵) = 47·1 + 78·(1 + 2π²/125), one unit per protected state and 1 + 2π²/125 per complement state.
+- Because [𝒵, Γ] = 0, the coupling trace under recursion is exact: 4πTr(Γⁿ𝒵) runs from 137.317 at n = 0 to 47 as n → ∞. The recursion keeps exactly the protected count.
+- α_model = 125/(15625 + 156π²) is transcendental by Lindemann's theorem, and ℚ(α_model) = ℚ(π²).
+- Residual budget, inferred from the comparator and not predicted: δ⋆ = 0.02283518995845891 or R⋆ = 0.9923295851806383 is what a derivation from the action would have to supply.
+- Seed-47 conventions: the complex Gaussian state gives ‖Px‖² = 0.329700278729789 here; the real Gaussian state in the certification bundle's coherence certificate gives 0.2588326047691745. Both average 47/125 over random states.
+
+Details: [DERIVATION.md](DERIVATION.md) §6–8; executable checks under the key `spectral_geometric_additions` in [validate.py](validate.py) and [validation_results.json](validation_results.json).
+
 ## UFRME scalar response (specified additional assumptions)
 
 For a stable static coupled scalar sector with potentials V(ψ) and V_RI(I), let a=V″(ψ₀)>0, b=V_RI″(I₀)>0, η≥0.
