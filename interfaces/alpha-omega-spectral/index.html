@@ -172,7 +172,24 @@ k = 3:  μ = 1 − r⋆² = 0.0152819944
    (156π²/125)·κ = 39/100
    W(R) = −g²κ/R = −5g²/(16π²R)</pre>
 <div class="grid receipts" style="margin-top:14px"><div class="metric"><small>SymPy</small><strong>27 exact steps</strong><small>every line above, asserted</small></div><div class="metric"><small>Field-energy quadrature</small><strong>0.0316628698882</strong><small>∫Q²/(8πr²) dr, 30 digits</small></div><div class="metric"><small>Potential-energy quadrature</small><strong>0.0316628698882</strong><small>½∫B⁰Φ d³x, an independent route</small></div><div class="metric"><small>Convention check</small><strong>c = 3/5</strong><small>the uniform ball, from the same formula</small></div></div>
-<nav class="links"><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/alpha-omega-spectral/self_energy_constant.py">Derivation script · Python</a><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/alpha-omega-spectral/self_energy_constant_receipt.txt">Run receipt</a></nav></section>
+<nav class="links"><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/alpha-omega-spectral/self_energy_constant.py">Derivation script · Python</a><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/alpha-omega-spectral/self_energy_constant_receipt.txt">Run receipt</a></nav><h3 id="winding-constants">Generalized spectral–topological constants · integer winding</h3>
+<p>Extension of Claude's degree-one self-energy derivation. For integer n ≥ 1, take fₙ(r)=2n arctan(R/r). The baryon density integrates to n, and r=R tan φ gives Qₙ=(2/π)gₙ, gₙ=nφ−sin(4nφ)/4.</p>
+<pre class="math">Jₙ = ∫₀^(π/2) gₙ²/sin²φ dφ
+gₙ′ = n(1−cos4nφ)
+(1−cos4nφ)cotφ = 2Σⱼ₌₁^(2n−1) sin(2jφ) + sin(4nφ)
+∫₀^(π/2) φ sin(2jφ)dφ = −π(−1)ʲ/(4j)
+∫₀^(π/2) sin(4nφ)sin(2jφ)dφ = (π/4)δⱼ,₂ₙ
+Jₙ/π = −n² Σⱼ₌₁^(2n) (−1)ʲ/j + n/8
+aₙ = n²(H₂ₙ−Hₙ) + n/8
+Uₙ(R) = aₙ/(2π²R)
+𝒞ₙ(Ω) = (1−Ω)aₙ
+𝒞₁(47/125) = 39/100
+lim 𝒞ₙ(Ω)/n² = (1−Ω)ln 2</pre>
+<p>Integration by parts has zero boundary terms; the finite sine expansion and orthogonality yield the displayed alternating harmonic sum. The normalized limit follows from the Riemann sum H₂ₙ−Hₙ → ∫₁² dx/x. These are radial winding configurations, not a claim of energy-minimizing multi-Skyrmions.</p>
+<div class="tablewrap"><table><thead><tr><th>n</th><th>Exact aₙ</th><th>Exact E₄₇ constant</th></tr></thead><tbody><tr><td>1</td><td>5/8</td><td>39/100</td></tr><tr><td>2</td><td>31/12</td><td>403/250</td></tr><tr><td>3</td><td>237/40</td><td>9243/2500</td></tr><tr><td>4</td><td>2237/210</td><td>29081/4375</td></tr><tr><td>5</td><td>4225/252</td><td>2197/210</td></tr><tr><td>6</td><td>37369/1540</td><td>1457391/96250</td></tr></tbody></table></div>
+<p>Python: six exact rational coefficients compared with independent mpmath quadrature at 40-digit working precision; maximum absolute discrepancy in aₙ was 9.184 × 10⁻⁴¹. Lean and Coq source certificates cover the rational arithmetic layer; compiler execution and formalization of the analytic integral and limit are pending. No new quantum run is claimed.</p>
+<nav class="links"><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/alpha-omega-spectral/winding_constant.py">Python winding validator</a><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/alpha-omega-spectral/TopologicalConstant.lean">Lean source</a><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/alpha-omega-spectral/TopologicalConstant.v">Coq source</a></nav>
+</section>
 <section id="derivation"><h2>08 · The derivation, link by link</h2>
 <p>Four vehicles, one derivation. Coq proves every step for every value of the free data. SymPy rederives it symbolically, mpmath pins the crossing to 40 certified digits, and the eight-qubit statevector runs the radius family through the recursion.</p>
 <div class="grid receipts"><div class="metric"><small>Coq 8.18 · AlphaVariational.v</small><strong>30 results</strong><small>none admitted · standard real-number axioms only · <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/alpha-omega-spectral/coqc_receipt.txt">receipt</a></small></div><div class="metric"><small>SymPy</small><strong>κ = 5/(16π²)</strong><small>stationarity, inverse map and the self-energy integral, exact</small></div><div class="metric"><small>mpmath · certified w′⋆</small><strong>0.0155191580614…</strong><small>enclosed in [0.01551915806142520359061, 0.01551915806142520359062]</small></div><div class="metric"><small>8-qubit statevector</small><strong>47.000000000053</strong><small>4πTr(Γ²²⁰𝒵) at R̂ = 1; the limit is 47 at every R̂</small></div></div>
