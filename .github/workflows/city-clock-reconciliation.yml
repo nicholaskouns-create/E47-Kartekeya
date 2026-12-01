@@ -107,6 +107,7 @@ jobs:
         env:
           WORLD: ${{ steps.world.outcome }}
           CLOCK: ${{ steps.clock.outcome }}
+          TERRAIN: ${{ steps.terrain.outcome }}
           FORMALISM: ${{ steps.formalism.outcome }}
         run: |
           echo "World: $WORLD; Terrain: $TERRAIN; Clock: $CLOCK; Formalism: $FORMALISM"
