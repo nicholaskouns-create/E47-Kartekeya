@@ -125,4 +125,15 @@ A radial homeomorphism preserves transported cell incidence, not the metric.
 Pyramid slope 7:11 is a supplied geometric choice.
 Fine-structure candidate α⁻¹ values are external comparators, not deductions here.
 The simulation implements the 256×256 unitary and ancillary extraction;
-no optimized elementary gate circuit or physical quantum device is asserted.</pre></section><div class="footer"><p>∎ · Σ → Γ → Λ → Ψ → Ωₑ → α</p><p>Reproduce: <code>python -m pip install numpy sympy</code> · <code>python validate.py</code>. The results are classical complex state-vector simulation, not physical quantum processor measurements.</p><div class="nav"><a href="../e47-exact-projector/">Exact projector</a><a href="../e47-certification/">E₄₇ certificates</a><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/tree/main/website/interfaces/e47-universal-invariant">GitHub source</a></div></div></main></body></html>
+no optimized elementary gate circuit or physical quantum device is asserted.</pre></section><section id="s15"><div class="tag">Theorem certificate · 15 · new quantum architecture</div><h2>ⅩⅤ · Casimir-adapted gate synthesis and corrected resource ledger</h2><pre class="eq">C = Σⱼ₌₀⁶ j(j+1)Pⱼ
+Γ = Σⱼ λⱼPⱼ
+λⱼ = 1 − [(j(j+1)−6)(j(j+1)−30)]²/99144
+θⱼ = 2 arccos λⱼ
+U = Σⱼ [Rᵧ(θⱼ)Z] ⊗ Pⱼ
+UΠ = Z ⊗ P₄₇ + X ⊗ Q₇₈
+Seven Casimir sectors · six distinct ancilla operations
+N_CX(8) ≤ ⌈(23/48)4⁸ − (3/2)2⁸ + 4/3⌉ = 31,020
+N_CX(220 full 8q circuits) ≤ 6,824,400
+‖U_sector − U_dilation‖₂ = 3.097807522230184×10⁻¹⁶
+‖U†U − I₂₅₆‖₂ = 5.056111644908814×10⁻¹⁵
+‖UΠ†UΠ − I₂₅₆‖₂ = 3.972700780019317×10⁻¹⁵</pre><p><a href="e47_sector_synthesis_validation.py">Executed sector simulator and source</a> · <a href="sector_synthesis_validation.json">Numerical JSON run</a> · <a href="qiskit_transpile.py">Optional, not-yet-executed Qiskit transpilation</a></p><p class="note">The generic QSD figure is an analytic resource bound, not an executed transpiler result. The previous value 31,402 omitted lower-order terms. The 125-dimensional SU(2) operator has been simulated classically; no physical quantum hardware execution is claimed.</p></section><div class="footer"><p>∎ · Σ → Γ → Λ → Ψ → Ωₑ → α</p><p>Reproduce: <code>python -m pip install numpy sympy</code> · <code>python validate.py</code>. The results are classical complex state-vector simulation, not physical quantum processor measurements.</p><div class="nav"><a href="../e47-exact-projector/">Exact projector</a><a href="../e47-certification/">E₄₇ certificates</a><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/tree/main/website/interfaces/e47-universal-invariant">GitHub source</a></div></div></main></body></html>
