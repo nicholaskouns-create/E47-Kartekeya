@@ -8,6 +8,8 @@ on:
       - 'scripts/city-clock-reconcile.mjs'
       - 'website/data/city-clock-reconciliation-sources.json'
       - 'website/interfaces/shared/world-engine/**'
+      - 'website/interfaces/city-world/**'
+      - 'website/data/city-failure-negative-controls.json'
       - '.github/workflows/city-clock-reconciliation.yml'
 permissions:
   contents: write
