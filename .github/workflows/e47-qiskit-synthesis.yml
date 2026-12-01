@@ -1,0 +1,60 @@
+name: E47 Qiskit gate synthesis
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/e47-qiskit-synthesis.yml'
+permissions:
+  contents: read
+jobs:
+  synthesis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'qiskit==2.2.3' numpy scipy sympy
+      - name: Synthesize and verify both eight-qubit unitaries
+        working-directory: website/interfaces/e47-universal-invariant
+        run: |
+          set -o pipefail
+          python - <<'PY' | tee qiskit-synthesis.log
+          import numpy as np
+          import qiskit
+          from qiskit import QuantumCircuit, transpile
+          from qiskit.quantum_info import Operator
+          from qiskit.circuit.library import UnitaryGate
+          from e47_universal_invariant_verification import build_256_unitaries
+          import json
+          G,P,P128,_,W=build_256_unitaries()
+          # Stable Hermitian defect: pin the known protected eigenvalues.
+          g,V=np.linalg.eigh(G)
+          g[np.abs(g-1)<1e-10]=1
+          G128=np.zeros((128,128),complex)
+          G128[:125,:125]=(V*g)@V.conj().T
+          D=np.eye(128,dtype=complex)
+          D[:125,:125]=(V*np.sqrt(np.maximum(0,1-g*g)))@V.conj().T
+          U=np.block([[G128,D],[D,-G128]])
+          results=[]
+          for name,M in [('contraction',U),('projector',W)]:
+              assert np.linalg.norm(M.conj().T@M-np.eye(256),2)<1e-10
+              qc=QuantumCircuit(8)
+              qc.append(UnitaryGate(M),range(8))
+              t=transpile(qc,basis_gates=['cx','u3'],optimization_level=3,seed_transpiler=47)
+              S=Operator(t).data
+              phase=np.vdot(M,S); phase/=abs(phase)
+              err=float(np.linalg.norm(S-phase*M,'fro'))
+              result=dict(target=name,counts=dict(t.count_ops()),depth=t.depth(),frobenius_error=err)
+              print(result,flush=True)
+              assert err<1e-7
+              results.append(result)
+          with open('qiskit-synthesis.json','w') as f:
+              json.dump(dict(qiskit=qiskit.__version__,results=results,physical_hardware=False),f,indent=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e47-qiskit-synthesis
+          path: website/interfaces/e47-universal-invariant/qiskit-synthesis.*
