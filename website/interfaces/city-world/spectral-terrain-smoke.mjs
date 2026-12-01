@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const source=fs.readFileSync(new URL('./spectral-terrain.js',import.meta.url),'utf8');
+const mod=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const n=7,h=Float64Array.from({length:n*n},(_,k)=>600+0.3*(k%n)+Math.sin(k)*2);
+const result=mod.decompose({samples:n,spanM:60,heightsM:h,source:'synthetic test',datum:'synthetic',procedural:true},{steps:40,epsilon:0.15});
+assert.equal(result.local.length,49);
+assert.ok(result.maxReconstructionError<=1e-12);
+const mean=h.reduce((a,b)=>a+b,0)/h.length;
+const postMean=result.regional.reduce((a,b)=>a+b,0)/h.length;
+assert.ok(Math.abs(postMean-mean)<1e-11);
+assert.ok(mod.slopeAt(result.heights,n,60,3,3).degrees>=0);
+const a=mod.diffuse(new Float64Array(25).fill(42),5,{steps:120,epsilon:.15});
+assert.ok(a.every(v=>v===42),'constant lies in graph kernel');
+assert.throws(()=>mod.normalizeHeightField({samples:3,spanM:10,heightsM:[1]}));
+assert.throws(()=>mod.diffuse(new Float64Array(25),5,{epsilon:0.26}));
+console.log('PASS CITY-SPECTRAL-TERRAIN: conservation, exact recomposition, kernel, bounds, rejection');
