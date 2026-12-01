@@ -82,3 +82,12 @@ rank(proj ker 𝒟Φ) = 47 · #SAT(Φ)
 
 The new audit: 160 CNF instances, 1,123 assertion groups, 480 classical quantum-style dilation checks, maximum residual 2.6645352591003757e−15. It does not establish polynomial-dimensional SAT compression or P=NP.
 <!-- /KKPR-HARMONIC-SAT-20261201 -->
+
+
+<!-- E47-VARIATIONAL-DUAL-CLOSURE-20261201 -->
+## New exact cubic/quadratic E₄₇ variational closure audit · 1 December 2026
+
+The original harmonic-polynomial realization remains intact. A separate derivation on the same Casimir carrier verifies the **calibrated reducible cubic** `(125Ω−47)(62000Ω²−100688Ω+81719)=0` and the **rank-derived strictly convex stationary quadratic** `(125Ω−47)(125Ω−203)=0` for `A=−15625/6084`, `p=1`. Both recover `Ω꜀=47/125` using the already known kernel ratio, so neither is an independent physical prediction.
+
+[Exact Unicode formalism](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/e47-universal-invariant/#variational-closure-audit) · [Script and optional Qiskit benchmark](https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/website/interfaces/e47-universal-invariant/e47_variational_gate_audit.py) · [Executed receipt](https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/website/interfaces/e47-universal-invariant/e47_variational_gate_audit.json). The 256-state NumPy unitary and 220-step postselected contraction were executed. Qiskit transpilation and physical QPU were **not** executed.
+<!-- /E47-VARIATIONAL-DUAL-CLOSURE-20261201 -->
