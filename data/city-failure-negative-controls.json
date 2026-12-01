@@ -1,0 +1,144 @@
+{
+  "schema": "CITY-FAILURE-NEGATIVE-CONTROLS-1.0",
+  "origin": {
+    "document_title": "Repository Failure Atlas and Machine-Learning Curriculum — E47-Kartekeya",
+    "drive_file_id": "1IjFjsXsGWO4H862z3Qt36zLnwJzYsOwUzGfln7MJBqA",
+    "url": "https://docs.google.com/document/d/1IjFjsXsGWO4H862z3Qt36zLnwJzYsOwUzGfln7MJBqA/edit",
+    "created_date": "2026-07-27"
+  },
+  "provenance": "Archival assertions transcribed from identified Drive source; current source/tests/runtime statuses are not inferred",
+  "failure_records": [
+    {
+      "id": "F-01",
+      "negative_example_label": "CI_ENV_IMPORT_FAILURE",
+      "component": "scheduled certificate regeneration import error, PR #24",
+      "observed_historical_defect": "ModuleNotFoundError during scheduled runs",
+      "correction_route": "Install package/editable and invoke Python modules in correct environment",
+      "failure_family": "CI environment mismatch",
+      "source_date": "2026-07-27",
+      "verification_status": "historical-document-record; current status not independently verified",
+      "preserve_original": true
+    },
+    {
+      "id": "F-02",
+      "negative_example_label": "RUNTIME_CONTRACT_MISMATCH",
+      "component": "Python runtime alignment, PR #23",
+      "observed_historical_defect": "CI interpreter-version compatibility drift",
+      "correction_route": "Declare and test the same supported runtime matrix across package and CI",
+      "failure_family": "environment",
+      "source_date": "2026-07-27",
+      "verification_status": "historical-document-record; current status not independently verified",
+      "preserve_original": true
+    },
+    {
+      "id": "F-03",
+      "negative_example_label": "AGENT_THRASHING_WITHOUT_EXIT_PREDICATE",
+      "component": "homepage/workflow instability",
+      "observed_historical_defect": "Repeated repair branches and state ambiguity",
+      "correction_route": "Read back destination after write; identify root cause and transition predicate",
+      "failure_family": "orchestration",
+      "source_date": "2026-07-27",
+      "verification_status": "historical-document-record; current status not independently verified",
+      "preserve_original": true
+    },
+    {
+      "id": "F-04",
+      "negative_example_label": "FORMAT_DUPLICATION_FALSE_NOVELTY",
+      "component": "duplicate source families",
+      "observed_historical_defect": "Editable Doc, DOCX and PDFs treated as distinct canonical identities",
+      "correction_route": "Fingerprint and preserve derivative mappings without creating duplicate proofs",
+      "failure_family": "provenance",
+      "source_date": "2026-07-27",
+      "verification_status": "historical-document-record; current status not independently verified",
+      "preserve_original": true
+    },
+    {
+      "id": "F-05",
+      "negative_example_label": "UNDERDETERMINED_REPRODUCTION_PACKET",
+      "component": "optimal contraction trajectory mismatch",
+      "observed_historical_defect": "Seeded residual series did not independently reproduce",
+      "correction_route": "Record seed, vector, projector, datatype, norm, stopping rule and both trajectories",
+      "failure_family": "reproducibility",
+      "source_date": "2026-07-27",
+      "verification_status": "historical-document-record; current status not independently verified",
+      "preserve_original": true
+    },
+    {
+      "id": "F-06",
+      "negative_example_label": "SYMBOLIC_DERIVATIVE_ERROR",
+      "component": "derivative at Ωc",
+      "observed_historical_defect": "G′(47/125)=125 published; corrected value is 0",
+      "correction_route": "Preserve superseded statement; test exact symbolic derivative in correct formalism",
+      "failure_family": "algebra",
+      "source_date": "2026-07-27",
+      "verification_status": "historical-document-record; current status not independently verified",
+      "preserve_original": true
+    },
+    {
+      "id": "F-07",
+      "negative_example_label": "MISSING_LOCAL_MODULE",
+      "component": "pgh_core dependency",
+      "observed_historical_defect": "Swarm controller imports missing local module",
+      "correction_route": "Recover module/API; validate import in real execution environment",
+      "failure_family": "packaging",
+      "source_date": "2026-07-27",
+      "verification_status": "historical-document-record; current status not independently verified",
+      "preserve_original": true
+    },
+    {
+      "id": "F-08",
+      "negative_example_label": "NONCOMMUTING_PROJECTOR_PRODUCT",
+      "component": "Hodge swarm projected safety",
+      "observed_historical_defect": "Unqualified P_safe P_harm treated as orthogonal projector",
+      "correction_route": "Use stacked-kernel ker[K_safe;(I−P_harm)W], verify types and actual idempotent projector",
+      "failure_family": "mathematical-type",
+      "source_date": "2026-07-27",
+      "verification_status": "historical-document-record; current status not independently verified",
+      "preserve_original": true
+    },
+    {
+      "id": "F-09",
+      "negative_example_label": "POLICY_AS_THEOREM",
+      "component": "persistence time denominator",
+      "observed_historical_defect": "Factor four represented as theorem-only consequence",
+      "correction_route": "Separate full-margin denominator two and explicit fifty-percent reserve policy",
+      "failure_family": "assumption",
+      "source_date": "2026-07-27",
+      "verification_status": "historical-document-record; current status not independently verified",
+      "preserve_original": true
+    },
+    {
+      "id": "F-10",
+      "negative_example_label": "QEC_UNIFORM_SCALAR_CONDITION_FAILURE",
+      "component": "whole-E47 quantum error correction",
+      "observed_historical_defect": "Whole 47-dim E47 failed scalar Knill-Laflamme under tested error family",
+      "correction_route": "Preserve failed matrix; examine multiplicity/noiseless subspaces separately",
+      "failure_family": "quantum-information",
+      "source_date": "2026-07-27",
+      "verification_status": "historical-document-record; current status not independently verified",
+      "preserve_original": true
+    },
+    {
+      "id": "F-11",
+      "negative_example_label": "UNNECESSARY_QUANTUM_WRAPPER",
+      "component": "classical Hodge validation",
+      "observed_historical_defect": "Simulated quantum wrapper presented as necessary proof step",
+      "correction_route": "Use classical graph/homology theorem directly; separate quantum examples",
+      "failure_family": "substrate",
+      "source_date": "2026-07-27",
+      "verification_status": "historical-document-record; current status not independently verified",
+      "preserve_original": true
+    },
+    {
+      "id": "F-12",
+      "negative_example_label": "PUBLIC_SECURITY_DEFINER_RPC",
+      "component": "Supabase security exposure",
+      "observed_historical_defect": "Historical public SECURITY DEFINER execution rights identified",
+      "correction_route": "Check current actual grants and effective privileges before any security change",
+      "failure_family": "security",
+      "source_date": "2026-07-27",
+      "verification_status": "historical-document-record; current status not independently verified",
+      "preserve_original": true
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematical City · Failure Observatory</title>
+<style>
+:root{color-scheme:dark;font:15px/1.55 system-ui;background:#09151a;color:#e7eff0}
+*{box-sizing:border-box}body{margin:0}main{max-width:1120px;padding:24px;margin:auto}h1{font:500 clamp(30px,4vw,44px) Georgia,serif;margin:.2em 0}
+a{color:#b7eddb}.intro{color:#a7bac0;max-width:850px}
+#states{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:24px 0}
+.metric,article{border:1px solid #34515b;border-radius:10px;background:#13262e;padding:14px}
+.metric b{font-size:27px;display:block}.small{font-size:12px;color:#a7bac0}
+label{display:inline-flex;gap:8px;align-items:center;margin:8px}
+input,select,button{background:#182e35;color:#e7eff0;border:1px solid #57737b;border-radius:6px;padding:9px}
+input{max-width:100%}#records{display:grid;gap:12px}article h3{margin:.1em 0 .4em;font-size:16px}
+.tag{font:11px/1.3 monospace;letter-spacing:.06em;color:#94e0c8}
+p{margin:.5em 0}time{color:#c9b391}hr{border:0;border-top:1px solid #34515b}
+#status{color:#b7eddb}
+</style></head><body><main>
+<div class="small"><a href="../">CITY WORLD</a> / Evidence instruments / Historical contradictions</div>
+<h1>Failure Observatory</h1>
+<p class="intro">Mathematical City · Chronological, source-preserving records of mathematical, implementation, environment, security and evidence-boundary failures. The original source and correction remain independently visible. This instrument never upgrades proofs, overwrites past defects or equates an archived report with a fresh test.</p>
+<div id="states">
+<div class="metric"><b id="cases">—</b><span>Historical failure cases</span></div>
+<div class="metric"><b id="sources">—</b><span>Dated source records</span></div>
+<div class="metric"><b id="checks">—</b><span>Latest CI exact tests</span></div>
+<div class="metric"><b id="phase">—</b><span>City modular clock phase</span></div>
+</div>
+<p id="status">Loading local City archive…</p>
+<div><label>Search <input id="filter" type="search" placeholder="Projector, QEC, environment…"></label>
+<label>Type <select id="type"><option value="all">All records</option><option value="date">Dated corrections</option><option value="atlas">Failure Atlas F01–F12</option></select></label>
+<label>Order <select id="order"><option value="old">Oldest first</option><option value="new">Newest first</option></select></label></div>
+<div id="records"></div>
+<footer><hr><p class="small">City clock: zₙ₊₁=zₙ² mod 5875; after two transient terms, period 220. GitHub Actions triggers hourly on UTC wall time; a discrete modular phase labels the run. The two should not be conflated. Google Drive is sampled only by authorized connector reviews; scheduled CI replays the saved manifest.</p>
+<p><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/actions/workflows/city-clock-reconciliation.yml">GitHub execution and run artifacts</a> · <a href="../../../data/city-clock-reconciliation-sources.json">Dated record JSON</a> · <a href="../../../data/city-failure-negative-controls.json">Negative controls JSON</a></p></footer>
+</main><script type="module">
+const $=x=>document.getElementById(x);
+const root='../../../data/';
+let rows=[];
+function elem(tag,content,cls=''){const n=document.createElement(tag);n.textContent=content;if(cls)n.className=cls;return n}
+function item(record){
+  const art=document.createElement('article');
+  art.append(elem('div',record.tag+' · '+record.date,'tag'),elem('h3',record.title));
+  art.append(elem('p','Observed: '+record.observed));
+  art.append(elem('p','Correction / route: '+record.fix));
+  art.append(elem('p','Evidence: '+record.status,'small'));
+  const link=document.createElement('a');link.href=record.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Original source';art.append(link);
+  return art;
+}
+function render(){
+  const needle=$('filter').value.toLowerCase(),type=$('type').value;
+  const chosen=rows.filter(x=>(type==='all'||x.type===type)&&(x.title+' '+x.observed+' '+x.fix+' '+x.tag).toLowerCase().includes(needle));
+  chosen.sort((a,b)=>($('order').value==='old'?1:-1)*(a.date.localeCompare(b.date)||a.tag.localeCompare(b.tag)));
+  const p=$('records');p.replaceChildren(...chosen.map(item));
+  $('status').textContent=chosen.length+' displayed · Dated Drive and historical failure sources are retained without automatic promotion.';
+}
+async function load(){
+ try {
+  const [source,atlas]=await Promise.all([
+    fetch(root+'city-clock-reconciliation-sources.json').then(x=>{if(!x.ok)throw Error('Dated ledger HTTP '+x.status);return x.json()}),
+    fetch(root+'city-failure-negative-controls.json').then(x=>{if(!x.ok)throw Error('Atlas HTTP '+x.status);return x.json()})
+  ]);
+  rows=[
+    ...source.records.map(r=>({type:'date',tag:r.id,date:r.date,title:r.title,observed:r.old,fix:r.replacement+' · '+r.obligation,status:r.status,url:r.url})),
+    ...atlas.failure_records.map(r=>({type:'atlas',tag:r.id+' · '+r.negative_example_label,date:r.source_date,title:r.component,observed:r.observed_historical_defect,fix:r.correction_route,status:r.verification_status,url:atlas.origin.url}))
+  ];
+  $('cases').textContent=atlas.failure_records.length;
+  $('sources').textContent=source.records.length;
+  render();
+  try {
+   const current=await fetch(root+'city-clock-reconciliation-latest.json',{cache:'no-cache'}).then(x=>{if(!x.ok)throw Error('receipt');return x.json()});
+   $('checks').textContent=current.passed+'/'+current.total;
+   $('phase').textContent=String(current.mathematical_clock?.cycle_index??'—')+'/220';
+  }catch{$('checks').textContent='—';$('phase').textContent='—'}
+ }catch(e){$('status').textContent='Archive fetch failed: '+e.message}
+}
+for(const id of ['filter','type','order'])$(id).addEventListener(id==='filter'?'input':'change',render);
+load();
+</script></body></html>
