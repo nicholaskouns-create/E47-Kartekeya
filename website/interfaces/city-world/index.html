@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CITY WORLD — Measured · Spectral · Procedural</title>
+<meta name="theme-color" content="#0b1218">
+<style>
+:root{color-scheme:dark;font:15px/1.5 system-ui;background:#0b1218;color:#e8edee}
+*{box-sizing:border-box}body{margin:0}header{padding:25px max(20px,4vw);border-bottom:1px solid #30414a}
+a{color:#92dece}h1{font:600 clamp(26px,4vw,46px)/1.1 Georgia,serif;margin:0}h2{font-size:17px;margin:0 0 10px}
+small,.sub{color:#9fb1b7}.tag{letter-spacing:.2em;font-size:11px;color:#9de0cf;text-transform:uppercase}
+main{max-width:1450px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(0,2fr) minmax(285px,1fr);gap:16px}
+section,.side{border:1px solid #30414a;background:#131e26;border-radius:12px;padding:15px;min-width:0}
+canvas{display:block;width:100%;background:#081219;border:1px solid #263b42;border-radius:8px}
+#world{aspect-ratio:1.65}#radar{aspect-ratio:1}#profile{aspect-ratio:2.5}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+button,input,select{background:#1b3038;color:#e8edee;border:1px solid #4a6970;border-radius:7px;padding:9px}
+button{cursor:pointer}button:focus-visible{outline:2px solid #aeeed8}
+input[type=number]{width:110px}.metric{display:flex;justify-content:space-between;border-bottom:1px solid #31434b;padding:7px 0;gap:15px}.metric span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#status{color:#9de0cf;white-space:pre-wrap;overflow-wrap:anywhere}.note{padding:12px;background:#1b3038;border-radius:8px;color:#d6e2e2}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="tag">Mathematical City · CITY-WORLD-ENGINE-1.0 · Instrument CW-001</div>
+<h1>CITY WORLD</h1>
+<p class="sub">Measured ground · Spectral geography · Deterministic procedural worlds · Shared City telemetry</p>
+<nav class="row">
+<a href="../skyrmion/">Skyrmion 3D flight</a>
+<a href="../e47-radar-bridge/">E₄₇ Radar</a>
+<a href="https://nicholaskouns-create.github.io/Identity/grid/lab/">GRID Laboratory</a>
+<a href="../../data/city-clock-reconciliation-sources.json">Failure archive</a>
+</nav>
+</header>
+<main>
+<div style="display:grid;gap:16px">
+<section>
+<h2>Terrain · orthographic isometric model</h2>
+<canvas id="world" width="1050" height="640" aria-label="Terrain rendering in equal-world-unit 3D projection"></canvas>
+<p class="sub">Horizontal distances and terrain heights share one metric scale; isometric projection introduces no vertical exaggeration. Screen-space image remains a perspective-free illustration.</p>
+<div class="row">
+<button id="procedural">Procedural terrain</button><button id="measured">Load measured DEM</button>
+<input id="upload" type="file" accept=".json,application/json" hidden>
+<button id="home">Las Vegas anchor</button>
+<button id="random">New procedural seed</button>
+</div>
+<p class="note" id="status">Initializing City World…</p>
+</section>
+<section><h2>True elevation profile · center transect</h2><canvas id="profile" width="960" height="310"></canvas>
+<p class="sub">Elevation sampled from the currently loaded height field. A procedural scene does not represent observed topography.</p></section>
+</div>
+<div style="display:grid;gap:16px;align-content:start">
+<section>
+<h2>Spectral radar · local relief</h2>
+<canvas id="radar" width="450" height="450"></canvas>
+<div class="row"><label for="steps">Heat steps</label><input id="steps" type="range" min="0" max="150" step="1" value="30"><output id="stepsOut">30</output></div>
+<p class="sub">ρₙ₊₁ = ρₙ − 0.15Lρₙ; h = hᵣₑg + hₗₒcₐₗ. Scale separation is a numerical graph diffusion, not an E₄₇ projector.</p>
+</section>
+<section>
+<h2>Shared world state</h2>
+<div class="row"><label>Latitude <input type="number" step=".000001" id="lat" value="36.1699"></label><label>Longitude <input type="number" step=".000001" id="lon" value="-115.1398"></label></div>
+<button id="apply">Set world anchor</button>
+<div id="metrics"></div>
+</section>
+<section><h2>Data and reproducibility</h2>
+<p class="sub">To use measured terrain, import a local JSON file containing samples, spanM, heightsM (row-major elevation in meters), origin and a source/datum description. This application does not invent USGS elevations.</p>
+<p><a href="./measured-heightfield-example.json" download>Measured DEM JSON schema example</a></p>
+<p><a href="https://apps.nationalmap.gov/downloader/">USGS National Map data</a> · <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/tree/main/website/interfaces/city-world">Executable source</a></p>
+<p id="clock" class="sub">Clock receipt not loaded.</p>
+</section>
+</div>
+</main>
+<script type="module">
+import {generateWorldCell} from '../shared/world-engine/world-engine.js';
+import {installWorldBinding} from '../shared/world-engine/world-binding.js';
+import {decompose,slopeAt} from './spectral-terrain.js';
+const $=id=>document.getElementById(id),ctx=$('world').getContext('2d'),rad=$('radar').getContext('2d'),prof=$('profile').getContext('2d');
+const binding=installWorldBinding({surface:'CITY-WORLD',initial:{lat:36.1699,lon:-115.1398,altitudeM:610}});
+let seed=470125,mode='procedural',source=null,model=null;
+function procedural(){
+ const s=binding.state,cell=generateWorldCell({lat:s.lat,lon:s.lon,span:12000,samples:67,seed,timestamp:Date.UTC(2026,11,1,20)});
+ source={heightsM:Array.from(cell.terrain.heights),samples:cell.terrain.samples,spanM:12000,origin:{lat:s.lat,lon:s.lon},source:'CITY-WORLD-ENGINE-1.0 seeded terrain',datum:'procedural-only',procedural:true};
+ mode='procedural';recompute();
+}
+function recompute(){
+ try{
+  model=decompose(source,{steps:Number($('steps').value),epsilon:.15});
+  $('stepsOut').textContent=$('steps').value;
+  render();
+  const n=model.samples,c=Math.floor(n/2),sl=slopeAt(model.heights,n,model.spanM,c,c);
+  const rows=[
+    ['Terrain mode',mode],['Source',String(model.source)],['Vertical datum',model.datum],['Sample grid',n+' × '+n],
+    ['Span',model.spanM.toLocaleString()+' m'],['Min / max',model.min.toFixed(2)+' / '+model.max.toFixed(2)+' m'],
+    ['Center elevation',model.heights[c*n+c].toFixed(3)+' m'],['Local residual center',model.local[c*n+c].toFixed(3)+' m'],
+    ['Center slope',sl.degrees.toFixed(2)+'°'],['Reconstruction error',model.maxReconstructionError.toExponential(2)+' m'],
+    ['Coordinates',binding.state.lat.toFixed(6)+', '+binding.state.lon.toFixed(6)]
+  ];
+  $('metrics').replaceChildren(...rows.map(([k,v])=>{const d=document.createElement('div');d.className='metric';const a=document.createElement('span'),b=document.createElement('span');a.textContent=k;b.textContent=v;d.append(a,b);return d}));
+  $('status').textContent=mode==='measured'?'Measured elevations loaded locally. Spectral decomposition computed.':'PROCEDURAL DEM: deterministic simulation, not a measured elevation model.';
+ }catch(e){$('status').textContent='Error: '+e.message}
+}
+function palette(t){let r=Math.round(45+180*t),g=Math.round(80+110*(1-Math.abs(t-.5)*2)),b=Math.round(75+70*(1-t));return 'rgb('+r+','+g+','+b+')'}
+function render(){
+ const n=model.samples,h=model.heights,cx=ctx.canvas.width/2,cy=ctx.canvas.height*.58,s=Math.min(700/model.spanM,300/model.spanM);
+ ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);
+ const mean=h[Math.floor(n/2)*n+Math.floor(n/2)];
+ const step=model.spanM/(n-1),sub=Math.max(1,Math.ceil((n-1)/55));
+ for(let j=0;j<n-1;j+=sub)for(let i=0;i<n-1;i+=sub){
+   const ix=Math.min(n-1,i+sub),jy=Math.min(n-1,j+sub),idx=j*n+i;
+   function project(x,y){const xx=(x-(n-1)/2)*step,zz=(y-(n-1)/2)*step,z=h[y*n+x]-mean;return [cx+(xx-zz)*s*.707,cy+(xx+zz)*s*.408-z*s*.816]}
+   const pts=[project(i,j),project(ix,j),project(ix,jy),project(i,jy)];
+   ctx.beginPath();ctx.moveTo(...pts[0]);pts.slice(1).forEach(p=>ctx.lineTo(...p));ctx.closePath();
+   ctx.fillStyle=palette((h[idx]-model.min)/Math.max(1,model.max-model.min));ctx.fill();ctx.strokeStyle='rgba(5,15,20,.22)';ctx.lineWidth=.6;ctx.stroke();
+ }
+ ctx.fillStyle='#e8edee';ctx.font='16px system-ui';ctx.fillText(mode.toUpperCase()+' · '+n+'² samples · 1:1 metric scaling',20,30);
+ ctx.fillText('Elevation ['+model.min.toFixed(1)+', '+model.max.toFixed(1)+'] m',20,53);
+ const range=Math.max(Math.abs(model.reliefMin),Math.abs(model.reliefMax),1e-6),img=rad.createImageData(450,450);
+ for(let y=0;y<450;y++)for(let x=0;x<450;x++){
+  const i=Math.min(n-1,Math.round(x/449*(n-1))),j=Math.min(n-1,Math.round(y/449*(n-1))),v=model.local[j*n+i]/range;
+  const k=(y*450+x)*4;img.data[k]=Math.max(0,60-v*125);img.data[k+1]=Math.max(20,145+v*105);img.data[k+2]=Math.max(0,110-v*115);img.data[k+3]=255;
+ }
+ rad.putImageData(img,0,0);rad.strokeStyle='#baf6c8';rad.lineWidth=1;
+ for(const r of [55,110,165,215]){rad.beginPath();rad.arc(225,225,r,0,2*Math.PI);rad.stroke()}
+ rad.beginPath();rad.moveTo(225,0);rad.lineTo(225,450);rad.moveTo(0,225);rad.lineTo(450,225);rad.stroke();
+ prof.clearRect(0,0,960,310);prof.strokeStyle='#eabf7f';prof.lineWidth=2;prof.beginPath();
+ const row=Math.floor(n/2),a=model.min,b=model.max;
+ for(let i=0;i<n;i++){const xx=35+i/(n-1)*900,yy=270-(h[row*n+i]-a)/Math.max(1,b-a)*230;if(i===0)prof.moveTo(xx,yy);else prof.lineTo(xx,yy)}
+ prof.stroke();prof.fillStyle='#dae6e2';prof.font='15px system-ui';prof.fillText('W  ←  '+model.spanM.toLocaleString()+' m  →  E',35,30);prof.fillText('Range '+a.toFixed(1)+'–'+b.toFixed(1)+' m',35,295);
+}
+$('steps').oninput=recompute;
+$('procedural').onclick=procedural;
+$('random').onclick=()=>{seed++;procedural()};
+$('home').onclick=()=>{$('lat').value=36.1699;$('lon').value=-115.1398;binding.update({lat:36.1699,lon:-115.1398});procedural()};
+$('apply').onclick=()=>{const lat=Number($('lat').value),lon=Number($('lon').value);if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>85||Math.abs(lon)>180){$('status').textContent='Invalid coordinate';return}binding.update({lat,lon});if(mode==='procedural')procedural();else $('status').textContent='World anchor changed. Measured raster retains its original georeferencing; reload a matching file.'};
+$('measured').onclick=()=>$('upload').click();
+$('upload').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const o=JSON.parse(await file.text());if(o.procedural===true)throw Error('This file is marked procedural');if(!o.source||!o.datum||!(o.origin||o.center))throw Error('Measured source, vertical datum and origin are required');const test=decompose(o,{steps:0});source=o;mode='measured';const origin=o.origin||o.center;binding.update({lat:Number(origin.lat),lon:Number(origin.lon)});$('lat').value=origin.lat;$('lon').value=origin.lon;recompute()}catch(err){$('status').textContent='Measured import rejected: '+err.message}finally{e.target.value=''}};
+fetch('../../data/city-clock-reconciliation-latest.json',{cache:'no-cache'}).then(x=>{if(!x.ok)throw Error('no receipt yet');return x.json()}).then(x=>{$('clock').textContent='City clock observation '+x.checked_at_utc+' · phase '+(x.mathematical_clock?.cycle_index??'?')+'/220 · '+(x.passed??'?')+'/'+(x.total??'?')+' exact checks'}).catch(()=>{$('clock').textContent='City clock: no published cycle receipt yet; on-demand local instruments remain available.'});
+procedural();
+</script>
+</body></html>
