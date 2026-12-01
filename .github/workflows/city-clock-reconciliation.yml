@@ -48,7 +48,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          node website/interfaces/city-world/spectral-terrain-smoke.mjs 2>&1 | tee /tmp/city-terrain-smoke.log
+          { node website/interfaces/city-world/spectral-terrain-smoke.mjs && node website/interfaces/city-world/browser-smoke.mjs; } 2>&1 | tee /tmp/city-terrain-smoke.log
       - name: Run original clock tests
         id: clock
         continue-on-error: true
