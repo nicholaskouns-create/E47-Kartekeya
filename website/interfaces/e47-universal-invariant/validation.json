@@ -1,0 +1,47 @@
+{
+  "carrier_dim": 125,
+  "casimir_multiplicities": {
+    "0": 1,
+    "2": 9,
+    "6": 25,
+    "12": 28,
+    "20": 27,
+    "30": 22,
+    "42": 13
+  },
+  "epsilon_star": "1/99144",
+  "gamma_projector_error": 2.153565398283712e-15,
+  "harmonic_normalized_limit": 0.43252384066940586,
+  "kernel_occupancy": 0.32970027872978913,
+  "polynomial_projector_error": 0,
+  "postselection_220": 0.32970027872980295,
+  "postselection_gap": 1.3822276656583199e-14,
+  "probability_tail_bound_220": 1.2095632355545536e-24,
+  "projector_idempotence_error": 2.0311660956902365e-15,
+  "projector_unitarity_error_256": 4.05692531455572e-15,
+  "rank_P": 47,
+  "rank_Q": 78,
+  "rho_star": "15/17",
+  "rounds": 220,
+  "seed": 47,
+  "sigma_A_positive": [
+    11664,
+    12544,
+    19600,
+    32400,
+    186624
+  ],
+  "sigma_K": [
+    -140,
+    -108,
+    0,
+    112,
+    180,
+    432
+  ],
+  "simulation": "NumPy complex state vector / sequential ancilla-zero extraction; no quantum hardware",
+  "theoretical_error_norm_220": 1.099801452787981e-12,
+  "trace_H": "39/100",
+  "trajectory_max_error": 1.301875036714809e-13,
+  "unitarity_error_256": 5.14252398982805e-15
+}
