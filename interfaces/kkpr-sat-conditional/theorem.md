@@ -148,7 +148,7 @@ The executable script was rerun on 2026-12-01. It reported:
 
 The enumerative tests reach at most six Boolean variables, and the quantum validation simulates operators up to seven qubits. These results validate the stated finite cases and algebra, **not the universal runtime bound**.
 
-[Executed Python](kkpr_closure_validation.py) · [Executed JSON ledger](kkpr_closure_validation.json) · [E₄₇ Universal Invariant](../e47-universal-invariant/) · [Identity research mirror](https://nicholaskouns-create.github.io/Identity/research/kkpr-sat-conditional/)
+[Executed Python](kkpr_closure_validation.py) · [Executed JSON ledger](kkpr_closure_validation.json) · [SHA-256 reproducibility manifest](audit-manifest.json) · [E₄₇ Universal Invariant](../e47-universal-invariant/) · [Identity research mirror](https://nicholaskouns-create.github.io/Identity/research/kkpr-sat-conditional/)
 
 ## IX. Final remaining proof obligation
 
