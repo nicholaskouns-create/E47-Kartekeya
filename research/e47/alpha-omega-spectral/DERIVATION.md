@@ -92,11 +92,48 @@ This classical statevector simulation validates the recursive contraction, not t
 - [Formalism Atlas](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/formalism-atlas/)
 - [E47 certification](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/e47-certification/)
 
-**Proved:** interpolation identities and spectral rates; the two-sector form of 𝒵 and its functional calculus; the recursion limit 4πTr(Γⁿ𝒵) → 47; transcendence of α_model (by Lindemann).
+**Proved:** interpolation identities and spectral rates; the two-sector form of 𝒵 and its functional calculus; the recursion limit 4πTr(Γⁿ𝒵) → 47; transcendence of α_model (by Lindemann); every implication of the variational route in §10, in Coq.
 **Computed:** explicit 125×125 Casimir, numerical residuals, 256×256 quantum dilation, geometric candidate and CODATA residual; the residual budget δ⋆, R⋆ (inferred from the comparator).
 **Conditional:** static Skyrmion model, Z operator definition, Maxwell normalization.
 **Open:** derivation of the U(1) gauge coefficient from the parent UFRME action.
 
 The original alpha demonstration that typed the CODATA value and printed agreement did not compute α; this project does not repeat that circular test.
+
+## 10. Variational route (1 December 2026)
+
+The radius in 𝒵 can be fixed by stationarity of the action instead of by the measured value. The chain is
+
+δS = 0 → Rₛₖ → r₀ = (1 + w′(r₀))^(−1/2) → 𝒵(R̂₀) → α⁻¹.
+
+**Skyrme sector.** With A = 3π²fπ²/2 = fπ²I₂/(8R) and B = 3π²/eₛ² = R·I₄/(2eₛ²), where I₂ and I₄ are the integrals of §4, the energy E(R) = AR + B/R satisfies E(R) − E(Rₛₖ) = A(R − Rₛₖ)²/R ≥ 0. So Rₛₖ = √(B/A) = √2/(eₛfπ) is the unique minimiser, and E′(R) = A − B/R².
+
+**Backreaction.** Let the remaining sectors add a radial energy W(R). With r = R/Rₛₖ and w(r) = W(rRₛₖ)/(ARₛₖ), the normalised energy is ℰ(r) = r + 1/r + w(r) and ℰ′(r) = 1 − 1/r² + w′(r). A stationary point satisfies r₀²(1 + w′(r₀)) = 1, that is r₀ = (1 + w′(r₀))^(−1/2), a fixed-point equation unless w′ is constant. Two shapes are explicit. A tension W = λAR gives r₀ = (1 + λ)^(−1/2), the same as A → A(1 + λ). A self-energy W = −μB/R gives r₀ = √(1 − μ), the same as B → B(1 − μ).
+
+**Coupling.** The radius family of the response operator is 𝒵(R̂) = [I + (2π²R̂³/125)Q]/(4π), with 1/(4π) multiplying both sectors, so 4πTr 𝒵(R̂) = 125 + 156π²R̂³/125. At the stationary point R̂ = R₀/ℓ₀ = r₀/χ, where χ = ℓ₀/Rₛₖ = eₛfπℓ₀/√2 compares the reference length with the Skyrme radius, and α⁻¹ = 125 + S(r₀/χ)³ with S = 156π²/125. Taking the reference length to be the Skyrme radius (χ = 1) gives α⁻¹ = 125 + S(1 + w′)^(−3/2). If the coupling carries the gradient energy (∝ R) or the geometric factor 1/(6R) instead of the volume (∝ R³), the exponent becomes k = 1 or k = −1, and α⁻¹ = 125 + S(1 + w′)^(−k/2).
+
+**Uniqueness and sign.** For every k ≠ 0, α⁻¹ is strictly monotone in w′ and takes every value above 125 exactly once. For a target T > 125 put q = (T − 125)/S; the one backreaction that meets it is w′ = q^(−2/k) − 1. If 125 < T < 125 + S then 0 < q < 1, and w′ has the sign of k: compressive (w′ > 0) for a coupling that grows with the radius, expansive (w′ < 0) for one that shrinks with it. The measured value fixes only r₀/χ = q^(1/k); for every reference length some w′ meets it.
+
+**At the CODATA 2022 value.** π > 3.135, from Machin's formula, gives 125 < 137.035999177 < 125 + S, so q = 0.97716481004154108931 lies in (0, 1). The targets below are inferred from the comparator, with w′⋆ certified by 40-digit interval arithmetic:
+
+| k | The coupling carries | r⋆ | w′⋆ |
+|---|---|---|---|
+| 3 | volume, 2π²R³ | 0.992329585181 | +0.0155191580614252035906 |
+| 1 | gradient energy, 12π²R | 0.977164810042 | +0.0472837446853288675125 |
+| −1 | geometric factor, 1/(6R) | 1.023368821435 | −0.0451489340164789187195 |
+
+For the volume reading with w ≡ 0, the same shift is eₛfπ raised by 0.7730%, or A raised by 1.5519% at fixed B, or B lowered by 1.5282% at fixed A.
+
+**The simplest source of W(R).** In the Lagrangian as listed in the variational note, U appears only in ℒ_Skyrme. A massless scalar sourced by the baryon density, ℒ ⊃ −gψB⁰ with B⁰ = (1/2π²)(2R/(r² + R²))³ (total charge 1), gives W(R) = −(g²/2)∬B⁰(x)B⁰(y)/(4π|x − y|) = −5g²/(16π²R). The coefficient 5/(16π²) is exact (SymPy, confirmed by quadrature), so μ = 5g²eₛ²/(48π⁴). The volume reading needs μ = 1 − r⋆² = 0.0152819944, that is g·eₛ = 3.7802923. Scalar exchange is attractive for either sign of g, which is the direction the volume reading needs. This is an example of the missing coupling, not a term of the action as listed; a massive ψ changes the shape of W(R).
+
+**Recursion.** For every R̂, 4πTr(Γⁿ𝒵(R̂)) = 47 + (1 + 2π²R̂³/125)Σ m_q g_qⁿ → 47. Through the eight-qubit dilation, R̂ = 0.9, 1 and 1.1 give 133.979287127, 137.317266293 and 141.394281435 at n = 0, and 47.000000000051, 47.000000000053 and 47.000000000056 at n = 220. The radius changes the starting coupling and never the attractor.
+
+**Status of §10.**
+- **Proved in Coq** ([AlphaVariational.v](AlphaVariational.v): 30 results, none admitted, standard real-number axioms only; [receipt](coqc_receipt.txt), regenerated by [coq_receipt.sh](coq_receipt.sh)). Every implication above; the CODATA bracket and the positive sign of the volume-reading backreaction; the recursion limit, from the Γ spectrum; the freedom of the U(1) normalisation.
+- **Symbolic** (SymPy, [validate.py](validate.py)). Stationarity, the inverse map, the two explicit shapes and the self-energy coefficient.
+- **Computed** (mpmath at 30 digits, with certified 40-digit interval enclosures). q, r⋆, w′⋆, the coupling shifts and g·eₛ.
+- **Simulated** (8-qubit statevector). The radius family through Γ²²⁰.
+- **Open.** The value of w′(r₀) from the action, which needs W(R) from a term coupling U to ψ, I or the metric; the exponent k; and the U(1) normalisation behind α⁻¹ = 4πTr 𝒵.
+
+Results: key `variational_route` in [validation_results.json](validation_results.json).
 
 Σ → Γ → Λ → Ψ → Ω꜀ → 𝒵 → α

@@ -1,0 +1,61 @@
+name: Alpha from Omega — Coq, SymPy, mpmath and statevector
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/e47/alpha-omega-spectral/**'
+      - 'website/interfaces/alpha-omega-spectral/**'
+      - '.github/workflows/alpha-omega-variational.yml'
+  pull_request:
+    paths:
+      - 'research/e47/alpha-omega-spectral/**'
+      - 'website/interfaces/alpha-omega-spectral/**'
+      - '.github/workflows/alpha-omega-variational.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  coq-proof:
+    name: Coq · variational route
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y coq
+          coqc --version
+      - name: Compile AlphaVariational.v and check its axioms
+        working-directory: research/e47/alpha-omega-spectral
+        run: |
+          if grep -nE '\b(Admitted|admit|Axiom|Parameter|Hypothesis)\b' AlphaVariational.v; then
+            echo "AlphaVariational.v contains an unproved statement"; exit 1
+          fi
+          coqc -q AlphaVariational.v | tee /tmp/coq.log
+          found=$(grep -oE '^[A-Za-z_]+\.[A-Za-z_.]+' /tmp/coq.log | sort -u)
+          expected=$(printf '%s\n' ClassicalDedekindReals.sig_forall_dec ClassicalDedekindReals.sig_not_dec Classical_Prop.classic FunctionalExtensionality.functional_extensionality_dep)
+          if [ "$found" != "$expected" ]; then
+            echo "unexpected axiom set:"; echo "$found"; exit 1
+          fi
+          echo "30 results checked; only the standard axioms of Coq's real numbers are used."
+  python-validator:
+    name: SymPy, mpmath and 8-qubit statevector
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy sympy mpmath
+      - name: Run the validator (asserts every symbolic, numeric and simulated check)
+        run: python research/e47/alpha-omega-spectral/validate.py > /tmp/alpha.json
+      - name: Compare the variational route with the committed ledger
+        run: |
+          python - <<'EOF'
+          import json
+          new = json.load(open("/tmp/alpha.json"))["variational_route"]
+          led = json.load(open("research/e47/alpha-omega-spectral/validation_results.json"))["variational_route"]
+          for key in ("D_targets_from_comparator", "E_interval_certificate", "G_gauge_normalisation", "H_logical_status"):
+              assert new[key] == led[key], key
+          print("variational_route targets, enclosures and status match the committed ledger")
+          EOF

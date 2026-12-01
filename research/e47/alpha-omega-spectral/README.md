@@ -32,6 +32,20 @@ These statements do **not** specify the electromagnetic kinetic term or its norm
 
 Details: [DERIVATION.md](DERIVATION.md) §6–8; executable checks under the key `spectral_geometric_additions` in [validate.py](validate.py) and [validation_results.json](validation_results.json).
 
+## Variational route (added 1 December 2026)
+
+δS = 0 → Rₛₖ → r₀ = (1 + w′(r₀))^(−1/2) → 𝒵(R̂₀) → α⁻¹, with every implication proved in Coq ([AlphaVariational.v](AlphaVariational.v), 30 results, none admitted; [receipt](coqc_receipt.txt)).
+
+- E(R) = AR + B/R has exactly one minimiser, Rₛₖ = √(B/A) = √2/(eₛfπ). A radial energy W(R) from the other sectors moves it to r₀Rₛₖ with r₀²(1 + w′(r₀)) = 1.
+- 𝒵(R̂) = [I + (2π²R̂³/125)Q]/(4π) gives α⁻¹ = 125 + S(r₀/χ)³ with S = 156π²/125 and χ = ℓ₀/Rₛₖ. With the reference length equal to the Skyrme radius, α⁻¹ = 125 + S(1 + w′)^(−3/2).
+- α⁻¹ is strictly monotone in w′, and each target above 125 is met by exactly one w′. Between 125 and 125 + S that backreaction has the sign of the exponent k: positive for the volume (k = 3) and the gradient energy (k = 1), negative for the geometric factor 1/(6R) (k = −1).
+- At the CODATA 2022 value, Coq proves the volume reading needs exactly one backreaction and that it is positive. Interval arithmetic fixes it at w′⋆ = 0.0155191580614252035906 (r⋆ = 0.992329585181). The measured value fixes only r₀/χ.
+- The simplest term that produces W(R) is a massless scalar sourced by the baryon density, −gψB⁰. It gives W(R) = −5g²/(16π²R), and the volume reading then needs g·eₛ = 3.7802923. It is an example, not a term of the action as listed.
+- 4πTr(Γⁿ𝒵(R̂)) → 47 for every R̂ (Coq, and the 8-qubit dilation at n = 220).
+- Open: the value of w′(r₀) from the action, the exponent k, and the U(1) normalisation.
+
+Details: [DERIVATION.md](DERIVATION.md) §10; key `variational_route` in [validate.py](validate.py) and [validation_results.json](validation_results.json).
+
 ## UFRME scalar response (specified additional assumptions)
 
 For a stable static coupled scalar sector with potentials V(ψ) and V_RI(I), let a=V″(ψ₀)>0, b=V_RI″(I₀)>0, η≥0.
