@@ -1,0 +1,59 @@
+# KKP–R · Alpha from Omega: spectral-identification boundary (2026-11-30)
+
+**Status:** Exact E₄₇ spectral statements verified; candidate scalar susceptibility derived conditional on the stated static model; **unique electromagnetic coupling not derived from the present UFRME action**. Preserve all pre-existing claims and original sources unmodified.
+
+## Sources
+
+- Unified Field–Recursion Master Equation (UFRME), original: https://docs.google.com/document/d/1SAg87IpKDlleJDXnBHUqwR56Fz9uj4S_144TMA4Y1NI/edit
+- The Recursive Impedance Theorem: https://docs.google.com/document/d/1a40ZhsTj7TXqzntaM1-gVXuwxiFuY5G5NeCSGDb5CxY/edit
+- E₄₇ spectral carrier and exact polynomial: existing E47-Kartekeya mathematical formalism.
+
+## Exact spectral identities
+
+C has eigenvalues (0,2,6,12,20,30,42) with multiplicities (1,9,25,28,27,22,13).
+K=(C−6I)(C−30I); E₄₇=ker K, dim=47; P₄₇=p(C).
+p(t)=t(t−2)(t−12)(t−20)(t−31)(t−42)/1814400.
+Tr(P₄₇)/125=47/125; P₄₇Γⁿ=ΓⁿP₄₇=P₄₇ for Γ=I−K²/99144.
+These statements do **not** specify the electromagnetic kinetic term or its normalization.
+
+## UFRME scalar response (specified additional assumptions)
+
+For a stable static coupled scalar sector with potentials V(ψ) and V_RI(I), let a=V″(ψ₀)>0, b=V_RI″(I₀)>0, η≥0.
+H(s)=[[s+a+2η,−2η],[−2η,s+b+2η]].
+For a unit ψ-only source, φ(s)=(s+b+2η)/[(s+a)(s+b)+2η(2s+a+b)].
+At s=0, lim_{η→∞}φ=1/(a+b). This is a source-dependent susceptibility, not an electromagnetic gauge-coupling measurement.
+
+For the inverse-stereographic Q=1 ansatz U_R, ∫|∇U_R|²d³x=12π²R and ∫3q⁴d³x=6π²/R.
+With the chosen Skyrme trace/energy convention E(R)=(3π² fπ²/2)R+3π²/(eₛ²R), R*=√2/(eₛ fπ).
+
+## Dimensional normalization
+
+In 3+1 dimensions: [ψ]=[I]=[fπ]=mass, [a]=[b]=mass², [eₛ]=1.
+The previously asserted B=(a+b)/(eₛ fπ) has mass dimension 1; it cannot alone determine dimensionless α.
+Choose an independent mass scale M₀>0 and source-normalize the response with M₀²:
+â=a/M₀², b̂=b/M₀², η̂=η/M₀², R̂=M₀R*, φ̂=(b̂+2η̂)/[âb̂+2η̂(â+b̂)].
+For η→∞: φ̂=1/(â+b̂), B̂=(a+b)/(M₀eₛfπ), φ̂/R̂=1/(√2 B̂).
+If, and ONLY IF, one separately postulates dimensionless Z=φ̂/(6R̂) and α⁻¹=4πZ, then α_candidate⁻¹=√2π/(3 B̂).
+The original action does not provide M₀, the charged U(1) matter representation, or the Maxwell kinetic coefficient that would derive this identification.
+
+## Non-identifiability theorem (constructive)
+
+Hold C,K,P₄₇,Ωc,eₛ,fπ,M₀ fixed and take positive (a,b)=(1,1)M₀² or (2,2)M₀².
+These models have identical E₄₇ projector and Ωc=47/125 but B̂ differs by factor 2.
+For eₛ=fπ/M₀=1, B̂=2 vs 4; candidate α⁻¹=0.740480489693061 vs 0.370240244846531.
+Thus no function B̂=f(Ωc) follows from the stated action alone; this is a proof of underdetermination, not evidence against an additional KKP completion.
+
+More generally append a gauge sector S_A=−(z/4)∫Fμν F^{μν}√−g d⁴x, with z>0.
+Nothing in the quoted scalar-plus-Skyrme UFRME fixes z. After fixed-unit-charge canonical normalization, α=1/(4πz).
+For every α>0, select z=1/(4πα), without changing the E₄₇ spectrum. This explicit family proves the missing link.
+
+## Next constructive completion
+
+Derive a normalized charged-field/gauge kinetic term by a specified UFRME-to-U(1) map, including:
+(i) a charged complex field or representation and covariant derivative, (ii) Maxwell coefficient and fixed charge normalization,
+(iii) M₀ and source normalization, and (iv) a theorem relating a+b and eₛfπ to spectral invariants.
+Then compute B̂(47/125) without using measured α and run a comparison **after** prediction.
+
+This archive does not modify or displace any existing independent formalism.
+
+Σ → Γ → Λ → Ψ → Ωₑ → α
