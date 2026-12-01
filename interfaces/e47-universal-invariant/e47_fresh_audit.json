@@ -1,0 +1,210 @@
+{
+  "certificate": "E47-FRESH-PROJECTOR-THERMAL-AUDIT-20261201",
+  "status": "pass",
+  "report_type": "Published compact extract of executed local numerical ledger",
+  "original_full_ledger_sha256": "37da4c52e93ab792bcd6cac850ce37a54f07c74b40061ff94bc91ca00634fa2e",
+  "original_full_source_sha256": "39eb9f7dd7787d0921f42324f473e3e4145cc9cd39a8bbb579abb376f175a480",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "sympy": "1.14.0",
+    "scipy": "1.17.0"
+  },
+  "dimension": 125,
+  "rank": 47,
+  "gap": "1/200",
+  "trace": "39/100",
+  "critical_beta": 101.31224499590662,
+  "omega": 0.376,
+  "entropy_difference": 0.9781661355922425,
+  "symbolic_assertions": 11,
+  "thermal_checkpoints": 9,
+  "max_errors": {
+    "partition": 1.2789769243681803e-13,
+    "conservation": 2.7755575615628914e-16,
+    "unitarity": 4.016358319225759e-15,
+    "density": 3.8875727601588884e-16,
+    "variance": 4.235164736271502e-21,
+    "entropy": 1.7763568394002505e-15,
+    "success": 4.440892098500626e-16,
+    "occupancy": 2.220446049250313e-16,
+    "energy": 1.3010426069826053e-18
+  },
+  "moments": [
+    {
+      "n": 1,
+      "computed": 0.3899999999999999,
+      "exact_float": 0.39,
+      "absolute_error": 1.1102230246251565e-16,
+      "relative_error": 2.846725704167068e-16,
+      "ulp_error": 2
+    },
+    {
+      "n": 2,
+      "computed": 0.0019500000000000001,
+      "exact_float": 0.00195,
+      "absolute_error": 2.168404344971009e-19,
+      "relative_error": 1.112002228190261e-16,
+      "ulp_error": 1
+    },
+    {
+      "n": 3,
+      "computed": 0.00000975,
+      "exact_float": 0.00000975,
+      "absolute_error": 0,
+      "relative_error": 0,
+      "ulp_error": 0
+    },
+    {
+      "n": 4,
+      "computed": 4.875000000000001e-8,
+      "exact_float": 4.875e-8,
+      "absolute_error": 6.617444900424222e-24,
+      "relative_error": 1.3574245949588146e-16,
+      "ulp_error": 1
+    },
+    {
+      "n": 5,
+      "computed": 2.4375e-10,
+      "exact_float": 2.4375e-10,
+      "absolute_error": 0,
+      "relative_error": 0,
+      "ulp_error": 0
+    },
+    {
+      "n": 6,
+      "computed": 1.2187500000000002e-12,
+      "exact_float": 1.21875e-12,
+      "absolute_error": 2.0194839173657902e-28,
+      "relative_error": 1.6570124450180841e-16,
+      "ulp_error": 1
+    },
+    {
+      "n": 7,
+      "computed": 6.093750000000001e-15,
+      "exact_float": 6.09375e-15,
+      "absolute_error": 7.888609052210118e-31,
+      "relative_error": 1.2945409726703783e-16,
+      "ulp_error": 1
+    },
+    {
+      "n": 8,
+      "computed": 3.046875000000001e-17,
+      "exact_float": 3.046875e-17,
+      "absolute_error": 6.162975822039155e-33,
+      "relative_error": 2.0227202697974661e-16,
+      "ulp_error": 1
+    }
+  ],
+  "rows": [
+    {
+      "beta": 0,
+      "Z": 125,
+      "occupancy": 0.37599999999999995,
+      "success": 1.0000000000000004,
+      "joint": 0.3760000000000001,
+      "energy": 0.0031199999999999986,
+      "variance": 0.000005865600000000002,
+      "entropy": 4.8283137373023015
+    },
+    {
+      "beta": 50,
+      "Z": 107.74646107956958,
+      "occupancy": 0.43620922236407406,
+      "success": 0.8619716886365566,
+      "joint": 0.3760000000000001,
+      "energy": 0.00281895388817963,
+      "variance": 0.000006148268417215098,
+      "entropy": 4.820728579044371
+    },
+    {
+      "beta": 100,
+      "Z": 94.3093914575854,
+      "occupancy": 0.49835969963964555,
+      "success": 0.7544751316606833,
+      "joint": 0.3760000000000001,
+      "energy": 0.0025082015018017727,
+      "variance": 0.000006249932735368199,
+      "entropy": 4.797400926139449
+    },
+    {
+      "beta": 101.31224499590662,
+      "Z": 94,
+      "occupancy": 0.5000000000000001,
+      "success": 0.752,
+      "joint": 0.3760000000000001,
+      "energy": 0.0024999999999999988,
+      "variance": 0.000006250000000000004,
+      "entropy": 4.79657539475977
+    },
+    {
+      "beta": 200,
+      "Z": 75.69459641137252,
+      "occupancy": 0.620916184618677,
+      "success": 0.60555677129098,
+      "joint": 0.3760000000000001,
+      "energy": 0.001895419076906615,
+      "variance": 0.000005884481907431556,
+      "entropy": 4.705790591657025
+    },
+    {
+      "beta": 400,
+      "Z": 57.556152092455804,
+      "occupancy": 0.8165938529820613,
+      "success": 0.46044921673964645,
+      "joint": 0.37600000000000017,
+      "energy": 0.0009170307350896927,
+      "variance": 0.0000037442083063493256,
+      "entropy": 4.419573323446169
+    },
+    {
+      "beta": 800,
+      "Z": 48.42861983332131,
+      "occupancy": 0.9705005049031298,
+      "success": 0.38742895866657023,
+      "joint": 0.3760000000000002,
+      "energy": 0.0001474974754843514,
+      "variance": 7.157318721475055e-7,
+      "entropy": 3.9980889382202283
+    },
+    {
+      "beta": 1600,
+      "Z": 47.026166084976474,
+      "occupancy": 0.9994435845582413,
+      "success": 0.3762093286798114,
+      "joint": 0.3760000000000003,
+      "energy": 0.000002782077208793077,
+      "variance": 1.3902646090375287e-8,
+      "entropy": 3.8551554955424043
+    },
+    {
+      "beta": 2400,
+      "Z": 47.000479248563686,
+      "occupancy": 0.9999898033260254,
+      "success": 0.3760038339885086,
+      "joint": 0.3760000000000002,
+      "energy": 5.0983369873122617e-8,
+      "variance": 2.549142500674664e-10,
+      "entropy": 3.8502801585237183
+    }
+  ],
+  "extraction_bound": {
+    "p_max": 0.3760000000000002,
+    "number_trials": 12,
+    "random_trials": [
+      0.10034450549481116,
+      0.13235402528689247,
+      0.121615442199797,
+      0.14046704376990868,
+      0.11732402573157251,
+      0.09780062554587957,
+      0.11838117569026177,
+      0.12083960136083417,
+      0.09689282274283381,
+      0.11341531126188151,
+      0.14108077206049074,
+      0.12452197753525575
+    ]
+  },
+  "scope": "Classical spin-Casimir linear algebra and 8-qubit mixed density matrix block simulation. No hardware or Qiskit transpilation. Filter bound assumes single Kraus operator with range inside protected projector and maximally mixed input. Source in e47_fresh_audit.py."
+}
