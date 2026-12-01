@@ -1,6 +1,6 @@
 {
   "schema": "CITY-CLOCK-RECONCILIATION-RECEIPT-1.0",
-  "checked_at_utc": "2026-12-01T22:17:41.108Z",
+  "checked_at_utc": "2026-12-01T22:19:55.511Z",
   "schedule_clock": "UTC wall-time observation; not quantum proper time",
   "mathematical_clock": {
     "source": "Quantum Clock modsyncOrbit: z_(n+1)=z_n² mod 5875",
@@ -27,10 +27,28 @@
         "status": "repaired-in-source; machine-regression"
       },
       {
+        "id": "CITY-FAIL-20260728-QOP",
+        "date": "2026-07-28",
+        "source_id": "1KZVPsV3CK_7eWXlymDp8AT5QNaQiMJuX77RI9HIBhDM",
+        "status": "source-corrected; exact-regression"
+      },
+      {
         "id": "CITY-FAIL-20260728-QUINARY",
         "date": "2026-07-28",
         "source_id": "1bNAhW2lrhN3n90UjpphdYIgIxWiNQLCv83OpZPEYM84",
         "status": "archival-correction-complete; implementation-open"
+      },
+      {
+        "id": "CITY-FAIL-20260730-EVIDENCE",
+        "date": "2026-07-30",
+        "source_id": "1-h3J6wrs9E3rOhqkiRgMdeNC8LdsQQ3JXbwFj7NocRs",
+        "status": "historical-scope-record; ongoing"
+      },
+      {
+        "id": "CITY-FAIL-20260730-NEWTON",
+        "date": "2026-07-30",
+        "source_id": "1Bcs-gRv3TyoOni8CDxq6d34553BekqN-0r4bun310uk",
+        "status": "source-corrected; negative-case-regression"
       },
       {
         "id": "CITY-FAIL-20260819-MULTIBRANCH",
@@ -104,27 +122,52 @@
       "detail": "match-to-existing-quantum-clock"
     },
     {
+      "id": "QOP-selective-not-TP",
+      "pass": true,
+      "detail": "PρP is CP/TNI; full-space TP would require P=I"
+    },
+    {
+      "id": "QOP-Kraus-and-Choi-rank",
+      "pass": true,
+      "detail": "single nonzero Kraus operator P implies Choi rank 1"
+    },
+    {
+      "id": "QOP-fixed-algebra",
+      "pass": true,
+      "detail": "operator dimension 2209, block dephasing dimension 8293"
+    },
+    {
+      "id": "NM2-corrected-negative-stability",
+      "pass": true,
+      "detail": "negative coupling can destabilize fixed point inside |κ|<1"
+    },
+    {
+      "id": "HODGE-chain-repair",
+      "pass": true,
+      "detail": "∂₁(e01+e12−e02)=0"
+    },
+    {
       "id": "DRIVE-provenance-schema",
       "pass": true,
       "detail": "dated records preserve old/new and exact source"
     }
   ],
-  "passed": 11,
-  "total": 11,
+  "passed": 16,
+  "total": 16,
   "boundaries": [
     "Historical source assertions are not evidence of current runtime execution",
     "No status or evidence class automatically promoted",
     "No Google Drive OAuth credentials stored in this workflow",
     "External runner artifact is distinct from browser clock and physical hardware"
   ],
-  "sha256": "bc82fe67bdfeb4db7c3f40ee1e45404ae3d45a767f79a511089dd544a4273531",
+  "sha256": "90835cfebc8995e11d16035ab5288d6c14cb313b2de7b3d3fe3e2673004764d4",
   "ci": {
     "world": "success",
     "clock": "success",
     "terrain": "success",
     "formalism": "success",
     "node": "v22.23.5",
-    "github_sha": "14a81bc563eaf9163a2a97f354c3646366aefdfb",
-    "github_run_id": "46758077473"
+    "github_sha": "1990ec779d813f1e1aabdfa821270273e47f6be3",
+    "github_run_id": "46758515462"
   }
 }
