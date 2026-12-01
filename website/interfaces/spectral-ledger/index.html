@@ -213,7 +213,7 @@ footer{max-width:1240px;margin:56px auto 0;padding:22px max(4vw,16px) 90px;borde
   <ol class="checks" id="checkList"></ol>
 </section>
 
-<section id="files" aria-labelledby="files-title">
+<section id="signed-evidence"><h2>Seal this ledger</h2><p>Sign a snapshot of the displayed results with a local browser key. This does not certify a new proof or authenticate signer identity.</p><div class="controls"><button class="btn primary" type="button" data-sign>Sign &amp; download</button> <label>Import signed receipt <input type="file" accept=".json,application/json"></label></div><p class="muted" data-status role="status" style="overflow-wrap:anywhere">Ready · ECDSA P-256 / SHA-256</p></section><section id="files" aria-labelledby="files-title">
   <div class="num">06</div>
   <h2 id="files-title">Entries, data and how to re-run</h2>
   <p class="sub">Every input and output of the Claude entry is pinned by SHA-256, so anyone can re-run it and compare. The two ledger entries link to each other and to this page.</p>
@@ -239,5 +239,5 @@ cd research/e47/formalism-2026-11-29/aes-spectrum && python3 verify_sbox_graph.p
 <footer>SPECTRAL LEDGER · cross-model validation of the E₄₇ kernel of Nicholas Shane Kouns and of the AES S-box relations, 30 November 2026. Exact reconstruction: E1, deterministic machine reconstruction. The contraction law: E0, a theorem about positive semidefinite operators. Random states: E2, seeded sampling. No physical, cryptanalytic or security claim is made or tested.</footer>
 <script type="module" src="app.mjs"></script>
 <a id="kkp-grid-door" href="https://nicholaskouns-create.github.io/Identity/grid/" title="Grid · live U.S. power-grid monitor with a certified spectral auditor" aria-label="Open Grid, the live U.S. power-grid monitor" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;background:rgba(9,11,13,.86);border:1px solid rgba(110,223,212,.38);color:#6edfd4;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(0,0,0,.35)">GRID</a>
-</body>
+<script src="../receipt-signer.js"></script><script>window.KKPReceipt?.mount(document.getElementById("signed-evidence"),"spectral-ledger",()=>({kind:"browser ledger snapshot",status:document.getElementById("runStatus").textContent,table:document.getElementById("ledgerTable").innerText,checks:document.getElementById("checkList").innerText,law:document.getElementById("lawOut").innerText,basis:document.getElementById("basisOut").innerText}));</script></body>
 </html>
