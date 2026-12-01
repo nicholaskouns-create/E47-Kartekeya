@@ -279,3 +279,39 @@ From I₁₂₅/125, ancilla-zero success=Z/125; conditional state=ρβ.
 Executed SymPy exact diagonal representative, NumPy spin Casimir, SciPy expm and eight-qubit mixed-state block simulation at β=0,50,100,200,400,800,1600,2400. Maximum unitarity error 4.016358319225759e−15; Gibbs-state error 3.915073391981873e−16; moment orders 1–8 evaluated, maximum absolute trace error 1.1102230246251565e−16. All programmed assertions passed. No physical energy scale, hardware or gate transpilation claimed.
 
 [Python](e47_statistical.py) · [Run data](e47_statistical.json)
+
+
+## XVII. Independent fresh statistical and extraction-bound audit — 2026-12-01
+
+Certificate: `E47-FRESH-PROJECTOR-THERMAL-AUDIT-20261201` · executed on CPython 3.13.5 / NumPy 2.3.5 / SymPy 1.14.0 / SciPy 1.17.0.
+
+Reconstructed physical 125-dimensional spin-2 Casimir in the magnetic tensor basis, numerically recovered rank(P)=47 and rank(Q)=78, and compared nine independent SciPy `expm(-βH)` evaluations against 256-dimensional postselected mixed-state block simulations.
+
+Exact identities checked symbolically:
+
+- `H=Q/200`; `Z(β)=47+78exp(-β/200)`.
+- `p(β)=47/Z(β)`; `s(β)=Z(β)/125`; **`p(β)s(β)=47/125`**.
+- `βc=200 log(78/47)=101.31224499590662`; `Z(βc)=94`, `p(βc)=1/2`, `Var(H)|βc=1/160000`.
+- `ΔS=log(125/47)=0.9781661355922425`; `exp(-ΔS)=47/125`.
+
+Executed temperature checkpoints: `β = 0, 50, 100, 101.31224499590662, 200, 400, 800, 1600, 2400`. Eleven symbolic assertions passed and nine numerical checkpoint assertions passed at `2e-12` maximum tolerance.
+
+Maximum numerical errors:
+
+| Quantity | Max absolute / operator error |
+|---|---:|
+| Partition function | 1.2789769243681803e-13 |
+| Joint extraction conservation | 2.7755575615628914e-16 |
+| Eight-qubit unitarity | 4.016358319225759e-15 |
+| Conditional Gibbs density matrix | 3.8875727601588884e-16 |
+| Energy variance | 4.235164736271502e-21 |
+| Entropy | 1.7763568394002505e-15 |
+| Conditional occupancy | 2.220446049250313e-16 |
+
+Eight power moments individually reproduced within **0–2 ULP** against their binary64 reference; maximum relative error `2.846725704167068e-16`. This ULP statement is benchmark-specific, not a general absolute error guarantee.
+
+An additional 12 independently seeded random contractive, range-restricted Kraus filters satisfy `p_s ≤ 47/125`. The exact projector saturates `p_s = 0.376`. Bound scope: **maximally mixed input and one contractive Kraus operator with range contained within E47**. It is not a no-go theorem for protocols using reset, feedback, or additional resources.
+
+[Executable replay](e47_fresh_audit.py) · [Published nine-checkpoint numerical receipt](e47_fresh_audit.json).
+
+The public JSON is a compact extract of the executed full local ledger, not its byte-identical archival file. Physical quantum hardware and Qiskit elementary-gate transpilation were **not executed**. Thermal occupancy near 1 is not the purity `Tr(ρ²)`; the limiting state is the maximally mixed state on E47, `P47/47`, of purity `1/47`.
