@@ -1,0 +1,82 @@
+{
+  "certificate": "E47-QITE-INTERSECTION-AUDIT-20261201",
+  "timestamp": "2026-12-01T19:25:44.870718Z",
+  "invariants": {
+    "Omega_c": 0.376,
+    "rho_star": 0.8823529411764706,
+    "Delta": 0.005,
+    "beta_c": 101.31224499590662,
+    "Delta_S": 0.9781661355922425
+  },
+  "finite_time_equivalence": {
+    "mapping": "tau_n = 200 n ln(17/15)",
+    "max_suppression_residual": 1.1102230246251565e-16,
+    "samples": [
+      {
+        "n": 1,
+        "tau": 25.0326285908012,
+        "beta": 50.0652571816024,
+        "discrete_suppression": 0.8823529411764706,
+        "imaginary_suppression": 0.8823529411764706,
+        "residual": 0.0,
+        "p47": 0.4362894677673208,
+        "ps": 0.8618131487889273,
+        "product": 0.37599999999999995
+      },
+      {
+        "n": 5,
+        "tau": 125.16314295400599,
+        "beta": 250.32628590801198,
+        "discrete_suppression": 0.534824985896467,
+        "imaginary_suppression": 0.5348249858964671,
+        "residual": 1.1102230246251565e-16,
+        "p47": 0.6781035739327103,
+        "ps": 0.5544875656964334,
+        "product": 0.376
+      },
+      {
+        "n": 10,
+        "tau": 250.32628590801198,
+        "beta": 500.65257181602396,
+        "discrete_suppression": 0.2860377655391561,
+        "imaginary_suppression": 0.2860377655391562,
+        "residual": 1.1102230246251565e-16,
+        "p47": 0.880450335519152,
+        "ps": 0.4270541844683312,
+        "product": 0.37600000000000006
+      },
+      {
+        "n": 20,
+        "tau": 500.65257181602396,
+        "beta": 1001.3051436320479,
+        "discrete_suppression": 0.08181760331463322,
+        "imaginary_suppression": 0.08181760331463331,
+        "residual": 8.326672684688674e-17,
+        "p47": 0.9890126715374524,
+        "ps": 0.380177131012382,
+        "product": 0.37599999999999995
+      },
+      {
+        "n": 50,
+        "tau": 1251.6314295400598,
+        "beta": 2503.2628590801196,
+        "discrete_suppression": 0.0019147711877340826,
+        "imaginary_suppression": 0.001914771187734089,
+        "residual": 6.288372600415926e-18,
+        "p47": 0.9999939154583259,
+        "ps": 0.3760022878015897,
+        "product": 0.376
+      }
+    ]
+  },
+  "conservation": {
+    "identity": "p47(beta) * ps(beta) = 47/125 for all beta >= 0",
+    "max_residual": 5.551115123125783e-17,
+    "grid_points": 2000
+  },
+  "limiting_geometry": {
+    "lim_n_Gamma_n": "P47",
+    "lim_tau_exp_minus_tau_H": "P47",
+    "lim_beta_inf_rho": "P47 / 47"
+  }
+}
