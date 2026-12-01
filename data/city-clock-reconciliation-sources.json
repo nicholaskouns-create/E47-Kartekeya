@@ -5,6 +5,18 @@
   "policy": "Historical failures are immutable observations; corrections are separate and never imply unexecuted experimental or proof certification",
   "records": [
     {
+      "id": "CITY-FAIL-20260727-CI",
+      "date": "2026-07-27",
+      "source_id": "1IjFjsXsGWO4H862z3Qt36zLnwJzYsOwUzGfln7MJBqA",
+      "title": "Repository Failure Atlas and Machine-Learning Curriculum",
+      "url": "https://docs.google.com/document/d/1IjFjsXsGWO4H862z3Qt36zLnwJzYsOwUzGfln7MJBqA/edit",
+      "class": "CI-environment-and-provenance",
+      "old": "ModuleNotFoundError PR24, version drift PR23; undocumented seeded trajectory",
+      "replacement": "Explicit dependencies, runtime, seed, projector, norm, tolerances; preserve non-reproduced sequence",
+      "status": "historical-defect-atlas; individual-current-status-unchecked",
+      "obligation": "Run relevant test suite and record versions"
+    },
+    {
       "id": "CITY-FAIL-20260727-PROJECTOR",
       "date": "2026-07-27",
       "source_id": "1rBr-4skB8KBJ2j_aI8hZDw7R7H6djtihIGpTcJvub74",
@@ -17,6 +29,18 @@
       "obligation": "P(6)=P(30)=1 and P(other Casimir sectors)=0"
     },
     {
+      "id": "CITY-FAIL-20260728-QOP",
+      "date": "2026-07-28",
+      "source_id": "1KZVPsV3CK_7eWXlymDp8AT5QNaQiMJuX77RI9HIBhDM",
+      "title": "E47 Quantum Operations — Correction, Citizens, and Channel Certificate Archive",
+      "url": "https://docs.google.com/document/d/1KZVPsV3CK_7eWXlymDp8AT5QNaQiMJuX77RI9HIBhDM/edit",
+      "class": "quantum-channel-type-and-rank",
+      "old": "PρP reported CPTP; Kraus rank 47; fixed-operator dimension 47",
+      "replacement": "PρP is CP trace-nonincreasing, Choi/Kraus rank 1; fixed operator dimension 47²=2209; D(ρ)=PρP+QρQ is CPTP with fixed algebra dimension 8293",
+      "status": "source-corrected; exact-regression",
+      "obligation": "Check trace effect, Kraus rank and operator/vector fixed-space types, preserve experimental boundary"
+    },
+    {
       "id": "CITY-FAIL-20260728-QUINARY",
       "date": "2026-07-28",
       "source_id": "1bNAhW2lrhN3n90UjpphdYIgIxWiNQLCv83OpZPEYM84",
@@ -27,6 +51,30 @@
       "replacement": "Keep established mathematics; executable label-to-projector witness is a separate build target",
       "status": "archival-correction-complete; implementation-open",
       "obligation": "Implement exact label-to-projector operator without revoking unrelated statements"
+    },
+    {
+      "id": "CITY-FAIL-20260730-EVIDENCE",
+      "date": "2026-07-30",
+      "source_id": "1-h3J6wrs9E3rOhqkiRgMdeNC8LdsQQ3JXbwFj7NocRs",
+      "title": "Computational Evidence Atlas — Python Formalisms and Claim Boundaries",
+      "url": "https://docs.google.com/document/d/1-h3J6wrs9E3rOhqkiRgMdeNC8LdsQQ3JXbwFj7NocRs/edit",
+      "class": "cross-domain-evidence-scope",
+      "old": "Symbolic model closure could be mistaken for empirical physical unification or continuum PDE regularity",
+      "replacement": "Maintain theorem-by-theorem evidence classes and unresolved continuum/physical bridges",
+      "status": "historical-scope-record; ongoing",
+      "obligation": "Keep executed algebra, numeric simulation and physical testing distinct"
+    },
+    {
+      "id": "CITY-FAIL-20260730-NEWTON",
+      "date": "2026-07-30",
+      "source_id": "1Bcs-gRv3TyoOni8CDxq6d34553BekqN-0r4bun310uk",
+      "title": "Higher-Dimensional Newton–Mean Iterations — Corrected Stability Domain",
+      "url": "https://docs.google.com/document/d/1Bcs-gRv3TyoOni8CDxq6d34553BekqN-0r4bun310uk/edit",
+      "class": "fixed-point-vs-orbit-and-negative-coupling",
+      "old": "ρ²−σ²=a−b treated as orbitwise invariant; every |κ|<1 treated stable",
+      "replacement": "Identity is fixed-point only; local stability requires −κc(a,b)<κ<1 and positive-image restriction for κ<0",
+      "status": "source-corrected; negative-case-regression",
+      "obligation": "Recalculate τ at a=4,b=9,κ=-0.9 and κc≈0.783860258718"
     },
     {
       "id": "CITY-FAIL-20260819-MULTIBRANCH",
@@ -63,18 +111,6 @@
       "replacement": "Use ||Γⁿ−P||₂=(15/17)^n; use exact m²−5u²=−4",
       "status": "historical-repair; machine-regression",
       "obligation": "Regression exact spectral ratio and Pell-type identity"
-    },
-    {
-      "id": "CITY-FAIL-20260727-CI",
-      "date": "2026-07-27",
-      "source_id": "1IjFjsXsGWO4H862z3Qt36zLnwJzYsOwUzGfln7MJBqA",
-      "title": "Repository Failure Atlas and Machine-Learning Curriculum",
-      "url": "https://docs.google.com/document/d/1IjFjsXsGWO4H862z3Qt36zLnwJzYsOwUzGfln7MJBqA/edit",
-      "class": "CI-environment-and-provenance",
-      "old": "ModuleNotFoundError PR24, version drift PR23; undocumented seeded trajectory",
-      "replacement": "Explicit dependencies, runtime, seed, projector, norm, tolerances; preserve non-reproduced sequence",
-      "status": "historical-defect-atlas; individual-current-status-unchecked",
-      "obligation": "Run relevant test suite and record versions"
     }
   ]
 }
