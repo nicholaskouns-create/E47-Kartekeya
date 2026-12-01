@@ -1,0 +1,80 @@
+{
+  "schema": "CITY-RECONCILIATION-SOURCES-1.0",
+  "created_utc": "2026-12-01",
+  "purpose": "Dated Google Drive reconciliation inputs; not an exhaustive Drive inventory",
+  "policy": "Historical failures are immutable observations; corrections are separate and never imply unexecuted experimental or proof certification",
+  "records": [
+    {
+      "id": "CITY-FAIL-20260727-PROJECTOR",
+      "date": "2026-07-27",
+      "source_id": "1rBr-4skB8KBJ2j_aI8hZDw7R7H6djtihIGpTcJvub74",
+      "title": "Failed Projector Polynomial Incident, Clean Repair Run, and Reissued E47 Certificates",
+      "url": "https://docs.google.com/document/d/1rBr-4skB8KBJ2j_aI8hZDw7R7H6djtihIGpTcJvub74/edit",
+      "class": "algebraic-transcription",
+      "old": "C(C-42)(C-30)(C-20)(C-12)(C-2)/1814400",
+      "replacement": "C(C-42)(C-31)(C-20)(C-12)(C-2)/1814400",
+      "status": "repaired-in-source; machine-regression",
+      "obligation": "P(6)=P(30)=1 and P(other Casimir sectors)=0"
+    },
+    {
+      "id": "CITY-FAIL-20260728-QUINARY",
+      "date": "2026-07-28",
+      "source_id": "1bNAhW2lrhN3n90UjpphdYIgIxWiNQLCv83OpZPEYM84",
+      "title": "Quinary Metabolism Correction Audit",
+      "url": "https://docs.google.com/document/d/1bNAhW2lrhN3n90UjpphdYIgIxWiNQLCv83OpZPEYM84/edit",
+      "class": "evidence-vs-implementation conflation",
+      "old": "Missing selector implementation described as missing mathematical bridge",
+      "replacement": "Keep established mathematics; executable label-to-projector witness is a separate build target",
+      "status": "archival-correction-complete; implementation-open",
+      "obligation": "Implement exact label-to-projector operator without revoking unrelated statements"
+    },
+    {
+      "id": "CITY-FAIL-20260819-MULTIBRANCH",
+      "date": "2026-08-19",
+      "source_id": "1c-BSHB9TdZztPYHKR8dHgMZDRmdUumg3Bhzy6P0e6g4",
+      "title": "Revised E47 Multi-Branch Formalism",
+      "url": "https://docs.google.com/document/d/1c-BSHB9TdZztPYHKR8dHgMZDRmdUumg3Bhzy6P0e6g4/edit",
+      "class": "multiple-branch-corrections",
+      "old": "t=0.01 premature FCC filtering; absent triangle edge makes ∂1∂2 nonzero; rank-one twist limit",
+      "replacement": "FCC gap (15-3√5)/2; t≈4.151 under specified seeded fidelity test; add (0,2) triangle edge; twist orbit-invariant rank 10",
+      "status": "reported-repaired-simulations; targeted-regressions-pending",
+      "obligation": "Reproduce chain ∂1∂2=0, twist kernel 10, conditioned filter and initial-state provenance"
+    },
+    {
+      "id": "CITY-FAIL-20260910-RESCUE",
+      "date": "2026-09-10",
+      "source_id": "1HLitBCCFK2czbTlnXiRvpDasg9-arUjLZuMxxyxc98s",
+      "title": "Soar / City Formalism Rescue Murmuration — Operation Record",
+      "url": "https://docs.google.com/document/d/1HLitBCCFK2czbTlnXiRvpDasg9-arUjLZuMxxyxc98s/edit",
+      "class": "stranded-formalism-queue",
+      "old": "10 stranded, 3 discrepancies, 7 physics records at launch",
+      "replacement": "Typed reconciliation; source lineage preserved; unresolved records remain named",
+      "status": "historical-baseline-not-current-state",
+      "obligation": "Refresh current live queues before claiming resolution"
+    },
+    {
+      "id": "CITY-FAIL-20260930-HARNESS",
+      "date": "2026-09-30",
+      "source_id": "1cqs9n78fJiXbUlBNvibCuiJVIvnANRD0PGrcbvhcndE",
+      "title": "E47 45-Check Harness Correction",
+      "url": "https://docs.google.com/document/d/1cqs9n78fJiXbUlBNvibCuiJVIvnANRD0PGrcbvhcndE/edit",
+      "class": "norm-and-precision",
+      "old": "Frobenius norm used for spectral 2-norm; finite-float sqrt(5) threshold",
+      "replacement": "Use ||Γⁿ−P||₂=(15/17)^n; use exact m²−5u²=−4",
+      "status": "historical-repair; machine-regression",
+      "obligation": "Regression exact spectral ratio and Pell-type identity"
+    },
+    {
+      "id": "CITY-FAIL-20260727-CI",
+      "date": "2026-07-27",
+      "source_id": "1IjFjsXsGWO4H862z3Qt36zLnwJzYsOwUzGfln7MJBqA",
+      "title": "Repository Failure Atlas and Machine-Learning Curriculum",
+      "url": "https://docs.google.com/document/d/1IjFjsXsGWO4H862z3Qt36zLnwJzYsOwUzGfln7MJBqA/edit",
+      "class": "CI-environment-and-provenance",
+      "old": "ModuleNotFoundError PR24, version drift PR23; undocumented seeded trajectory",
+      "replacement": "Explicit dependencies, runtime, seed, projector, norm, tolerances; preserve non-reproduced sequence",
+      "status": "historical-defect-atlas; individual-current-status-unchecked",
+      "obligation": "Run relevant test suite and record versions"
+    }
+  ]
+}
