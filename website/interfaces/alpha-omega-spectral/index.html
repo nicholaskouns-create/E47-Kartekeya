@@ -125,7 +125,54 @@ W(R) = −(g²/2)∬ B⁰(x)B⁰(y)/(4π|x−y|)
 μ = 5g²eₛ²/(48π⁴)
 k = 3:  μ = 1 − r⋆² = 0.0152819944
      ⇒  g·eₛ = 3.7802923</pre>
-<p class="muted">Scalar exchange always attracts, whatever the sign of g, so it pulls the radius inward: the very direction the volume reading asks for.</p></section>
+<p class="muted">Scalar exchange always attracts, whatever the sign of g, so it pulls the radius inward: the very direction the volume reading asks for.</p>
+<h3 id="self-energy">The constant, derived</h3>
+<p>κ = 5/(16π²) is the Coulomb self-energy coefficient of the Skyrmion's baryon density: U = κQ²/R, or U = cQ²/(4πR) with shape factor c = 5/(4π) ≈ 0.398, where a uniformly charged ball has c = 3/5. The derivation runs on the stereographic angle itself.</p>
+<pre class="math">1  Inverse stereographic hedgehog
+   f(r) = 2 arctan(R/r)
+   sin f = 2Rr/(r² + R²)
+   cos f = (r² − R²)/(r² + R²)
+
+2  Baryon density
+   B⁰ = −sin²f · f′/(2π²r²)
+      = 4R³/(π²(r² + R²)³)
+   4π∫₀^∞ r²B⁰ dr = 1
+
+3  Enclosed charge
+   Q(r) = 4π∫₀^r s²B⁰ ds
+        = (2/π)[arctan(r/R)
+          + Rr(r² − R²)/(r² + R²)²]
+
+4  Field energy, E = Q/(4πr²)
+   U = ½∫E² d³x = ∫₀^∞ Q²/(8πr²) dr
+   r = Rt  ⇒  U = κ/R
+
+5  t = tan φ   (f = π − 2φ)
+   Q = (2/π)·g(φ),  g = φ − ¼ sin 4φ
+   dt/t² = dφ/sin²φ
+   κ = J/(2π³)
+   J = ∫₀^(π/2) g²/sin²φ dφ
+
+6  By parts, g′ = 2 sin²2φ
+   J = [−g² cot φ]₀^(π/2)
+       + ∫₀^(π/2) 2gg′ cot φ dφ
+     = 16∫₀^(π/2) g sin φ cos³φ dφ
+
+7  I₁ = ∫₀^(π/2) φ sinφ cos³φ dφ
+      = 3π/64
+   I₂ = ∫₀^(π/2) sin4φ sinφ cos³φ dφ
+      = π/32
+   J = 16I₁ − 4I₂ = 3π/4 − π/8 = 5π/8
+
+8  κ = (5π/8)/(2π³) = 5/(16π²)
+   U = 5/(16π²R)
+   c = 4πκ = 5/(4π) ≈ 0.3979
+
+9  (2π²/125)·κ = 1/200
+   (156π²/125)·κ = 39/100
+   W(R) = −g²κ/R = −5g²/(16π²R)</pre>
+<div class="grid receipts" style="margin-top:14px"><div class="metric"><small>SymPy</small><strong>27 exact steps</strong><small>every line above, asserted</small></div><div class="metric"><small>Field-energy quadrature</small><strong>0.0316628698882</strong><small>∫Q²/(8πr²) dr, 30 digits</small></div><div class="metric"><small>Potential-energy quadrature</small><strong>0.0316628698882</strong><small>½∫B⁰Φ d³x, an independent route</small></div><div class="metric"><small>Convention check</small><strong>c = 3/5</strong><small>the uniform ball, from the same formula</small></div></div>
+<nav class="links"><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/alpha-omega-spectral/self_energy_constant.py">Derivation script · Python</a><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/alpha-omega-spectral/self_energy_constant_receipt.txt">Run receipt</a></nav></section>
 <section id="derivation"><h2>08 · The derivation, link by link</h2>
 <p>Four vehicles, one derivation. Coq proves every step for every value of the free data. SymPy rederives it symbolically, mpmath pins the crossing to 40 certified digits, and the eight-qubit statevector runs the radius family through the recursion.</p>
 <div class="grid receipts"><div class="metric"><small>Coq 8.18 · AlphaVariational.v</small><strong>30 results</strong><small>none admitted · standard real-number axioms only · <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/alpha-omega-spectral/coqc_receipt.txt">receipt</a></small></div><div class="metric"><small>SymPy</small><strong>κ = 5/(16π²)</strong><small>stationarity, inverse map and the self-energy integral, exact</small></div><div class="metric"><small>mpmath · certified w′⋆</small><strong>0.0155191580614…</strong><small>enclosed in [0.01551915806142520359061, 0.01551915806142520359062]</small></div><div class="metric"><small>8-qubit statevector</small><strong>47.000000000053</strong><small>4πTr(Γ²²⁰𝒵) at R̂ = 1; the limit is 47 at every R̂</small></div></div>
