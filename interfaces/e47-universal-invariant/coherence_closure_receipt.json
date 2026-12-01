@@ -1,0 +1,12 @@
+{
+  "unitarity_errors": [
+    5.36161966653168e-15,
+    4.056925314555723e-15
+  ],
+  "operator_error_220": 1.0999422486584186e-12,
+  "exact_bound": 1.0998014527879737e-12,
+  "survival": 0.32970027872980706,
+  "protected_overlap": 0.3297002787297891,
+  "qiskit_synthesis": "not executed",
+  "physical_hardware": false
+}
