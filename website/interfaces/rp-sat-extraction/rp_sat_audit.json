@@ -1,0 +1,12 @@
+{
+  "certificate": "RP-SAT-RECURSIVE-EXTRACTION-AUDIT-20261201",
+  "timestamp": "2026-12-01T19:55:05.389360Z",
+  "failed_assertions": 0,
+  "sat": 143,
+  "unsat": 17,
+  "max_vars": 8,
+  "representation": "explicit truth table, size 2^n",
+  "decision_identity": "R(\u03a6) = 1 \u21d4 \u03a6 \u2208 SAT",
+  "complexity_status": "exponential space/time in explicit form; polynomial closure open",
+  "numerical_residual_bound": 0.0
+}
