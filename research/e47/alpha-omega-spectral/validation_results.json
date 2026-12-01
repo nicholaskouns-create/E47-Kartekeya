@@ -1,0 +1,60 @@
+{
+  "status": "execution_record",
+  "date": "2026-11-30",
+  "scope": "classical Python symbolic + 125x125 matrix + 256x256 statevector, coupling explicitly conditional",
+  "Omega_c": "47/125",
+  "gamma": 11664,
+  "Lambda": 186624,
+  "epsilon_star": "1/99144",
+  "rho_star": "15/17",
+  "projector_rank": 47,
+  "complement_rank": 78,
+  "skyrmion_gradient": "12*pi**2*R",
+  "candidate_alpha_inverse_expression": "125+156*pi**2/125",
+  "candidate_alpha_inverse": 137.3172662925595,
+  "alpha_inverse_experimental_comparator": 137.035999177,
+  "signed_inverse_residual": 0.28126711555950124,
+  "relative_inverse_error": 0.0020525053069902293,
+  "operator_norm_residuals": {
+    "idempotence_P": 3.555641314166231e-14,
+    "annihilation_KP": 1.5280180185239368e-11,
+    "orthogonality_PQ": 3.5543351364352185e-14,
+    "P_Gamma": 6.656381916161512e-14,
+    "Gamma_P": 6.657988765523507e-14,
+    "quantum_unitarity": 9.966010160605668e-15
+  },
+  "quantum_seed": 47,
+  "quantum_steps": [
+    {
+      "n": 0,
+      "success": 1,
+      "fidelity": 0.3297002787297896,
+      "residual": 0.8187183406216163
+    },
+    {
+      "n": 1,
+      "success": 0.8053829616869432,
+      "fidelity": 0.4093708141518217,
+      "residual": 0.6896975300500587
+    },
+    {
+      "n": 20,
+      "success": 0.33202674581873437,
+      "fidelity": 0.9929931334802315,
+      "residual": 0.048233464409525854
+    },
+    {
+      "n": 100,
+      "success": 0.32970027873396124,
+      "fidelity": 0.9999999999873465,
+      "residual": 0.0000020424771392670137
+    },
+    {
+      "n": 220,
+      "success": 0.3297002787297894,
+      "fidelity": 0.9999999999999994,
+      "residual": 6.114345718325458e-13
+    }
+  ],
+  "disclaimer": "Response operator Z is an independent closure postulate; the source UFRME does not derive alpha; discrepancy is not established QED radiative dressing."
+}
