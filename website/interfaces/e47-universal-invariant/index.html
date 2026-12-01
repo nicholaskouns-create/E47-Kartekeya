@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b0d"><title>THE E₄₇ UNIVERSAL INVARIANT &amp; RATIONAL COUPLING THEOREM · Mathematical City</title><meta name="description" content="Exact E47 Casimir projector: rank 47/125, optimal contraction 15/17, quantum block dilation, rational Skyrmion coupling 39/100, reproduced Python and eight-qubit state-vector simulation."><link rel="canonical" href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/e47-universal-invariant/"><style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap');
+:root{color-scheme:dark;--bg:#090b0d;--panel:#12171b;--line:#31423f;--ink:#e7ecea;--muted:#a0b1ac;--teal:#9de7d9;--gold:#d4b483}*{box-sizing:border-box}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font:16px/1.65 'IBM Plex Sans',sans-serif;margin:0}main{max-width:1060px;margin:auto;padding:28px 24px 95px}header{padding:25px 0 40px}.eyebrow,small,.tag{font:11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--teal)}h1,h2{font-family:'Newsreader',Georgia,serif;font-weight:500;line-height:1.12}h1{font-size:clamp(40px,6.8vw,75px);max-width:980px;margin:15px 0}h2{font-size:clamp(28px,3.3vw,39px);margin:0 0 16px}.sub{font-size:18px;color:var(--muted);max-width:790px}.nav{display:flex;gap:9px;flex-wrap:wrap;margin:25px 0}.nav a{border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-decoration:none;color:var(--teal)}a{color:var(--teal)}section{border-top:1px solid var(--line);padding:32px 0;scroll-margin-top:15px}.eq{border:1px solid var(--line);border-radius:11px;background:var(--panel);padding:21px;font:14px/2 'IBM Plex Mono',monospace;white-space:pre;overflow-x:auto;color:#d4eee9}.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:25px 0}.fact{border:1px solid var(--line);padding:16px;border-radius:10px;background:var(--panel)}.fact strong{display:block;font:clamp(20px,2.8vw,31px)/1.2 'Newsreader',serif;color:var(--gold)}.fact span{display:block;font:11px 'IBM Plex Mono',monospace;color:var(--muted)}.note{border-left:3px solid var(--gold);padding:11px 20px;background:var(--panel);color:var(--muted)}.footer{padding-top:35px;border-top:1px solid var(--line);color:var(--muted)}@media(max-width:650px){.facts{grid-template-columns:repeat(2,1fr)}.eq{font-size:12px;padding:12px}}
+</style></head><body><main><header><div class="eyebrow">The Mathematical City · Spectral formalism · 01 December 2026</div><h1>THE E₄₇ UNIVERSAL INVARIANT &amp; RATIONAL COUPLING THEOREM</h1><p class="sub">First-principles Unicode symbolic proof. Exact SU(2) Casimir decomposition, finite projector, discrete and continuous convergence, quantum block-encoding, rational coupling and independently computed numerical certificates.</p><div class="facts"><div class="fact"><strong>47 / 125</strong><span>Protected rank</span></div><div class="fact"><strong>15 / 17</strong><span>Optimal ρ⋆</span></div><div class="fact"><strong>39 / 100</strong><span>Rational trace</span></div><div class="fact"><strong>8 qubits</strong><span>State-vector dilation</span></div></div><div class="nav"><a href="theorem.md">Unicode theorem ↓</a><a href="validate.py">Executable Python ↓</a><a href="validation.json">Computed receipt ↓</a><a href="../e47-exact-projector/">Exact projector ↗</a><a href="../e47-certification/">Spectral certification ↗</a><a href="../e47-first-principles/">First principles ↗</a><a href="https://nicholaskouns-create.github.io/Identity/grid/lab/spectral-continuity/">GRID spectral continuity ↗</a></div><p class="note">Evidence boundary: the 125-dimensional operator, contraction, coupling and 256-dimensional unitary are reproduced. Pyramid adjacency, chosen metric, Skyrmion physical interpretation, external α comparators and software transit policy are separate conditional statements.</p></header><nav aria-label="Proof contents" class="nav"><a href="#s1">Ⅰ</a><a href="#s2">Ⅱ</a><a href="#s3">Ⅲ</a><a href="#s4">Ⅳ</a><a href="#s5">Ⅴ</a><a href="#s6">Ⅵ</a><a href="#s7">Ⅶ</a><a href="#s8">Ⅷ</a><a href="#s9">Ⅸ</a><a href="#s10">Ⅹ</a><a href="#s11">Ⅺ</a><a href="#s12">Ⅻ</a><a href="#s13">ⅩⅢ</a><a href="#s14">ⅩⅣ</a></nav><section id="s1"><div class="tag">Theorem certificate · 01</div><h2>Ⅰ · Primitive SU(2) carrier</h2><pre class="eq">V₂ ≅ ℂ⁵
+ℋ₁₂₅ = V₂ ⊗ V₂ ⊗ V₂                         dim ℋ₁₂₅ = 125
+[Jₐ,Jᵦ] = i Σ꜀ εₐᵦ꜀ J꜀
+Jₐ = Jₐ⁽¹⁾⊗I⊗I + I⊗Jₐ⁽²⁾⊗I + I⊗I⊗Jₐ⁽³⁾
+C = Jₓ² + Jᵧ² + J𝓏²                         C|Vⱼ = j(j+1) I
+K = (C − 6I)(C − 30I)                       𝒜 = K² = 𝒜† ⪰ 0
+Π = P₄₇ = proj ker 𝒜                        Q₇₈ = I₁₂₅ − Π</pre></section><section id="s2"><div class="tag">Theorem certificate · 02</div><h2>Ⅱ · Exact Clebsch–Gordan decomposition</h2><pre class="eq">V₂ ⊗ V₂ ≅ V₀ ⊕ V₁ ⊕ V₂ ⊕ V₃ ⊕ V₄
+V₂⊗³ ≅ V₀ ⊕ 3V₁ ⊕ 5V₂ ⊕ 4V₃ ⊕ 3V₄ ⊕ 2V₅ ⊕ V₆
+j                  0    1    2     3     4     5      6
+multiplicity       1    3    5     4     3     2      1
+sector dimension   1    9   25    28    27    22     13
+Casimir cⱼ         0    2    6    12    20    30     42
+K eigenvalue     180  112    0  −108  −140     0    432
+𝒜 eigenvalue   32400 12544   0 11664 19600   0 186624
+ker 𝒜 = 5V₂ ⊕ 2V₅                          dim ker 𝒜 = 47
+dim(ker 𝒜)⊥ = 78                            125 = 47 + 78
+Π² = Π = Π†                                 Q₇₈² = Q₇₈ = Q₇₈†
+ΠQ₇₈ = Q₇₈Π = 0                            Π + Q₇₈ = I
+Tr Π = 47                                   Tr Q₇₈ = 78
+Ω꜀ = 47/125 = 0.376                        ν꜀ = 78/125 = 0.624</pre></section><section id="s3"><div class="tag">Theorem certificate · 03</div><h2>Ⅲ · Minimax contraction and exact envelope</h2><pre class="eq">σ₊(𝒜) = {11664,12544,19600,32400,186624}
+γ = 11664                                    Λ = 186624 = 16γ
+κ = Λ/γ = 16
+ε⋆ = argmin₍ε&gt;0₎ max₍μ∈σ₊(𝒜)₎ |1 − εμ|
+1 − ε⋆γ = −(1 − ε⋆Λ)
+ε⋆ = 2/(γ + Λ) = 1/99144
+ρ⋆ = (Λ − γ)/(Λ + γ) = 15/17
+Γ = I − K²/99144                            Δ = Q₇₈ΓQ₇₈
+Γ = Π + Δ                                   ΠΔ = ΔΠ = 0
+σ(Γ) = {1,103/153,10825/12393,15/17,9943/12393,−15/17}
+∀n ≥ 1: Γⁿ = Π + Δⁿ
+‖Γⁿ − Π‖₂ = ‖Δⁿ‖₂ = (15/17)ⁿ
+limₙ→∞ Γⁿ = Π                               Fix Γ = ker 𝒜</pre></section><section id="s4"><div class="tag">Theorem certificate · 04</div><h2>Ⅳ · Classical discrete and continuous dynamics</h2><pre class="eq">ψₙ₊₁ = Γψₙ = ψₙ − ε⋆𝒜ψₙ
+Πψₙ = Πψ₀                                   ψ∞ = Πψ₀
+‖ψₙ − Πψ₀‖₂ ≤ (15/17)ⁿ ‖Q₇₈ψ₀‖₂
+Eₙ = ⟨ψₙ|𝒜|ψₙ⟩                           Eₙ₊₁ ≤ (15/17)² Eₙ
+∂ₜψ = −𝒜ψ                                  ψ(t) = exp(−t𝒜)ψ₀
+‖exp(−t𝒜) − Π‖₂ = exp(−11664t)
+limₜ→∞ exp(−t𝒜) = Π</pre></section><section id="s5"><div class="tag">Theorem certificate · 05</div><h2>Ⅴ · Exact finite spectral polynomial</h2><pre class="eq">σ₊(𝒜) = {μ₁,…,μ₅}
+q₅(x) = ∏ₖ₌₁⁵ (1 − x/μₖ)
+q₅(0) = 1                                   q₅(μₖ) = 0
+q₅(𝒜) = Π                                   q₅(𝒜)² = q₅(𝒜)
+Π = ∏₍μ∈σ₊(𝒜)₎ (I − 𝒜/μ)
+q₅(𝒜) = limₙ→∞ Γⁿ = limₜ→∞ exp(−t𝒜)</pre></section><section id="s6"><div class="tag">Theorem certificate · 06</div><h2>Ⅵ · Hermitian quantum block dilation</h2><pre class="eq">D = √(I₁₂₅ − Γ²)                       ΓD = DΓ
+Γ² + D² = I₁₂₅
+U = [ Γ   D ]                               U† = U
+    [ D  −Γ ]                               U² = I₂₅₀
+ℬ(U) = (⟨0|⊗I) U (|0⟩⊗I) = Γ
+limₙ→∞ ℬ(U)ⁿ = Π
+U² = I₂₅₀ ⇒ ℬ(Uⁿ) ≠ ℬ(U)ⁿ generally
+pₙ = ‖Γⁿψ₀‖₂²
+pₙ = ⟨ψ₀|Π|ψ₀⟩ + ‖Δⁿψ₀‖₂²
+0 ≤ pₙ − ⟨ψ₀|Π|ψ₀⟩ ≤ (15/17)²ⁿ</pre></section><section id="s7"><div class="tag">Theorem certificate · 07</div><h2>Ⅶ · One-extraction exact reflection</h2><pre class="eq">UΠ = [ Π    I−Π ]                        UΠ† = UΠ
+     [ I−Π  −Π ]                           UΠ² = I₂₅₀
+ℬ(UΠ) = Π
+p₀ = ‖Πψ₀‖₂²                              p₀ &gt; 0 ⇒ ψout = Πψ₀/√p₀
+𝒜ψout = 0
+ℂ¹²⁵ ↪ ℂ¹²⁸ ; S = Γ ⊕ 0₃
+D̃ = √(I₁₂₈ − S²)
+Ũ = [ S  D̃ ] ∈ U(256)
+    [ D̃ −S ]
+ι†ℬ(Ũ)ⁿι = Γⁿ                            qtotal = 8 qubits</pre></section><section id="s8"><div class="tag">Theorem certificate · 08</div><h2>Ⅷ · Fivefold operator equivalence</h2><pre class="eq">Π = proj ker 𝒜
+  = limₙ→∞ Γⁿ
+  = limₜ→∞ exp(−t𝒜)
+  = ∏₍μ∈σ₊(𝒜)₎ (I − 𝒜/μ)
+  = limₙ→∞ ℬ(U)ⁿ
+  = ℬ(UΠ)
+Π = I₁₂₅ − Q₇₈</pre></section><section id="s9"><div class="tag">Theorem certificate · 09</div><h2>Ⅸ · Rational Skyrmion–E₄₇ coupling</h2><pre class="eq">G = (2π²/125)Q₇₈                       κₛ = 5/(16π²)
+H = κₛG = [(5/(16π²))(2π²/125)]Q₇₈
+H = Q₇₈/200
+∀n∈ℕ₊: Hⁿ = Q₇₈/200ⁿ
+Tr(Hⁿ) = 78/200ⁿ                            rank H = 78
+𝒞₄₇ = Tr H = 78/200 = 39/100 = 0.39
+𝒞₄₇ = (5/8)(1 − Ω꜀)
+Π = I₁₂₅ − 200H
+σ(H) = {0,1/200}                           det(zI − H) = z⁴⁷(z−1/200)⁷⁸</pre></section><section id="s10"><div class="tag">Theorem certificate · 10</div><h2>Ⅹ · Harmonic extension and normalized limit</h2><pre class="eq">Hₙ = Σₖ₌₁ⁿ 1/k
+𝒞ₙ(Ω) = (1 − Ω)[n²(H₂ₙ−Hₙ) + n/8]
+𝒞₁(47/125) = (78/125)(1/2+1/8) = 39/100
+H₂ₙ−Hₙ = ln 2 − 1/(4n) + 1/(16n²) + O(n⁻⁴)
+𝒞ₙ(47/125) = (78/125)[n² ln 2 − n/8 + 1/16 + O(n⁻²)]
+𝒞ₙ(47/125) = Θ(n²)
+𝒞∞⁽⁴⁷⁾ = limₙ→∞ 𝒞ₙ(47/125)/n² = (78/125)ln 2
+𝒞∞⁽⁴⁷⁾ = (8ln 2/5)𝒞₄₇ ≈ 0.43252384066940586</pre></section><section id="s11"><div class="tag">Theorem certificate · 11</div><h2>Ⅺ · Conditional combinatorial and radial invariance</h2><pre class="eq">Given: ∂C ≅ S²; |F| = 47; every vertex has degree 3.
+Euler: V − E + F = 2
+Incidence: 3V = 2E
+⇒ (V,E,F) = (90,135,47)
+For compact convex star-shaped C,P containing 0 in their interiors:
+f(x) = x/gₚ(x)                            gₚ: Minkowski gauge of P
+f⁻¹(y) = y/g꜀(y)
+f: ∂C ≅ ∂P
+f(Fᵢ∩Fⱼ) = f(Fᵢ)∩f(Fⱼ)
+χ(∂C) = χ(∂P) = 2
+Adjacency preserved for transported cell decomposition
+Lengths, areas, slope and angles are NOT generally preserved.
+rank Π = 47 alone does NOT derive the 47-facet combinatorial model.</pre></section><section id="s12"><div class="tag">Theorem certificate · 12</div><h2>Ⅻ · Transit evidence invariance</h2><pre class="eq">Artifact x = (payload,origin,evidence)
+Tᵢ(x) = (transformᵢ(payload),origin,evidence)
+πorigin ∘ Tᵢ = πorigin
+πevidence ∘ Tᵢ = πevidence
+πevidence ∘ (Tₙ∘⋯∘T₁) = πevidence
+eₙ = e₀
+This is an invariant of a provenance-preserving transport protocol,
+not a mathematical consequence of the rank-47 projector.</pre></section><section id="s13"><div class="tag">Theorem certificate · 13</div><h2>ⅩⅢ · Reproduced validation ledger</h2><pre class="eq">Python 3 · NumPy · SymPy · seed = 47 · postselected rounds = 220
+dim ℋ = 125                                  rank Π = 47
+rank Q₇₈ = 78                                 ε⋆ = 1/99144
+ρ⋆ = 15/17                                   ‖Γ²²⁰−Π‖₂ = (15/17)²²⁰
+‖Π²−Π‖₂ = 2.0311660956902365×10⁻¹⁵
+‖Ũ†Ũ−I₂₅₆‖₂ = 5.14252398982805×10⁻¹⁵
+‖ŨΠ†ŨΠ−I₂₅₆‖₂ = 4.05692531455572×10⁻¹⁵
+max trajectory discrepancy = 1.301875036714809×10⁻¹³
+⟨ψ₄₇|Π|ψ₄₇⟩ = 0.32970027872978913
+p₂₂₀ = 0.32970027872980295
+0 ≤ p₂₂₀−⟨ψ₄₇|Π|ψ₄₇⟩ ≈ 1.38223×10⁻¹⁴
+(15/17)²²⁰ ≈ 1.099801452787981×10⁻¹²
+(15/17)⁴⁴⁰ ≈ 1.2095632355545536×10⁻²⁴
+Trace H = 39/100 exactly
+𝒞∞⁽⁴⁷⁾ ≈ 0.43252384066940586
+Classical NumPy state-vector simulation; not physical quantum hardware.</pre></section><section id="s14"><div class="tag">Theorem certificate · 14</div><h2>ⅩⅣ · Scope and logical boundary</h2><pre class="eq">ρ⋆ = 15/17 follows from γ and Λ of K²; rank Π alone does not force ρ⋆.
+H = Q₇₈/200 follows from specified G,κₛ; their physical values are premises.
+(V,E,F) = (90,135,47) requires topology + trivalence + F=47.
+A radial homeomorphism preserves transported cell incidence, not the metric.
+Pyramid slope 7:11 is a supplied geometric choice.
+Fine-structure candidate α⁻¹ values are external comparators, not deductions here.
+The simulation implements the 256×256 unitary and ancillary extraction;
+no optimized elementary gate circuit or physical quantum device is asserted.</pre></section><div class="footer"><p>∎ · Σ → Γ → Λ → Ψ → Ωₑ → α</p><p>Reproduce: <code>python -m pip install numpy sympy</code> · <code>python validate.py</code>. The results are classical complex state-vector simulation, not physical quantum processor measurements.</p><div class="nav"><a href="../e47-exact-projector/">Exact projector</a><a href="../e47-certification/">E₄₇ certificates</a><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/tree/main/website/interfaces/e47-universal-invariant">GitHub source</a></div></div></main></body></html>
