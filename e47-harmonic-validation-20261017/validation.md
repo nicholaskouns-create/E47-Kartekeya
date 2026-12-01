@@ -91,3 +91,10 @@ The original harmonic-polynomial realization remains intact. A separate derivati
 
 [Exact Unicode formalism](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/e47-universal-invariant/#variational-closure-audit) · [Script and optional Qiskit benchmark](https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/website/interfaces/e47-universal-invariant/e47_variational_gate_audit.py) · [Executed receipt](https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/website/interfaces/e47-universal-invariant/e47_variational_gate_audit.json). The 256-state NumPy unitary and 220-step postselected contraction were executed. Qiskit transpilation and physical QPU were **not** executed.
 <!-- /E47-VARIATIONAL-DUAL-CLOSURE-20261201 -->
+
+
+<!-- HERON-E47-20261201 -->
+### New: Heron–Newton matrix-sign projector recovery (2026-12-01)
+
+The E₄₇ kernel projector also has an exact, quadratically converging rational matrix-sign realization: `P₄₇ = ½[I + sgn(5832I − K²)] · errorₙ = aₙ/(1−aₙ), aₙ=(15/16)^(2ⁿ)`. Nine Heron steps versus 240 optimal Richardson steps reach spectral error below 10⁻¹³. The polynomial harmonic construction and its original 15 exact / 2 numerical source checks are unchanged; algorithm costs are not equated. **[Full theorem](https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/website/interfaces/e47-universal-invariant/HERON_MATRIX_SIGN.md)** · **[Validator](https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/website/interfaces/e47-universal-invariant/verify_heron.py)** · **[Chart](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/e47-universal-invariant/#heron-matrix-sign)**.
+<!-- /HERON-E47-20261201 -->
