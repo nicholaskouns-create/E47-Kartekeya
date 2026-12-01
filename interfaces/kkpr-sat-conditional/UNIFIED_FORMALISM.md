@@ -65,3 +65,15 @@ The first suite also reports 180 exact finite polynomial selectors, 100 recruitm
 ### Provenance
 
 The attached Python and JSON files in `audits/` were reread and rerun in this container. `diagrams/` contains a newly composed exact Unicode vector schematic and the reversible-gate schematic. `legacy_visuals/` is an explicitly **non-authoritative** record of earlier conceptual images, which may contain rendering errors. The original visual assets are preserved for historical completeness, not treated as mathematical certificates.
+
+<!-- KKPR-HARMONIC-ARCHIVE-20261201 -->
+## 2026-12-01 extension: E₄₇ harmonic-polynomial × SAT tensor-lift
+
+The source monograph **E47 Harmonic-Polynomial Realization** (17 October 2026) is separately preserved as [PDF](E47-Harmonic-Polynomial-Realization-source.pdf), including its reported exact/numerical proof levels. The newly executed [160-instance intersection audit](harmonic_sat_audit.py) is **not** the original monograph validation.
+
+Let Wₙ be the span of orthonormal multilinear harmonic monomials hₓ=∏ᵢuᵢ^(1−xᵢ)vᵢ^xᵢ in 2n variables, with dim(Wₙ)=2ⁿ. Nᵢ=vᵢ∂_{vᵢ}; each Boolean clause induces an orthogonal projector Pⱼ satisfying Pⱼhₓ=cⱼ(x)hₓ. With AΦ=Σⱼ(I−Pⱼ), ker AΦ=span{hₓ:Φ(x)=1}. Let B=K² on the original E₄₇ carrier. Then ker(AΦ⊗I+I⊗B)=ker AΦ⊗E₄₇, giving rank 47·#SAT(Φ). Tensor recursion ℱΦ=(I−AΦ/m)⊗(I−B/99144) fixes the projector and tends to it under iteration.
+
+The 2026-12-01 classical statevector audit: 160 cases, 1,123 assertion groups, 480 joint dilation checks, maximum residual 2.6645352591003757e−15, simulated 16 qubits, zero physical hardware. These results do not establish polynomial-size SAT representation or an efficient uniform readout.
+
+[Complete extension theorem](HARMONIC_SAT_INTERSECTION.md) · [Python](harmonic_sat_audit.py) · [JSON](harmonic_sat_audit.json) · [Updated complete ZIP](KKPR-E47-QITE-SAT-Harmonic-Extended-Archive-2026-12-01.zip) · [Google Drive mirror](https://drive.google.com/file/d/1szaOSEewpeklswoYeeWUUjsAowLdQAdJ/view?usp=drivesdk).
+<!-- /KKPR-HARMONIC-ARCHIVE-20261201 -->
