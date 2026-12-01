@@ -66,3 +66,19 @@ No physical device execution or experimental measurement was supplied or perform
     python3 validate.py
 
 The command writes `results.json`, including the exact harmonic bases, all check statuses, the simulation seed, and numerical results. Any failed executed check raises an exception. No third-party packages are required.
+
+
+<!-- KKPR-HARMONIC-SAT-20261201 -->
+## New 2026-12-01 extension: exact harmonic-polynomial SAT tensor lift
+
+The original 2026-10-17 E47 harmonic polynomial validation above is preserved unchanged. A **separate** construction now realizes arbitrary Boolean assignments in a multilinear harmonic subspace and tensors its exact satisfiability kernel with E₄₇:
+
+```
+ker(AΦ ⊗ I₁₂₅ + I₂ⁿ ⊗ K²) = ker(AΦ) ⊗ E₄₇
+rank(proj ker 𝒟Φ) = 47 · #SAT(Φ)
+```
+
+[Theorem and O1–O6 boundaries](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/kkpr-sat-conditional/) · [Extension source](https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/website/interfaces/kkpr-sat-conditional/HARMONIC_SAT_INTERSECTION.md) · [New independent finite audit](https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/website/interfaces/kkpr-sat-conditional/harmonic_sat_audit.py).
+
+The new audit: 160 CNF instances, 1,123 assertion groups, 480 classical quantum-style dilation checks, maximum residual 2.6645352591003757e−15. It does not establish polynomial-dimensional SAT compression or P=NP.
+<!-- /KKPR-HARMONIC-SAT-20261201 -->
