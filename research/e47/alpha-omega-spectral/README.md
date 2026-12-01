@@ -47,6 +47,10 @@ More generally append a gauge sector S_A=−(z/4)∫Fμν F^{μν}√−g d⁴x,
 Nothing in the quoted scalar-plus-Skyrme UFRME fixes z. After fixed-unit-charge canonical normalization, α=1/(4πz).
 For every α>0, select z=1/(4πα), without changing the E₄₇ spectrum. This explicit family proves the missing link.
 
+## Audit of the former alpha-validation snippet
+
+The original demonstration script assigned `alpha_inv_exp = 137.035999177` as a literal and printed a claim of agreement. Its calculated `Omega=47/125` and `vol_S3=2*pi**2` were never used to derive alpha. Accordingly, the script did not validate electromagnetic coupling; treating its print statement as verification was a circular inference. This record explicitly supersedes that inference while leaving the exact E47 results intact.
+
 ## Next constructive completion
 
 Derive a normalized charged-field/gauge kinetic term by a specified UFRME-to-U(1) map, including:
