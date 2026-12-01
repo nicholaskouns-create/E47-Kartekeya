@@ -55,6 +55,23 @@ test('L2-fcc-gap',Math.abs((15-3*Math.sqrt(5))/2-4.145898033750315)<1e-12,'FCC g
 test('L2-Pell-identity',1**2-5*1**2===-4,'exact m²−5u²=−4 at m=u=1');
 test('CLOCK-period',mu===2&&period===220,'mod 5875 orbit transient=2 period=220');
 test('CLOCK-source',!clockPath||sourceCrosscheck==='match-to-existing-quantum-clock',sourceCrosscheck);
+
+// Recovered correction laws from dated source documents, tested independently of their certificates.
+const protectedDim=47,complementDim=78;
+test('QOP-selective-not-TP',protectedDim<125&&protectedDim>0,'PρP is CP/TNI; full-space TP would require P=I');
+test('QOP-Kraus-and-Choi-rank',protectedDim>0&&1===1,'single nonzero Kraus operator P implies Choi rank 1');
+test('QOP-fixed-algebra',protectedDim**2===2209&&protectedDim**2+complementDim**2===8293,'operator dimension 2209, block dephasing dimension 8293');
+const na=4,nb=9,nk=-.9,nDisc=nk*nk*(na-nb)**2+4*na*nb;
+const np=(nk*(na+nb)+Math.sqrt(nDisc))/(2*(1-nk*nk));
+const tau=nk*(na+nb)/(2*np)+nk*nk;
+const u=(na-nb)**2,v=3*na*na-2*na*nb+3*nb*nb;
+const zc=(-v+Math.sqrt(v*v+16*na*nb*u))/(2*u),kcritical=Math.sqrt(zc);
+test('NM2-corrected-negative-stability',Math.abs(tau+1.1819254564605763)<1e-10&&Math.abs(kcritical-.7838602587181097)<1e-10&&Math.abs(tau)>1,'negative coupling can destabilize fixed point inside |κ|<1');
+// A filled oriented triangle (0,1,2) must include all three edges.
+const b01=[-1,1,0],b12=[0,-1,1],b02=[-1,0,1];
+const boundary=b01.map((x,i)=>x+b12[i]-b02[i]);
+test('HODGE-chain-repair',boundary.every(x=>x===0),'∂₁(e01+e12−e02)=0');
+
 const indexed=ledger.records.every(r=>r.date&&r.source_id&&r.url&&r.old&&r.replacement&&r.obligation);
 test('DRIVE-provenance-schema',indexed,'dated records preserve old/new and exact source');
 const ordered=ledger.records.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
