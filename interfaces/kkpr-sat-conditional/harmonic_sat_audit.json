@@ -1,0 +1,8 @@
+{
+  "cases": 160,
+  "assertion_groups": 1123,
+  "quantum_dilation_checks": 480,
+  "max_residual": 2.6645352591003757e-15,
+  "max_qubits": 16,
+  "universal_polynomial_closure": false
+}
