@@ -1,0 +1,34 @@
+{
+  "certificate": "KKP-R-SAT-CONDITIONAL-20261201",
+  "date": "2026-12-01",
+  "replay_command": "OPENBLAS_NUM_THREADS=1 python kkpr_closure_validation.py",
+  "source": {
+    "path": "website/interfaces/kkpr-sat-conditional/kkpr_closure_validation.py",
+    "bytes": 2195,
+    "sha256": "7cb7390bc1dc092f0858dc70d426b79d84aff5bbab7b60bee111752491034986",
+    "git_blob_sha1": "b2a84615ff606a412121c9d841136585aea73372"
+  },
+  "results": {
+    "path": "website/interfaces/kkpr-sat-conditional/kkpr_closure_validation.json",
+    "bytes": 331,
+    "sha256": "4914e37e414f2e368b93ad8a46f5d45e5f59a66ab6907a158fa82dadc95aa38d",
+    "git_blob_sha1": "f8060e53465647913be31d8425a90ebfb7dd51e5",
+    "checks": {
+      "CNF": 180,
+      "SAT": 100,
+      "UNSAT": 80,
+      "polynomial_selector": 180,
+      "elimination": 630,
+      "quantum_blocks": 540,
+      "recruitment": 100,
+      "amortization": 1000
+    },
+    "maximum_absolute_residual": 9.947598300641403e-14
+  },
+  "evidence": {
+    "proof_status": "conditional equivalence established; universal constructive polynomial closure unresolved",
+    "method": "bounded exhaustive assignment tests; exact rational selector tests; classical quantum-operator block simulation; telescoping potential arithmetic",
+    "physical_quantum_hardware": false,
+    "external_peer_review": false
+  }
+}
