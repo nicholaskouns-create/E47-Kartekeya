@@ -1,0 +1,785 @@
+{
+  "certificate_code": "MC-E47-ALPHA-FROM-OMEGA-INDEPENDENT-20261130-001",
+  "title": "Alpha from Omega: independent validation of the spectral kernel, Skyrmion geometry, response operator and 8-qubit dilation",
+  "commit_sha": "fbf575e381e0f0471b94cfc722a82d5387b66c8f",
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "mpmath": "1.3.0",
+    "host": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "method": "exact rational arithmetic, 50-digit mpmath quadrature, finite differences, float64 linear algebra, circuit-level statevector simulation of the dilation; independent of validate.py",
+    "script": "research/e47/alpha-omega-spectral/independent_validation.py",
+    "code_sha256": "276a9aa7008eda8e6bbbb32e675e6af4be6654ca9cf116ae6a3cac249f9cf19e",
+    "source": {
+      "page": "https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/alpha-omega-spectral/",
+      "sha256": {
+        "research/e47/alpha-omega-spectral/validate.py": "19edc8b4e287726908d9e14bb8725ccf4b04f96b91ddce491f0676ef00b5a23a",
+        "research/e47/alpha-omega-spectral/validation_results.json": "5591e1899192fe5c4ae0e6cfcaacd1f5d99fbd4e76974beac3c03b02512a6946",
+        "research/e47/alpha-omega-spectral/DERIVATION.md": "4b568a9361086d4bfcaa95f8bd01e996017e177ef15d28d5691708fe04634478",
+        "website/interfaces/alpha-omega-spectral/index.html": "41804f6371e9e76d412baf7aed8ab688e07b126cb27def1414b3d10d08c7bdcf"
+      }
+    },
+    "generated_at": "2026-12-01T06:53:31+00:00"
+  },
+  "residuals": {
+    "01.1": 0.0,
+    "01.2": 0.0,
+    "01.3": 0.0,
+    "01.4": 0.0,
+    "01.5": 0.0,
+    "01.6": 6.394884621840902e-14,
+    "01.7": 4.0545599720268356e-14,
+    "01.8": 1.631627647913856e-14,
+    "01.9": 1.4995292506827028e-12,
+    "01.10": 0.0,
+    "02.1": 0.0,
+    "02.2": 0.0,
+    "02.3": 0.00026609322704883044,
+    "02.4": 2.918759950215428e-22,
+    "02.5": 5.551115123125783e-16,
+    "02.6": 6.506054874249144e-15,
+    "02.7": 1.1682999882885251e-14,
+    "03.1": 0.0,
+    "03.2": 2.220446049250313e-16,
+    "03.3": 3.168994634510748e-10,
+    "03.4": 3.4211388289180104e-49,
+    "03.5": 1.7105694144590052e-49,
+    "03.6": 0.0,
+    "03.7": 1.6704779438076223e-52,
+    "03.8": 6.228530562057482e-52,
+    "04.1": 0.0,
+    "04.2": 0.0,
+    "05.1": 1.9482501926304637e-14,
+    "05.2": 2.842170943040401e-14,
+    "05.3": 0.0,
+    "05.4": 4.404804436945552e-10,
+    "05.5": 1.044048714879764e-53,
+    "05.6": 2.842170943040401e-14,
+    "05.7": 4.404804436945552e-10,
+    "05.8": 6.990363291095141e-10,
+    "06.1": 2.2395283871748125e-14,
+    "06.2": 2.5872543920759484e-14,
+    "06.3": 0.0,
+    "06.4": 2.220446049250313e-15,
+    "R.1": 5.6198207728249785e-15,
+    "R.2": 1.8318679906315083e-14,
+    "R.3": 0.0,
+    "R.4": 1.5280180185239368e-11,
+    "R.5": 0.0
+  },
+  "result": {
+    "status": "pass",
+    "passed": 44,
+    "total": 44,
+    "checks": [
+      {
+        "id": "01.1",
+        "statement": "σ(C) = {0,2,6,12,20,30,42}",
+        "route": "ℚ weight census of V₂⊗V₂⊗V₂",
+        "value": [
+          0,
+          2,
+          6,
+          12,
+          20,
+          30,
+          42
+        ],
+        "target": [
+          0,
+          2,
+          6,
+          12,
+          20,
+          30,
+          42
+        ],
+        "residual": 0.0,
+        "tolerance": 0,
+        "pass": true
+      },
+      {
+        "id": "01.2",
+        "statement": "multiplicities = {1,9,25,28,27,22,13}",
+        "route": "ℚ weight census",
+        "value": [
+          1,
+          9,
+          25,
+          28,
+          27,
+          22,
+          13
+        ],
+        "target": [
+          1,
+          9,
+          25,
+          28,
+          27,
+          22,
+          13
+        ],
+        "residual": 0.0,
+        "tolerance": 0,
+        "pass": true
+      },
+      {
+        "id": "01.3",
+        "statement": "carrier 125, protected 47, complement 78",
+        "route": "ℚ sum of multiplicities",
+        "value": [
+          125,
+          47,
+          78
+        ],
+        "target": [
+          125,
+          47,
+          78
+        ],
+        "residual": 0.0,
+        "tolerance": 0,
+        "pass": true
+      },
+      {
+        "id": "01.4",
+        "statement": "P₄₇ = C(C−2)(C−12)(C−20)(C−31)(C−42)/1814400 is 1 on λ = 6, 30 and 0 elsewhere",
+        "route": "ℚ evaluation on the spectrum",
+        "value": [
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        "target": [
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        "residual": 0.0,
+        "tolerance": 0,
+        "pass": true
+      },
+      {
+        "id": "01.5",
+        "statement": "P² = P and K·P = 0 as polynomial identities on σ(C)",
+        "route": "ℚ evaluation on the spectrum",
+        "value": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "residual": 0.0,
+        "tolerance": 0,
+        "pass": true
+      },
+      {
+        "id": "01.6",
+        "statement": "C from J₊, J₋, J_z has the census spectrum",
+        "route": "f64 eigh of C",
+        "value": [
+          0,
+          2,
+          6,
+          12,
+          20,
+          30,
+          42
+        ],
+        "target": [
+          0,
+          2,
+          6,
+          12,
+          20,
+          30,
+          42
+        ],
+        "residual": 6.394884621840902e-14,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "01.7",
+        "statement": "the polynomial P₄₇ equals the spectral projector",
+        "route": "f64 polynomial vs eigenvector projector",
+        "value": "‖P_poly − P_spec‖₂",
+        "target": 0,
+        "residual": 4.0545599720268356e-14,
+        "tolerance": 1e-09,
+        "pass": true
+      },
+      {
+        "id": "01.8",
+        "statement": "P² = P = P†",
+        "route": "f64",
+        "value": "max(‖P²−P‖₂, ‖P−P†‖₂)",
+        "target": 0,
+        "residual": 1.631627647913856e-14,
+        "tolerance": 1e-12,
+        "pass": true
+      },
+      {
+        "id": "01.9",
+        "statement": "PQ = 0 and K·P = 0",
+        "route": "f64",
+        "value": "max(‖PQ‖₂, ‖KP‖₂)",
+        "target": 0,
+        "residual": 1.4995292506827028e-12,
+        "tolerance": 1e-09,
+        "pass": true
+      },
+      {
+        "id": "01.10",
+        "statement": "Ω_c = Tr(P)/125 = 47/125",
+        "route": "f64 trace",
+        "value": 0.376,
+        "target": 0.376,
+        "residual": 0.0,
+        "tolerance": 1e-13,
+        "pass": true
+      },
+      {
+        "id": "02.1",
+        "statement": "γ = 11664, Λ = 186624, ε⋆ = 1/99144, ρ⋆ = 15/17",
+        "route": "ℚ spectrum of A = K²",
+        "value": [
+          "11664",
+          "186624",
+          "1/99144",
+          "15/17"
+        ],
+        "target": [
+          "11664",
+          "186624",
+          "1/99144",
+          "15/17"
+        ],
+        "residual": 0.0,
+        "tolerance": 0,
+        "pass": true
+      },
+      {
+        "id": "02.2",
+        "statement": "Γ = 1 on E₄₇ and max|Γ| off E₄₇ = 15/17, so ‖Γⁿ − P‖₂ = (15/17)ⁿ exactly",
+        "route": "ℚ spectrum of Γ",
+        "value": [
+          "1",
+          "1",
+          "15/17"
+        ],
+        "target": [
+          "1",
+          "1",
+          "15/17"
+        ],
+        "residual": 0.0,
+        "tolerance": 0,
+        "pass": true
+      },
+      {
+        "id": "02.3",
+        "statement": "‖Γⁿ − P‖₂ = (15/17)ⁿ for n = 1, 10, 50, 100, 150, 220",
+        "route": "f64 matrix powers vs exact; relative, and (15/17)²²⁰ = 1.1×10⁻¹² sits near the f64 floor",
+        "value": "max relative deviation",
+        "target": 0,
+        "residual": 0.00026609322704883044,
+        "tolerance": 0.001,
+        "pass": true
+      },
+      {
+        "id": "02.4",
+        "statement": "(15/17)²⁵⁰ = 2.573857×10⁻¹⁴",
+        "route": "mp 50 digits",
+        "value": 2.5738570291875996e-14,
+        "target": 2.573857e-14,
+        "residual": 2.918759950215428e-22,
+        "tolerance": 5e-21,
+        "pass": true
+      },
+      {
+        "id": "02.5",
+        "statement": "e^(−tA) → P with ‖e^(−tA) − P‖₂ = e^(−γt)",
+        "route": "f64 expm at t = 10⁻⁵, 5·10⁻⁵, 10⁻⁴",
+        "value": "max deviation",
+        "target": 0,
+        "residual": 5.551115123125783e-16,
+        "tolerance": 1e-09,
+        "pass": true
+      },
+      {
+        "id": "02.6",
+        "statement": "PΓ = ΓP = P",
+        "route": "f64",
+        "value": "max(‖PΓ−P‖₂, ‖ΓP−P‖₂)",
+        "target": 0,
+        "residual": 6.506054874249144e-15,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "02.7",
+        "statement": "x = Px + Qx with ⟨Px, Qx⟩ = 0",
+        "route": "f64 random x",
+        "value": "|⟨Px,Qx⟩|",
+        "target": 0,
+        "residual": 1.1682999882885251e-14,
+        "tolerance": 1e-12,
+        "pass": true
+      },
+      {
+        "id": "03.1",
+        "statement": "Vol(S³) = 2π²",
+        "route": "mp quadrature of the separable measure sin²χ sinθ dχ dθ dφ",
+        "value": 19.739208802178716,
+        "target": 19.739208802178716,
+        "residual": 0.0,
+        "tolerance": 1e-30,
+        "pass": true
+      },
+      {
+        "id": "03.2",
+        "statement": "U_R(x) ∈ SU(2)",
+        "route": "f64 |a|² + |b|² at 12 points",
+        "value": "max deviation",
+        "target": 0,
+        "residual": 2.220446049250313e-16,
+        "tolerance": 1e-14,
+        "pass": true
+      },
+      {
+        "id": "03.3",
+        "statement": "|∇U_R|² = 12R²/(r²+R²)²",
+        "route": "f64 central differences at 12 points",
+        "value": "max relative deviation",
+        "target": 0,
+        "residual": 3.168994634510748e-10,
+        "tolerance": 1e-07,
+        "pass": true
+      },
+      {
+        "id": "03.4",
+        "statement": "∫|∇U_R|² d³x = 12π²R",
+        "route": "mp quadrature, R = 0.5, 1.7, 3",
+        "value": "max deviation",
+        "target": 0,
+        "residual": 3.4211388289180104e-49,
+        "tolerance": 1e-30,
+        "pass": true
+      },
+      {
+        "id": "03.5",
+        "statement": "∫3[2R/(r²+R²)]⁴ d³x = 6π²/R",
+        "route": "mp quadrature, R = 0.5, 1.7, 3",
+        "value": "max deviation",
+        "target": 0,
+        "residual": 1.7105694144590052e-49,
+        "tolerance": 1e-30,
+        "pass": true
+      },
+      {
+        "id": "03.6",
+        "statement": "the map covers S³ once (π₃ degree 1): ∫ Jacobian = Vol(S³)",
+        "route": "mp quadrature of (2R/(r²+R²))³",
+        "value": "max deviation from 2π²",
+        "target": 0,
+        "residual": 0.0,
+        "tolerance": 1e-30,
+        "pass": true
+      },
+      {
+        "id": "03.7",
+        "statement": "𝒢 = Vol(S³)/∫|∇U_R|² = 1/(6R)",
+        "route": "mp",
+        "value": "max deviation",
+        "target": 0,
+        "residual": 1.6704779438076223e-52,
+        "tolerance": 1e-45,
+        "pass": true
+      },
+      {
+        "id": "03.8",
+        "statement": "E(R) = (3π²fπ²/2)R + 3π²/(eₛ²R) is minimal at R⋆ = √2/(eₛfπ)",
+        "route": "mp bracketed root of dE/dR with d²E/dR² > 0, three (fπ, eₛ)",
+        "value": "max deviation",
+        "target": 0,
+        "residual": 6.228530562057482e-52,
+        "tolerance": 1e-25,
+        "pass": true
+      },
+      {
+        "id": "04.1",
+        "statement": "φ(s) = (H(s)⁻¹)₁₁ = (s+b+2η)/[(s+a)(s+b)+2η(2s+a+b)]",
+        "route": "ℚ at five random rational points",
+        "value": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "residual": 0.0,
+        "tolerance": 0,
+        "pass": true
+      },
+      {
+        "id": "04.2",
+        "statement": "φ(0) − 1/(a+b) = b²/[(a+b)(ab+2η(a+b))] → 0 as η → ∞",
+        "route": "ℚ, η = 10…10⁶",
+        "value": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "residual": 0.0,
+        "tolerance": 0,
+        "pass": true
+      },
+      {
+        "id": "05.1",
+        "statement": "[K, 𝒵] = [Γ, 𝒵] = 0",
+        "route": "f64",
+        "value": "max commutator norm",
+        "target": 0,
+        "residual": 1.9482501926304637e-14,
+        "tolerance": 1e-09,
+        "pass": true
+      },
+      {
+        "id": "05.2",
+        "statement": "Tr Q = 78",
+        "route": "f64 trace",
+        "value": 77.99999999999997,
+        "target": 78,
+        "residual": 2.842170943040401e-14,
+        "tolerance": 1e-12,
+        "pass": true
+      },
+      {
+        "id": "05.3",
+        "statement": "4π·Tr 𝒵 = 125 + 2π²·Tr(Q)/125 = 125 + 156π²/125",
+        "route": "ℚ coefficient of π²",
+        "value": "156/125",
+        "target": "156/125",
+        "residual": 0.0,
+        "tolerance": 0,
+        "pass": true
+      },
+      {
+        "id": "05.4",
+        "statement": "α⁻¹_model = 137.317266293",
+        "route": "mp 50 digits",
+        "value": "137.31726629255951956",
+        "target": "137.317266293",
+        "residual": 4.404804436945552e-10,
+        "tolerance": 5e-10,
+        "pass": true
+      },
+      {
+        "id": "05.5",
+        "statement": "α_model = 125/(15625 + 156π²)",
+        "route": "mp identity",
+        "value": "|1/α⁻¹ − 125/(15625+156π²)|",
+        "target": 0,
+        "residual": 1.044048714879764e-53,
+        "tolerance": 1e-48,
+        "pass": true
+      },
+      {
+        "id": "05.6",
+        "statement": "4π·Tr 𝒵 from the 125×125 matrix",
+        "route": "f64 trace",
+        "value": 137.31726629255948,
+        "target": 137.3172662925595,
+        "residual": 2.842170943040401e-14,
+        "tolerance": 1e-09,
+        "pass": true
+      },
+      {
+        "id": "05.7",
+        "statement": "signed discrepancy from CODATA 2022 = +0.281267116",
+        "route": "mp",
+        "value": 0.28126711555951955,
+        "target": 0.281267116,
+        "residual": 4.404804436945552e-10,
+        "tolerance": 5e-10,
+        "pass": true
+      },
+      {
+        "id": "05.8",
+        "statement": "relative discrepancy = 0.20525053 %",
+        "route": "mp",
+        "value": 0.20525053069903632,
+        "target": 0.20525053,
+        "residual": 6.990363291095141e-10,
+        "tolerance": 5e-09,
+        "pass": true
+      },
+      {
+        "id": "06.1",
+        "statement": "D = √(I − Γ̃²) ⪰ 0 with Γ̃ = Γ ⊕ I₃ on 7 qubits",
+        "route": "ℚ spectral values, Lagrange projectors in C (no eigendecomposition)",
+        "value": "max(‖D² − (I − Γ̃²)‖₂, ‖D − Dᵀ‖₂)",
+        "target": 0,
+        "residual": 2.2395283871748125e-14,
+        "tolerance": 1e-12,
+        "pass": true
+      },
+      {
+        "id": "06.2",
+        "statement": "U = [[Γ̃, D], [D, −Γ̃]] is unitary on 8 qubits (256 amplitudes)",
+        "route": "f64",
+        "value": "‖U†U − I‖₂",
+        "target": 0,
+        "residual": 2.5872543920759484e-14,
+        "tolerance": 1e-12,
+        "pass": true
+      },
+      {
+        "id": "06.3",
+        "statement": "(⟨0|⊗I) U (|0⟩⊗I) = Γ̃",
+        "route": "f64",
+        "value": "‖U₀₀ − Γ̃‖₂",
+        "target": 0,
+        "residual": 0.0,
+        "tolerance": 0.0,
+        "pass": true
+      },
+      {
+        "id": "06.4",
+        "statement": "postselected n-step state ∝ Γ̃ⁿ|x₀⟩, success → ‖Px₀‖²",
+        "route": "circuit simulation, 220 steps",
+        "value": 0.32970027872978724,
+        "target": 0.32970027872978946,
+        "residual": 2.220446049250313e-15,
+        "tolerance": 1e-12,
+        "pass": true
+      },
+      {
+        "id": "R.1",
+        "statement": "the record's quantum steps (n = 0, 1, 20, 100, 220) reproduce",
+        "route": "circuit simulation vs validation_results.json",
+        "value": "max deviation",
+        "target": 0,
+        "residual": 5.6198207728249785e-15,
+        "tolerance": 1e-10,
+        "pass": true
+      },
+      {
+        "id": "R.2",
+        "statement": "the record's α numbers reproduce",
+        "route": "mp vs validation_results.json",
+        "value": "max deviation",
+        "target": 0,
+        "residual": 1.8318679906315083e-14,
+        "tolerance": 1e-12,
+        "pass": true
+      },
+      {
+        "id": "R.3",
+        "statement": "the record's exact constants reproduce",
+        "route": "ℚ vs validation_results.json",
+        "value": [
+          "47/125",
+          11664,
+          186624,
+          "1/99144",
+          "15/17",
+          47,
+          78
+        ],
+        "target": [
+          "47/125",
+          11664,
+          186624,
+          "1/99144",
+          "15/17",
+          47,
+          78
+        ],
+        "residual": 0.0,
+        "tolerance": 0,
+        "pass": true
+      },
+      {
+        "id": "R.4",
+        "statement": "the record's operator residuals are all below 2×10⁻¹¹",
+        "route": "validation_results.json",
+        "value": 1.5280180185239368e-11,
+        "target": 0,
+        "residual": 1.5280180185239368e-11,
+        "tolerance": 2e-11,
+        "pass": true
+      },
+      {
+        "id": "R.5",
+        "statement": "validate.py reruns and every record field equals its output under the key map",
+        "route": "subprocess run of validate.py vs validation_results.json",
+        "value": "33 fields, 0 unequal",
+        "target": 0,
+        "residual": 0.0,
+        "tolerance": 1e-12,
+        "pass": true
+      }
+    ],
+    "quantum_steps_by_circuit": [
+      {
+        "n": 0,
+        "success": 0.9999999999999997,
+        "fidelity": 0.3297002787297896,
+        "residual": 0.8187183406216147
+      },
+      {
+        "n": 1,
+        "success": 0.8053829616869429,
+        "fidelity": 0.40937081415182164,
+        "residual": 0.6896975300500603
+      },
+      {
+        "n": 20,
+        "success": 0.3320267458187339,
+        "fidelity": 0.992993133480232,
+        "residual": 0.04823346440952419
+      },
+      {
+        "n": 100,
+        "success": 0.32970027873395996,
+        "fidelity": 0.9999999999873472,
+        "residual": 2.042477137600129e-06
+      },
+      {
+        "n": 220,
+        "success": 0.32970027872978724,
+        "fidelity": 1.0000000000000004,
+        "residual": 6.058147510597208e-13
+      }
+    ],
+    "execution_record_rerun": {
+      "run": true,
+      "finding": "validation_results.json holds the values validate.py prints today, under different key names: it is the output of an earlier revision of the script, or a hand-renamed copy of its output.",
+      "fields_compared": 33,
+      "max_float_deviation": 0.0,
+      "unequal_exact_fields": [],
+      "key_map_output_to_record": {
+        "Omega_c": "Omega_c",
+        "gamma": "gamma",
+        "Lambda": "Lambda",
+        "epsilon_opt": "epsilon_star",
+        "rho_opt": "rho_star",
+        "kernel_dimension": "projector_rank",
+        "complement_dimension": "complement_rank",
+        "skyrmion_I2": "skyrmion_gradient",
+        "candidate_alpha_inverse_exact": "candidate_alpha_inverse_expression",
+        "candidate_alpha_inverse": "candidate_alpha_inverse",
+        "experimental_alpha_inverse_comparator": "alpha_inverse_experimental_comparator",
+        "signed_inverse_discrepancy": "signed_inverse_residual",
+        "relative_inverse_discrepancy": "relative_inverse_error",
+        "quantum_statevector": "quantum_steps",
+        "quantum_statevector[].n": "quantum_steps[].n",
+        "quantum_statevector[].success": "quantum_steps[].success",
+        "quantum_statevector[].conditional_fidelity": "quantum_steps[].fidelity",
+        "quantum_statevector[].projection_residual": "quantum_steps[].residual",
+        "operator_residuals": "operator_norm_residuals",
+        "operator_residuals.P2_minus_P": "operator_norm_residuals.idempotence_P",
+        "operator_residuals.K_P": "operator_norm_residuals.annihilation_KP",
+        "operator_residuals.P_Q": "operator_norm_residuals.orthogonality_PQ",
+        "operator_residuals.P_Gamma_minus_P": "operator_norm_residuals.P_Gamma",
+        "operator_residuals.Gamma_P_minus_P": "operator_norm_residuals.Gamma_P",
+        "operator_residuals.dilation_unitarity": "operator_norm_residuals.quantum_unitarity"
+      },
+      "record_only_fields": [
+        "date",
+        "disclaimer",
+        "quantum_seed",
+        "scope"
+      ],
+      "output_only_fields": [
+        "Casimir_spectrum",
+        "candidate_alpha",
+        "carrier_dimension",
+        "interpretation",
+        "multiplicities",
+        "projector_polynomial",
+        "skyrmion_I4"
+      ],
+      "status_field": {
+        "record": "execution_record",
+        "output": "conditional_geometric_candidate"
+      },
+      "operator_residuals_max_deviation": 6.462348535570529e-27,
+      "correction": "Give validate.py's result dict the record's key names (key_map_output_to_record) and the four record-only fields; then `python validate.py > validation_results.json` regenerates the record."
+    },
+    "evidence_boundary": {
+      "validate.py": "E47 exact; stereographic integral exact for chosen ansatz; quantum dilation simulated; electromagnetic response Z postulated, not derived from UFRME; discrepancy is not an established QED correction.",
+      "validation_results.json": "Response operator Z is an independent closure postulate; the source UFRME does not derive alpha; discrepancy is not established QED radiative dressing.",
+      "this certificate": "certifies the stated identities and the arithmetic within that boundary; the dilation is simulated classically, as a 256-amplitude statevector."
+    }
+  },
+  "valid": true,
+  "evidence_class": "E0+E1",
+  "access_scope": "public"
+}
