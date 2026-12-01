@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "CNF": 180,
+    "SAT": 100,
+    "UNSAT": 80,
+    "polynomial_selector": 180,
+    "elimination": 630,
+    "quantum_blocks": 540,
+    "recruitment": 100,
+    "amortization": 1000
+  },
+  "maximum_absolute_residual": 9.947598300641403e-14,
+  "universal_polynomial_closure": "not established",
+  "hardware": false
+}
