@@ -1,0 +1,10 @@
+{
+  "cases": 320,
+  "SAT": 209,
+  "UNSAT": 111,
+  "eliminations": 1440,
+  "quantum_dilations": 4320,
+  "OR_oracles": 1440,
+  "max_residual": 7.771561172376096e-16,
+  "peak_clauses": 31
+}
