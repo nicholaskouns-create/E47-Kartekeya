@@ -212,6 +212,48 @@ The simulation implements the 256×256 unitary and ancillary extraction;
 no optimized elementary gate circuit or physical quantum device is asserted.
 ```
 
+
+## ⅩⅤ · Casimir-adapted quantum synthesis and gate resource theorem
+
+\`\`\`text
+C = Σⱼ₌₀⁶ cⱼ Pⱼ                             cⱼ = j(j+1)
+PⱼPₖ = δⱼₖPⱼ                               ΣⱼPⱼ = I₁₂₅
+λⱼ = 1 − [(cⱼ−6)(cⱼ−30)]² / 99144
+Γ = Σⱼ λⱼPⱼ
+D = Σⱼ √(1−λⱼ²) Pⱼ
+U = Σⱼ [λⱼZ + √(1−λⱼ²)X] ⊗ Pⱼ
+θⱼ = 2 arccos(λⱼ)
+λⱼZ + √(1−λⱼ²)X = Rᵧ(θⱼ) Z
+U = Σⱼ [Rᵧ(θⱼ)Z] ⊗ Pⱼ
+Distinct λⱼ: {103/153,10825/12393,1,15/17,9943/12393,−15/17}
+Seven Casimir sectors; six distinct ancilla rotations.
+UΠ = Z ⊗ P₄₇ + X ⊗ Q₇₈
+For the 3 padded basis states, λpad = 0, Upad = X ⊗ I₃.
+Rᵧ(θ) := exp(−i θ Y/2).
+\`\`\`
+
+**Generic QSD estimate, not a measured circuit:** For n = 8,
+\`\`\`text
+N_CX ≤ ⌈(23/48)·4⁸ − (3/2)·2⁸ + 4/3⌉
+     = ⌈31402⅔ − 384 + 1⅓⌉
+     = 31,020 CX gates per generic 8-qubit unitary
+220 × 31,020 = 6,824,400 CX (arithmetic bound for 220 full syntheses)
+\`\`\`
+The previously supplied 31,402 figure retained only the leading term and omitted the lower-order subtraction. Generic QSD bounds are not a demonstrated count for the structured E₄₇ circuit. In particular, constructing the exact reflection as one block extraction does not assert one elementary gate or negligible synthesis cost.
+
+**Executed separate NumPy sector experiment (2026-12-01):**
+
+\`\`\`text
+‖U_sector − U_defect‖₂       = 3.097807522230184×10⁻¹⁶
+‖U†U − I₂₅₆‖₂              = 5.056111644908814×10⁻¹⁵
+‖UΠ†UΠ − I₂₅₆‖₂           = 3.972700780019317×10⁻¹⁵
+‖ℬ(UΠ) − (P₄₇ ⊕ 0₃)‖₂     = 0
+\`\`\`
+
+**Reproducibility:** [sector code](e47_sector_synthesis_validation.py) · [sector run JSON](sector_synthesis_validation.json) · [optional Qiskit transpilation program](qiskit_transpile.py). Qiskit is not installed in the executed local environment; no actual {CX,U3} gate counts, transpiled depth, circuit equivalence check, or hardware run is claimed. The separate prior 220-round simulation is preserved in [validation.json](validation.json).
+
+**Gemini review:** The user reported an independent Google Gemini review of the fivefold projector formalism and supplied an extended SymPy/NumPy/Qiskit appendix. The attribution is recorded as a user-supplied cross-system review, not as a locally retrieved Gemini execution log.
+
 ## Reproduction
 
 `python -m pip install numpy sympy`
