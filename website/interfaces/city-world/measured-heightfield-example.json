@@ -1,0 +1,24 @@
+{
+  "schema": "CITY-MEASURED-HEIGHTFIELD-1.0",
+  "__note": "SCHEMA DEMONSTRATION ONLY: the nine elevations are synthetic, NOT USGS observations. Replace elevations with a real georeferenced DEM, source and vertical datum, then explicitly set procedural=false.",
+  "samples": 3,
+  "spanM": 20,
+  "origin": {
+    "lat": 36.1699,
+    "lon": -115.1398
+  },
+  "source": "SYNTHETIC EXAMPLE - NOT OBSERVED",
+  "datum": "synthetic/not-measured",
+  "procedural": true,
+  "heightsM": [
+    600,
+    600,
+    600,
+    600,
+    601,
+    600,
+    600,
+    600,
+    600
+  ]
+}
