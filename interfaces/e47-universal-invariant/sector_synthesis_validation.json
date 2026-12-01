@@ -1,0 +1,71 @@
+{
+  "certificate": "E47-SECTOR-QSD-20261201",
+  "carrier_dim": 125,
+  "padded_carrier_dim": 128,
+  "dilation_dim": 256,
+  "qubits": 8,
+  "casimir_sector_count": 7,
+  "distinct_controlled_rotations": 6,
+  "projector_rank": 47,
+  "complement_rank": 78,
+  "structured_vs_dilation_norm": 3.097807522230184e-16,
+  "dilation_unitarity_norm": 5.056111644908814e-15,
+  "projector_unitarity_norm": 3.972700780019317e-15,
+  "projector_block_error_norm": 0,
+  "generic_qsd_bound_cx_per_unitary": 31020,
+  "generic_qsd_bound_cx_220": 6824400,
+  "qsd_bound_expression": "31020",
+  "qsd_status": "analytic generic upper bound only; no executed Qiskit transpilation",
+  "simulation": "NumPy complex state vector; no physical device",
+  "rotations": [
+    {
+      "spin_j": 0,
+      "casimir": 0,
+      "dimension": 1,
+      "gamma_eigenvalue": "103/153",
+      "ry_angle_rad": 1.6645300038791428
+    },
+    {
+      "spin_j": 1,
+      "casimir": 2,
+      "dimension": 9,
+      "gamma_eigenvalue": "10825/12393",
+      "ry_angle_rad": 1.0169951880138852
+    },
+    {
+      "spin_j": 2,
+      "casimir": 6,
+      "dimension": 25,
+      "gamma_eigenvalue": "1",
+      "ry_angle_rad": 0
+    },
+    {
+      "spin_j": 3,
+      "casimir": 12,
+      "dimension": 28,
+      "gamma_eigenvalue": "15/17",
+      "ry_angle_rad": 0.9799146525074567
+    },
+    {
+      "spin_j": 4,
+      "casimir": 20,
+      "dimension": 27,
+      "gamma_eigenvalue": "9943/12393",
+      "ry_angle_rad": 1.2792898570707103
+    },
+    {
+      "spin_j": 5,
+      "casimir": 30,
+      "dimension": 22,
+      "gamma_eigenvalue": "1",
+      "ry_angle_rad": 0
+    },
+    {
+      "spin_j": 6,
+      "casimir": 42,
+      "dimension": 13,
+      "gamma_eigenvalue": "-15/17",
+      "ry_angle_rad": 5.303270654672129
+    }
+  ]
+}
