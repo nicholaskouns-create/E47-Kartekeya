@@ -2,6 +2,12 @@
 
 **Status:** Exact E₄₇ spectral statements verified; candidate scalar susceptibility derived conditional on the stated static model; **unique electromagnetic coupling not derived from the present UFRME action**. Preserve all pre-existing claims and original sources unmodified.
 
+## Complete archive and live in-situ publication
+
+- [Research web page](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/alpha-omega-spectral/)
+- [Google Drive full source archive](https://docs.google.com/document/d/1gTDoNw4wm0hKqX8UnsobrBxrU7Pq8AU9H3DIMdjcyX8/edit)
+- [Symbolic derivation](DERIVATION.md), [Executable Python](validate.py), [Execution ledger](validation_results.json)
+
 ## Sources
 
 - Unified Field–Recursion Master Equation (UFRME), original: https://docs.google.com/document/d/1SAg87IpKDlleJDXnBHUqwR56Fz9uj4S_144TMA4Y1NI/edit
