@@ -1,12 +1,80 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KKP–R · Alpha from Omega · Spectral Boundary</title><meta name="description" content="Reproducible E47 spectral invariant, UFRME susceptibility, dimensional normalization and constructive non-identifiability."><style>:root{color-scheme:dark;--bg:#0a1018;--paper:#121e2c;--ink:#eef3fa;--muted:#adbdcb;--line:#354759;--accent:#85e4c8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}main,header{max-width:930px;margin:auto;padding:26px 20px}a{color:var(--accent)}h1{font-size:clamp(29px,6vw,48px);line-height:1.08}h2{margin-top:33px}p{max-width:78ch}.sub{color:var(--muted)}section{border-top:1px solid var(--line);padding-top:14px}code,pre{font:14px/1.7 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}pre,.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}.metric{color:var(--accent);font-size:27px;font-weight:700}label{display:block;margin:15px 0 4px}input{width:100%;accent-color:#85e4c8}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}footer{padding:24px;color:var(--muted)}</style></head><body><header><p class="sub">AIMS Research Institute · E₄₇ / Unified Field–Recursion · 2026-11-30</p><h1>Alpha from Omega:<br>Spectral Identification Boundary</h1><p>This instrument preserves the exact E₄₇ invariant while isolating the additional input required to determine electromagnetic coupling. <strong>The current action does not yield a parameter-free α.</strong></p><nav><a href="../../formalism-atlas/">Formalism Atlas</a> · <a href="../../e47-certification/">E₄₇ Certification</a> · <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/tree/main/research/e47/alpha-omega-spectral/">Derivation and Python</a></nav></header><main><section><h2>Ⅰ · Exact spectral kernel</h2><p class="metric">Ω꜀ = Tr(P₄₇)/125 = 47/125 = 0.376</p><pre>K = (C − 6I)(C − 30I)
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alpha from Omega · Accordant / E₄₇</title><meta name="description" content="E47 spectral projector, Skyrmion integral, conditional gauge coupling, independent Python and 8-qubit statevector validation.">
+<style>
+:root{color-scheme:dark;--bg:#091018;--surface:#12202b;--ink:#f1f5f7;--muted:#adbec9;--line:#334854;--teal:#87e5ce;--gold:#e6c88f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,sans-serif}
+header,main,footer{max-width:1050px;margin:0 auto;padding:26px 21px}h1{font:500 clamp(38px,6vw,69px)/1.08 Georgia,serif;letter-spacing:-.02em;margin:10px 0}h2{font:500 clamp(23px,4vw,32px) Georgia,serif;margin:0 0 14px}h3{margin-bottom:7px}.kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--teal)}.muted{color:var(--muted)}.intro{max-width:850px;font-size:19px}.links{display:flex;flex-wrap:wrap;gap:11px;margin:26px 0}a{color:var(--teal)}.links a{border:1px solid var(--line);border-radius:7px;padding:8px 12px;text-decoration:none}.links a:hover{background:var(--surface)}
+section{border-top:1px solid var(--line);padding:27px 0}.math{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.9 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}.metric{padding:17px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.metric small{display:block;color:var(--muted)}.metric strong{display:block;font-size:24px;font-weight:550;overflow-wrap:anywhere}
+.notice{border-left:3px solid var(--gold);padding:12px 18px;background:#3327184a}.panel{border:1px solid var(--line);padding:18px;border-radius:12px;background:var(--surface)}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:11px 8px;text-align:left}input{width:100%;accent-color:#87e5ce}label{display:flex;justify-content:space-between}button{border:1px solid var(--teal);color:var(--teal);background:transparent;padding:9px 15px;border-radius:8px;cursor:pointer}button:hover{background:#87e5ce22}
+.flow{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.flow span{padding:8px 12px;border:1px solid var(--line);border-radius:6px}.flow i{color:var(--teal)}footer{font-size:13px;color:var(--muted)}@media(max-width:600px){.math{font-size:13px}.metric strong{font-size:21px}}
+</style></head><body>
+<header><div class="kicker">AIMS Research Institute · Mathematical City · E₄₇</div><h1>Alpha from Omega</h1><p class="intro">Accordant spectral–variational derivation, exact E₄₇ projection, Skyrmion geometry and an explicitly defined electromagnetic coupling candidate. Includes executed Python and eight-qubit statevector validation.</p>
+<div class="flow"><span>Σ</span><i>→</i><span>Γ</span><i>→</i><span>Λ</span><i>→</i><span>Ψ</span><i>→</i><span>Ω꜀</span><i>→</i><span>𝒵</span><i>→</i><span>α</span></div>
+<nav class="links"><a href="../formalism-atlas/">← Formalism Atlas</a><a href="../e47-certification/">E₄₇ Certification</a><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/tree/main/research/e47/alpha-omega-spectral/">GitHub research source</a><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/alpha-omega-spectral/validate.py">Python validator</a></nav>
+<div class="notice"><strong>Evidence boundary.</strong> Ω꜀ = 47/125 is an exact spectral result. The geometric expression α⁻¹ = 125 + 156π²/125 follows from a <em>defined</em> response operator; the original Unified Field–Recursion action has not independently generated that gauge normalization. The 0.20525% discrepancy is not a derived QED correction.</div></header>
+<main>
+<section><h2>01 · Exact spectral kernel</h2><div class="grid"><div class="metric"><small>Carrier dimension</small><strong>125</strong></div><div class="metric"><small>Protected dimension</small><strong>47</strong></div><div class="metric"><small>Complement</small><strong>78</strong></div><div class="metric"><small>Ω꜀</small><strong>47/125</strong></div></div>
+<pre class="math">ℋ = V₂ ⊗ V₂ ⊗ V₂
+C = Jₓ² + Jᵧ² + J𝓏²
+σ(C) = {0, 2, 6, 12, 20, 30, 42}
+multiplicities = {1, 9, 25, 28, 27, 22, 13}
+
+K = (C − 6I)(C − 30I)
 P₄₇ = C(C−2I)(C−12I)(C−20I)(C−31I)(C−42I)/1814400
-P₄₇² = P₄₇ = P₄₇†
-Γ = I − K²/99144
-P₄₇Γⁿ = ΓⁿP₄₇ = P₄₇
-‖Γⁿ − P₄₇‖₂ = (15/17)ⁿ</pre></section><section><h2>Ⅱ · Scalar recursion and Skyrme radius</h2><pre>H(s) = [[s+a+2η, −2η], [−2η, s+b+2η]]
+P² = P = P† ; Q = I−P ; PQ = 0
+Ω꜀ = Tr(P)/125 = 47/125</pre></section>
+<section><h2>02 · Algebraic, discrete and continuous projector</h2>
+<pre class="math">A = K² ⪰ 0 ; γ = 11664 ; Λ = 186624
+ε⋆ = 2/(γ+Λ) = 1/99144
+Γ = I − ε⋆A ; ρ⋆ = 15/17
+P = p(C) = limₙ→∞ Γⁿ = limₜ→∞ e⁻ᵗᴬ
+PΓⁿ = ΓⁿP = P
+‖Γⁿ−P‖₂ = (15/17)ⁿ
+x = Px + Qx ; ⟨Px,Qx⟩ = 0</pre>
+<div class="panel"><label for="iter">Iteration n <output id="nval">220</output></label><input type="range" id="iter" min="0" max="250" value="220" step="1"><div class="grid"><div class="metric"><small>Exact spectral norm bound (15/17)ⁿ</small><strong id="bound"></strong></div><div class="metric"><small>Invariant Ω꜀</small><strong>0.376000</strong></div></div></div></section>
+<section><h2>03 · Skyrmion variational geometry</h2><pre class="math">SU(2) ≅ S³ ; π₃(S³) ≅ ℤ ; Vol(S³)=2π²
+U_R(x) = [(r²−R²)I+2iR(x·σ)]/(r²+R²)
+|∇U_R|² = 12R²/(r²+R²)²
+∫ℝ³ |∇U_R|² d³x = 12π²R
+∫ℝ³ 3[2R/(r²+R²)]⁴ d³x = 6π²/R
+𝒢ₛ³ = Vol(S³)/∫|∇U_R|² = 1/(6R)
+E(R) = (3π² fπ²/2)R + 3π²/(eₛ²R)
+R⋆ = √2/(eₛfπ) [chosen energy convention]</pre></section>
+<section><h2>04 · Recursive field response and physical normalization</h2>
+<pre class="math">a ≔ V″(ψ₀), b ≔ Vᵣᵢ″(I₀), η ≥ 0
+H(s) = [[s+a+2η, −2η], [−2η,s+b+2η]]
 φ(s) = (s+b+2η)/[(s+a)(s+b)+2η(2s+a+b)]
-lim η→∞ φ(0) = 1/(a+b)
-R⋆ = √2/(eₛ fπ) (selected Q=1 variational ansatz)</pre></section><section><h2>Ⅲ · Physical dimensions</h2><p>In natural units [a]=[b]=mass², [fπ]=mass, [eₛ]=1. Consequently (a+b)/(eₛfπ) is not dimensionless. Introduce an independently specified mass scale M₀:</p><pre>B̂ = (a+b)/(M₀ eₛ fπ)
-φ̂∞ = M₀²/(a+b), R̂⋆ = √2 M₀/(eₛ fπ)
-φ̂∞/R̂⋆ = 1/(√2 B̂)
-Conditional only: α_candidate⁻¹ = √2π/(3 B̂)</pre><p class="sub">This candidate additionally assumes Z=φ̂/(6R̂) and α⁻¹=4πZ, neither derived as a Maxwell kinetic coefficient in the original action.</p></section><section><h2>Ⅳ · Constructive countermodels</h2><p>Keep K and Ω꜀ unchanged. Change independent potential curvatures a and b; B̂ and the candidate coupling change. Values are dimensionless test examples, not fits.</p><div class="panel"><label>a/M₀² <output id="ao">1</output></label><input id="a" type="range" min=".25" max="8" step=".25" value="1"><label>b/M₀² <output id="bo">1</output></label><input id="b" type="range" min=".25" max="8" step=".25" value="1"><p>Assumption: eₛ=1 and fπ/M₀=1</p><table><tr><th>Observable</th><th>Computed</th></tr><tr><td>Ω꜀</td><td>0.376 (unchanged)</td></tr><tr><td>B̂</td><td id="bval"></td></tr><tr><td>Conditional α⁻¹</td><td id="aval"></td></tr></table></div><p>More generally, the original action does not contain a uniquely normalized U(1) Maxwell term. Adding −zFμνFμν/4 with arbitrary z&gt;0 leaves the E₄₇ spectrum unchanged and yields α=1/(4πz) under a fixed unit-charge convention. This proves the missing identification is independent of Ω꜀ until additional structure fixes z.</p></section><section><h2>Ⅴ · Constructive completion</h2><p>Specify the charged field representation and covariant derivative, derive the Maxwell coefficient from the parent action, fix M₀/source units and establish a spectral identity for a+b. Only then evaluate α before comparison with experiment.</p><p><strong>Σ → Γ → Λ → Ψ → Ωₑ → α</strong></p></section></main><footer>Mathematical identities, conditional models, and open physical derivations remain separate. Existing sources and results are preserved.</footer><script>const a=document.getElementById("a"),b=document.getElementById("b");function update(){const av=+a.value,bv=+b.value,B=av+bv;document.getElementById("ao").textContent=av.toFixed(2);document.getElementById("bo").textContent=bv.toFixed(2);document.getElementById("bval").textContent=B.toFixed(6);document.getElementById("aval").textContent=(Math.SQRT2*Math.PI/(3*B)).toFixed(12)}a.addEventListener("input",update);b.addEventListener("input",update);update()</script></body></html>
+lim η→∞ φ(0)=1/(a+b)
+[a]=[b]=mass², [fπ]=mass, [eₛ]=1
+B̂=(a+b)/(M₀eₛfπ)  [dimensionless when M₀ is specified]
+Zₖₖₚ = φ̂/(6R̂)  [proposed impedance relation]</pre>
+<p class="muted">The original action supplies locking and scalar sectors but does not uniquely fix their potential curvatures, the reference scale M₀, or a charged U(1) kinetic coefficient.</p></section>
+<section><h2>05 · Explicit spectral–geometric response</h2><pre class="math">𝒵 ≔ [I + (1/125)∫ₛ³ Q dμ]/(4π)
+   = [I + (2π²/125)Q]/(4π)
+[K,𝒵] = [Γ,𝒵] = 0
+Zₖₖₚ ≔ Tr(𝒵)             [definition / closure postulate]
+F(Z) ≔ 1/(4πZ)          [fixed unit-charge convention]
+αₘₒ𝒹ₑₗ⁻¹ ≔ 4πTr(𝒵)
+           = 125 + 2π²·Tr(Q)/125
+           = 125 + 156π²/125
+αₘₒ𝒹ₑₗ = 125/(15625+156π²)</pre>
+<p>The operator integral is mathematically exact once 𝒵 is defined; deriving this very 𝒵 from the original UFRME gauge sector remains the open physical identification.</p>
+<div class="grid"><div class="metric"><small>Independent α⁻¹ candidate</small><strong>137.317266293</strong></div><div class="metric"><small>CODATA 2022 α⁻¹ comparator</small><strong>137.035999177</strong></div><div class="metric"><small>Signed inverse discrepancy</small><strong>+0.281267116</strong></div><div class="metric"><small>Relative discrepancy</small><strong>0.20525053%</strong></div></div></section>
+<section><h2>06 · Python and quantum simulation ledger</h2><p>The Python validator constructs a Hermitian 125×125 Casimir from three spin-2 representations, tests the rational interpolation identity, constructs the numerical polynomial projector, and simulates a one-ancilla unitary dilation on 256 complex amplitudes.</p>
+<pre class="math">Γ̃ = Γ ⊕ I₃   (7 system qubits)
+D = √(I₁₂₈ − Γ̃²)
+U = [[Γ̃,D], [D,−Γ̃]]   (8 qubits, dimension 256)
+U†U = I₂₅₆
+(⟨0|⊗I)U(|0⟩⊗I) = Γ̃
+Conditional n-step state ∝ Γ̃ⁿ|x₀⟩</pre>
+<table><thead><tr><th>Validated quantity</th><th>Measured numerical residual</th></tr></thead><tbody>
+<tr><td>‖P²−P‖₂</td><td>3.556 × 10⁻¹⁴</td></tr><tr><td>‖KP‖₂</td><td>1.528 × 10⁻¹¹</td></tr><tr><td>‖PΓ−P‖₂</td><td>6.656 × 10⁻¹⁴</td></tr><tr><td>‖U†U−I‖₂</td><td>9.966 × 10⁻¹⁵</td></tr><tr><td>n=220, ‖Γⁿx−Px‖₂</td><td>6.114 × 10⁻¹³</td></tr><tr><td>n=220, postselection success probability</td><td>0.329700278729789</td></tr></tbody></table>
+<p class="muted">Executed in classical NumPy/SciPy statevector simulation, not on quantum hardware. The quantum computation supports the spectral contraction, not a measured electromagnetic interaction.</p>
+<nav class="links"><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/alpha-omega-spectral/validate.py">Run full Python validator</a><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/alpha-omega-spectral/validation_results.json">Inspect numeric results</a><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/alpha-omega-spectral/DERIVATION.md">Full symbolic derivation</a></nav></section>
+<section><h2>07 · Independent source records</h2><p><a href="https://docs.google.com/document/d/1SAg87IpKDlleJDXnBHUqwR56Fz9uj4S_144TMA4Y1NI/edit">Unified Field–Recursion Master Equation (UFRME)</a> · <a href="https://docs.google.com/document/d/1a40ZhsTj7TXqzntaM1-gVXuwxiFuY5G5NeCSGDb5CxY/edit">Recursive Impedance Theorem</a></p>
+<p class="muted">The older variational Ω꜀≈0.376412 and the exact E₄₇ projector Ω꜀=0.376 are distinct constructs. The earlier script that printed a manually entered experimental α did not validate a calculation and is superseded by this independently evaluated candidate.</p></section>
+</main><footer>KKP–R · AIMS Research Institute · 30 November 2026 · Σ → Γ → Λ → Ψ → Ω꜀ → 𝒵 → α<br>Source data and failure modes preserved; no experimental α fitted into the model.</footer>
+<script>const slider=document.getElementById("iter"),o=document.getElementById("nval"),b=document.getElementById("bound");function calc(){const n=+slider.value;o.textContent=n;b.textContent=Math.pow(15/17,n).toExponential(6)}slider.addEventListener("input",calc);calc()</script>
+</body></html>
