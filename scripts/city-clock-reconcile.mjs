@@ -72,6 +72,15 @@ const b01=[-1,1,0],b12=[0,-1,1],b02=[-1,0,1];
 const boundary=b01.map((x,i)=>x+b12[i]-b02[i]);
 test('HODGE-chain-repair',boundary.every(x=>x===0),'∂₁(e01+e12−e02)=0');
 
+
+// Drive Failure Atlas F08: noncommuting orthogonal projectors do not compose to a projector.
+// P = |e₀><e₀|; R = |+><+|.  (PR)^2 differs from PR.
+const PQ=[[.5,.5],[0,0]],PQPQ=[[.25,.25],[0,0]];
+test('F08-noncommuting-product',PQ.some((row,i)=>row.some((v,j)=>Math.abs(v-PQPQ[i][j])>.2)),'product PR is not idempotent; stacked-kernel construction required');
+// Drive Failure Atlas F09: reserve is not derivable from the persistence margin alone.
+const margin=.90-.20,fullMargin=margin/(2*1),reservedMargin=margin/(4*1);
+test('F09-persistence-reserve',Math.abs(fullMargin-.35)<1e-15&&Math.abs(reservedMargin-.175)<1e-15&&Math.abs(reservedMargin/fullMargin-.5)<1e-15,'denominator 4 encodes explicit 50% reserve beyond denominator-2 bound');
+
 const indexed=ledger.records.every(r=>r.date&&r.source_id&&r.url&&r.old&&r.replacement&&r.obligation);
 test('DRIVE-provenance-schema',indexed,'dated records preserve old/new and exact source');
 const ordered=ledger.records.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
