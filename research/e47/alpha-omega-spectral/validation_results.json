@@ -56,5 +56,143 @@
       "residual": 6.114345718325458e-13
     }
   ],
-  "disclaimer": "Response operator Z is an independent closure postulate; the source UFRME does not derive alpha; discrepancy is not established QED radiative dressing."
+  "disclaimer": "Response operator Z is an independent closure postulate; the source UFRME does not derive alpha; discrepancy is not established QED radiative dressing.",
+  "spectral_geometric_additions": {
+    "two_sector_impedance": {
+      "Z": "P/(4*pi) + (125+2*pi**2)/(500*pi) * Q",
+      "z_P": "1/(4*pi)",
+      "z_P_value": 0.07957747154594767,
+      "multiplicity_P": 47,
+      "z_Q": "pi/250 + 1/(4*pi)",
+      "z_Q_value": 0.09214384216030684,
+      "multiplicity_Q": 78,
+      "per_state_contribution_to_alpha_inverse": {
+        "protected": 1,
+        "complement": "1 + 2*pi**2/125",
+        "complement_value": 1.1579136704174298
+      },
+      "alpha_inverse_as_count": "47*1 + 78*(1 + 2*pi**2/125)",
+      "residual_Z_minus_two_sector": 2.9064868192392415e-17,
+      "commutator_Z_C": 5.729513515443287e-15,
+      "commutator_Z_Gamma": 2.622242006599531e-16,
+      "functional_calculus": "f(Z) = f(z_P) P + f(z_Q) Q"
+    },
+    "coupling_trace_under_recursion": {
+      "formula": "4*pi*Tr(Gamma^n Z) = 47 + (1 + 2*pi**2/125) * sum_q m_q (1 - q/99144)^n",
+      "Gamma_eigenvalues_on_complement": {
+        "C=0": {
+          "multiplicity": 1,
+          "eigenvalue": "103/153"
+        },
+        "C=2": {
+          "multiplicity": 9,
+          "eigenvalue": "10825/12393"
+        },
+        "C=12": {
+          "multiplicity": 28,
+          "eigenvalue": "15/17"
+        },
+        "C=20": {
+          "multiplicity": 27,
+          "eigenvalue": "9943/12393"
+        },
+        "C=42": {
+          "multiplicity": 13,
+          "eigenvalue": "-15/17"
+        }
+      },
+      "limit": 47,
+      "rows": [
+        {
+          "n": 0,
+          "closed_form": 137.3172662925595,
+          "matrix": 137.31726629255957
+        },
+        {
+          "n": 1,
+          "closed_form": 97.2906208954138,
+          "matrix": 97.2906208954138
+        },
+        {
+          "n": 2,
+          "closed_form": 112.5612038007844,
+          "matrix": 112.56120380078441
+        },
+        {
+          "n": 10,
+          "closed_form": 66.75086179621611,
+          "matrix": 66.75086179621613
+        },
+        {
+          "n": 50,
+          "closed_form": 47.10345432394014,
+          "matrix": 47.103454323940156
+        },
+        {
+          "n": 100,
+          "closed_form": 47.00018796800301,
+          "matrix": 47.00018796800303
+        },
+        {
+          "n": 220,
+          "closed_form": 47.000000000053454,
+          "matrix": 47.00000000005351
+        }
+      ],
+      "note": "Gamma has eigenvalue -15/17 on the 13 states with C = 42, so the trace swings between odd and even n before settling."
+    },
+    "transcendence": {
+      "statement": "alpha_model^-1 = 125 + (156/125) pi^2 is transcendental; Q(alpha_model) = Q(pi^2)",
+      "basis": "Lindemann (1882): pi is transcendental, so pi^2 is; a rational affine image with nonzero slope stays transcendental",
+      "sympy_is_algebraic": "False"
+    },
+    "residual_budget_inferred_from_CODATA": {
+      "comparator": "CODATA 2022 alpha^-1 = 137.035999177(21)",
+      "signed_discrepancy": 0.28126711555951955,
+      "discrepancy_in_standard_uncertainties": 13393672.169500932,
+      "delta_star": "0.02283518995845891",
+      "definition_delta": "alpha^-1(delta) = 125 + 2 pi^2 (1 - Omega_c)(1 - delta)",
+      "R_star": "0.9923295851806383",
+      "definition_R": "alpha^-1(R) = 125 + 2 pi^2 (1 - Omega_c) R^3",
+      "per_complement_state_required": "0.1543076817564",
+      "per_complement_state_unit_sphere": "0.1579136704174",
+      "alpha_inverse_at_R_1": "137.3172662926",
+      "example_delta_3_over_128": {
+        "alpha_inverse": "137.0285803638",
+        "minus_comparator": "-0.0074188132"
+      },
+      "slider_check": "at R = 1 the radius model must read 125 + 156 pi^2/125 = 137.317266293; 125 + 2 pi (1 - Omega_c) = 128.920707632 drops a factor of pi",
+      "status": "inferred from the measured value, not predicted"
+    },
+    "seed_47_state_conventions": {
+      "complex_gaussian_default_rng_47": {
+        "Px_norm_sq": 0.3297002787297892,
+        "used_by": "this validator and research/e47-quantum-energy/validate.py"
+      },
+      "real_gaussian_default_rng_47": {
+        "Px_norm_sq": 0.2588326047691733,
+        "used_by": "e47-certification bundle, coherence/results.json"
+      },
+      "exact_mean_over_random_unit_states": "Tr P / 125 = 47/125",
+      "laws": {
+        "complex": "Beta(47, 78)",
+        "real": "Beta(23.5, 39)"
+      },
+      "seeded_sample_means_20000": {
+        "complex": 0.37661019380614974,
+        "real": 0.37754567167003444
+      }
+    }
+  },
+  "independent_rerun_reported_20261130": {
+    "source": "independent re-run supplied on 30 November 2026 (reported values; not recomputed here)",
+    "Tr_P": 46.999999999999844,
+    "P2_minus_P": 3.883e-14,
+    "K_P": 1.708e-11,
+    "dilation_unitarity": 1.681e-15,
+    "Gamma220_x0_minus_P_x0": 6.076e-13,
+    "postselection_seed_47_n_220": 0.329700278729787,
+    "bound_n_220": "(15/17)^220 = 1.099801e-12",
+    "bound_n_250": "(15/17)^250 = 2.573857e-14"
+  }
 }

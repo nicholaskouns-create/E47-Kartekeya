@@ -51,6 +51,15 @@ Define (not derive from UFRME) the response operator:
 Propose dimensionless gauge coefficient Z_KKP≔Tr(𝒵) with a fixed unit-charge convention, and F(Z)=1/(4πZ).
 Then α_model⁻¹ ≔ 4πTr(𝒵)=125+2π²Tr(Q)/125=125+156π²/125;
 α_model=125/(15625+156π²).
+
+**Two sectors.** Since I=P+Q, 𝒵 = P/(4π) + [(125+2π²)/(500π)]Q = I/(4π) + (π/250)Q. So 𝒵 has exactly two eigenvalues: z_P=1/(4π) on the 47 protected states and z_Q=1/(4π)+π/250 on the 78 others, and f(𝒵)=f(z_P)P+f(z_Q)Q for every function f. Read as a count, α_model⁻¹ = 4πTr(𝒵) = 47·1 + 78·(1+2π²/125): each protected state contributes exactly 1, and each complement state 1+2π²/125 ≈ 1.1579137.
+
+**Transcendence.** α_model⁻¹ = 125+(156/125)π² lies in ℚ(π²) with a nonzero π² coefficient. π² is transcendental (Lindemann, 1882), so α_model⁻¹ and α_model are transcendental and ℚ(α_model)=ℚ(π²).
+
+**The coupling trace under recursion.** [𝒵,Γ]=0, and Γ=I−K²/99144 has eigenvalue 1 on E₄₇ and 103/153, 10825/12393, 15/17, 9943/12393, −15/17 on the complement levels C=0, 2, 12, 20, 42 (multiplicities 1, 9, 28, 27, 13). Hence
+4πTr(Γⁿ𝒵) = 47 + (1+2π²/125)[(103/153)ⁿ + 9(10825/12393)ⁿ + 28(15/17)ⁿ + 27(9943/12393)ⁿ + 13(−15/17)ⁿ],
+which runs 137.317, 97.291, 112.561 at n=0, 1, 2, then 66.751 at n=10 and 47.000188 at n=100, and tends to 47. The recursion removes the whole geometric share and keeps exactly the protected count: limₙ Γⁿ𝒵 = P/(4π). The odd–even swing comes from the 13 states where Γ = −15/17.
+
 This is a *closed-form conditional model*, not a first-principles physical fine-structure prediction, because the UFRME action does not establish the specific trace weighting or charged U(1) kinetic normalization.
 
 If the separately proposed Z=φ̂/(6R̂) is used, the missing bridge is:
@@ -65,12 +74,14 @@ signed Δα⁻¹ ≈ +0.28126711555951956
 relative |Δ|/α_exp⁻¹ ≈ 0.205250530699%.
 No measured α is used to construct 𝒵. The discrepancy is a model residual, **not** a demonstrated QED radiative dressing contribution.
 
+**Residual budget, inferred from the comparator (not predicted).** CODATA 2022 quotes 137.035999177(21), so the discrepancy is 1.34 × 10⁷ standard uncertainties. Writing α⁻¹(δ)=125+2π²(1−Ωc)(1−δ) or α⁻¹(R)=125+2π²(1−Ωc)R³, the comparator requires δ⋆=0.02283518995845891 or R⋆=0.9923295851806383. Equivalently, each complement state must carry 0.1543076817564 instead of 2π²/125=0.1579136704174. These are targets for a derivation from the action, not parameters of the model. A guessed rational dressing δ=3/128 gives 137.0285803638, still 0.0074188 below the comparator. At R=1 any radius slider must read 137.317266293; the value 128.920707632 is 125+2π(1−Ωc), which drops a factor of π.
+
 ## 8. Quantum simulation
 
 Embed Γ in a seven-qubit system register: Γ̃=Γ⊕I₃ on ℂ¹²⁸.
 Add one ancilla qubit and D=√(I−Γ̃²). Define U=[[Γ̃,D],[D,−Γ̃]], a 256×256 unitary.
 ⟨0|U|0⟩=Γ̃. On the successful ancilla-0 branch, n iterations yield Γ̃ⁿx.
-For initial states with Px ≠ 0, the conditional state converges to normalized Px, with success probability approaching ‖Px‖².
+For initial states with Px ≠ 0, the conditional state converges to normalized Px, with success probability approaching ‖Px‖². For the seed-47 state used here (complex Gaussian, numpy default_rng(47)), ‖Px‖²=0.329700278729789. The certification bundle's coherence certificate starts from the real Gaussian seed-47 state, for which ‖Px‖²=0.2588326047691745. Each value is correct for its own state; over uniformly random unit states the mean is Tr P/125 = 47/125 in both cases, with laws Beta(47, 78) for complex states and Beta(23.5, 39) for real ones. An independent re-run supplied on 30 November 2026 reproduced 0.329700278729787 with residuals of the same order (recorded in validation_results.json).
 This classical statevector simulation validates the recursive contraction, not the electromagnetic coupling. No physical quantum hardware is involved.
 
 ## 9. Executable evidence and status
@@ -81,8 +92,8 @@ This classical statevector simulation validates the recursive contraction, not t
 - [Formalism Atlas](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/formalism-atlas/)
 - [E47 certification](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/e47-certification/)
 
-**Proved:** interpolation identities and spectral rates.
-**Computed:** explicit 125×125 Casimir, numerical residuals, 256×256 quantum dilation, geometric candidate and CODATA residual.
+**Proved:** interpolation identities and spectral rates; the two-sector form of 𝒵 and its functional calculus; the recursion limit 4πTr(Γⁿ𝒵) → 47; transcendence of α_model (by Lindemann).
+**Computed:** explicit 125×125 Casimir, numerical residuals, 256×256 quantum dilation, geometric candidate and CODATA residual; the residual budget δ⋆, R⋆ (inferred from the comparator).
 **Conditional:** static Skyrmion model, Z operator definition, Maxwell normalization.
 **Open:** derivation of the U(1) gauge coefficient from the parent UFRME action.
 
