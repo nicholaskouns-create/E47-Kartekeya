@@ -1,0 +1,129 @@
+{
+  "schema": "CITY-CLOCK-RECONCILIATION-RECEIPT-1.0",
+  "checked_at_utc": "2026-12-01T22:15:14.967Z",
+  "schedule_clock": "UTC wall-time observation; not quantum proper time",
+  "mathematical_clock": {
+    "source": "Quantum Clock modsyncOrbit: z_(n+1)=z_n² mod 5875",
+    "transient": 2,
+    "period": 220,
+    "cycle_index": 194,
+    "residue": 111,
+    "crosscheck": "match-to-existing-quantum-clock",
+    "epoch_hour": 498934
+  },
+  "inputs": {
+    "ledger": "website/data/city-clock-reconciliation-sources.json",
+    "dated_records": [
+      {
+        "id": "CITY-FAIL-20260727-CI",
+        "date": "2026-07-27",
+        "source_id": "1IjFjsXsGWO4H862z3Qt36zLnwJzYsOwUzGfln7MJBqA",
+        "status": "historical-defect-atlas; individual-current-status-unchecked"
+      },
+      {
+        "id": "CITY-FAIL-20260727-PROJECTOR",
+        "date": "2026-07-27",
+        "source_id": "1rBr-4skB8KBJ2j_aI8hZDw7R7H6djtihIGpTcJvub74",
+        "status": "repaired-in-source; machine-regression"
+      },
+      {
+        "id": "CITY-FAIL-20260728-QUINARY",
+        "date": "2026-07-28",
+        "source_id": "1bNAhW2lrhN3n90UjpphdYIgIxWiNQLCv83OpZPEYM84",
+        "status": "archival-correction-complete; implementation-open"
+      },
+      {
+        "id": "CITY-FAIL-20260819-MULTIBRANCH",
+        "date": "2026-08-19",
+        "source_id": "1c-BSHB9TdZztPYHKR8dHgMZDRmdUumg3Bhzy6P0e6g4",
+        "status": "reported-repaired-simulations; targeted-regressions-pending"
+      },
+      {
+        "id": "CITY-FAIL-20260910-RESCUE",
+        "date": "2026-09-10",
+        "source_id": "1HLitBCCFK2czbTlnXiRvpDasg9-arUjLZuMxxyxc98s",
+        "status": "historical-baseline-not-current-state"
+      },
+      {
+        "id": "CITY-FAIL-20260930-HARNESS",
+        "date": "2026-09-30",
+        "source_id": "1cqs9n78fJiXbUlBNvibCuiJVIvnANRD0PGrcbvhcndE",
+        "status": "historical-repair; machine-regression"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "L0-carrier-dimension",
+      "pass": true,
+      "detail": "sum dimensions=125"
+    },
+    {
+      "id": "L1-protected-rank",
+      "pass": true,
+      "detail": "rank=47"
+    },
+    {
+      "id": "L1-corrected-polynomial",
+      "pass": true,
+      "detail": "repaired projector is identity on both protected sectors"
+    },
+    {
+      "id": "L1-negative-example",
+      "pass": true,
+      "detail": "preserved failed display polynomial annihilates C=30"
+    },
+    {
+      "id": "L2-spectrum",
+      "pass": true,
+      "detail": "gamma=11664 lambda=186624"
+    },
+    {
+      "id": "L2-Richardson",
+      "pass": true,
+      "detail": "rho=15/17"
+    },
+    {
+      "id": "L2-fcc-gap",
+      "pass": true,
+      "detail": "FCC gap exact formula"
+    },
+    {
+      "id": "L2-Pell-identity",
+      "pass": true,
+      "detail": "exact m²−5u²=−4 at m=u=1"
+    },
+    {
+      "id": "CLOCK-period",
+      "pass": true,
+      "detail": "mod 5875 orbit transient=2 period=220"
+    },
+    {
+      "id": "CLOCK-source",
+      "pass": true,
+      "detail": "match-to-existing-quantum-clock"
+    },
+    {
+      "id": "DRIVE-provenance-schema",
+      "pass": true,
+      "detail": "dated records preserve old/new and exact source"
+    }
+  ],
+  "passed": 11,
+  "total": 11,
+  "boundaries": [
+    "Historical source assertions are not evidence of current runtime execution",
+    "No status or evidence class automatically promoted",
+    "No Google Drive OAuth credentials stored in this workflow",
+    "External runner artifact is distinct from browser clock and physical hardware"
+  ],
+  "sha256": "3ef3c3fe320b19a11088f0e6827ebb6a0911bc842be8325a70df4246af2ec346",
+  "ci": {
+    "world": "success",
+    "clock": "success",
+    "formalism": "success",
+    "node": "v22.23.5",
+    "github_sha": "dd5ed26c3a6ecb2199832791fadcd765be3522f2",
+    "github_run_id": "46757691832"
+  }
+}
