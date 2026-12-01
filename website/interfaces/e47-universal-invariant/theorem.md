@@ -192,6 +192,8 @@ p₂₂₀ = 0.32970027872980295
 0 ≤ p₂₂₀−⟨ψ₄₇|Π|ψ₄₇⟩ ≈ 1.38223×10⁻¹⁴
 (15/17)²²⁰ ≈ 1.099801452787981×10⁻¹²
 (15/17)⁴⁴⁰ ≈ 1.2095632355545536×10⁻²⁴
+Floating-point error ≈ 10⁻¹⁴ dominates this exact tail after 220 steps;
+the reported finite-precision p₂₂₀−occupancy is not the exact-arithmetic tail.
 Trace H = 39/100 exactly
 𝒞∞⁽⁴⁷⁾ ≈ 0.43252384066940586
 Classical NumPy state-vector simulation; not physical quantum hardware.
