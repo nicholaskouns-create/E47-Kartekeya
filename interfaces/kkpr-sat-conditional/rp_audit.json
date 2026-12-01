@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "cases": 160,
+    "SAT": 103,
+    "UNSAT": 57,
+    "eliminations": 720,
+    "quantum_checks": 480
+  },
+  "max_residual": 4.440892098500626e-16,
+  "peak_explicit_entries": 256,
+  "method": "explicit truth tables and ancilla block statevector simulation",
+  "polynomial_closure": false
+}
