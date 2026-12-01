@@ -1,0 +1,71 @@
+{
+  "source": "User-supplied E47 universal invariant + variational cubic and rank-derived quadratic",
+  "exact": {
+    "carrier": 125,
+    "kernel": 47,
+    "complement": 78,
+    "casimir_eigenvalues": [
+      0,
+      2,
+      6,
+      12,
+      20,
+      30,
+      42
+    ],
+    "spectrum_K": [
+      180,
+      112,
+      0,
+      -108,
+      -140,
+      0,
+      432
+    ],
+    "positive_spectrum_K2": [
+      11664,
+      12544,
+      19600,
+      32400,
+      186624
+    ],
+    "epsilon_star": "1/99144",
+    "rho_star": "15/17",
+    "Tr_H": "39/100",
+    "harmonic_limit": "78*log(2)/125",
+    "cubic": "(125*Omega - 47)*(62000*Omega**2 - 100688*Omega + 81719)",
+    "cubic_p": "-484375/3356418",
+    "cubic_discriminant": -10128238656,
+    "quadratic": "(125*Omega - 203)*(125*Omega - 47)",
+    "quadratic_A": "-15625/6084",
+    "quadratic_lambda_at_omega": "484375/285948",
+    "quadratic_Lambda_at_omega": "3875/6084",
+    "quadratic_curvature_at_omega": "1953125/237276",
+    "minimum_lambda": "8711/6084",
+    "minimum_polynomial": "125*Omega - 47",
+    "exact_checks": "PASS",
+    "polynomial_harmonic_domain": "multilinear W_n only"
+  },
+  "quantum": {
+    "qubits": 8,
+    "carrier_dim": 125,
+    "padded_dim": 128,
+    "dilation_dim": 256,
+    "unitarity_error_row_sum": 1.7930062703361842e-14,
+    "projector_reflection_error_row_sum": 1.9183297614425426e-14,
+    "spin_casimir_residual": 8.881784197001252e-16,
+    "operator_contraction_error_220": 1.0998014527884913e-12,
+    "contraction_bound_220": 1.0998014527879737e-12,
+    "postselection_survival_220": 0.32970027872978724,
+    "protected_initial_overlap": 0.32970027872978935,
+    "postselection_gap": 2.1094237467877974e-15,
+    "theoretical_postselection_gap_bound": 1.2095632355545378e-24,
+    "projector_reflection_residual": 0.0,
+    "simulation": "classical NumPy, no hardware",
+    "qiskit_gate_level": "NOT RUN (optional)"
+  },
+  "status": "PASS",
+  "hardware_executed": false,
+  "physical_interpretation": "not established by algebra",
+  "P_equals_NP_proved": false
+}
