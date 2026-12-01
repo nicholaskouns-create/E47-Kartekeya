@@ -1,0 +1,82 @@
+{
+  "casimir_spectrum": [
+    32400,
+    12544,
+    0,
+    11664,
+    19600,
+    0,
+    186624
+  ],
+  "protected_rank": 47,
+  "carrier_dimension": 125,
+  "c": 5832,
+  "gamma_optimal": "15/17",
+  "heron_steps_below_1e-13": 9,
+  "richardson_steps_below_1e-13": 240,
+  "max_heron_conjugation_residual_fro": 9.341294071408974e-10,
+  "heron_history": [
+    {
+      "step": 0,
+      "max_projector_error": 15,
+      "closed_form_error": 15
+    },
+    {
+      "step": 1,
+      "max_projector_error": 7.258064516129032,
+      "closed_form_error": 7.258064516129032
+    },
+    {
+      "step": 2,
+      "max_projector_error": 3.395144524176782,
+      "closed_form_error": 3.395144524176782
+    },
+    {
+      "step": 3,
+      "max_projector_error": 1.4796634975288574,
+      "closed_form_error": 1.4796634975288574
+    },
+    {
+      "step": 4,
+      "max_projector_error": 0.5529737929330629,
+      "closed_form_error": 0.5529737929330629
+    },
+    {
+      "step": 5,
+      "max_projector_error": 0.1451983029981337,
+      "closed_form_error": 0.1451983029981337
+    },
+    {
+      "step": 6,
+      "max_projector_error": 0.016338036767588045,
+      "closed_form_error": 0.016338036767588045
+    },
+    {
+      "step": 7,
+      "max_projector_error": 0.0002584851651547114,
+      "closed_form_error": 0.0002584851651547114
+    },
+    {
+      "step": 8,
+      "max_projector_error": 6.678005729677961e-8,
+      "closed_form_error": 6.678005729677961e-8
+    },
+    {
+      "step": 9,
+      "max_projector_error": 4.459575456939759e-15,
+      "closed_form_error": 4.459575456939759e-15
+    },
+    {
+      "step": 10,
+      "max_projector_error": 1.988781325613928e-29,
+      "closed_form_error": 1.988781325613928e-29
+    }
+  ],
+  "matrix_inverse_cost_included": false,
+  "quantum_circuit_executed": false,
+  "random_unitary_test": "linear algebra conjugation check",
+  "interpretive_analogies": [
+    "Einstein covariance only",
+    "Bohm not a dynamical identification"
+  ]
+}
