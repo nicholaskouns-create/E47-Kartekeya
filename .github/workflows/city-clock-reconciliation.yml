@@ -1,0 +1,103 @@
+name: City Clock — Formalism Reconciliation
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+  push:
+    paths:
+      - 'scripts/city-clock-reconcile.mjs'
+      - 'website/data/city-clock-reconciliation-sources.json'
+      - 'website/interfaces/shared/world-engine/**'
+      - '.github/workflows/city-clock-reconciliation.yml'
+permissions:
+  contents: write
+concurrency:
+  group: city-clock-reconciliation
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out the E47 City engine
+        uses: actions/checkout@v4
+        with:
+          path: city
+      - name: Check out the existing City Quantum Clock
+        uses: actions/checkout@v4
+        with:
+          repository: nicholaskouns-create/nicholaskouns-create.github.io
+          path: clock-source
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run existing world engine smoke checks
+        id: world
+        continue-on-error: true
+        working-directory: city
+        shell: bash
+        run: |
+          set -o pipefail
+          node website/interfaces/shared/world-engine/smoke.mjs 2>&1 | tee /tmp/city-world-smoke.log
+      - name: Run original clock tests
+        id: clock
+        continue-on-error: true
+        working-directory: clock-source
+        shell: bash
+        run: |
+          set -o pipefail
+          node --test quantum-clock/tests/engine.test.js 2>&1 | tee /tmp/city-clock-test.log
+      - name: Run dated Drive failure regression and synchronize logical phase
+        id: formalism
+        continue-on-error: true
+        working-directory: city
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/city-clock-reconcile.mjs --clock-path ../clock-source/quantum-clock/engine/clocks.js --out website/data/city-clock-reconciliation-latest.json 2>&1 | tee /tmp/city-formalism-regression.log
+      - name: Attach environment and failure metadata
+        if: always()
+        working-directory: city
+        shell: bash
+        env:
+          WORLD: ${{ steps.world.outcome }}
+          CLOCK: ${{ steps.clock.outcome }}
+          FORMALISM: ${{ steps.formalism.outcome }}
+        run: |
+          node -e "const fs=require('fs'),p='website/data/city-clock-reconciliation-latest.json';let o=fs.existsSync(p)?JSON.parse(fs.readFileSync(p,'utf8')):{schema:'CITY-CLOCK-RECONCILIATION-RECEIPT-1.0',checked_at_utc:new Date().toISOString(),checks:[],boundaries:[]};o.ci={world:process.env.WORLD,clock:process.env.CLOCK,formalism:process.env.FORMALISM,node:process.version,github_sha:process.env.GITHUB_SHA,github_run_id:process.env.GITHUB_RUN_ID};fs.writeFileSync(p,JSON.stringify(o,null,2)+'\\n')"
+          cp /tmp/city-world-smoke.log /tmp/city-clock-test.log /tmp/city-formalism-regression.log . 2>/dev/null || true
+      - name: Archive all run receipts, including failed steps
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: city-clock-reconciliation-${{ github.run_id }}
+          path: |
+            city/website/data/city-clock-reconciliation-latest.json
+            city/city-world-smoke.log
+            city/city-clock-test.log
+            city/city-formalism-regression.log
+          if-no-files-found: warn
+      - name: Publish chronological City clock observation
+        if: always()
+        working-directory: city
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add website/data/city-clock-reconciliation-latest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "City clock: append observed reconciliation state [skip ci]"
+            git push
+          fi
+      - name: Surface unresolved CI failures
+        if: always()
+        shell: bash
+        env:
+          WORLD: ${{ steps.world.outcome }}
+          CLOCK: ${{ steps.clock.outcome }}
+          FORMALISM: ${{ steps.formalism.outcome }}
+        run: |
+          echo "World: $WORLD; Clock: $CLOCK; Formalism: $FORMALISM"
+          test "$WORLD" = "success" && test "$CLOCK" = "success" && test "$FORMALISM" = "success"
