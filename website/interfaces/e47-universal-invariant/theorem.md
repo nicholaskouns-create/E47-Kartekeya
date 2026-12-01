@@ -263,3 +263,19 @@ The previously supplied 31,402 figure retained only the leading term and omitted
 Source: [validate.py](validate.py) · [validation.json](validation.json) · [Public theorem](index.html)
 
 Reproducible mathematical / numerical certificate. Validation of implemented mesh geometries, empirical fine-structure constants, or quantum hardware is not asserted.
+
+
+## XVI. Spectral moments and quantum Gibbs preparation
+
+E47 statistical extension · 2026-12-01
+H=Q₇₈/200; Hⁿ=Q₇₈/200ⁿ; Tr(Hⁿ)=78/200ⁿ (n≥1).
+f(H)=f(0)P₄₇+f(1/200)Q₇₈.
+Z(β)=47+78 exp(−β/200); ρβ=exp(−βH)/Z; p=47/Z; p′=p(1−p)/200.
+Mean energy E=(1−p)/200; variance=p(1−p)/40000.
+Sβ=P₄₇+exp(−β/400)Q₇₈; Dβ=√(1−exp(−β/200))Q₇₈.
+Uβ=[[Sβ,Dβ],[Dβ,−Sβ]]; Uβ†Uβ=I. Pad S with zero and D with I₃ for 256D dilation.
+From I₁₂₅/125, ancilla-zero success=Z/125; conditional state=ρβ.
+β→∞: ρβ→P₄₇/47; success→47/125.
+Executed SymPy exact diagonal representative, NumPy spin Casimir, SciPy expm and eight-qubit mixed-state block simulation at β=0,50,100,200,400,800,1600,2400. Maximum unitarity error 4.016358319225759e−15; Gibbs-state error 3.915073391981873e−16; moment orders 1–8 evaluated, maximum absolute trace error 1.1102230246251565e−16. All programmed assertions passed. No physical energy scale, hardware or gate transpilation claimed.
+
+[Python](e47_statistical.py) · [Run data](e47_statistical.json)
