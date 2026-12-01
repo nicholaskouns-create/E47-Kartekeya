@@ -194,5 +194,358 @@
     "postselection_seed_47_n_220": 0.329700278729787,
     "bound_n_220": "(15/17)^220 = 1.099801e-12",
     "bound_n_250": "(15/17)^250 = 2.573857e-14"
+  },
+  "variational_route": {
+    "A_skyrme_minimiser": {
+      "E(R)": "A R + B/R with A = 3 pi^2 f_pi^2/2 = f_pi^2 I2/(8R), B = 3 pi^2/e_s^2 = R I4/(2 e_s^2)",
+      "critical_points": [
+        "sqrt(B)/sqrt(A)"
+      ],
+      "second_derivative_at_R_sk": "2A/R_sk > 0",
+      "global_gap": "E(R) - E(R_sk) = A (R - R_sk)^2 / R >= 0, zero only at R = R_sk",
+      "R_sk": "sqrt(B/A) = sqrt(2)/(e_s f_pi)",
+      "coq": [
+        "E_sk_derivative",
+        "skyrme_radius",
+        "skyrme_radius_value"
+      ]
+    },
+    "B_backreaction_stationarity": {
+      "E(r)": "r + 1/r + w(r),  r = R/R_sk,  w(r) = W(r R_sk)/(A R_sk)",
+      "derivative": "1 - 1/r^2 + w'(r)",
+      "stationary": "r0^2 (1 + w'(r0)) = 1  <=>  r0 = (1 + w'(r0))^(-1/2); a fixed-point equation unless w' is constant",
+      "tension_W_equals_lambda_A_R": {
+        "w(r)": "lambda r",
+        "r0": "1/sqrt(lambda + 1)",
+        "same_as": "A -> A (1 + lambda)"
+      },
+      "self_energy_W_equals_minus_mu_B_over_R": {
+        "w(r)": "-mu/r",
+        "r0": "sqrt(1 - mu)",
+        "same_as": "B -> B (1 - mu)"
+      },
+      "coq": [
+        "E_cal_derivative",
+        "stationary_iff",
+        "radius_from_stationarity",
+        "stationary_radius"
+      ]
+    },
+    "C_coupling_map": {
+      "Z(R)": "[I + (2 pi^2 R^3/125) Q]/(4 pi); the factor 1/(4 pi) multiplies both sectors",
+      "4_pi_Tr_Z(R)": "125 + 156 pi^2 R^3/125",
+      "general": "alpha^-1 = 125 + S (r0/chi)^k,  S = 156 pi^2/125,  chi = e_s f_pi l0/sqrt(2)",
+      "reference_length_l0_equals_R_sk": "chi = 1:  alpha^-1 = 125 + S (1 + w')^(-k/2)",
+      "inverse": "q = (T - 125)/S,  w' = q^(-2/k) - 1  (one value for each T > 125)",
+      "derivative": "d alpha^-1/d w' = -(k/2) S (1 + w')^(-k/2 - 1): sign of -k",
+      "per_exponent": {
+        "3": {
+          "alpha_inverse": "S/(1 + w')**(3/2) + 125",
+          "w_prime_for_target": "q**(-2/3) - 1"
+        },
+        "1": {
+          "alpha_inverse": "S/sqrt((1 + w')) + 125",
+          "w_prime_for_target": "q**(-2) - 1"
+        },
+        "-1": {
+          "alpha_inverse": "S*sqrt((1 + w')) + 125",
+          "w_prime_for_target": "q**(2) - 1"
+        }
+      },
+      "coq": [
+        "two_sector_count_R",
+        "coupling_at_stationary_point",
+        "coupling_volume_reading",
+        "coupling_above_125",
+        "coupling_decreasing",
+        "coupling_increasing",
+        "exactly_one_backreaction",
+        "backreaction_sign",
+        "chi_normalization",
+        "reference_length_tradeoff"
+      ]
+    },
+    "D_targets_from_comparator": {
+      "status": "inferred from the measured value, not predicted",
+      "comparator": "CODATA 2022 alpha^-1 = 137.035999177(21)",
+      "q": "0.97716481004154108931",
+      "definition_q": "(T - 125)/S, the fraction of the unit-sphere load the comparator keeps",
+      "unit_sphere_w_prime_0": "137.3172662925595",
+      "by_exponent": [
+        {
+          "k": 3,
+          "reading": "volume",
+          "geometric_quantity": "Vol(S^3_R) = 2 pi^2 R^3",
+          "r_star": "0.992329585180638",
+          "w_prime_star": "0.01551915806143",
+          "sign": "compressive (w' > 0, radius shrinks)"
+        },
+        {
+          "k": 1,
+          "reading": "gradient energy",
+          "geometric_quantity": "Int |grad U_R|^2 d^3x = 12 pi^2 R",
+          "r_star": "0.977164810041541",
+          "w_prime_star": "0.04728374468533",
+          "sign": "compressive (w' > 0, radius shrinks)"
+        },
+        {
+          "k": -1,
+          "reading": "geometric factor",
+          "geometric_quantity": "Vol(S^3)/Int |grad U_R|^2 d^3x = 1/(6R)",
+          "r_star": "1.02336882143503",
+          "w_prime_star": "-0.04514893401648",
+          "sign": "expansive (w' < 0, radius grows)"
+        }
+      ],
+      "volume_reading_as_coupling_shifts": {
+        "e_s_f_pi_up_by": "0.007729704862",
+        "A_up_by_at_fixed_B": "0.01551915806",
+        "same_as": "tension W = lambda A R with lambda = w'*",
+        "B_down_by_at_fixed_A": "0.01528199438",
+        "same_as_self_energy": "W = -mu B/R with mu = 1 - r*^2",
+        "first_order_estimate_2_times_1_minus_r_star": "0.01534082964"
+      },
+      "example_source_of_W": {
+        "term": "g psi B0 with psi massless (V = 0), B0 the baryon density of U_R",
+        "B0": "(1/2 pi^2) (2R/(r^2 + R^2))^3, total charge 1",
+        "self_energy": "W(R) = -g^2 kappa / R",
+        "kappa_exact": "5/(16*pi**2)",
+        "kappa_value": "0.031662869888230553576",
+        "mu": "g^2 kappa / B = 5 g^2 e_s^2 / (48 pi^4)",
+        "volume_reading_needs_g_e_s": "3.78029228239",
+        "status": "an example completion, not a term of the action as listed; a massive psi changes the shape of W(R)"
+      },
+      "reference_length_tradeoff": {
+        "statement": "the comparator fixes r0/chi = q^(1/k), not w' and l0 separately",
+        "volume_reading_rows": [
+          {
+            "chi": "0.99",
+            "w_prime": "0.03613831043916"
+          },
+          {
+            "chi": "1",
+            "w_prime": "0.01551915806143"
+          },
+          {
+            "chi": "1.01",
+            "w_prime": "-0.004490581255342"
+          }
+        ]
+      }
+    },
+    "E_interval_certificate": {
+      "bracket": "125 < T < 125 + S holds with q strictly inside (0, 1)",
+      "enclosures": {
+        "q": [
+          "0.9771648100415410893065",
+          "0.9771648100415410893066"
+        ],
+        "w_prime_star_k_3": [
+          "0.01551915806142520359061",
+          "0.01551915806142520359062"
+        ],
+        "w_prime_star_k_1": [
+          "0.04728374468532886751249",
+          "0.04728374468532886751250"
+        ],
+        "w_prime_star_k_-1": [
+          "-0.04514893401647891871947",
+          "-0.04514893401647891871946"
+        ]
+      },
+      "sign_theorem": "w'* has the sign of k: positive for k = 3 and k = 1, negative for k = -1",
+      "coq": [
+        "PI_gt_3135",
+        "codata_bracket",
+        "codata_signs",
+        "codata_volume_reading"
+      ]
+    },
+    "F_quantum_radius_family": {
+      "method": "Gamma^220 realised by 220 postselected applications of the 256 x 256 dilation U (ancilla measured in |0> each step)",
+      "rows": [
+        {
+          "R": 0.9,
+          "four_pi_Tr_Z_R": 133.9792871272759,
+          "four_pi_Tr_Gamma220_Z_R_matrix": 47.00000000005143,
+          "closed_form_n_220": "47.00000000005148",
+          "norm_Gamma220_Z_minus_P_over_4pi": 1.0039973348828728e-13,
+          "exact_norm_c_over_4pi_times_15_over_17_to_220": 9.759457254306894e-14,
+          "supplied_table_reproduced": true
+        },
+        {
+          "R": 1.0,
+          "four_pi_Tr_Z_R": 137.31726629255957,
+          "four_pi_Tr_Gamma220_Z_R_matrix": 47.00000000005341,
+          "closed_form_n_220": "47.00000000005345",
+          "norm_Gamma220_Z_minus_P_over_4pi": 1.0414046902828363e-13,
+          "exact_norm_c_over_4pi_times_15_over_17_to_220": 1.0133993147337187e-13,
+          "supplied_table_reproduced": true
+        },
+        {
+          "R": 1.1,
+          "four_pi_Tr_Z_R": 141.39428143539675,
+          "four_pi_Tr_Gamma220_Z_R_matrix": 47.00000000005582,
+          "closed_form_n_220": "47.00000000005586",
+          "norm_Gamma220_Z_minus_P_over_4pi": 1.0871522870503146e-13,
+          "exact_norm_c_over_4pi_times_15_over_17_to_220": 1.0591452116315148e-13,
+          "supplied_table_reproduced": true
+        },
+        {
+          "R": "r* (volume reading)",
+          "four_pi_Tr_Z_R": 137.03599917700004,
+          "four_pi_Tr_Gamma220_Z_R_matrix": 47.00000000005324,
+          "closed_form_n_220": "47.00000000005329",
+          "norm_Gamma220_Z_minus_P_over_4pi": 1.0382363749504692e-13,
+          "exact_norm_c_over_4pi_times_15_over_17_to_220": 1.0102433744150442e-13
+        }
+      ],
+      "limit": "4 pi Tr(Gamma^n Z(R)) -> 47 for every R; the attractor P/(4 pi) does not depend on R",
+      "coq": [
+        "coupling_trace_start",
+        "coupling_trace_attractor"
+      ]
+    },
+    "G_gauge_normalisation": {
+      "statement": "for every alpha > 0, z = 1/(4 pi alpha) > 0 reproduces it; the E47 spectrum is untouched",
+      "examples": {
+        "z_for_comparator": 10.904978325278226,
+        "z_for_unit_sphere": 10.927360851163474
+      },
+      "coq": [
+        "gauge_normalization_free"
+      ]
+    },
+    "H_logical_status": [
+      {
+        "step": "E47 carrier: 125 = 47 + 78, Omega_c = 47/125",
+        "status": "proved",
+        "vehicles": [
+          "NumPy and SymPy (this file): multiplicities (1, 9, 25, 28, 27, 22, 13) and the projector polynomial",
+          "Z[sqrt 6] engine (Spectral Ledger): exact projector residuals",
+          "Coq: projector polynomial identities, research/e47/exact_projector/E47VariationalAndProjector.v"
+        ]
+      },
+      {
+        "step": "Response operator Z(R) = [I + (2 pi^2 R^3/125) Q]/(4 pi) and alpha^-1 = 4 pi Tr Z",
+        "status": "defined (postulate)",
+        "vehicles": [
+          "definition"
+        ]
+      },
+      {
+        "step": "4 pi Tr Z(R) = 125 + 156 pi^2 R^3/125",
+        "status": "proved",
+        "vehicles": [
+          "Coq: two_sector_count_R",
+          "SymPy",
+          "statevector"
+        ]
+      },
+      {
+        "step": "E(R) = A R + B/R from the chosen Skyrme energy convention",
+        "status": "conditional on the convention; integrals exact",
+        "vehicles": [
+          "SymPy: I2 = 12 pi^2 R, I4 = 6 pi^2/R"
+        ]
+      },
+      {
+        "step": "R_sk = sqrt(B/A) = sqrt 2/(e_s f_pi), the unique minimiser",
+        "status": "proved",
+        "vehicles": [
+          "Coq: skyrme_radius, skyrme_radius_value",
+          "SymPy"
+        ]
+      },
+      {
+        "step": "E'(r) = 1 - 1/r^2 + w'(r); stationary iff r0 = (1 + w'(r0))^(-1/2)",
+        "status": "proved",
+        "vehicles": [
+          "Coq: E_cal_derivative, stationary_radius",
+          "SymPy"
+        ]
+      },
+      {
+        "step": "alpha^-1 = 125 + S (r0/chi)^k; at chi = 1 and k = 3: 125 + S (1 + w')^(-3/2)",
+        "status": "proved as algebra; chi = 1 (l0 = R_sk) and k = 3 are choices",
+        "vehicles": [
+          "Coq: coupling_at_stationary_point, coupling_volume_reading",
+          "SymPy"
+        ]
+      },
+      {
+        "step": "Each target T > 125 is met by exactly one w' > -1",
+        "status": "proved",
+        "vehicles": [
+          "Coq: exactly_one_backreaction, coupling_decreasing, coupling_increasing",
+          "SymPy",
+          "mpmath 30 digits"
+        ]
+      },
+      {
+        "step": "Sign theorem: for 125 < T < 125 + S the needed w' has the sign of k",
+        "status": "proved",
+        "vehicles": [
+          "Coq: backreaction_sign"
+        ]
+      },
+      {
+        "step": "At CODATA 2022: 125 < T < 125 + S; k = 3 needs exactly one w', and w' > 0",
+        "status": "proved; value certified",
+        "vehicles": [
+          "Coq: codata_volume_reading (pi > 3.135 by Machin)",
+          "mpmath interval enclosure"
+        ]
+      },
+      {
+        "step": "The measured value fixes r0/chi only",
+        "status": "proved",
+        "vehicles": [
+          "Coq: reference_length_tradeoff",
+          "mpmath"
+        ]
+      },
+      {
+        "step": "4 pi Tr(Gamma^n Z(R)) -> 47 for every R",
+        "status": "proved from the Gamma spectrum; simulated",
+        "vehicles": [
+          "Coq: coupling_trace_attractor",
+          "8-qubit statevector, n = 220"
+        ]
+      },
+      {
+        "step": "U(1) normalisation reaches every alpha > 0",
+        "status": "proved",
+        "vehicles": [
+          "Coq: gauge_normalization_free"
+        ]
+      },
+      {
+        "step": "w'(r0) from the action",
+        "status": "open",
+        "vehicles": [],
+        "needs": "W(R) from a term coupling U to the other sectors; e.g. g psi B0 gives W = -5 g^2/(16 pi^2 R), and k = 3 then needs g e_s = 3.7802923"
+      },
+      {
+        "step": "k, the geometric quantity the coupling carries",
+        "status": "open (k = 3 is the volume reading of Z)",
+        "vehicles": []
+      },
+      {
+        "step": "U(1) kinetic normalisation from the action",
+        "status": "open",
+        "vehicles": []
+      }
+    ],
+    "coq_receipt": {
+      "file": "AlphaVariational.v",
+      "sha256": "c2129f4bd92115eb3ef980538affd7e8b9099d014af98b6a9079b378da7f31e7",
+      "prover": "The Coq Proof Assistant 8.18.0 (OCaml 4.14.1), standard library only",
+      "results_checked": 30,
+      "admitted": 0,
+      "axioms": "standard axioms of Coq's classical reals: ClassicalDedekindReals.sig_forall_dec, ClassicalDedekindReals.sig_not_dec, Classical_Prop.classic, FunctionalExtensionality.functional_extensionality_dep",
+      "receipt": "coqc_receipt.txt"
+    },
+    "date": "2026-12-01"
   }
 }
