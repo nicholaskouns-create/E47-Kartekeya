@@ -1,15 +1,15 @@
 {
   "schema": "CITY-CLOCK-RECONCILIATION-RECEIPT-1.0",
-  "checked_at_utc": "2026-12-01T22:20:33.802Z",
+  "checked_at_utc": "2026-12-02T17:36:19.226Z",
   "schedule_clock": "UTC wall-time observation; not quantum proper time",
   "mathematical_clock": {
     "source": "Quantum Clock modsyncOrbit: z_(n+1)=z_n² mod 5875",
     "transient": 2,
     "period": 220,
-    "cycle_index": 194,
-    "residue": 111,
+    "cycle_index": 213,
+    "residue": 1106,
     "crosscheck": "match-to-existing-quantum-clock",
-    "epoch_hour": 498934
+    "epoch_hour": 498953
   },
   "inputs": {
     "ledger": "website/data/city-clock-reconciliation-sources.json",
@@ -147,27 +147,37 @@
       "detail": "∂₁(e01+e12−e02)=0"
     },
     {
+      "id": "F08-noncommuting-product",
+      "pass": true,
+      "detail": "product PR is not idempotent; stacked-kernel construction required"
+    },
+    {
+      "id": "F09-persistence-reserve",
+      "pass": true,
+      "detail": "denominator 4 encodes explicit 50% reserve beyond denominator-2 bound"
+    },
+    {
       "id": "DRIVE-provenance-schema",
       "pass": true,
       "detail": "dated records preserve old/new and exact source"
     }
   ],
-  "passed": 16,
-  "total": 16,
+  "passed": 18,
+  "total": 18,
   "boundaries": [
     "Historical source assertions are not evidence of current runtime execution",
     "No status or evidence class automatically promoted",
     "No Google Drive OAuth credentials stored in this workflow",
     "External runner artifact is distinct from browser clock and physical hardware"
   ],
-  "sha256": "7add64aa1f43f0a41593d815ac2be4147867a6c3f1bd769083d859657468c01c",
+  "sha256": "8f4f70a9c4969c35bb597e89467328648f773d3f3cf81cb4338bfdd5307814e7",
   "ci": {
     "world": "success",
     "clock": "success",
-    "terrain": "success",
+    "terrain": "failure",
     "formalism": "success",
     "node": "v22.23.5",
-    "github_sha": "dad440ba72fcf03c5b2696aa6bb1fc5cd5bf64fd",
-    "github_run_id": "46758615109"
+    "github_sha": "002df24da95301342b39a26abb5370aa9ec8b0bc",
+    "github_run_id": "46933926439"
   }
 }
