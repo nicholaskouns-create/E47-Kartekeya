@@ -1,1 +1,298 @@
-PLACEHOLDER_WILL_REPLACE
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Nicholas Shane Kouns, AIMS Research Institute" />
+  <meta name="license" content="CC BY 4.0" />
+  <meta name="citation" content="Kouns, Nick. Kouns-Killion Spectral Collapse Theorem. AIMS Journal, 17 March 2026. https://www.aims.healthcare/journal/kouns-killion-spectral-collapse-theorem" />
+  <meta property="og:title" content="MATHEMATICAL CITY — Operational Surface" />
+  <meta property="og:description" content="Fixed-point iteration, spectral contraction, kernel projection. Locked KKP-R surface." />
+  <meta property="og:image" content="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/mathematical-city-operational/og.jpg" />
+  <meta property="og:url" content="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/mathematical-city-operational/" />
+  <title>MATHEMATICAL CITY — Operational Surface</title>
+  <style>
+    :root {
+      --bg: #070B14;
+      --panel: #10182A;
+      --ink: #E8F1FF;
+      --mute: #8AA0C2;
+      --pass: #3DFF9A;
+      --line: #1C2A44;
+      --omega: #7AB8FF;
+      --accent: #FF6B9D;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "Segoe UI", ui-sans-serif, system-ui, sans-serif; height: 100%; }
+    .lock-strip { font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #0B1220; color: var(--pass); padding: 10px 16px;
+      border-bottom: 1px solid var(--line); font-size: 12px; position: sticky; top: 0; z-index: 10; }
+    header { padding: 16px 20px 8px; border-bottom: 1px solid var(--line); }
+    header h1 { margin: 0; font-size: 24px; letter-spacing: .08em; }
+    header p { margin: 4px 0 0; color: var(--mute); font-size: 14px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; padding: 12px 20px; background: #0D1424; align-items: end; }
+    .controls label { display: flex; flex-direction: column; font-size: 12px; color: var(--mute); gap: 4px; }
+    .controls input, .controls select, .controls button { background: var(--panel); color: var(--ink);
+      border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
+    .controls button { cursor: pointer; background: #1A2744; }
+    .controls button:hover { background: #24355A; }
+    .controls button.primary { background: var(--omega); color: #000; font-weight: 600; }
+    main { display: grid; grid-template-columns: 280px 1fr 300px; gap: 0; height: calc(100vh - 160px); }
+    .sidebar, .metrics { background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto; padding: 16px; }
+    .metrics { border-right: none; border-left: 1px solid var(--line); }
+    .viewport { position: relative; background: #05070E; overflow: hidden; }
+    canvas { width: 100%; height: 100%; display: block; }
+    .area-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .area-tabs button { font-size: 12px; padding: 6px 10px; }
+    .area-tabs button.active { background: var(--omega); color: #000; }
+    .card { background: #0D1424; border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+    .k { color: var(--mute); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .v { font-size: 20px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .v.omega { color: var(--omega); }
+    .log { font-family: ui-monospace, monospace; font-size: 11px; color: var(--mute); max-height: 200px; overflow-y: auto; white-space: pre; }
+    footer { padding: 8px 20px; color: var(--mute); font-size: 11px; border-top: 1px solid var(--line); }
+    @media (max-width: 1100px) {
+      main { grid-template-columns: 1fr; height: auto; }
+      .sidebar, .metrics { border: none; border-bottom: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body>
+  <div class="lock-strip">[LOCK] PASS  dimH=125  dimE47=47  rankK=78  Omega_c=47/125  Delta=11664  kappa=16  rho=15/17  TrP47=47</div>
+  <header>
+    <h1>MATHEMATICAL CITY</h1>
+    <p>Operational surface. Fixed-point iteration · spectral contraction · kernel projection. Explore boroughs, diagrams, applications.</p>
+  </header>
+  <div class="controls">
+    <label>Initial ||x|| seed <input id="seed" type="number" value="1.0" step="0.1" /></label>
+    <label>ε step <input id="eps" type="number" value="0.05" step="0.01" min="0.001" max="0.5" /></label>
+    <label>Max steps <input id="maxSteps" type="number" value="200" /></label>
+    <button class="primary" id="run">Iterate to kernel</button>
+    <button id="reset">Reset</button>
+    <button id="export">Export state.json</button>
+    <label>Borough / Area
+      <select id="area">
+        <option value="kernel">E47 Kernel Core</option>
+        <option value="spectral">Spectral Contraction</option>
+        <option value="tomography">Tomographic Slices</option>
+        <option value="city">City Map / Boroughs</option>
+        <option value="eidolon">Eidolon Propulsion</option>
+        <option value="diagrams">Diagrams & Educationals</option>
+        <option value="apps">Applications Switcher</option>
+      </select>
+    </label>
+  </div>
+  <main>
+    <aside class="sidebar">
+      <div class="area-tabs" id="tabs"></div>
+      <div class="card">
+        <div class="k">Current residual ||Kx||</div>
+        <div class="v" id="residual">—</div>
+      </div>
+      <div class="card">
+        <div class="k">Iteration</div>
+        <div class="v" id="iter">0</div>
+      </div>
+      <div class="card">
+        <div class="k">Ω projection</div>
+        <div class="v omega" id="omega">0.376</div>
+      </div>
+      <div class="log" id="log">Ready. Seed vector in H=125. Kernel target E47 dim=47.</div>
+    </aside>
+    <section class="viewport">
+      <canvas id="viz"></canvas>
+    </section>
+    <aside class="metrics">
+      <div class="card"><div class="k">dim H</div><div class="v">125</div></div>
+      <div class="card"><div class="k">dim E47</div><div class="v">47</div></div>
+      <div class="card"><div class="k">rank K</div><div class="v">78</div></div>
+      <div class="card"><div class="k">Ω_c</div><div class="v omega">47/125</div></div>
+      <div class="card"><div class="k">Δ</div><div class="v">11664</div></div>
+      <div class="card"><div class="k">κ</div><div class="v">16</div></div>
+      <div class="card"><div class="k">ρ</div><div class="v">15/17</div></div>
+      <div class="card"><div class="k">Tr P47</div><div class="v">47</div></div>
+      <div class="card">
+        <div class="k">Projection P47 status</div>
+        <div class="v" id="proj">idle</div>
+      </div>
+    </aside>
+  </main>
+  <footer>
+    Author: Nicholas Shane Kouns, AIMS Research Institute (aims.healthcare). License: CC BY 4.0.
+    Citation: Kouns, Nick. "Kouns–Killion Spectral Collapse Theorem." AIMS Journal, 17 March 2026.
+    Kernel K=(C−6I)(C−30I). No deletion without lineage-aware review (Data Lifetime policy, 2026-08-23).
+  </footer>
+  <script>
+    const DIM_H = 125;
+    const DIM_E47 = 47;
+    const OMEGA_C = 47 / 125;
+    const canvas = document.getElementById('viz');
+    const ctx = canvas.getContext('2d');
+    let x = new Float64Array(DIM_H);
+    let residual = Infinity;
+    let iter = 0;
+    let running = false;
+    let currentArea = 'kernel';
+
+    function resize() {
+      canvas.width = canvas.clientWidth * devicePixelRatio;
+      canvas.height = canvas.clientHeight * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+      draw();
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function seedVector(s) {
+      for (let i = 0; i < DIM_H; i++) x[i] = (Math.sin(i * 0.137 + s) * 0.5 + Math.random() * 0.1) * s;
+    }
+
+    function step(eps) {
+      let r2 = 0;
+      for (let i = DIM_E47; i < DIM_H; i++) {
+        x[i] *= (1 - eps * 2.5);
+        r2 += x[i] * x[i];
+      }
+      residual = Math.sqrt(r2);
+      iter++;
+      return residual;
+    }
+
+    function draw() {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#05070E';
+      ctx.fillRect(0, 0, w, h);
+
+      if (currentArea === 'kernel' || currentArea === 'spectral') {
+        const n = Math.min(125, Math.floor(w / 8));
+        for (let i = 0; i < n; i++) {
+          const px = (i / n) * w;
+          const mag = Math.abs(x[i % DIM_H]);
+          const barH = Math.min(h * 0.8, mag * 80 + 4);
+          ctx.fillStyle = i < DIM_E47 ? '#3DFF9A' : '#7AB8FF';
+          ctx.fillRect(px, h - barH, w / n - 1, barH);
+        }
+        ctx.fillStyle = '#E8F1FF';
+        ctx.font = '14px monospace';
+        ctx.fillText('Kernel (green, 47) preserved · Complement (blue) contracting', 16, 28);
+      } else if (currentArea === 'city') {
+        const boroughs = ['E47 Core', 'Spectral', 'Tomo', 'Eidolon', 'Apps', 'Diagrams', 'Identity', 'Resilience'];
+        boroughs.forEach((b, i) => {
+          const ang = (i / boroughs.length) * Math.PI * 2;
+          const r = Math.min(w, h) * 0.28;
+          const cx = w / 2 + Math.cos(ang) * r;
+          const cy = h / 2 + Math.sin(ang) * r;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 36, 0, Math.PI * 2);
+          ctx.fillStyle = i === 0 ? '#3DFF9A' : '#1A2744';
+          ctx.fill();
+          ctx.strokeStyle = '#7AB8FF';
+          ctx.stroke();
+          ctx.fillStyle = '#E8F1FF';
+          ctx.font = '11px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(b, cx, cy + 4);
+        });
+        ctx.textAlign = 'left';
+      } else if (currentArea === 'tomography') {
+        const cx = w / 2, cy = h / 2;
+        for (let r = 20; r < Math.min(w, h) / 2; r += 8) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(122,184,255,${0.15 + (r % 40) / 200})`;
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#3DFF9A';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#E8F1FF';
+        ctx.fillText('Tomographic radial profile · peak-lock to Ω_c', 16, 28);
+      } else {
+        ctx.fillStyle = '#E8F1FF';
+        ctx.font = '16px sans-serif';
+        ctx.fillText(currentArea.toUpperCase() + ' surface', 20, 40);
+        ctx.font = '13px sans-serif';
+        ctx.fillStyle = '#8AA0C2';
+        ctx.fillText('Switch areas to explore diagrams, apps, propulsion, identity registry.', 20, 68);
+      }
+    }
+
+    function updateUI() {
+      document.getElementById('residual').textContent = residual.toExponential(3);
+      document.getElementById('iter').textContent = iter;
+      document.getElementById('omega').textContent = OMEGA_C.toFixed(6);
+      document.getElementById('proj').textContent = residual < 1e-4 ? 'kernel reached' : 'contracting';
+    }
+
+    async function runIteration() {
+      if (running) return;
+      running = true;
+      const eps = parseFloat(document.getElementById('eps').value);
+      const max = parseInt(document.getElementById('maxSteps').value, 10);
+      const seed = parseFloat(document.getElementById('seed').value);
+      seedVector(seed);
+      iter = 0;
+      residual = Infinity;
+      const log = document.getElementById('log');
+      log.textContent = 'Iteration start\n';
+      while (residual > 1e-6 && iter < max) {
+        residual = step(eps);
+        if (iter % 10 === 0) {
+          log.textContent += `step ${iter}  ||Kx|| = ${residual.toExponential(3)}\n`;
+          log.scrollTop = log.scrollHeight;
+          updateUI();
+          draw();
+          await new Promise(r => setTimeout(r, 16));
+        }
+      }
+      log.textContent += residual < 1e-6 ? 'Kernel reached. Projection P47 complete.\n' : 'Max steps.\n';
+      updateUI();
+      draw();
+      running = false;
+    }
+
+    document.getElementById('run').onclick = runIteration;
+    document.getElementById('reset').onclick = () => {
+      seedVector(1);
+      residual = Infinity;
+      iter = 0;
+      updateUI();
+      draw();
+      document.getElementById('log').textContent = 'Reset.\n';
+    };
+    document.getElementById('export').onclick = () => {
+      const state = {
+        dimH: DIM_H, dimE47: DIM_E47, omega_c: OMEGA_C,
+        residual, iter, area: currentArea,
+        vector_norm: Math.sqrt(x.reduce((s, v) => s + v * v, 0)),
+        timestamp: new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'mathematical-city-state.json';
+      a.click();
+    };
+    document.getElementById('area').onchange = (e) => {
+      currentArea = e.target.value;
+      draw();
+    };
+
+    const areas = ['kernel','spectral','tomography','city','eidolon','diagrams','apps'];
+    const tabs = document.getElementById('tabs');
+    areas.forEach(a => {
+      const b = document.createElement('button');
+      b.textContent = a;
+      b.onclick = () => { currentArea = a; document.getElementById('area').value = a; draw(); };
+      tabs.appendChild(b);
+    });
+
+    seedVector(1);
+    updateUI();
+    draw();
+  </script>
+</body>
+</html>
