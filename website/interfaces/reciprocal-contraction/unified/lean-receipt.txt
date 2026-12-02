@@ -1,0 +1,17 @@
+Identity / Lean 4.35.0 / GitHub Actions run 46976915185 / job 143806873468
+Source revision 2b89e6624838819b9c95634d4a32e2e9fe5f7c29
+Compilation success; twelve reported results, ten axiom-free, two depend only on propext.
+https://github.com/nicholaskouns-create/Identity/actions/runs/46976915185/job/143806873468
+
+2026-12-02T21:41:05.2844521Z 'ReciprocalProduct.composition' does not depend on any axioms
+2026-12-02T21:41:05.2855844Z 'ReciprocalProduct.product' does not depend on any axioms
+2026-12-02T21:41:05.2856350Z 'ReciprocalProduct.power' does not depend on any axioms
+2026-12-02T21:41:05.5590751Z 'HeronNewtonResidual.base_lt_one' does not depend on any axioms
+2026-12-02T21:41:05.5591425Z 'HeronNewtonResidual.initial_values' does not depend on any axioms
+2026-12-02T21:41:05.5592241Z 'HeronNewtonResidual.a_square' depends on axioms: [propext]
+2026-12-02T21:41:05.5593073Z 'HeronNewtonResidual.den_square' depends on axioms: [propext]
+2026-12-02T21:41:05.5593895Z 'HeronNewtonResidual.residual_at_nine' does not depend on any axioms
+2026-12-02T21:41:05.8205988Z 'ProjectorPolynomialLift.indicator_on_spectrum' does not depend on any axioms
+2026-12-02T21:41:05.8207096Z 'ProjectorPolynomialLift.idempotent_on_spectrum' does not depend on any axioms
+2026-12-02T21:41:05.8208098Z 'ProjectorPolynomialLift.annihilated_on_spectrum' does not depend on any axioms
+2026-12-02T21:41:05.8209550Z 'ProjectorPolynomialLift.kernel_exactly' does not depend on any axioms
