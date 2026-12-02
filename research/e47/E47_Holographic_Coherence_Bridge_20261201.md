@@ -65,6 +65,8 @@ The S3 multiplicity decomposition is V_2⊗(1⊕2·standard) ⊕ V_5⊗standard.
 
 Existing computed diagrams and mesh: [crystal instrument](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/e47-47face-crystal/) and [spectral-spherical companion](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/geometric-holography/#spectral-spherical-bridge).
 
+> **Complete computed archive:** [ZIP with Python/SciPy script, full NPZ, CSV, JSON, SVG, PNG and SHA-256 manifest](https://drive.google.com/file/d/1bJqOx692ToIeIiG0sh7dHsgtF1QoJOtX/view). Archive SHA-256: `478cb09601c318df032adb279dd243d9413491565781c1581cb676619b8b59b6`.
+
 ## VI. Computed 47-facet information geometry and six-qubit simulation (2026-12-01)
 
 **Numerical assets** (recomputed from the canonical label-derived normals with SciPy \`HalfspaceIntersection\`): [47-row CSV](../../website/data/e47_47facet_solid_angles.csv) · [computed plate](../../website/data/e47_47facet_solid_angle_plate.svg) · [machine results](../../website/data/e47_spherical_information_result.json) · [reproduction script](validation/e47_solid_angle_certificate.py) · [live instrument](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/geometric-holography/#solid-angle-ledger).
