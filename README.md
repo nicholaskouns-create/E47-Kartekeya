@@ -1,3 +1,6 @@
+<!-- E47-FORMAL-AUDIT-20261202 -->
+> **[Lean 4 × Coq/Rocq Formal Proof Audit · 2026-12-02](https://nicholaskouns-create.github.io/Identity/site/proof/lean-coq/#audit-20261202)** — [Timestamped full Unicode white paper, source inventory, diagrams and compiler-evidence boundaries](https://github.com/nicholaskouns-create/Identity/blob/main/docs/FORMAL_PROOF_ATLAS.md). Maintained in Identity as one shared audit; local formal sources remain independent.
+
 > **[Temporal Hodge Observatory — live browser instrument](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/hodge/)** — Interactive Vietoris–Rips topology, Hodge spectrum, harmonic projector, contraction, temporal overlap and SHA-256 committed forecasts. Locally computed with downloadable JSON receipts.\n\n
 > **[Universal Recursive Identity Theorem](https://nicholaskouns-create.github.io/Identity/leri/universal-invariant/)** — Complete continuous invariant factorization, quotient identity and 125→47→5 spectral descent. Analytic proof and computational exhibit; new formal compiler status separate.
 
