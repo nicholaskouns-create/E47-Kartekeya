@@ -1,0 +1,57 @@
+name: Reciprocal contraction · Python, Lean and Coq
+on:
+  push:
+    paths:
+      - 'research/reciprocal-contraction/**'
+      - '.github/workflows/reciprocal-contraction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  numerical-certificate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy sympy
+      - name: Exact rational, Casimir and 8-qubit unitary validation
+        working-directory: research/reciprocal-contraction
+        run: OPENBLAS_NUM_THREADS=1 python validation/validate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reciprocal-contraction-execution
+          path: research/reciprocal-contraction/validation/results.json
+  coq-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq and compile source
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y coq
+          coqc --version
+          coqc -q research/reciprocal-contraction/formal/ReciprocalContraction.v
+  lean-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare isolated Lean/Mathlib project
+        run: |
+          mkdir reciprocal-lean-work
+          cp research/reciprocal-contraction/formal/ReciprocalContraction.lean reciprocal-lean-work/
+          printf '%s\n' leanprover/lean4:v4.35.0 > reciprocal-lean-work/lean-toolchain
+          printf '%s\n' 'name = "reciprocal_contraction"' 'version = "0.1.0"' '[[require]]' 'name = "mathlib"' 'scope = "leanprover-community"' 'rev = "v4.35.0"' > reciprocal-lean-work/lakefile.toml
+      - name: Install Lean and compile theorem source
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.35.0
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd reciprocal-lean-work
+          lake update
+          lake exe cache get
+          lake env lean ReciprocalContraction.lean
