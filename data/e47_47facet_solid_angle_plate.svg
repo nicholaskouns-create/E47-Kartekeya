@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850">
+<rect width="1200" height="850" fill="#f9f8f5"/>
+<text x="56" y="40" font-family="Georgia" font-size="17" font-weight="bold" fill="#946b1c">E47</text>
+<text x="600" y="40" font-family="Georgia" letter-spacing="3" font-size="13" text-anchor="middle" fill="#404040">MATHEMATICAL CITY · SPHERICAL MEASURE</text>
+<line x1="54" y1="51" x2="1146" y2="51" stroke="#202020"/>
+<text x="600" y="100" font-family="Georgia" font-size="32" font-weight="bold" text-anchor="middle" fill="#191919">THE 47-FACET SOLID-ANGLE LEDGER</text>
+<text x="600" y="132" font-family="Georgia" font-size="17" text-anchor="middle" fill="#535353">Exact channel labels · radial spherical polygon measure · six-qubit protected encoding</text>
+<text x="77" y="174" font-family="Georgia" font-size="15" fill="#222">Spherical solid angle Aₐ (steradians)</text>
+<line x1="78" y1="574.00" x2="1129" y2="574.00" stroke="#b6b0a8" stroke-width=".5"/><text x="61" y="578.00" text-anchor="end" font-size="15" fill="#444">0.0</text>
+<line x1="78" y1="514.63" x2="1129" y2="514.63" stroke="#b6b0a8" stroke-width=".5"/><text x="61" y="518.63" text-anchor="end" font-size="15" fill="#444">0.1</text>
+<line x1="78" y1="455.25" x2="1129" y2="455.25" stroke="#b6b0a8" stroke-width=".5"/><text x="61" y="459.25" text-anchor="end" font-size="15" fill="#444">0.2</text>
+<line x1="78" y1="395.88" x2="1129" y2="395.88" stroke="#b6b0a8" stroke-width=".5"/><text x="61" y="399.88" text-anchor="end" font-size="15" fill="#444">0.3</text>
+<line x1="78" y1="336.50" x2="1129" y2="336.50" stroke="#b6b0a8" stroke-width=".5"/><text x="61" y="340.50" text-anchor="end" font-size="15" fill="#444">0.4</text>
+<line x1="78" y1="277.13" x2="1129" y2="277.13" stroke="#b6b0a8" stroke-width=".5"/><text x="61" y="281.13" text-anchor="end" font-size="15" fill="#444">0.5</text>
+<line x1="78" y1="217.75" x2="1129" y2="217.75" stroke="#b6b0a8" stroke-width=".5"/><text x="61" y="221.75" text-anchor="end" font-size="15" fill="#444">0.6</text><rect x="80" y="454.41" width="17" height="119.59" fill="#367e59"/>
+<rect x="102" y="494.64" width="17" height="79.36" fill="#367e59"/>
+<rect x="124" y="485.15" width="17" height="88.85" fill="#367e59"/>
+<rect x="146" y="457.82" width="17" height="116.18" fill="#367e59"/>
+<rect x="168" y="425.00" width="17" height="149.00" fill="#367e59"/>
+<rect x="190" y="228.43" width="17" height="345.57" fill="#367e59"/>
+<rect x="212" y="346.20" width="17" height="227.80" fill="#367e59"/>
+<rect x="234" y="359.31" width="17" height="214.69" fill="#367e59"/>
+<rect x="256" y="354.73" width="17" height="219.27" fill="#367e59"/>
+<rect x="278" y="302.16" width="17" height="271.84" fill="#367e59"/>
+<rect x="300" y="387.99" width="17" height="186.01" fill="#367e59"/>
+<rect x="322" y="392.10" width="17" height="181.90" fill="#367e59"/>
+<rect x="344" y="399.25" width="17" height="174.75" fill="#367e59"/>
+<rect x="366" y="393.57" width="17" height="180.43" fill="#367e59"/>
+<rect x="388" y="300.18" width="17" height="273.82" fill="#367e59"/>
+<rect x="410" y="325.93" width="17" height="248.07" fill="#367e59"/>
+<rect x="432" y="406.59" width="17" height="167.41" fill="#367e59"/>
+<rect x="454" y="410.70" width="17" height="163.30" fill="#367e59"/>
+<rect x="476" y="403.76" width="17" height="170.24" fill="#367e59"/>
+<rect x="498" y="414.24" width="17" height="159.76" fill="#367e59"/>
+<rect x="520" y="281.91" width="17" height="292.09" fill="#367e59"/>
+<rect x="542" y="345.76" width="17" height="228.24" fill="#367e59"/>
+<rect x="564" y="349.20" width="17" height="224.80" fill="#367e59"/>
+<rect x="586" y="335.63" width="17" height="238.37" fill="#367e59"/>
+<rect x="608" y="230.44" width="17" height="343.56" fill="#367e59"/>
+<rect x="630" y="308.23" width="17" height="265.77" fill="#a14379"/>
+<rect x="652" y="485.19" width="17" height="88.81" fill="#a14379"/>
+<rect x="674" y="477.54" width="17" height="96.46" fill="#a14379"/>
+<rect x="696" y="490.81" width="17" height="83.19" fill="#a14379"/>
+<rect x="718" y="499.92" width="17" height="74.08" fill="#a14379"/>
+<rect x="740" y="502.20" width="17" height="71.80" fill="#a14379"/>
+<rect x="762" y="492.85" width="17" height="81.15" fill="#a14379"/>
+<rect x="784" y="490.31" width="17" height="83.69" fill="#a14379"/>
+<rect x="806" y="487.39" width="17" height="86.61" fill="#a14379"/>
+<rect x="828" y="490.39" width="17" height="83.61" fill="#a14379"/>
+<rect x="850" y="321.01" width="17" height="252.99" fill="#a14379"/>
+<rect x="872" y="326.87" width="17" height="247.13" fill="#a14379"/>
+<rect x="894" y="507.61" width="17" height="66.39" fill="#a14379"/>
+<rect x="916" y="507.61" width="17" height="66.39" fill="#a14379"/>
+<rect x="938" y="500.81" width="17" height="73.19" fill="#a14379"/>
+<rect x="960" y="498.37" width="17" height="75.63" fill="#a14379"/>
+<rect x="982" y="499.78" width="17" height="74.22" fill="#a14379"/>
+<rect x="1004" y="500.11" width="17" height="73.89" fill="#a14379"/>
+<rect x="1026" y="504.44" width="17" height="69.56" fill="#a14379"/>
+<rect x="1048" y="511.19" width="17" height="62.81" fill="#a14379"/>
+<rect x="1070" y="512.10" width="17" height="61.90" fill="#a14379"/>
+<rect x="1092" y="316.92" width="17" height="257.08" fill="#a14379"/>
+<line x1="78" y1="415.25" x2="1129" y2="415.25" stroke="#b28a35" stroke-dasharray="6 4"/>
+<text x="80" y="601" font-family="Georgia" font-size="15" fill="#333">F01</text><text x="583" y="601" font-family="Georgia" font-size="15" fill="#333">F24</text><text x="1085" y="601" font-family="Georgia" font-size="15" fill="#333">F47</text>
+<rect x="84" y="628" width="18" height="12" fill="#367e59"/><text x="110" y="640" font-family="Georgia" font-size="16" fill="#252525">J=2 · 25 channels</text>
+<rect x="358" y="628" width="18" height="12" fill="#a14379"/><text x="384" y="640" font-family="Georgia" font-size="16" fill="#252525">J=5 · 22 channels</text>
+<text x="80" y="685" font-family="Georgia" font-size="17" font-weight="bold" fill="#946b1c">GEOMETRIC ENTROPY</text><text x="80" y="714" font-family="Georgia" font-size="22" fill="#151515">S = 3.7133872093 nats</text>
+<text x="80" y="744" font-family="Georgia" font-size="17" fill="#151515">Effective facets = 40.99242155</text>
+<text x="645" y="685" font-family="Georgia" font-size="17" font-weight="bold" fill="#946b1c">BOUNDARY / STATEVECTOR</text>
+<text x="645" y="714" font-family="Georgia" font-size="19" fill="#151515">47 protected + 17 unused = 64</text>
+<text x="645" y="744" font-family="Georgia" font-size="16" fill="#151515">KL(p ‖ uniform) = 0.1367603925</text>
+<line x1="54" y1="770" x2="1146" y2="770" stroke="#202020"/>
+<text x="600" y="803" text-anchor="middle" font-family="Georgia" font-size="17" font-weight="bold" fill="#252525">Σ Aₐ = 4π · V=90 · E=135 · F=47 · χ=2</text>
+<text x="600" y="830" text-anchor="middle" font-family="Georgia" font-size="12" fill="#777">Computed finite-dimensional certificate · no physical hardware or holographic duality claimed</text>
+</svg>

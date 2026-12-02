@@ -38,7 +38,23 @@ Here s₀=47/125 to show the rank-fraction initial condition; this is not derive
 <p><strong>Computed geometry:</strong> 25 green J=2 facets + 22 magenta J=5 facets; 19 equatorial facets; spherical area 4π. This is a finite geometrical boundary map, not a claim of empirical black-hole holography.</p>
 <p><a href="../../interfaces/e47-47face-crystal/">CANONICAL 47-FACE CRYSTAL</a> · <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/E47_Holographic_Coherence_Bridge_20261201.md">BRIDGE THEOREM / PDF COMPARISON</a> · <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/validation/e47_holographic_coherence_bridge.py">EXECUTABLE VALIDATOR</a> · <a href="../../data/e47_47facet_crystal.obj">CANONICAL MESH OBJ</a></p>
 </section>
-<div id="boundary-encoding" class="eq" style="font-size:16px;line-height:1.7"><strong>Exact boundary encoding</strong><br>fₐ = 1(Fₐ)/√Aₐ · H = UB†<br>H†H = P₄₇ · HΓⁿ = H · lim Γⁿ = H†H<br>7 equatorial normals · 19 equator-intersecting facets<br>Analytic partial-isometry identities; no new quantum simulation claimed.</div><!-- e47-spectral-spherical-bridge:end -->
+<div id="boundary-encoding" class="eq" style="font-size:16px;line-height:1.7"><strong>Exact boundary encoding</strong><br>fₐ = 1(Fₐ)/√Aₐ · H = UB†<br>H†H = P₄₇ · HΓⁿ = H · lim Γⁿ = H†H<br>7 equatorial normals · 19 equator-intersecting facets<br>Analytic partial-isometry identities; no new quantum simulation claimed.</div>
+<section id="solid-angle-ledger" class="card">
+<h2>E₄₇ · THE 47-FACET SPHERICAL MEASURE</h2>
+<p>Deterministic solid-angle reconstruction from the canonical label-derived normals and unit support planes. 47 nonredundant dual facets cover the unit sphere; every number below is from the Python/SciPy and Condon–Shortley statevector run.</p>
+<p><img src="../../data/e47_47facet_solid_angle_plate.svg" alt="Computed 47-facet spherical solid-angle ledger: 25 green J=2 facets and 22 magenta J=5 facets, entropy and 6-qubit reconstruction" style="width:100%;height:auto;border:1px solid #315274;border-radius:12px;background:#f9f8f5" loading="lazy"></p>
+<div class="eq" style="font-size:clamp(13px,2vw,18px);line-height:1.8;overflow-wrap:anywhere">
+Σₐ Aₐ = 4π = 12.566370614359172 sr<br>
+pₐ = Aₐ/(4π) · S_geo = −Σₐ pₐ log pₐ = 3.7133872093 nats<br>
+exp(S_geo) = 40.99242155 · D_KL(p ‖ 1/47) = 0.1367603925 nats<br>
+J=2: 8.530369371 sr (67.8825%) · J=5: 4.036001243 sr (32.1175%)<br>
+Six-qubit register: 64 = 47 protected + 17 unused<br>
+Statevector preparation fidelity ≈ 1; bulk reconstruction residual 2.08×10⁻¹⁶
+</div>
+<p><a href="../../data/e47_47facet_solid_angles.csv">DOWNLOAD 47-ROW SOLID ANGLE LEDGER (CSV)</a> · <a href="../../data/e47_spherical_information_result.json">MACHINE RESULTS (JSON)</a> · <a href="../../data/e47_47facet_solid_angle_plate.svg">PRECISE SVG PLATE</a> · <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/validation/e47_solid_angle_certificate.py">REPRODUCE IN PYTHON</a></p>
+<p style="font-size:13px;color:#9bd5ff">The statevector simulation is classical; no hardware gates were executed. The complete partition preserves total spherical area, not local planar area. The solid-angle convention is fixed by the existing label-derived embedding.</p>
+</section>
+<!-- e47-spectral-spherical-bridge:end -->
 </main><p><a href="../../e47-spectral-kernel/E47-spectral-kernel.svg">The E₄₇ spectral kernel · publication plate</a></p>
 <!-- KKP-GRID-DOOR-1 · doorway to Grid, the live U.S. power-grid monitor (Identity/tools/grid/install_door.py) -->
 <a id="kkp-grid-door" href="https://nicholaskouns-create.github.io/Identity/grid/" title="Grid · live U.S. power-grid monitor with a certified spectral auditor" aria-label="Open Grid, the live U.S. power-grid monitor" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;background:rgba(9,11,13,.86);border:1px solid rgba(110,223,212,.38);color:#6edfd4;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(0,0,0,.35)">GRID</a>
