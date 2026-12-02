@@ -16,7 +16,7 @@ P(C)=C(C−2)(C−12)(C−20)(C−31)(C−42)/1814400.
 
 The executable script verifies its interpolation, idempotence and kernel annihilation exactly; constructs the 125×125 Casimir numerically; constructs a 256×256 eight-qubit unitary dilation U=[[T,S],[S,−T]] with T=P+Q/5 and S=√24 Q/5; and checks repeated ancilla-zero postselection p(n)=(47+78·25^(−n))/125.
 
-## Reproduce
+## Completed visual proof plate · 2026-12-02\n\n[Read full live visual plate](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/reciprocal-contraction/diagrams/) · [Vector SVG](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/reciprocal-contraction/diagrams/reciprocal-flow.svg) · [Full Mermaid diagram](diagrams/complete.mmd) · [Compact Mermaid diagram](diagrams/compact.mmd) · [Diagram methodology](diagrams/README.md). The source figure presents the real, 5-adic and quantum branches separately, including the maximally mixed initial-state assumption behind the Born-rule probability.\n\n## Reproduce
 
 From this directory:
 
