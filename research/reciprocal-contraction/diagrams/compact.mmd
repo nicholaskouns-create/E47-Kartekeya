@@ -1,0 +1,12 @@
+flowchart TD
+  A["ℋ = V₂⊗V₂⊗V₂ · dim 125"] --> B["C = (J₁+J₂+J₃)²"]
+  B --> C["K = (C−6I)(C−30I)"]
+  C --> P["P = projector onto ker K · rank 47"]
+  P --> Q["Q = I−P · rank 78"]
+  Q --> T["T∞ = P+Q/5 · T₅ = P+5Q"]
+  T --> I["T∞T₅ = I"]
+  I --> R["Real: T∞ⁿ → P"]
+  I --> F["5-adic: T₅ⁿ → P"]
+  I --> U["8-qubit unitary dilation"]
+  U --> S["n postselections: p(n) = (47+78·25⁻ⁿ)/125"]
+  R & F & S --> Z["E₄₇ invariant · Ωc = 47/125"]
