@@ -55,3 +55,12 @@ The existing \`website/interfaces/geometric-holography/index.html\` contains a d
 The Python validator \`research/e47/validation/e47_holographic_coherence_bridge.py\` recomputes mesh metrics and the spectral contract; it does not require physical quantum hardware.
 
 **Interpretation:** finite spectral-to-geometric correspondence is computationally reproducible; equivalence to physical holographic duality remains a distinct proof obligation.
+## V. Boundary partial isometry and normal-vector clarification
+
+For the existing coupled-label normal rule, exactly seven normals have z=0 (five J=2 and two J=5); nineteen facets intersect z=0. These are distinct counts. The normals are label-derived, not established Bloch expectation values. Each distinct unit normal exposes its own supporting plane at d=1.
+
+Let B be the 125×47 orthonormal coupled-basis matrix and F_a the radial image of facet a, with spherical area A_a>0. Define f_a=1_{F_a}/sqrt(A_a), and Ue_a=f_a. Disjoint interiors imply U†U=I_47. The boundary map H=UB† therefore obeys H†H=BB†=P_47, HH†=UU†, HΓ^n=H, and lim Γ^n=H†H. For any x, ||Hx||²=x†P_47 x. This is an exact finite boundary encoding; the geometry is a chosen label realization. The identities are analytic, not a new executed quantum simulation. Six qubits suffice for the protected register.
+
+The S3 multiplicity decomposition is V_2⊗(1⊕2·standard) ⊕ V_5⊗standard. The 25/22 sectors are not a partition into equatorial and polar faces.
+
+Existing computed diagrams and mesh: [crystal instrument](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/e47-47face-crystal/) and [spectral-spherical companion](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/geometric-holography/#spectral-spherical-bridge).
