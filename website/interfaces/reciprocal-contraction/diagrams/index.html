@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reciprocal Contraction · Complete Diagrams · Mathematical City</title>
+<meta name="description" content="Complete visual derivation of the E47 reciprocal real/5-adic contraction theorem and its eight-qubit quantum dilation.">
+<meta property="og:title" content="E47 Reciprocal Contraction · Three Completions, One Projector">
+<meta property="og:description" content="125-dimensional Casimir selection, exact rational idempotent, reciprocal real/5-adic contractions, eight-qubit unitary dilation and Born-rule certificate.">
+<style>
+:root{color-scheme:dark;--bg:#0b0e10;--surface:#141b1d;--line:#344244;--ink:#f1f1eb;--muted:#a5b3b1;--teal:#75d8c9;--gold:#dbad71;--blue:#a2c8ee}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 system-ui,-apple-system,sans-serif}main{max-width:1170px;margin:auto;padding:26px clamp(16px,4vw,48px) 80px}
+nav{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 42px}a{color:var(--teal)}nav a{border:1px solid var(--line);border-radius:6px;padding:7px 11px;text-decoration:none}
+.k{font:11px ui-monospace,monospace;color:var(--teal);text-transform:uppercase;letter-spacing:.13em}
+h1,h2{font-family:Georgia,serif;font-weight:500}h1{font-size:clamp(37px,6vw,70px);line-height:1.06;margin:14px 0}h2{font-size:32px;margin:16px 0}.lead{max-width:750px;color:var(--muted);font-size:19px}
+section{border-top:1px solid var(--line);padding:33px 0}.flow{display:grid;justify-items:center;gap:8px;max-width:800px;margin:20px auto 30px}
+.node{width:min(100%,780px);border:1px solid #536566;padding:15px 20px;text-align:center;border-radius:7px;background:var(--surface)}
+.node strong{display:block;color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}.mono,code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.node .mono{font-size:clamp(13px,1.6vw,18px);overflow-wrap:anywhere}.arrow{font-size:20px;color:var(--teal);line-height:1.2}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:24px 0}.lane{border:1px solid var(--line);border-radius:9px;padding:17px;background:var(--surface)}.lane h3{margin:0 0 16px;color:var(--teal);font-size:19px}.lane .step{border:1px solid #435658;background:#0c1315;padding:12px;border-radius:6px;margin-bottom:13px;min-height:86px}.lane .step b{display:block;color:var(--gold);font:11px ui-monospace,monospace;text-transform:uppercase;margin-bottom:5px}.lane .step div{font:clamp(12px,1.35vw,15px)/1.6 ui-monospace,monospace;overflow-wrap:anywhere}.lane .down{text-align:center;color:var(--teal);margin:-8px 0 5px}.result{border:1px solid var(--teal);padding:22px;background:#112625;border-radius:9px;text-align:center;margin:25px auto;max-width:860px}.result .mono{font-size:clamp(16px,2.1vw,25px);color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.card{border:1px solid var(--line);background:var(--surface);padding:18px;border-radius:8px}small,.small{font-size:13px;color:var(--muted)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:8px;font-size:13px}
+input[type=range]{width:100%;accent-color:var(--teal)}output{font:30px Georgia,serif;color:var(--teal)}
+@media(max-width:750px){.lanes{grid-template-columns:1fr}.lane .step{min-height:0}.lane h3{font-size:17px}}
+</style></head>
+<body><main>
+<nav aria-label="Research navigation"><a href="../">Reciprocal theorem</a><a href="../../">Mathematical City instruments</a><a href="../../../">City home</a><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/tree/main/research/reciprocal-contraction">Research source</a></nav>
+<header><div class="k">Mathematical City · E₄₇ · December 2, 2026</div><h1>Reciprocal contraction<br>Complete diagrams</h1><p class="lead">A single exact rational projector. Two reciprocal operators, contracting in different completions. An eight-qubit unitary dilation reconstructs the real branch under postselection.</p></header>
+<section aria-labelledby="construction"><div class="k">01 · Exact spectral construction</div><h2 id="construction">125 → 47 → invariant projector</h2>
+<div class="flow">
+<div class="node"><strong>Three spin-2 systems · 125 dimensions</strong><div class="mono">ℋ = V₂ ⊗ V₂ ⊗ V₂</div></div><div class="arrow">↓</div>
+<div class="node"><strong>Collective SU(2) Casimir</strong><div class="mono">C = (J₁ + J₂ + J₃)²<br>σ(C) = {0, 2, 6, 12, 20, 30, 42}</div></div><div class="arrow">↓</div>
+<div class="node"><strong>Kernel selector</strong><div class="mono">K = (C − 6I)(C − 30I)<br>E₄₇ = ker K = 5V₂ ⊕ 2V₅</div></div><div class="arrow">↓</div>
+<div class="node"><strong>Exact rational idempotent</strong><div class="mono">P(C) = C(C−2I)(C−12I)(C−20I)(C−31I)(C−42I) / 1814400</div></div><div class="arrow">↓</div>
+<div class="node"><strong>Complementary subspaces</strong><div class="mono">P² = P · KP = 0 · rank P = 47<br>Q = I − P · Q² = Q · PQ = 0 · rank Q = 78</div></div>
+</div>
+</section>
+<section><div class="k">02 · Exact reciprocal factorization</div><h2>One operator family, three branches</h2>
+<div class="node" style="margin:auto"><strong>Rational factorization</strong><div class="mono">T(a)=P+aQ · T(a)T(b)=T(ab)<br>T(a)ⁿ=P+aⁿQ<br>T∞=P+Q/5 · T₅=P+5Q · T∞T₅=I</div></div>
+<div class="lanes">
+<article class="lane"><h3>Ⅰ · Real completion</h3>
+<div class="step"><b>Operator</b><div>T∞ = P + (1/5)Q</div></div><div class="down">↓</div>
+<div class="step"><b>Iterates</b><div>T∞ⁿ = P + 5⁻ⁿQ</div></div><div class="down">↓</div>
+<div class="step"><b>Real operator norm</b><div>‖T∞ⁿ−P‖₂ = 5⁻ⁿ</div></div><div class="down">↓</div>
+<div class="step"><b>Limit</b><div>lim in ℝ T∞ⁿ = P</div></div></article>
+<article class="lane"><h3>Ⅱ · 5-adic completion</h3>
+<div class="step"><b>Operator</b><div>T₅ = P + 5Q</div></div><div class="down">↓</div>
+<div class="step"><b>Iterates</b><div>T₅ⁿ = P + 5ⁿQ</div></div><div class="down">↓</div>
+<div class="step"><b>5-adic operator norm</b><div>‖T₅ⁿ−P‖₅ = 5⁻ⁿ‖Q‖₅</div></div><div class="down">↓</div>
+<div class="step"><b>Limit</b><div>lim in ℚ₅ T₅ⁿ = P</div></div></article>
+<article class="lane"><h3>Ⅲ · Eight-qubit dilation</h3>
+<div class="step"><b>Carrier embedding</b><div>ℂ¹²⁵ ↪ ℂ¹²⁸; 3 unused states</div></div><div class="down">↓</div>
+<div class="step"><b>Block operators</b><div>T = P + Q/5<br>S = √24 Q/5</div></div><div class="down">↓</div>
+<div class="step"><b>256 × 256 unitary</b><div>U = [[T,S],[S,−T]]<br>U†U = I</div></div><div class="down">↓</div>
+<div class="step"><b>Repeated postselection</b><div>Ancilla |0⟩ → U → |0⟩ success; n rounds realize Tⁿ</div></div></article>
+</div>
+<div class="result"><div class="k">Common invariant result</div><div class="mono">P₄₇ · rank P=47 · Ωc = 47/125</div><p>End<sub>SU(2)</sub>(E₄₇) ≅ M₅ ⊕ M₂ · dimension 29</p></div>
+<p class="small">The real and 5-adic limits are taken in different norms on a rational operator algebra. The quantum branch is a real/complex unitary-dilation construction, not a conversion of 5-adic probabilities into physical probabilities.</p></section>
+<section><div class="k">03 · Born-rule certificate</div><h2>Success probability versus iteration</h2>
+<p>For the physical carrier maximally mixed state ρ₀ = I₁₂₅/125, the joint probability of n successful ancilla-0 outcomes is p(n) = (47 + 78·25⁻ⁿ)/125.</p>
+<div class="card"><label for="n">Successful rounds: <strong id="n-label">2</strong></label><input id="n" type="range" min="0" max="12" value="2" step="1"><div class="small">Exact analytic prediction</div><output id="prob">37.6998400000%</output><p class="small">lim p(n) = 37.6%; normalized conditional state → P/47.</p></div>
+</section>
+<section><div class="k">04 · Reproducible evidence</div><h2>Sources, diagrams and validation</h2>
+<div class="grid">
+<div class="card"><b>Full Mermaid flowchart</b><p class="small">Complete directed mathematical dependency graph.</p><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/reciprocal-contraction/diagrams/complete.mmd">Inspect source</a></div>
+<div class="card"><b>Compact Mermaid flowchart</b><p class="small">Short publication-optimized version.</p><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/reciprocal-contraction/diagrams/compact.mmd">Inspect source</a></div>
+<div class="card"><b>Python validation</b><p class="small">Rational identity, Casimir census and numerical dilation.</p><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/reciprocal-contraction/validation/validate.py">Inspect source</a></div>
+<div class="card"><b>Execution record</b><p class="small">Prior numerical validation result and exact-value checks.</p><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/reciprocal-contraction/validation/results.json">Inspect receipt</a></div>
+<div class="card"><b>Lean 4</b><p class="small">Commutative idempotent operator laws.</p><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/reciprocal-contraction/formal/ReciprocalContraction.lean">Inspect source</a></div>
+<div class="card"><b>Coq / Rocq</b><p class="small">Scalar idempotent algebra development.</p><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/reciprocal-contraction/formal/ReciprocalContraction.v">Inspect source</a></div>
+</div>
+<p class="small">Evidence: E0 finite-dimensional theorem; E1 rational arithmetic and numerical simulation. No physical QPU execution asserted. Compiler status is determined by passing CI jobs, independently of source presence. Diagram labels obscured in supplied screenshots have been mathematically reconstructed rather than visually recovered.</p>
+</section>
+<footer><nav><a href="../">Back to reciprocal theorem</a><a href="../../spectral-ledger/">Spectral Ledger</a><a href="../../../">Mathematical City</a></nav></footer>
+</main><script>
+const slider=document.getElementById('n'),label=document.getElementById('n-label'),prob=document.getElementById('prob');
+function recalc(){const n=Number(slider.value);label.textContent=n;prob.textContent=(100*(47+78*Math.pow(25,-n))/125).toFixed(10)+'%';}
+slider.addEventListener('input',recalc);recalc();
+</script></body></html>
