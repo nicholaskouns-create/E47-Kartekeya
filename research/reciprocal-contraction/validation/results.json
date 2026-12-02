@@ -1,0 +1,88 @@
+{
+  "schema": "e47-reciprocal-contraction-v1",
+  "run_date": "2026-12-02",
+  "method": "NumPy/SciPy 125-state SU(2) Casimir, exact rational and SymPy polynomial checks, 256x256 unitary dilation",
+  "exact": {
+    "casimir_projector_values": {
+      "0": "0",
+      "2": "0",
+      "6": "1",
+      "12": "0",
+      "20": "0",
+      "30": "1",
+      "42": "0"
+    },
+    "projector_square_mod_minimal": "zero",
+    "K_times_projector_mod_minimal": "zero",
+    "rational_operator_inverse_checks": 7,
+    "rank": 47,
+    "dimension": 125
+  },
+  "quantum": {
+    "casimir_spectrum": {
+      "0": 1,
+      "2": 9,
+      "6": 25,
+      "12": 28,
+      "20": 27,
+      "30": 22,
+      "42": 13
+    },
+    "projector_trace": 47,
+    "qubits": 8,
+    "unitary_shape": [
+      256,
+      256
+    ],
+    "unitarity_fro": 2.6197499052155564e-14,
+    "block_residual_fro": 0,
+    "repeated_successes": [
+      {
+        "n": 0,
+        "postselection_probability": 1,
+        "exact": 1,
+        "operator_residual_fro": 0
+      },
+      {
+        "n": 1,
+        "postselection_probability": 0.4009599999999999,
+        "exact": 0.40096,
+        "operator_residual_fro": 0
+      },
+      {
+        "n": 2,
+        "postselection_probability": 0.37699839999999996,
+        "exact": 0.3769984,
+        "operator_residual_fro": 7.424403949684082e-15
+      },
+      {
+        "n": 3,
+        "postselection_probability": 0.3760399359999999,
+        "exact": 0.376039936,
+        "operator_residual_fro": 1.625370446397347e-14
+      },
+      {
+        "n": 5,
+        "postselection_probability": 0.37600006389759977,
+        "exact": 0.3760000638976,
+        "operator_residual_fro": 3.446959745809676e-14
+      },
+      {
+        "n": 10,
+        "postselection_probability": 0.37600000000000616,
+        "exact": 0.37600000000000655,
+        "operator_residual_fro": 8.034218942122898e-14
+      },
+      {
+        "n": 20,
+        "postselection_probability": 0.3759999999999992,
+        "exact": 0.376,
+        "operator_residual_fro": 1.7213811322342653e-13
+      }
+    ]
+  },
+  "formal_provers": {
+    "lean": "source provided, not compiled",
+    "coq": "source provided, not compiled"
+  }
+}
