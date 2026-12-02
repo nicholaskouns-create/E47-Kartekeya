@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "dimension": 125,
+  "kept": 47,
+  "complement": 78,
+  "delta": 11664,
+  "Lambda": 186624,
+  "threshold": "1E-13",
+  "results": {
+    "newton": {
+      "first_step": 9,
+      "previous_residual": "6.678005729678E-8",
+      "residual": "4.459575456940E-15"
+    },
+    "richardson": {
+      "first_step": 240,
+      "previous_residual": "1.019808681876E-13",
+      "residual": "8.998311898906E-14"
+    },
+    "reciprocal_real": {
+      "first_step": 19,
+      "previous_residual": "2.621440000000E-13",
+      "residual": "5.242880000000E-14"
+    }
+  }
+}

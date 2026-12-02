@@ -13,6 +13,8 @@
 
 # The Kartekeya Isolation Lock · E47-v1.0
 
+**[E47 matrix-sign Newton](research/e47/matrix-sign-newton/)** · Exact 9-versus-240 update comparison, rational replay and [complete evidence diagram](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/e47-matrix-sign/).
+
 > **Current license:** [All Rights Reserved](LICENSE) for owned original material. No new reuse permission. Earlier licenses and third-party/public-domain rights remain unaffected.
 
 

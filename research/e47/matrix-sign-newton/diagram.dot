@@ -1,0 +1,32 @@
+digraph E47 {
+  graph [bgcolor="#f5f8fc", pad=".32", ranksep=".49", nodesep=".32", splines=polyline,
+    labelloc=t, label="E47  |  ONE PROJECTOR, THREE CONVERGENCE ROUTES", fontsize=25, fontname="DejaVu Sans Bold", fontcolor="#102640"];
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#b1c4d8", margin=".17,.14", fontsize=13, fontname="DejaVu Sans", fontcolor="#132940"];
+  edge [color="#426486", arrowsize=.72, fontname="DejaVu Sans", fontsize=10, fontcolor="#254864"];
+
+  h [label="Carrier  H = V₂ ⊗ V₂ ⊗ V₂\nDimension 125"];
+  c [label="Total spin Casimir  C = (J₁+J₂+J₃)²\nSpectrum: 0, 2, 6, 12, 20, 30, 42"];
+  k [label="K = (C−6I)(C−30I),   A = K²\nE₄₇ = ker K = 5V₂ ⊕ 2V₅\nPositive spectrum endpoints: Δ = 11664, Λ = 186624"];
+  h -> c -> k;
+  n [label="HERON–NEWTON  •  from A\nX₀ = I−A/5832;  Xₙ₊₁ = (Xₙ+Xₙ⁻¹)/2\nPₙ = (I+Xₙ)/2\nError = aₙ/(1−aₙ);   aₙ = (15/16)^(2ⁿ)\nFirst below 10⁻¹³: n = 9", fillcolor="#e9f1ff"];
+  r [label="RICHARDSON  •  from A\nΓ = I−A/99144\nError = (15/17)ⁿ\nFirst below 10⁻¹³: n = 240", fillcolor="#e9f1ff"];
+  e [label="EXACT CASIMIR POLYNOMIAL\nP = C(C−2I)(C−12I)(C−20I)\n× (C−31I)(C−42I) / 1814400", fillcolor="#e9f1ff"];
+  {rank=same; n; r; e;}
+  k -> n; k -> r; c -> e;
+  p [label="BOX 1  •  COMMON SPECTRAL PROJECTOR\nP = 1₀(A) = projector onto ker K\nP² = P;   P†G = GP;   KP = 0;   rank P = 47\nQ = I−P;   rank Q = 78;   PQ = 0", fillcolor="#d8f5e8", color="#1d8466", penwidth=1.8];
+  n -> p [label="limit"]; r -> p [label="limit"]; e -> p [label="exact"];
+  a [label="INTERTWINER ALGEBRA\nEnd_SU(2)(E₄₇) ≅ M₅(ℂ) ⊕ M₂(ℂ)\nDimension 29; derived Lie algebra sl₅ ⊕ sl₂"];
+  t [label="RECIPROCAL FAMILY  •  requires P, Q\nT(1/5) = P+Q/5; T(5) = P+5Q; product = I\nT(1/5)ⁿ → P over ℝ; T(5)ⁿ → P over ℚ₅\nReal residual = 5⁻ⁿ; first below 10⁻¹³: n = 19"];
+  f [label="FORMAL EVIDENCE INVENTORY\nIdentity: Lean 4 and Coq/Rocq scope and receipts\nThis Newton note: derivation + exact-rational Python"];
+  {rank=same; a; t; f;}
+  k -> a [style=dashed];
+  p -> t [label="input"]; p -> f [style=dashed, label="scope"];
+  b [label="BOX 2  •  IMPLEMENTATION AND EVIDENCE BRIDGE\nDeclare carrier/coordinates and the implemented operator or model.\nFor a claimed exact projector bridge with isometry B: P_app B = BP.\nOtherwise state the approximation, test, tolerance and evidence class.", fillcolor="#fff1ce", color="#916320", penwidth=1.7];
+  p -> b; t -> b [style=dashed, label="where used"];
+  q [label="Q5 packing ledger  •  MATRIX encoding\nResearch Workbench  •  SPECTRA  •  SCALAR"];
+  s [label="GRID  •  model and receipt checks\nEIDOLON  •  simulated flight replay"];
+  {rank=same; q; s;}
+  b -> q [label="per-instrument checks"]; b -> s [label="per-instrument checks"];
+  m [label="PUBLICATION ROUTES  •  not proof steps\nKartekeya hub  |  Identity inventory  |  Mathematical City\nElectroweak and Foundry: related repositories", fillcolor="#edf1f5"];
+  f -> m [style=dotted]; q -> m [style=dotted, arrowhead=none];
+}
