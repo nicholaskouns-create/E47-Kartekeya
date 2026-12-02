@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E47 matrix-sign Newton | Mathematical City</title>
+<meta name="description" content="Exact convergence comparison for the E47 spectral projector, with a complete evidence diagram and executable rational-arithmetic check.">
+<link rel="canonical" href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/e47-matrix-sign/">
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#132940;background:#f5f8fc}
+body{margin:0} main{max-width:64rem;margin:auto;padding:clamp(1rem,5vw,3rem)}
+h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.04;margin:.4em 0}
+h2{margin-top:2rem} p,li{line-height:1.65} a{color:#174dae;text-underline-offset:.19em}
+.kicker{text-transform:uppercase;letter-spacing:.13em;font-size:.82rem;font-weight:700;color:#176854}
+figure{margin:1.2rem 0} img{width:100%;height:auto;display:block;border:1px solid #afc3dc}
+figcaption{padding:.55rem 0} table{border-collapse:collapse;width:100%;background:white}
+th,td{text-align:left;padding:.64rem;border-bottom:1px solid #c2d1e0} td:last-child,th:last-child{text-align:right}
+</style>
+</head>
+<body><main>
+<p class="kicker" data-evidence-class="E0 E1">E0 exact derivation · E1 rational-arithmetic replay</p>
+<h1>E47 matrix-sign Newton</h1>
+<p>Three convergence routes reach the same 47-dimensional Casimir projector. Newton and Richardson start from A = K²; the reciprocal family starts from the already constructed projector.</p>
+<table><caption>First update strictly below 10<sup>−13</sup> in exact arithmetic</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">Updates</th></tr></thead>
+<tbody><tr><td>Matrix-sign Newton</td><td>9</td></tr><tr><td>Richardson</td><td>240</td></tr><tr><td>Real reciprocal family</td><td>19</td></tr></tbody></table>
+<p>The counts are not timing measurements. Newton requires a solve per update; Richardson can apply the operator to a vector. The exact Casimir polynomial is a separate implementation baseline.</p>
+<h2>Complete diagram</h2>
+<figure><img src="diagram.svg" alt="Three routes lead to the same spectral projector. Instrument claims cross a separate implementation and evidence bridge.">
+<figcaption><a href="diagram.svg">Open the full-size diagram</a></figcaption></figure>
+<ol><li><strong>Common projector:</strong> P is the orthogonal projector onto ker K, has rank 47 and satisfies P²=P and KP=0. Q=I−P has rank 78.</li><li><strong>Implementation and evidence bridge:</strong> specify each instrument’s carrier, model and mapping. An exact encoded projector claim requires verifying operator agreement (for example, P<sub>app</sub>B=BP with an isometric encoding B). Simulations and physical measurements remain separate claims.</li></ol>
+<h2>Sources and replay</h2>
+<ul>
+<li><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/tree/main/research/e47/matrix-sign-newton">Proof, exact Python checker and replay receipt</a></li>
+<li><a href="../e47-exact-projector/">Exact Casimir projector</a></li>
+<li><a href="../newton-e47-product/">Related but distinct Newton–Mean product map</a></li>
+<li><a href="https://github.com/nicholaskouns-create/Identity/blob/main/docs/FORMAL_PROOF_ATLAS.md">Lean and Coq/Rocq inventory and scope</a></li>
+</ul></main></body></html>
