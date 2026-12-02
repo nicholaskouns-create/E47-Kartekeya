@@ -40,9 +40,9 @@ def polynomial (x : ℚ) : ℚ :=
   (1-x/11664)*(1-x/12544)*(1-x/19600)*(1-x/32400)*(1-x/186624)
 def spectrum : List ℚ := [0,2,6,12,20,30,42]
 theorem polynomial_values : spectrum.map (fun c => polynomial (B c)) =
-    [0,0,1,0,0,1,0] := by decide
+    [0,0,1,0,0,1,0] := by norm_num [spectrum, List.map, polynomial, B]
 theorem spectrum_values : spectrum.map B =
-    [32400,12544,0,11664,19600,0,186624] := by decide
+    [32400,12544,0,11664,19600,0,186624] := by norm_num [spectrum, List.map, B]
 theorem rank_census : (25+22 : Nat) = 47 ∧ (1+9+25+28+27+22+13 : Nat) = 125 := by decide
 theorem newton_numerators (x s : ℚ) (hs : s^2 = 1) :
     (x-s)^2 = x^2+1-2*x*s ∧ (x+s)^2 = x^2+1+2*x*s := by
@@ -59,7 +59,8 @@ theorem cayley_cleared (x s : ℚ) (hs : s^2 = 1) :
   rw [← hm, ← hp]
   exact mul_comm _ _
 theorem newton_initial_census : spectrum.map (fun c => 1-2*B c/11664) =
-    [1-64800/11664,1-25088/11664,1,-1,1-39200/11664,1,-31] := by decide
+    [1-64800/11664,1-25088/11664,1,-1,1-39200/11664,1,-31] := by norm_num [spectrum, List.map, B]
+set_option exponentiation.threshold 1024 in
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 0 in
 theorem nine_step_bound : (15 : Nat)^512 * (10^13+1) < 16^512 := by decide
