@@ -19,11 +19,15 @@ jobs:
       - run: pip install numpy scipy sympy
       - name: Exact rational, Casimir and 8-qubit unitary validation
         working-directory: research/reciprocal-contraction
-        run: OPENBLAS_NUM_THREADS=1 python validation/validate.py
+        run: |
+          OPENBLAS_NUM_THREADS=1 python validation/validate.py
+          OPENBLAS_NUM_THREADS=1 python unified/validate.py
       - uses: actions/upload-artifact@v4
         with:
           name: reciprocal-contraction-execution
-          path: research/reciprocal-contraction/validation/results.json
+          path: |
+            research/reciprocal-contraction/validation/results.json
+            research/reciprocal-contraction/unified/results.json
   coq-proof:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

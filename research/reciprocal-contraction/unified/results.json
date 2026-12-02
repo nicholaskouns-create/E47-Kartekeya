@@ -1,0 +1,103 @@
+{
+  "casimir_spectrum": [
+    0,
+    2,
+    6,
+    12,
+    20,
+    30,
+    42
+  ],
+  "multiplicities": [
+    1,
+    9,
+    25,
+    28,
+    27,
+    22,
+    13
+  ],
+  "B_spectrum": [
+    32400,
+    12544,
+    0,
+    11664,
+    19600,
+    0,
+    186624
+  ],
+  "rank": 47,
+  "exact_matrix_checks": [
+    "P^2=P",
+    "KP=0",
+    "trace(P)=47",
+    "seven exact spectral projectors",
+    "T(1/5)T(5)=I",
+    "T(1/5)^3=P+Q/125"
+  ],
+  "newton": [
+    {
+      "k": 0,
+      "error": 15
+    },
+    {
+      "k": 1,
+      "error": 7.258064516129032
+    },
+    {
+      "k": 2,
+      "error": 3.395144524176782
+    },
+    {
+      "k": 3,
+      "error": 1.4796634975288574
+    },
+    {
+      "k": 4,
+      "error": 0.5529737929330629
+    },
+    {
+      "k": 5,
+      "error": 0.1451983029981337
+    },
+    {
+      "k": 6,
+      "error": 0.016338036767588045
+    },
+    {
+      "k": 7,
+      "error": 0.0002584851651547114
+    },
+    {
+      "k": 8,
+      "error": 6.678005729677961e-8
+    },
+    {
+      "k": 9,
+      "error": 4.459575456939759e-15
+    },
+    {
+      "k": 10,
+      "error": 1.988781325613928e-29
+    }
+  ],
+  "stationary_steps_1e-13": 240,
+  "quantum": {
+    "newton_k9": {
+      "unitarity_frobenius": 0,
+      "state_error_vs_exact_P": 1.2323097476993542e-15,
+      "success": 0.3422557203755841
+    },
+    "exact_projector": {
+      "unitarity_frobenius": 0,
+      "state_error_vs_exact_P": 0,
+      "success": 0.3422557203755841
+    },
+    "stationary_n240": {
+      "unitarity_frobenius": 0,
+      "state_error_vs_exact_P": 7.297760096417407e-14,
+      "success": 0.3422557203755841
+    }
+  },
+  "quantum_basis": "orthonormal Casimir spectral basis; 125 used carrier states, 3 zero-padded, one ancilla; deterministic seed 47; classical statevector, not gate-compiled hardware"
+}

@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E47 · Reciprocal–Newton–Polynomial Invariant</title><style>body{background:#faf9f5;color:#172b40;font:17px/1.6 Georgia,serif;max-width:900px;margin:40px auto;padding:24px}pre{white-space:pre-wrap;background:#edf1f4;padding:20px}a{color:#17658a}h1{line-height:1.2}</style></head><body><main><small>MATHEMATICAL CITY · E₄₇ · DECEMBER 2026</small><h1>The Reciprocal–Newton–Polynomial Invariant Identity</h1><p><a href="../">Reciprocal contraction</a> · <a href="../../">Instruments</a> · <a href="https://nicholaskouns-create.github.io/Identity/leri/apotheosis/">Spectral Apotheosis</a></p><pre>2026-12-02 · Mathematical City
+
+ℋ = V₂⊗V₂⊗V₂, dim ℋ = 125.
+C = (J₁+J₂+J₃)²; K = (C−6I)(C−30I); B = K².
+σ(C) = {0,2,6,12,20,30,42}; multiplicities = {1,9,25,28,27,22,13}.
+S = {11664,12544,19600,32400,186624} = σ(B)∖{0}.
+P = projector onto ker B, Q = I−P. P²=P, Q²=Q, PQ=QP=0.
+T(a) = P+aQ; T(a)T(b)=P+abQ=T(ab); T(a)ⁿ=P+aⁿQ.
+T(1/5)T(5)=I. The real limit of T(1/5)ⁿ and 5-adic limit of T(5)ⁿ both equal P (different norms).
+Γ=I−B/99144; ‖Γⁿ−P‖₂=(15/17)ⁿ by the self-adjoint spectral theorem.
+A=I−2B/11664; X₀=A; Xₖ₊₁=(Xₖ+Xₖ⁻¹)/2.
+For each eigenvalue x₀, s=sign(x₀), c₀=(x₀−s)/(x₀+s); cₖ₊₁=cₖ², |c₀|≤15/16.
+xₖ=s(1+c₀^(2^k))/(1−c₀^(2^k)); denominator and numerator are nonzero.
+sign(A)=P−Q. ‖(I+Xₖ)/2−P‖₂=(15/16)^(2^k)/(1−(15/16)^(2^k)).
+p(B)=∏_{λ∈S}(I−B/λ); p(0)=1 and p(λ)=0 on S.
+
+**P₄₇ = lim Γⁿ = lim (I+Xₖ)/2 = limℝ T(1/5)ⁿ = limℚ₅ T(5)ⁿ = p(B).**
+P²=P; KP=0; Tr P=25+22=47; Ωc=47/125.
+
+</pre><h2>Executed certificate</h2><p>Exact carrier/rank: 125/47. Newton k=9 error: 4.459575456939759e−15. 8-qubit state error: 1.2323097476993542e−15. Postselection: 34.225572%. Stationary iterations: 240.</p><p><a href="results.json">Raw execution data</a> · <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/reciprocal-contraction/unified/validate.py">Python validator</a> · <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/reciprocal-contraction/unified/README.md">Derivation</a> · <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/reciprocal-contraction/formal/ReciprocalContraction.lean">Lean source</a> · <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/actions/workflows/reciprocal-contraction.yml">Compiler logs</a>.</p><p>Exact matrix arithmetic and classical quantum-statevector simulation executed. Lean compilation is a separate CI result; no physical quantum hardware or fully formalized matrix convergence claim.</p></main></body></html>

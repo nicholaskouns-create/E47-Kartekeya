@@ -33,3 +33,44 @@ theorem contract_pow (p a : R) (hp : p * p = p) (n : ℕ) :
         _ = p + a ^ (n + 1) * (1 - p) := by rw [pow_succ]
 
 end ReciprocalContraction
+
+namespace UnifiedRecovery
+def B (c : ℚ) : ℚ := ((c-6)*(c-30))^2
+def polynomial (x : ℚ) : ℚ :=
+  (1-x/11664)*(1-x/12544)*(1-x/19600)*(1-x/32400)*(1-x/186624)
+def spectrum : List ℚ := [0,2,6,12,20,30,42]
+theorem polynomial_values : spectrum.map (fun c => polynomial (B c)) =
+    [0,0,1,0,0,1,0] := by decide
+theorem spectrum_values : spectrum.map B =
+    [32400,12544,0,11664,19600,0,186624] := by decide
+theorem rank_census : (25+22 : Nat) = 47 ∧ (1+9+25+28+27+22+13 : Nat) = 125 := by decide
+theorem newton_numerators (x s : ℚ) (hs : s^2 = 1) :
+    (x-s)^2 = x^2+1-2*x*s ∧ (x+s)^2 = x^2+1+2*x*s := by
+  constructor
+  · calc
+      (x-s)^2 = x^2+s^2-2*x*s := by ring
+      _ = _ := by rw [hs]
+  · calc
+      (x+s)^2 = x^2+s^2+2*x*s := by ring
+      _ = _ := by rw [hs]
+theorem cayley_cleared (x s : ℚ) (hs : s^2 = 1) :
+    (x^2+1-2*x*s)*(x+s)^2 = (x^2+1+2*x*s)*(x-s)^2 := by
+  obtain ⟨hm,hp⟩ := newton_numerators x s hs
+  rw [← hm, ← hp]
+  exact mul_comm _ _
+theorem newton_initial_census : spectrum.map (fun c => 1-2*B c/11664) =
+    [1-64800/11664,1-25088/11664,1,-1,1-39200/11664,1,-31] := by decide
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 0 in
+theorem nine_step_bound : (15 : Nat)^512 * (10^13+1) < 16^512 := by decide
+end UnifiedRecovery
+#print axioms ReciprocalContraction.contract_mul
+#print axioms ReciprocalContraction.contract_reciprocal
+#print axioms ReciprocalContraction.contract_pow
+#print axioms UnifiedRecovery.polynomial_values
+#print axioms UnifiedRecovery.spectrum_values
+#print axioms UnifiedRecovery.rank_census
+#print axioms UnifiedRecovery.newton_numerators
+#print axioms UnifiedRecovery.cayley_cleared
+#print axioms UnifiedRecovery.newton_initial_census
+#print axioms UnifiedRecovery.nine_step_bound

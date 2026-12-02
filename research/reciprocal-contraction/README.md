@@ -30,3 +30,6 @@ Sites: [reciprocal contraction](https://nicholaskouns-create.github.io/E47-Karte
 ## Continuous verification
 
 GitHub Actions workflow: [.github/workflows/reciprocal-contraction.yml](../../.github/workflows/reciprocal-contraction.yml). It separately compiles Coq and Lean/Mathlib and runs the numerical certificate; only a completed passing job constitutes compiler verification.
+
+## Unified recovery
+[Derivation and execution](unified/README.md) · [Live proof plate](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/reciprocal-contraction/unified/).
