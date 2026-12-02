@@ -1,0 +1,57 @@
+flowchart TD
+  subgraph CARRIER["Spin-2 tensor carrier · dim 125"]
+    H["ℋ = V₂ ⊗ V₂ ⊗ V₂"]
+    C["C = (J₁ + J₂ + J₃)²"]
+    E["σ(C) = {0, 2, 6, 12, 20, 30, 42}"]
+    K["K = (C − 6I)(C − 30I)"]
+    H --> C --> E --> K
+  end
+  subgraph PROJECTOR["Rational idempotent algebra"]
+    P["P(C) = C(C−2I)(C−12I)(C−20I)(C−31I)(C−42I)/1814400"]
+    ID["P² = P · KP = 0 · rank(P) = 47"]
+    Q["Q = I − P · rank(Q) = 78 · PQ = QP = 0"]
+    P --> ID --> Q
+  end
+  K --> P
+  subgraph OPERATORS["Reciprocal operators"]
+    T["T(a) = P + aQ"]
+    RE["T∞ = P + Q/5"]
+    FIVE["T₅ = P + 5Q"]
+    LAW["T(a)T(b) = T(ab) · T(a)ⁿ = P + aⁿQ"]
+    INV["T∞ T₅ = T₅ T∞ = I"]
+    T --> RE & FIVE & LAW
+    RE & FIVE --> INV
+  end
+  Q --> T
+  subgraph REAL["Real completion"]
+    RN["T∞ⁿ = P + 5⁻ⁿQ"]
+    RL["‖T∞ⁿ − P‖₂ = 5⁻ⁿ"]
+    RP["lim in ℝ T∞ⁿ = P"]
+    RN --> RL --> RP
+  end
+  subgraph PADIC["5-adic completion"]
+    FN["T₅ⁿ = P + 5ⁿQ"]
+    FL["‖T₅ⁿ − P‖₅ = 5⁻ⁿ‖Q‖₅"]
+    FP["lim in ℚ₅ T₅ⁿ = P"]
+    FN --> FL --> FP
+  end
+  RE --> RN
+  FIVE --> FN
+  subgraph QUANTUM["8-qubit unitary dilation · dim 256"]
+    EMB["ℂ¹²⁵ ↪ ℂ¹²⁸ · 3 unused system states"]
+    TS["T = P + Q/5 · S = √24 Q/5 on physical carrier"]
+    U["U = [[T, S], [S, −T]] · U†U = I₂₅₆"]
+    POST["Prepare ancilla |0⟩ · apply U · postselect |0⟩"]
+    POW["n successful rounds: Tⁿρ₀Tⁿ (unnormalized)"]
+    EMB --> TS --> U --> POST --> POW
+  end
+  RE --> EMB
+  subgraph BORN["Born-rule certificate for ρ₀ = I₁₂₅/125"]
+    PROB["p(n) = (47 + 78·25⁻ⁿ)/125"]
+    LIMIT["lim p(n) = 47/125 = 0.376"]
+    STATE["Conditional normalized state → P/47"]
+    PROB --> LIMIT --> STATE
+  end
+  POW --> PROB
+  RP & FP & LIMIT --> RESULT["Common rational projector P₄₇ · rank 47"]
+  RESULT --> ALG["End_SU(2)(E₄₇) ≅ M₅ ⊕ M₂ · dimension 29"]
