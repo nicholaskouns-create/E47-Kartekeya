@@ -1,0 +1,77 @@
+{
+  "schema": "e47-hyperbolic-geometry-v1",
+  "date": "2026-12-02",
+  "curvature": -1,
+  "real_carrier": true,
+  "spectrum": [
+    0,
+    2,
+    6,
+    12,
+    20,
+    30,
+    42
+  ],
+  "multiplicities": [
+    1,
+    9,
+    25,
+    28,
+    27,
+    22,
+    13
+  ],
+  "rank": 47,
+  "complement": 78,
+  "operator_blocks": [
+    2209,
+    3666,
+    3666,
+    6084
+  ],
+  "operator_kernel": 13416,
+  "omega": 0.376,
+  "omega_squared": 0.141376,
+  "rate": "15/17",
+  "epsilon": "1/99144",
+  "volume_entropy": [
+    124,
+    46,
+    77
+  ],
+  "operator_entropy": [
+    15624,
+    2208
+  ],
+  "validation": {
+    "method": "NumPy spin-2 tensor Casimir reconstruction and 256-dimensional statevector dilation in spectral basis; seed 47",
+    "projector_residual": 5.84912901696079e-15,
+    "hyperboloid_residual": 8.881784197001252e-16,
+    "projection_residual": 0,
+    "initial_normal_distance": 1.2,
+    "one_step_distance": 1.0235531990003133,
+    "one_step_bound": 1.0588235294117647,
+    "unitarity_residual": 6.029347685756855e-16,
+    "ancilla_zero_error": 7.611068361834777e-17,
+    "postselection_probability": 0.7275424660998435,
+    "bounds": {
+      "40": 0.006694120212150682,
+      "171": 5.068036602984398e-10,
+      "216": 1.8144497212504568e-12,
+      "220": 1.0998014527879737e-12
+    }
+  },
+  "original_plate_inventory": [
+    "IMG_6894.jpeg",
+    "IMG_6895.jpeg",
+    "IMG_6896.jpeg",
+    "IMG_6897.jpeg",
+    "IMG_6898.jpeg",
+    "IMG_6888.jpeg",
+    "IMG_6866.jpeg",
+    "IMG_6864.png",
+    "IMG_6865.jpeg",
+    "IMG_6863.jpeg"
+  ],
+  "source_note": "Original screenshots supplied by author; diagrams redrawn as SVG/HTML. Original binary plates not present in this commit. Claude comparison is a reported claim, not an independently verified construction."
+}
