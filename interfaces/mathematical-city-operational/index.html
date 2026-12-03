@@ -8,7 +8,14 @@
   <meta name="citation" content="Kouns, Nick. Kouns-Killion Spectral Collapse Theorem. AIMS Journal, 17 March 2026. https://www.aims.healthcare/journal/kouns-killion-spectral-collapse-theorem" />
   <meta property="og:title" content="MATHEMATICAL CITY — Operational Surface" />
   <meta property="og:description" content="Fixed-point iteration, spectral contraction, kernel projection. Locked KKP-R surface." />
-  <meta property="og:image" content="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/mathematical-city-operational/og.jpg" />
+  <meta property="og:image" content="https://nicholaskouns-create.github.io/E47-Kartekeya/assets/og/interfaces-city-125.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image:alt" content="Mathematical City 125-dimensional carrier share preview" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MATHEMATICAL CITY — Operational Surface" />
+  <meta name="twitter:description" content="Fixed-point iteration, spectral contraction, kernel projection." />
+  <meta name="twitter:image" content="https://nicholaskouns-create.github.io/E47-Kartekeya/assets/og/interfaces-city-125.jpg" />
+  <link rel="canonical" href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/mathematical-city-operational/" />
   <meta property="og:url" content="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/mathematical-city-operational/" />
   <title>MATHEMATICAL CITY — Operational Surface</title>
   <style>
@@ -63,7 +70,7 @@
   <header>
     <h1>MATHEMATICAL CITY</h1>
     <p>Operational surface. Fixed-point iteration · spectral contraction · kernel projection. Explore boroughs, diagrams, applications.</p>
-  </header>
+  <p><a style="color:var(--omega)" href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/mathematical-city-operational/">Permanent link</a> · <button type="button" id="shareOperational" style="background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer">Share this surface</button> · <a style="color:var(--omega)" href="../../share-cards/all/">Share card index</a></p></header>
   <div class="controls">
     <label>Initial ||x|| seed <input id="seed" type="number" value="1.0" step="0.1" /></label>
     <label>ε step <input id="eps" type="number" value="0.05" step="0.01" min="0.001" max="0.5" /></label>
@@ -294,5 +301,5 @@
     updateUI();
     draw();
   </script>
-</body>
+<script>document.getElementById('shareOperational').addEventListener('click',async()=>{const url="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/mathematical-city-operational/";try{if(navigator.share){await navigator.share({title:document.title,url});}else if(navigator.clipboard){await navigator.clipboard.writeText(url);document.getElementById('shareOperational').textContent='Link copied';}else{window.prompt('Copy link',url);}}catch(e){if(e.name!=='AbortError')window.prompt('Copy link',url);}});</script></body>
 </html>
