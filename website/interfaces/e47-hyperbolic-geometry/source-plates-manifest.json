@@ -1,0 +1,55 @@
+{
+  "note": "Hashes computed from original user attachments. Binary plates are not included in this repository commit.",
+  "files": [
+    {
+      "file": "IMG_6894.jpeg",
+      "sha256": "d5554a05894edfdc4c7138fea0bd56dc0a6a425584440c84df07bf84287797d8",
+      "bytes": 303639
+    },
+    {
+      "file": "IMG_6895.jpeg",
+      "sha256": "7ceef17214950f858c316a57169a4d522ebdf798f5a26275bf49fad44d2856b7",
+      "bytes": 177578
+    },
+    {
+      "file": "IMG_6896.jpeg",
+      "sha256": "760a116b997b2e3d8823d3a2f32b819cf4ac62a142e1c875cdbebacd374ee8dc",
+      "bytes": 175957
+    },
+    {
+      "file": "IMG_6897.jpeg",
+      "sha256": "33f1940870d9d83eae36a2dc63aadc5d252275626360a3afe97870de99b87c1f",
+      "bytes": 175531
+    },
+    {
+      "file": "IMG_6898.jpeg",
+      "sha256": "32e5ac71ce9d21e4cbea310ecd95367f028ec8d9bd061c0e789f081496cf1ba8",
+      "bytes": 175071
+    },
+    {
+      "file": "IMG_6888.jpeg",
+      "sha256": "39dd8939f473d045d5e46982f54246fbbeac58881aa63185018432c26e74cc68",
+      "bytes": 293028
+    },
+    {
+      "file": "IMG_6866.jpeg",
+      "sha256": "01f2e91c0743a928ccb23632e8fc3e754c35c9f16d3ba4bcae2b8647b67a3c56",
+      "bytes": 139153
+    },
+    {
+      "file": "IMG_6864.png",
+      "sha256": "da10c2abebaa5b95cb8412997979025ffbd950f5e16681eda595f61d786e6b70",
+      "bytes": 602228
+    },
+    {
+      "file": "IMG_6865.jpeg",
+      "sha256": "7d51f2ec934475f278f4987ffd5568b93cba1c4941ff9809991b5b3fb661608e",
+      "bytes": 147693
+    },
+    {
+      "file": "IMG_6863.jpeg",
+      "sha256": "f4730f23d02b3efbff0f57ef7b74f35e1b913e96f8a9ad458f57c0c743d512cd",
+      "bytes": 222028
+    }
+  ]
+}
