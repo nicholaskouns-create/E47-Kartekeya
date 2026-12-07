@@ -5,6 +5,7 @@ on:
     paths:
       - 'website/interfaces/grid-stability/formal/ConcreteE47.*'
       - 'website/interfaces/grid-stability/formal/GridBounds.*'
+      - 'website/interfaces/grid-stability/formal/GridBounds.*'
       - 'website/interfaces/grid-stability/formal/validate_nonlinear_bridge.py'
       - '.github/workflows/grid-concrete-e47.yml'
 permissions:
