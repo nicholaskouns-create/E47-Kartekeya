@@ -406,4 +406,56 @@ Qed.
 Print Assumptions concrete_nonlinear_grid_bridge.
 Print Assumptions concrete_nonlinear_energy_bridge.
 
+
+Definition eulerStage M D h (a:list R) := map (nonlinearEuler M D h) a.
+Lemma coordinates_euler ms a M D h :
+ coordinates ms (eulerStage M D h a) =
+ map (fun z => (fst z,nonlinearEuler M D h (snd z))) (coordinates ms a).
+Proof.
+ revert a; induction ms as [|m ms IH]; intros [|x xs]; simpl; auto.
+ unfold eulerStage in *. simpl. now rewrite IH.
+Qed.
+Lemma energy_euler_map xs M D h :
+ 0<M -> 0<D -> 0<=h -> h<=2*M/D ->
+ energy (map (fun z => (fst z,nonlinearEuler M D h (snd z))) xs)<=energy xs.
+Proof.
+ intros HM HD HH HS.
+ induction xs as [|[g x] xs IH]; simpl; [lra|].
+ pose proof (nonlinearEuler_energy_le M D h x HM HD HH HS); lra.
+Qed.
+Theorem grid_euler_energy_le a M D h :
+ 0<M -> 0<D -> 0<=h -> h<=2*M/D ->
+ gridEnergy(eulerStage M D h a)<=gridEnergy a.
+Proof. intros. unfold gridEnergy. rewrite coordinates_euler. apply energy_euler_map; assumption. Qed.
+Definition protectedStage (p:list R) M D h a :=
+ (p,step(coordinates complementModes(eulerStage M D h a))).
+Theorem protectedStage_preserves p a M D h : fst(protectedStage p M D h a)=p.
+Proof. reflexivity. Qed.
+Theorem explicit_euler_grid_bridge
+ (g:nat->GridPoint) (a:nat->list R) (e target:nat->R) (M D h c:R) :
+ 0<M -> 0<D -> 0<=h -> h<=2*M/D ->
+ (forall k,length(a k)=78%nat) ->
+ (forall k,GridHyp(g k)) ->
+ (forall k,0<=e k) -> (forall k,gridEnergy(a k)=e k*e k) ->
+ (forall k,coordinates complementModes(a(S k))=step(coordinates complementModes(eulerStage M D h(a k)))) ->
+ 0<=c -> (forall k,Rabs(gFpost(g k)-target k)<=c*e k) ->
+ (forall k,GridSafe(g k) /\ gridEnergy(a(S k))<=gridEnergy(a k)) /\
+ (forall n,gridEnergy(a n)<=(q*q)^n*gridEnergy(a O)) /\
+ (forall n,e n<=q^n*e O) /\
+ (forall n,Rabs(gFpost(g n)-target n)<=c*(q^n*e O)) /\
+ Un_cv e 0 /\ (e O=0 -> forall n,e n=0).
+Proof.
+ intros HM HD HH HS HA HG HE Henergy Hupdate HC HR.
+ set (b:=fun k=>eulerStage M D h(a k)).
+ set (r:=fun k=>gridEnergy(b k)-gridEnergy(a k)+D*(gw(g k)*gw(g k))).
+ change q with gridQ.
+ apply (nonlinear_casimir_lagrangian_bridge g (fun k=>gridEnergy(a k))
+ (fun k=>gridEnergy(b k)) r e target D c); try assumption.
+ - intro k. unfold r. ring.
+ - intro k. unfold r,b. pose proof (grid_euler_energy_le (a k) M D h HM HD HH HS); lra.
+ - intro k. apply grid_filter_step. apply Hupdate.
+Qed.
+Print Assumptions explicit_euler_grid_bridge.
+Print Assumptions protectedStage_preserves.
+
 End ConcreteE47.
