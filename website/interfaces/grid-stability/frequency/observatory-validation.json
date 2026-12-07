@@ -1,0 +1,648 @@
+{
+  "schema": "grid-observed-dynamics-validation-v1",
+  "attribution": "Supported by National Energy SO Open Data",
+  "source": {
+    "replay_git_blob_sha": "2b2adc34afbf87dda36874109a88f7618c0e67f7",
+    "observatory_git_blob_sha": "cc015d2554f7e2a8a75d3292bfb541fbdb1c3cc5",
+    "event_metadata_git_blob_sha": "52e18b1fe4b17b65684f85cd939578802c2b8805"
+  },
+  "scope": "Measured waveforms; conditional scenario comparisons; same-event train/temporal holdout; experimental E47 encoding, not physically validated classifier.",
+  "tests": {
+    "status": "PASS",
+    "checks": 10,
+    "baselineNadir": 49.58852514728824
+  },
+  "summary": {
+    "events": 16,
+    "measurements": 3856,
+    "spectral_envelopes_satisfied": 16,
+    "fit_holdout_improved": 11,
+    "fit_holdout_not_improved": 5
+  },
+  "events": [
+    {
+      "event": "GB-2019-07-01-072734",
+      "source_sha256": "8e6c865ea6148ea832dd958d49c3667d03c33ad3109ec3596f16069157a54800",
+      "sample_count": 241,
+      "pre_event_hz": 49.9684,
+      "parameters": {
+        "E": 123192.2,
+        "f0": 50,
+        "K": 11717.48,
+        "T": 8,
+        "loss": 2180
+      },
+      "input_class": "historical inventory proxy loss and inertia, assumed K,T; not actual dispatch or event loss",
+      "baseline_rmse_hz": 0.12596364886961292,
+      "baseline_bias_hz": 0.05176326323499578,
+      "model_sample_min_hz": 49.115606661863474,
+      "observed_sample_min_hz": 49.62,
+      "fit": {
+        "p": {
+          "E": 123192.2,
+          "f0": 50,
+          "K": 13211.421808444304,
+          "T": 1.4909918083152798,
+          "loss": 2180
+        },
+        "trainRMSE": 0.06410898325703353,
+        "holdoutRMSE": 0.07110394865241318,
+        "baselineHoldoutRMSE": 0.09195635854836731,
+        "trainN": 168,
+        "testN": 73
+      },
+      "experimental_spectral": {
+        "occupancy": 0.3157671072934271,
+        "residual_initial": 2.1489145358313224,
+        "residual_60": 0.000854212185534816,
+        "bound_60": 0.0011769537695952418,
+        "envelope_holds": true
+      }
+    },
+    {
+      "event": "GB-2019-07-03-061509",
+      "source_sha256": "8e6c865ea6148ea832dd958d49c3667d03c33ad3109ec3596f16069157a54800",
+      "sample_count": 241,
+      "pre_event_hz": 50.0469,
+      "parameters": {
+        "E": 123192.2,
+        "f0": 50,
+        "K": 11717.48,
+        "T": 8,
+        "loss": 2180
+      },
+      "input_class": "historical inventory proxy loss and inertia, assumed K,T; not actual dispatch or event loss",
+      "baseline_rmse_hz": 0.1549964639468971,
+      "baseline_bias_hz": -0.03457491103886101,
+      "model_sample_min_hz": 49.19410666186347,
+      "observed_sample_min_hz": 49.633,
+      "fit": {
+        "p": {
+          "E": 123192.2,
+          "f0": 50,
+          "K": 8175.008397210784,
+          "T": 1.4909918083152798,
+          "loss": 2180
+        },
+        "trainRMSE": 0.09518247056906806,
+        "holdoutRMSE": 0.14642883412276006,
+        "baselineHoldoutRMSE": 0.06784761088564172,
+        "trainN": 168,
+        "testN": 73
+      },
+      "experimental_spectral": {
+        "occupancy": 0.3021474922875804,
+        "residual_initial": 2.171371854788248,
+        "residual_60": 0.0008688883451847977,
+        "bound_60": 0.0011892535729427635,
+        "envelope_holds": true
+      }
+    },
+    {
+      "event": "GB-2019-07-04-111609",
+      "source_sha256": "8e6c865ea6148ea832dd958d49c3667d03c33ad3109ec3596f16069157a54800",
+      "sample_count": 241,
+      "pre_event_hz": 49.991,
+      "parameters": {
+        "E": 123192.2,
+        "f0": 50,
+        "K": 11717.48,
+        "T": 8,
+        "loss": 2180
+      },
+      "input_class": "historical inventory proxy loss and inertia, assumed K,T; not actual dispatch or event loss",
+      "baseline_rmse_hz": 0.13077460721485215,
+      "baseline_bias_hz": 0.03320060763333904,
+      "model_sample_min_hz": 49.13820666186347,
+      "observed_sample_min_hz": 49.7,
+      "fit": {
+        "p": {
+          "E": 123192.2,
+          "f0": 50,
+          "K": 11717.48,
+          "T": 1.4909918083152798,
+          "loss": 2180
+        },
+        "trainRMSE": 0.06895671313885061,
+        "holdoutRMSE": 0.08736831263063384,
+        "baselineHoldoutRMSE": 0.08736802933321088,
+        "trainN": 168,
+        "testN": 73
+      },
+      "experimental_spectral": {
+        "occupancy": 0.29433043622132554,
+        "residual_initial": 1.8525330940201474,
+        "residual_60": 0.0007406269971428859,
+        "bound_60": 0.001014626580979158,
+        "envelope_holds": true
+      }
+    },
+    {
+      "event": "GB-2019-07-11-075315",
+      "source_sha256": "8e6c865ea6148ea832dd958d49c3667d03c33ad3109ec3596f16069157a54800",
+      "sample_count": 241,
+      "pre_event_hz": 50.0073,
+      "parameters": {
+        "E": 123192.2,
+        "f0": 50,
+        "K": 11717.48,
+        "T": 8,
+        "loss": 2180
+      },
+      "input_class": "historical inventory proxy loss and inertia, assumed K,T; not actual dispatch or event loss",
+      "baseline_rmse_hz": 0.14850281202159063,
+      "baseline_bias_hz": 0.015166167799312997,
+      "model_sample_min_hz": 49.15450666186347,
+      "observed_sample_min_hz": 49.587,
+      "fit": {
+        "p": {
+          "E": 123192.2,
+          "f0": 50,
+          "K": 10392.472478824558,
+          "T": 1.4909918083152798,
+          "loss": 2180
+        },
+        "trainRMSE": 0.09588227600413042,
+        "holdoutRMSE": 0.13124219629111478,
+        "baselineHoldoutRMSE": 0.10787012961290506,
+        "trainN": 168,
+        "testN": 73
+      },
+      "experimental_spectral": {
+        "occupancy": 0.28235182034599376,
+        "residual_initial": 1.952618939653351,
+        "residual_60": 0.0007663856269664956,
+        "bound_60": 0.0010694432855697649,
+        "envelope_holds": true
+      }
+    },
+    {
+      "event": "GB-2019-07-14-152015",
+      "source_sha256": "8e6c865ea6148ea832dd958d49c3667d03c33ad3109ec3596f16069157a54800",
+      "sample_count": 241,
+      "pre_event_hz": 49.9526,
+      "parameters": {
+        "E": 123192.2,
+        "f0": 50,
+        "K": 11717.48,
+        "T": 8,
+        "loss": 2180
+      },
+      "input_class": "historical inventory proxy loss and inertia, assumed K,T; not actual dispatch or event loss",
+      "baseline_rmse_hz": 0.2477646177537233,
+      "baseline_bias_hz": 0.21155081510222162,
+      "model_sample_min_hz": 49.09980666186347,
+      "observed_sample_min_hz": 49.801,
+      "fit": {
+        "p": {
+          "E": 123192.2,
+          "f0": 50,
+          "K": 62870.794780502314,
+          "T": 1.4909918083152798,
+          "loss": 2180
+        },
+        "trainRMSE": 0.07713806024260984,
+        "holdoutRMSE": 0.13930223405396175,
+        "baselineHoldoutRMSE": 0.2904699369433941,
+        "trainN": 168,
+        "testN": 73
+      },
+      "experimental_spectral": {
+        "occupancy": 0.3109962595581667,
+        "residual_initial": 1.7272725989046893,
+        "residual_60": 0.0007217303690387826,
+        "bound_60": 0.0009460217996119586,
+        "envelope_holds": true
+      }
+    },
+    {
+      "event": "GB-2019-07-14-210031",
+      "source_sha256": "8e6c865ea6148ea832dd958d49c3667d03c33ad3109ec3596f16069157a54800",
+      "sample_count": 241,
+      "pre_event_hz": 50.0344,
+      "parameters": {
+        "E": 123192.2,
+        "f0": 50,
+        "K": 11717.48,
+        "T": 8,
+        "loss": 2180
+      },
+      "input_class": "historical inventory proxy loss and inertia, assumed K,T; not actual dispatch or event loss",
+      "baseline_rmse_hz": 0.1341676638056367,
+      "baseline_bias_hz": 0.0616346325296062,
+      "model_sample_min_hz": 49.18160666186347,
+      "observed_sample_min_hz": 49.794,
+      "fit": {
+        "p": {
+          "E": 123192.2,
+          "f0": 50,
+          "K": 13211.421808444304,
+          "T": 1.4909918083152798,
+          "loss": 2180
+        },
+        "trainRMSE": 0.04411677398031998,
+        "holdoutRMSE": 0.11614993115543837,
+        "baselineHoldoutRMSE": 0.1368354496709897,
+        "trainN": 168,
+        "testN": 73
+      },
+      "experimental_spectral": {
+        "occupancy": 0.28485939065542226,
+        "residual_initial": 1.63220047987087,
+        "residual_60": 0.0006530020147542495,
+        "bound_60": 0.0008939510973971896,
+        "envelope_holds": true
+      }
+    },
+    {
+      "event": "GB-2019-07-26-112229",
+      "source_sha256": "8e6c865ea6148ea832dd958d49c3667d03c33ad3109ec3596f16069157a54800",
+      "sample_count": 241,
+      "pre_event_hz": 49.8635,
+      "parameters": {
+        "E": 123192.2,
+        "f0": 50,
+        "K": 11717.48,
+        "T": 8,
+        "loss": 2180
+      },
+      "input_class": "historical inventory proxy loss and inertia, assumed K,T; not actual dispatch or event loss",
+      "baseline_rmse_hz": 0.27396289239913724,
+      "baseline_bias_hz": 0.2358665827370717,
+      "model_sample_min_hz": 49.01070666186347,
+      "observed_sample_min_hz": 49.704,
+      "fit": {
+        "p": {
+          "E": 123192.2,
+          "f0": 50,
+          "K": 62870.794780502314,
+          "T": 1.4909918083152798,
+          "loss": 2180
+        },
+        "trainRMSE": 0.08853902179462918,
+        "holdoutRMSE": 0.1868561763581324,
+        "baselineHoldoutRMSE": 0.33738876454246625,
+        "trainN": 168,
+        "testN": 73
+      },
+      "experimental_spectral": {
+        "occupancy": 0.3208750282593837,
+        "residual_initial": 1.8315454765905679,
+        "residual_60": 0.0007638976873212906,
+        "bound_60": 0.001003131728561023,
+        "envelope_holds": true
+      }
+    },
+    {
+      "event": "GB-2019-08-08-162229",
+      "source_sha256": "8a519e06951d52438f5a5d178e3ca40ddb1c40d2c6b235835efa6e667d7be6b1",
+      "sample_count": 241,
+      "pre_event_hz": 49.989,
+      "parameters": {
+        "E": 123192.2,
+        "f0": 50,
+        "K": 11717.48,
+        "T": 8,
+        "loss": 2180
+      },
+      "input_class": "historical inventory proxy loss and inertia, assumed K,T; not actual dispatch or event loss",
+      "baseline_rmse_hz": 0.12174313586654686,
+      "baseline_bias_hz": -0.006936321827239638,
+      "model_sample_min_hz": 49.13620666186347,
+      "observed_sample_min_hz": 49.714,
+      "fit": {
+        "p": {
+          "E": 123192.2,
+          "f0": 50,
+          "K": 10392.472478824558,
+          "T": 1.4909918083152798,
+          "loss": 2180
+        },
+        "trainRMSE": 0.05306287598356315,
+        "holdoutRMSE": 0.05997750857288397,
+        "baselineHoldoutRMSE": 0.04428810673728156,
+        "trainN": 168,
+        "testN": 73
+      },
+      "experimental_spectral": {
+        "occupancy": 0.28034196004168455,
+        "residual_initial": 1.8583161903779148,
+        "residual_60": 0.0007606333591810746,
+        "bound_60": 0.0010177939647651184,
+        "envelope_holds": true
+      }
+    },
+    {
+      "event": "GB-2019-08-09-155233",
+      "source_sha256": "8a519e06951d52438f5a5d178e3ca40ddb1c40d2c6b235835efa6e667d7be6b1",
+      "sample_count": 241,
+      "pre_event_hz": 50.0311,
+      "parameters": {
+        "E": 219632,
+        "f0": 50,
+        "K": 11717.48,
+        "T": 8,
+        "loss": 1481
+      },
+      "input_class": "reported cumulative loss and inertia; scenario single step; assumed K,T",
+      "baseline_rmse_hz": 0.6307743814187691,
+      "baseline_bias_hz": -0.5391595366001336,
+      "model_sample_min_hz": 49.590619992482225,
+      "observed_sample_min_hz": 48.787,
+      "fit": {
+        "p": {
+          "E": 219632,
+          "f0": 50,
+          "K": 2183.8333367622654,
+          "T": 2.137082415726803,
+          "loss": 1481
+        },
+        "trainRMSE": 0.27113036708962585,
+        "holdoutRMSE": 0.3940760979514788,
+        "baselineHoldoutRMSE": 0.1721250511107019,
+        "trainN": 168,
+        "testN": 73
+      },
+      "experimental_spectral": {
+        "occupancy": 0.3681393427407477,
+        "residual_initial": 4.724479666326403,
+        "residual_60": 0.0018877494063930683,
+        "bound_60": 0.0025875827353496004,
+        "envelope_holds": true
+      }
+    },
+    {
+      "event": "GB-2019-08-11-225959",
+      "source_sha256": "8a519e06951d52438f5a5d178e3ca40ddb1c40d2c6b235835efa6e667d7be6b1",
+      "sample_count": 241,
+      "pre_event_hz": 50.1374,
+      "parameters": {
+        "E": 123192.2,
+        "f0": 50,
+        "K": 11717.48,
+        "T": 8,
+        "loss": 2180
+      },
+      "input_class": "historical inventory proxy loss and inertia, assumed K,T; not actual dispatch or event loss",
+      "baseline_rmse_hz": 0.11069115360049536,
+      "baseline_bias_hz": 0.02285040016445982,
+      "model_sample_min_hz": 49.28460666186347,
+      "observed_sample_min_hz": 49.923,
+      "fit": {
+        "p": {
+          "E": 123192.2,
+          "f0": 50,
+          "K": 13211.421808444304,
+          "T": 1.4909918083152798,
+          "loss": 2180
+        },
+        "trainRMSE": 0.04140033133469708,
+        "holdoutRMSE": 0.023655167931593626,
+        "baselineHoldoutRMSE": 0.039914915262122576,
+        "trainN": 168,
+        "testN": 73
+      },
+      "experimental_spectral": {
+        "occupancy": 0.25860851253834866,
+        "residual_initial": 1.7021419561046802,
+        "residual_60": 0.0006919047235269853,
+        "bound_60": 0.0009322578251575813,
+        "envelope_holds": true
+      }
+    },
+    {
+      "event": "GB-2019-08-12-080729",
+      "source_sha256": "8a519e06951d52438f5a5d178e3ca40ddb1c40d2c6b235835efa6e667d7be6b1",
+      "sample_count": 241,
+      "pre_event_hz": 50.0139,
+      "parameters": {
+        "E": 123192.2,
+        "f0": 50,
+        "K": 11717.48,
+        "T": 8,
+        "loss": 2180
+      },
+      "input_class": "historical inventory proxy loss and inertia, assumed K,T; not actual dispatch or event loss",
+      "baseline_rmse_hz": 0.1343875953965735,
+      "baseline_bias_hz": 0.05116782755035203,
+      "model_sample_min_hz": 49.16110666186347,
+      "observed_sample_min_hz": 49.787,
+      "fit": {
+        "p": {
+          "E": 123192.2,
+          "f0": 50,
+          "K": 13211.421808444304,
+          "T": 1.4909918083152798,
+          "loss": 2180
+        },
+        "trainRMSE": 0.055257591315117545,
+        "holdoutRMSE": 0.09614050180466385,
+        "baselineHoldoutRMSE": 0.11703459730192507,
+        "trainN": 168,
+        "testN": 73
+      },
+      "experimental_spectral": {
+        "occupancy": 0.2999828126902777,
+        "residual_initial": 1.8214193705123654,
+        "residual_60": 0.0007415544111377119,
+        "bound_60": 0.0009975856919358617,
+        "envelope_holds": true
+      }
+    },
+    {
+      "event": "GB-2019-08-12-204211",
+      "source_sha256": "8a519e06951d52438f5a5d178e3ca40ddb1c40d2c6b235835efa6e667d7be6b1",
+      "sample_count": 241,
+      "pre_event_hz": 49.96,
+      "parameters": {
+        "E": 123192.2,
+        "f0": 50,
+        "K": 11717.48,
+        "T": 8,
+        "loss": 2180
+      },
+      "input_class": "historical inventory proxy loss and inertia, assumed K,T; not actual dispatch or event loss",
+      "baseline_rmse_hz": 0.22035610466193098,
+      "baseline_bias_hz": 0.16581471551715554,
+      "model_sample_min_hz": 49.10720666186347,
+      "observed_sample_min_hz": 49.694,
+      "fit": {
+        "p": {
+          "E": 123192.2,
+          "f0": 50,
+          "K": 49455.91882174076,
+          "T": 1.4909918083152798,
+          "loss": 2180
+        },
+        "trainRMSE": 0.12087443786585853,
+        "holdoutRMSE": 0.07516080438487717,
+        "baselineHoldoutRMSE": 0.2142428311262721,
+        "trainN": 168,
+        "testN": 73
+      },
+      "experimental_spectral": {
+        "occupancy": 0.31370467452253625,
+        "residual_initial": 1.7888292616468366,
+        "residual_60": 0.0007055947379043299,
+        "bound_60": 0.000979736191250175,
+        "envelope_holds": true
+      }
+    },
+    {
+      "event": "GB-2019-08-13-181303",
+      "source_sha256": "8a519e06951d52438f5a5d178e3ca40ddb1c40d2c6b235835efa6e667d7be6b1",
+      "sample_count": 241,
+      "pre_event_hz": 49.9135,
+      "parameters": {
+        "E": 123192.2,
+        "f0": 50,
+        "K": 11717.48,
+        "T": 8,
+        "loss": 2180
+      },
+      "input_class": "historical inventory proxy loss and inertia, assumed K,T; not actual dispatch or event loss",
+      "baseline_rmse_hz": 0.16596330559801722,
+      "baseline_bias_hz": 0.110908076513008,
+      "model_sample_min_hz": 49.06070666186347,
+      "observed_sample_min_hz": 49.716,
+      "fit": {
+        "p": {
+          "E": 123192.2,
+          "f0": 50,
+          "K": 21350.64060119978,
+          "T": 1.4909918083152798,
+          "loss": 2180
+        },
+        "trainRMSE": 0.0625408186191527,
+        "holdoutRMSE": 0.08905766990624968,
+        "baselineHoldoutRMSE": 0.17205256917279607,
+        "trainN": 168,
+        "testN": 73
+      },
+      "experimental_spectral": {
+        "occupancy": 0.2958244070194816,
+        "residual_initial": 1.6469814215121297,
+        "residual_60": 0.0006689177960025118,
+        "bound_60": 0.0009020465729001826,
+        "envelope_holds": true
+      }
+    },
+    {
+      "event": "GB-2019-08-30-134738",
+      "source_sha256": "8a519e06951d52438f5a5d178e3ca40ddb1c40d2c6b235835efa6e667d7be6b1",
+      "sample_count": 241,
+      "pre_event_hz": 49.935,
+      "parameters": {
+        "E": 123192.2,
+        "f0": 50,
+        "K": 11717.48,
+        "T": 8,
+        "loss": 2180
+      },
+      "input_class": "historical inventory proxy loss and inertia, assumed K,T; not actual dispatch or event loss",
+      "baseline_rmse_hz": 0.1845236149859996,
+      "baseline_bias_hz": 0.1435076615752454,
+      "model_sample_min_hz": 49.082206661863474,
+      "observed_sample_min_hz": 49.66,
+      "fit": {
+        "p": {
+          "E": 123192.2,
+          "f0": 50,
+          "K": 34504.223746019255,
+          "T": 1.4909918083152798,
+          "loss": 2180
+        },
+        "trainRMSE": 0.06345993690907331,
+        "holdoutRMSE": 0.06356137281107337,
+        "baselineHoldoutRMSE": 0.18455076978250406,
+        "trainN": 168,
+        "testN": 73
+      },
+      "experimental_spectral": {
+        "occupancy": 0.3266862667736075,
+        "residual_initial": 2.0386099798229345,
+        "residual_60": 0.000798457885804103,
+        "bound_60": 0.001116540309295678,
+        "envelope_holds": true
+      }
+    },
+    {
+      "event": "GB-2019-09-07-230753",
+      "source_sha256": "710615de0a5195ddc3ec9a82c8bba765287f75f2f5ee02e313824f802a178e7c",
+      "sample_count": 241,
+      "pre_event_hz": 50.04,
+      "parameters": {
+        "E": 123192.2,
+        "f0": 50,
+        "K": 11717.48,
+        "T": 8,
+        "loss": 2180
+      },
+      "input_class": "historical inventory proxy loss and inertia, assumed K,T; not actual dispatch or event loss",
+      "baseline_rmse_hz": 0.11913932242015017,
+      "baseline_bias_hz": 0.046399777757821184,
+      "model_sample_min_hz": 49.18720666186347,
+      "observed_sample_min_hz": 49.862,
+      "fit": {
+        "p": {
+          "E": 123192.2,
+          "f0": 50,
+          "K": 14895.836493908053,
+          "T": 1.4909918083152798,
+          "loss": 2180
+        },
+        "trainRMSE": 0.032097593797312016,
+        "holdoutRMSE": 0.01685042787468593,
+        "baselineHoldoutRMSE": 0.03483147536218621,
+        "trainN": 168,
+        "testN": 73
+      },
+      "experimental_spectral": {
+        "occupancy": 0.2639303013628391,
+        "residual_initial": 1.6704686048318227,
+        "residual_60": 0.0006693587843006385,
+        "bound_60": 0.0009149104297378363,
+        "envelope_holds": true
+      }
+    },
+    {
+      "event": "GB-2019-09-15-143106",
+      "source_sha256": "710615de0a5195ddc3ec9a82c8bba765287f75f2f5ee02e313824f802a178e7c",
+      "sample_count": 241,
+      "pre_event_hz": 50.0134,
+      "parameters": {
+        "E": 123192.2,
+        "f0": 50,
+        "K": 11717.48,
+        "T": 8,
+        "loss": 2180
+      },
+      "input_class": "historical inventory proxy loss and inertia, assumed K,T; not actual dispatch or event loss",
+      "baseline_rmse_hz": 0.12036580279183273,
+      "baseline_bias_hz": 0.058418864894752266,
+      "model_sample_min_hz": 49.16060666186347,
+      "observed_sample_min_hz": 49.852,
+      "fit": {
+        "p": {
+          "E": 123192.2,
+          "f0": 50,
+          "K": 16795.008748522494,
+          "T": 1.4909918083152798,
+          "loss": 2180
+        },
+        "trainRMSE": 0.026025768938556702,
+        "holdoutRMSE": 0.021967593915802948,
+        "baselineHoldoutRMSE": 0.06444794740825746,
+        "trainN": 168,
+        "testN": 73
+      },
+      "experimental_spectral": {
+        "occupancy": 0.2661217711480816,
+        "residual_initial": 1.6480338641121526,
+        "residual_60": 0.0006636362285138134,
+        "bound_60": 0.0009026229924202359,
+        "envelope_holds": true
+      }
+    }
+  ]
+}
