@@ -76,6 +76,7 @@ canvas{display:block;width:100%;height:220px;border:1px solid #8886}code{font-si
 </section>
 
 <section id="formal"><h2>Formal proofs (Lean 4.36 core, Coq 8.20)</h2><div id="fsum"></div>
+<p class="muted"><a href="formal/cg/"><b>Angular momentum reconstruction &amp; formal proof index</b></a> · exact CG matrices, kernel basis, five-stage projector, public Lean/Coq source catalog.</p>
 <p class="muted"><a href="formal/README_concrete.md"><b>Concrete E₄₇ bridge</b> — exact Casimir blocks, rank-47 spectral certificate and uniform contraction</a> · <a href="formal/concrete-python-receipt.json">Python and quantum simulation receipt</a> · <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/actions/workflows/grid-concrete-e47.yml">compiler runs</a></p></section>
 
 <section id="nonlinear-bridge"><h2>⑨ Nonlinear Casimir–Lagrangian bridge</h2><p>Vₖ₊₁ ≤ (225/289)Vₖ; eₙ ≤ (15/17)ⁿe₀ under a dissipative nonlinear lift. Physical ①–⑦ hypotheses and calibrated flow readout are required at every relevant step. Measured physical recovery: NOT ESTABLISHED.</p><p><a href="bridge.html"><b>Open nonlinear bridge laboratory</b></a> · <a href="formal/README_nonlinear.md">theorem map</a> · <a href="formal/nonlinear-python-receipt.json">executed witness</a> · <a href="formal/nonlinear-dual-receipt.json">compiler receipt</a></p></section>
