@@ -10,7 +10,7 @@ def basis (k : Nat) : List Nat := (List.range 125).filter (fun s => wt s == k)
 def binom4 (a : Nat) : Int := ([1,4,6,4,1] : List Int).getD a 0
 def metric (s : Nat) : Int := binom4 (digit s 25) * binom4 (digit s 5) * binom4 (digit s 1)
 def lower (r s : Nat) : Int :=
-  ([25,5,1] : List Nat).foldl (fun z d => z + if digit s d < 4 && r == s+d then Int.ofNat (digit s d + 1) else 0) 0
+  ([25,5,1] : List Nat).foldl (fun z d => z + if decide (digit s d < 4) && (r == s+d) then Int.ofNat (digit s d + 1) else 0) 0
 def cas (r s : Nat) : Int :=
   let m : Int := 6 - Int.ofNat (wt s)
   (if r == s then m*(m+1) else 0) +
@@ -280,7 +280,7 @@ theorem uniform_operator_limit :
   refine ⟨N, ?_⟩
   intro n hn xs hx hu
   have hb := squared_operator_bound xs hx n
-  have hp : 0 ≤ (q*q)^n := Rat.pow_nonneg (by decide)
+  have hp : 0 ≤ (q*q)^n := Rat.pow_nonneg (a := q*q) (n := n) (by decide)
   have hm := Rat.mul_le_mul_of_nonneg_left hu hp
   have ht := hN n hn
   have ha := GridBounds.abs_lt_iff'.mp ht
