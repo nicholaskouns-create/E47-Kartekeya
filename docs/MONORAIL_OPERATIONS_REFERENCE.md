@@ -20,3 +20,6 @@ Dual-compiled conditional invariant, Lean 4.36.0 and Coq 8.20.1: [execution rece
 
 ## Public formal source discovery
 [Angular momentum and public proof index](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/grid-stability/formal/cg/) enumerates public default-branch Lean and Coq source files with pinned source links, declaration candidates and hashes. Compilation status is separate from the inventory.
+
+## Casimir cohomology
+[Weyl and cohomology certificate](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/grid-stability/formal/cohomology/) · [dual-prover receipt](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/grid-stability/formal/cohomology/ce-dual-receipt.json) · [SHA-256](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/grid-stability/formal/cohomology/SHA256SUMS). Finite homotopy and exact numerical rank certificate; independent research evidence, not an automatic Monorail runtime import.
