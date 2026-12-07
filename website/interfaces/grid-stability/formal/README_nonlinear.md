@@ -23,3 +23,7 @@ Lean core has rational amplitudes and the norm formulation explicitly takes a no
 NESO, ERCOT and GPPD observations retain their existing independent bounds. Recovery certification remains NOT_ESTABLISHED until the lift, nonlinear balance and readout comparison are supplied for a physical model, with provenance and parameter units. A finite measured trace alone does not prove an infinite-horizon envelope. Existing warnings remain distinct from certified conditional bounds. [Instrument](../index.html) · [Observed Dynamics](../observatory.html) · [Bridge laboratory](../bridge.html).
 
 The prior build logs and receipts are historical snapshots. The current bridge compilation receipt and SHA-256 manifest identify the exact extended source revision. This is a proof-carrying architecture research artifact, not an operational grid security guarantee or a submitted funding application.
+
+## Executed dual-prover closure
+
+[Source-pinned dual compiler receipt](nonlinear-dual-receipt.json) · [Lean output](build_nonlinear_lean.log) · [Coq output](build_nonlinear_coq.log) · [SHA-256 manifest](BRIDGE_SHA256SUMS). Both pinned compilers and the Python witness passed in run 47942403409. The additional explicit Euler realization uses a bounded nonlinear gain and a nonexpansive Euler step under 0<=h<=2M/D; `ConcreteE47.explicit_euler_grid_bridge` composes that stage with the checked filter. `protectedStage_preserves` separately checks the protected-stage identity for that realization. The user-defined physical premises and readout calibration remain required.
