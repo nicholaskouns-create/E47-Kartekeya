@@ -1,0 +1,33 @@
+{
+  "schema": "e47-cg-cascade-dual-prover-v1",
+  "status": "PASS",
+  "revision": "aebb056f8ccc2d0a9f8f2df805f14ede8e2b4319",
+  "run_id": 47943980194,
+  "run_url": "https://github.com/nicholaskouns-create/E47-Kartekeya/actions/runs/47943980194",
+  "lean": {
+    "version": "4.36.0",
+    "job_id": 147064488898,
+    "status": "PASS",
+    "reported_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "coq": {
+    "version": "8.20.1",
+    "job_id": 147064489389,
+    "status": "PASS",
+    "census_and_mask": "Closed under the global context",
+    "real_scale_identity": "standard Coq real axioms"
+  },
+  "numerical_index": {
+    "job_id": 147064489296,
+    "status": "PASS"
+  },
+  "source_git_blobs": {
+    "CGCascade.lean": "747a50ea51efd0c4a5729a13709940573d4ffc0e",
+    "CGCascade.v": "e51353ca6c5f63eedc19e2f1e5e313c8f4d74064"
+  },
+  "scope": "Finite angular momentum census matches concrete certified census; five-stage polynomial mask; positive generator scale identity. Exact radical CG matrix reconstruction independently verified with SymPy. Index counts source declaration candidates, not all compiled theorems."
+}
