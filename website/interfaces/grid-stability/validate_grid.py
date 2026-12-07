@@ -23,7 +23,7 @@ results.json["assumptions"] with its source. Nothing is invented: plant
 capacities and generation come from GPPD; network data from MATPOWER.
 """
 from __future__ import annotations
-import hashlib, json, math, platform, random, re, sys, time
+import hashlib, json, math, platform, random, re, sys, time, runpy
 from fractions import Fraction as Fr
 from pathlib import Path
 
@@ -492,6 +492,10 @@ def formal_hook():
             if line.strip():
                 h, n = line.split(None, 1); chk[n.strip()] = (fdir / n.strip()).exists() and sha(fdir / n.strip()) == h
         out["sha256sums_ok"] = all(chk.values())
+    bridge_sums = fdir / "BRIDGE_SHA256SUMS"
+    if bridge_sums.exists():
+        entries = [line.split(None, 1) for line in bridge_sums.read_text().splitlines() if line.strip()]
+        out["bridge_sha256sums_ok"] = all((fdir / name.strip()).exists() and sha(fdir / name.strip()) == h for h, name in entries)
     return out
 
 
@@ -523,9 +527,10 @@ def main():
     b6_118 = check_b6(DATA / "case118.m", exact=False)
     b7, b7_rows = check_b7(aggs)
     b8 = check_b8()
+    b9 = runpy.run_path(str(ROOT / 'formal' / 'validate_nonlinear_bridge.py'))['run']()
     bounds = {"1_rocof": b1, "2_steady_state": b2, "3_kinetic_energy": b3, "4_lyapunov": b4,
               "5_clearing_time": b5, "6_6prime_n_minus_1_case14": b6, "6_6prime_n_minus_1_case118": b6_118,
-              "7_heff_rmax": b7, "8_8prime_contraction_e47": b8}
+              "7_heff_rmax": b7, "8_8prime_contraction_e47": b8, "9_nonlinear_casimir_bridge": b9}
     gb = next(r for r in aggs if r["code"] == "GBR")
     res = dict(
         instrument="E47 grid stability instrument", generated=time.strftime("%Y-%m-%dT%H:%M:%S%z"),
