@@ -384,4 +384,53 @@ theorem extremal_sector_present : complementModes.any (fun m => m.l == 12) = tru
 #print axioms ConcreteE47.concrete_squared_operator_bound
 #print axioms ConcreteE47.concrete_uniform_operator_limit
 
+
+-- Concrete closure: no filter contraction hypothesis is exposed to the caller.
+-- a and b are complementary spectral amplitudes before and after a nonlinear map.
+def gridEnergy (a : List Rat) : Rat := energy (coordinates complementModes a)
+
+theorem grid_filter_step (a b : List Rat)
+    (h : coordinates complementModes b = step (coordinates complementModes a)) :
+    gridEnergy b ≤ (q*q)*gridEnergy a := by
+  unfold gridEnergy
+  rw [h]
+  exact step_bound _ (coordinates_valid _ _ factors_from_certificate)
+
+theorem concrete_nonlinear_grid_bridge
+    (g : Nat → GridBounds.GridPoint) (a b : Nat → List Rat)
+    (r e target : Nat → Rat) (D c : Rat)
+    (ha : ∀ k, (a k).length = 78) (hb : ∀ k, (b k).length = 78)
+    (hg : ∀ k, GridBounds.GridHyp (g k))
+    (he : ∀ k, 0 ≤ e k) (henergy : ∀ k, gridEnergy (a k) = e k*e k)
+    (hbal : ∀ k, gridEnergy (b k) - gridEnergy (a k) = -D*((g k).w*(g k).w)+r k)
+    (hdiss : ∀ k, r k ≤ D*((g k).w*(g k).w))
+    (hupdate : ∀ k, coordinates complementModes (a (k+1)) = step (coordinates complementModes (b k)))
+    (hc : 0 ≤ c) (hreadout : ∀ k, ((g k).Fpost-target k).abs ≤ c*e k) :
+    (∀ k, GridBounds.GridSafe (g k) ∧ gridEnergy (a (k+1)) ≤ gridEnergy (a k)) ∧
+    (∀ n, gridEnergy (a n) ≤ (q*q)^n*gridEnergy (a 0)) ∧
+    (∀ n, e n ≤ q^n*e 0) ∧
+    (∀ n, ((g n).Fpost-target n).abs ≤ c*(q^n*e 0)) ∧
+    GridBounds.SeqLim e 0 ∧ (e 0 = 0 → ∀ n, e n = 0) := by
+  exact GridBounds.nonlinear_casimir_lagrangian_bridge g
+    (fun k => gridEnergy (a k)) (fun k => gridEnergy (b k)) r e target D c
+    hg he henergy hbal hdiss (fun k => grid_filter_step (b k) (a (k+1)) (hupdate k)) hc hreadout
+
+-- Unconditional squared-norm version does not require rational square roots.
+theorem concrete_nonlinear_energy_bridge
+    (a b : Nat → List Rat) (w r : Nat → Rat) (D : Rat)
+    (ha : ∀ k, (a k).length = 78) (hb : ∀ k, (b k).length = 78)
+    (hbal : ∀ k, gridEnergy (b k) - gridEnergy (a k) = -D*(w k*w k)+r k)
+    (hdiss : ∀ k, r k ≤ D*(w k*w k))
+    (hupdate : ∀ k, coordinates complementModes (a (k+1)) = step (coordinates complementModes (b k))) :
+    (∀ k, gridEnergy (a (k+1)) ≤ gridEnergy (a k)) ∧
+    (∀ n, gridEnergy (a n) ≤ (q*q)^n*gridEnergy (a 0)) ∧
+    GridBounds.SeqLim (fun k => gridEnergy (a k)) 0 := by
+  exact GridBounds.nonlinear_casimir_energy_bridge
+    (fun k => gridEnergy (a k)) (fun k => gridEnergy (b k)) w r D
+    (fun k => energy_nonnegative _) hbal hdiss
+    (fun k => grid_filter_step (b k) (a (k+1)) (hupdate k))
+
+#print axioms ConcreteE47.concrete_nonlinear_grid_bridge
+#print axioms ConcreteE47.concrete_nonlinear_energy_bridge
+
 end ConcreteE47
