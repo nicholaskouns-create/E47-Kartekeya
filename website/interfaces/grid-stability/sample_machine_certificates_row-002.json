@@ -1,0 +1,374 @@
+{
+  "certificate_code": "MC-GRID-STABILITY-20261207-002",
+  "title": "Grid stability instrument follow-up: measured NESO GB frequency events (Jul-Sep 2019) vs RoCoF bound 1, and Lean/Coq formal layer",
+  "commit_sha": null,
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.5.5",
+    "pandas": "3.0.6",
+    "sympy": "1.14.0",
+    "validator_sha256": "1e97b93f53ae022946adb51b7442a9ee656e304d1e69ad92fe0ab3cb1016309f",
+    "runtime_s": 3.2,
+    "method": "validate_grid.py: exact Fraction/sympy checks + float64 DC power flow; measured RoCoF from frequency/events.json",
+    "source": "E47-Kartekeya website/interfaces/grid-stability/",
+    "data": {
+      "gppd_sha256": "4b1f93e0fd93664f18684d9b05d0a52ed9658c6a8cf0d21ff2520791379ba7fc",
+      "earth_engine_id": "WRI/GPPD/power_plants",
+      "matpower": {
+        "case14.m": "2ffc4e1b734ae6c5e92dbe68b4e36010ed695a4bbcc4d065c74c4fbc39fcf3c1",
+        "case118.m": "bc2e6f22b4b9e776572885ee4b50e4f4ab2ee0c5577e9126e86d906f14c4b5f7"
+      },
+      "neso_events_sha256": "947738e0f8cf470f1f7b1a7b2ea625755044b11c0d3147959e737cbc5188d223",
+      "neso_attribution": "Supported by National Energy SO Open Data"
+    },
+    "results_sha256": "3ea02d5fe52b15cfddf7cd734b00368753b824563f1adeeef6a15e477e1eddc4"
+  },
+  "residuals": {
+    "rocof_exact_violations": 0,
+    "steady_state_implication_violations": 0,
+    "kinetic_violations": 0,
+    "clearing_implication_violations": 0,
+    "lodf_identity_err_case14": 0.0,
+    "lodf_identity_err_case118": 1.5432100042289676e-14,
+    "n1_violations_case14": 0,
+    "n1_violations_case118": 0,
+    "heff_implication_violations": 0,
+    "e47_max_step_ratio_minus_q": -0.00045566487904713515
+  },
+  "evidence_class": "E1",
+  "access_scope": "workspace",
+  "result": {
+    "status": "PASS",
+    "per_bound": {
+      "1_rocof": "PASS",
+      "2_steady_state": "PASS",
+      "3_kinetic_energy": "PASS",
+      "4_lyapunov": "PASS",
+      "5_clearing_time": "PASS",
+      "6_6prime_n_minus_1_case14": "PASS",
+      "6_6prime_n_minus_1_case118": "PASS",
+      "7_heff_rmax": "PASS",
+      "8_8prime_contraction_e47": "PASS"
+    },
+    "follows": "MC-GRID-STABILITY-20261207-001",
+    "measured_rocof": {
+      "summary": {
+        "events": 16,
+        "envelope_inside_all": 16,
+        "envelope_inside_some": 0,
+        "envelope_outside_all": 0,
+        "reported_9aug": [
+          {
+            "loss_stage": "initial: 150 MW embedded (vector shift) + 737 MW Hornsea + 244 MW Little Barford steam turbine",
+            "bound": 0.1287,
+            "fit_inside": true,
+            "steepest_1s_inside": false
+          },
+          {
+            "loss_stage": "+ 350 MW embedded tripped on RoCoF protection (cumulative)",
+            "bound": 0.1686,
+            "fit_inside": true,
+            "steepest_1s_inside": true
+          }
+        ],
+        "caveat": "NESO data are 1 s samples: measured RoCoF is a 1 s average, so the inertial RoCoF just after a step can be larger. 'Inside the bound' is therefore weaker than a proof.",
+        "envelope_note": "For events other than 9 Aug the infeed loss is not published; the envelope uses GPPD inputs (GB inertia bracket, largest GB plant as loss). It is informative only if the actual loss did not exceed that plant."
+      },
+      "events": [
+        {
+          "event": "GB-2019-07-01-072734",
+          "fit_hz_s": 0.1035,
+          "steepest_1s_hz_s": 0.118,
+          "envelope_bound_hz_s": [
+            0.2042,
+            0.4424
+          ],
+          "envelope_inside": true,
+          "implied_loss_mw": [
+            581.5,
+            1259.5
+          ],
+          "delta_f_inf_settled": true,
+          "scheduled_flag": null
+        },
+        {
+          "event": "GB-2019-07-03-061509",
+          "fit_hz_s": 0.0535,
+          "steepest_1s_hz_s": 0.08,
+          "envelope_bound_hz_s": [
+            0.2042,
+            0.4424
+          ],
+          "envelope_inside": true,
+          "implied_loss_mw": [
+            394.2,
+            853.9
+          ],
+          "delta_f_inf_settled": false,
+          "scheduled_flag": null
+        },
+        {
+          "event": "GB-2019-07-04-111609",
+          "fit_hz_s": 0.038,
+          "steepest_1s_hz_s": 0.057,
+          "envelope_bound_hz_s": [
+            0.2042,
+            0.4424
+          ],
+          "envelope_inside": true,
+          "implied_loss_mw": [
+            280.9,
+            608.4
+          ],
+          "delta_f_inf_settled": false,
+          "scheduled_flag": null
+        },
+        {
+          "event": "GB-2019-07-11-075315",
+          "fit_hz_s": 0.0235,
+          "steepest_1s_hz_s": 0.028,
+          "envelope_bound_hz_s": [
+            0.2042,
+            0.4424
+          ],
+          "envelope_inside": true,
+          "implied_loss_mw": [
+            138.0,
+            298.9
+          ],
+          "delta_f_inf_settled": false,
+          "scheduled_flag": null
+        },
+        {
+          "event": "GB-2019-07-14-152015",
+          "fit_hz_s": 0.032,
+          "steepest_1s_hz_s": 0.032,
+          "envelope_bound_hz_s": [
+            0.2042,
+            0.4424
+          ],
+          "envelope_inside": true,
+          "implied_loss_mw": [
+            157.7,
+            341.6
+          ],
+          "delta_f_inf_settled": false,
+          "scheduled_flag": null
+        },
+        {
+          "event": "GB-2019-07-14-210031",
+          "fit_hz_s": 0.033,
+          "steepest_1s_hz_s": 0.034,
+          "envelope_bound_hz_s": [
+            0.2042,
+            0.4424
+          ],
+          "envelope_inside": true,
+          "implied_loss_mw": [
+            167.5,
+            362.9
+          ],
+          "delta_f_inf_settled": true,
+          "scheduled_flag": "starts 31 s after 22:00 BST settlement-period boundary; part of the drop may be scheduled"
+        },
+        {
+          "event": "GB-2019-07-26-112229",
+          "fit_hz_s": 0.035,
+          "steepest_1s_hz_s": 0.041,
+          "envelope_bound_hz_s": [
+            0.2042,
+            0.4424
+          ],
+          "envelope_inside": true,
+          "implied_loss_mw": [
+            202.0,
+            437.6
+          ],
+          "delta_f_inf_settled": false,
+          "scheduled_flag": null
+        },
+        {
+          "event": "GB-2019-08-08-162229",
+          "fit_hz_s": 0.0485,
+          "steepest_1s_hz_s": 0.054,
+          "envelope_bound_hz_s": [
+            0.2042,
+            0.4424
+          ],
+          "envelope_inside": true,
+          "implied_loss_mw": [
+            266.1,
+            576.4
+          ],
+          "delta_f_inf_settled": true,
+          "scheduled_flag": null
+        },
+        {
+          "event": "GB-2019-08-09-155233",
+          "fit_hz_s": 0.1125,
+          "steepest_1s_hz_s": 0.151,
+          "envelope_bound_hz_s": [
+            0.2042,
+            0.4424
+          ],
+          "envelope_inside": true,
+          "implied_loss_mw": [
+            744.1,
+            1611.7
+          ],
+          "delta_f_inf_settled": false,
+          "scheduled_flag": null,
+          "reported_eso": [
+            {
+              "loss_stage": "initial: 150 MW embedded (vector shift) + 737 MW Hornsea + 244 MW Little Barford steam turbine",
+              "dP_mw": 1131,
+              "inertia_mvas": 219632,
+              "bound_hz_s": 0.1287,
+              "fit_inside": true,
+              "steepest_1s_inside": false
+            },
+            {
+              "loss_stage": "+ 350 MW embedded tripped on RoCoF protection (cumulative)",
+              "dP_mw": 1481,
+              "inertia_mvas": 219632,
+              "bound_hz_s": 0.1686,
+              "fit_inside": true,
+              "steepest_1s_inside": true
+            }
+          ]
+        },
+        {
+          "event": "GB-2019-08-11-225959",
+          "fit_hz_s": 0.0355,
+          "steepest_1s_hz_s": 0.043,
+          "envelope_bound_hz_s": [
+            0.2042,
+            0.4424
+          ],
+          "envelope_inside": true,
+          "implied_loss_mw": [
+            211.9,
+            459.0
+          ],
+          "delta_f_inf_settled": true,
+          "scheduled_flag": "probably scheduled change rather than a trip (starts 1 s before 23:00 UTC = 00:00 BST)"
+        },
+        {
+          "event": "GB-2019-08-12-080729",
+          "fit_hz_s": 0.035,
+          "steepest_1s_hz_s": 0.055,
+          "envelope_bound_hz_s": [
+            0.2042,
+            0.4424
+          ],
+          "envelope_inside": true,
+          "implied_loss_mw": [
+            271.0,
+            587.0
+          ],
+          "delta_f_inf_settled": false,
+          "scheduled_flag": null
+        },
+        {
+          "event": "GB-2019-08-12-204211",
+          "fit_hz_s": 0.0455,
+          "steepest_1s_hz_s": 0.05,
+          "envelope_bound_hz_s": [
+            0.2042,
+            0.4424
+          ],
+          "envelope_inside": true,
+          "implied_loss_mw": [
+            246.4,
+            533.7
+          ],
+          "delta_f_inf_settled": false,
+          "scheduled_flag": null
+        },
+        {
+          "event": "GB-2019-08-13-181303",
+          "fit_hz_s": 0.02,
+          "steepest_1s_hz_s": 0.032,
+          "envelope_bound_hz_s": [
+            0.2042,
+            0.4424
+          ],
+          "envelope_inside": true,
+          "implied_loss_mw": [
+            157.7,
+            341.6
+          ],
+          "delta_f_inf_settled": true,
+          "scheduled_flag": null
+        },
+        {
+          "event": "GB-2019-08-30-134738",
+          "fit_hz_s": 0.0335,
+          "steepest_1s_hz_s": 0.116,
+          "envelope_bound_hz_s": [
+            0.2042,
+            0.4424
+          ],
+          "envelope_inside": true,
+          "implied_loss_mw": [
+            571.6,
+            1238.1
+          ],
+          "delta_f_inf_settled": true,
+          "scheduled_flag": null
+        },
+        {
+          "event": "GB-2019-09-07-230753",
+          "fit_hz_s": 0.0245,
+          "steepest_1s_hz_s": 0.035,
+          "envelope_bound_hz_s": [
+            0.2042,
+            0.4424
+          ],
+          "envelope_inside": true,
+          "implied_loss_mw": [
+            172.5,
+            373.6
+          ],
+          "delta_f_inf_settled": true,
+          "scheduled_flag": null
+        },
+        {
+          "event": "GB-2019-09-15-143106",
+          "fit_hz_s": 0.038,
+          "steepest_1s_hz_s": 0.04,
+          "envelope_bound_hz_s": [
+            0.2042,
+            0.4424
+          ],
+          "envelope_inside": true,
+          "implied_loss_mw": [
+            197.1,
+            426.9
+          ],
+          "delta_f_inf_settled": true,
+          "scheduled_flag": null
+        }
+      ]
+    },
+    "formal": {
+      "present": true,
+      "files": {
+        "GridBounds.lean": "e7f85ecef81c56c8fe6a0635c3ed3a82794948a7204572dfe974650398b1bebe",
+        "GridBounds.v": "bae11670919a06a8d461f442980308d13a4fc664ce95926211956dfe0f949fcd",
+        "README_formal.md": "aab5ecaac969e526293f2969084fcd1c59e2c3aab9f7de65c429a8d3ef60c0be",
+        "SHA256SUMS": "97b75ea0ddbec1e57bc3a7c43dbe13c24812bbf465f0c3cc273b1c5faf3ca764",
+        "build_coq.log": "825e82b96f514cbd197492c5eeecb83b72b01ac82af4c0eb108745257611a25a",
+        "build_lean.log": "643ed221b29d22fab38bec13a75b986aef1bcf8220f78cf93e20b0a48a8d2cdd"
+      },
+      "sha256sums_ok": true,
+      "toolchains": "Lean 4.36.0 core (import Init, Rat); Coq 8.20.1 stdlib (Reals). Recompiled locally: both exit 0, no sorry/admit.",
+      "gaps": [
+        "4 Lyapunov limit: existence only in Coq; Lean has an algebraic surrogate (Rat not complete)",
+        "operator-level lim Gamma^n = P47 not formalized (residual limit for each rho0 is)"
+      ]
+    },
+    "scope": "measured RoCoF values are 1 s averages; 'inside the bound' is consistency, not proof. Losses for events other than 9 Aug are not published; the envelope uses GPPD inputs."
+  },
+  "valid": true
+}
