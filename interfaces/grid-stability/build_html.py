@@ -75,7 +75,8 @@ canvas{display:block;width:100%;height:220px;border:1px solid #8886}code{font-si
 <div class="muted">Frequency data: NESO Data Portal, System Frequency, 1 s resolution, NESO Open Data Licence v1.0. <b>Supported by National Energy SO Open Data.</b> No NESO endorsement is implied. Events extracted by CERN Spectral (<a href="frequency/events.json">frequency/events.json</a>, <a href="frequency/README.md">README</a>, <a href="frequency/plots/events_overview.png">plot</a>).</div>
 </section>
 
-<section id="formal"><h2>Formal proofs (Lean 4.36 core, Coq 8.20)</h2><div id="fsum"></div></section>
+<section id="formal"><h2>Formal proofs (Lean 4.36 core, Coq 8.20)</h2><div id="fsum"></div>
+<p class="muted"><a href="formal/README_concrete.md"><b>Concrete E₄₇ bridge</b> — exact Casimir blocks, rank-47 spectral certificate and uniform contraction</a> · <a href="formal/concrete-python-receipt.json">Python and quantum simulation receipt</a> · <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/actions/workflows/grid-concrete-e47.yml">compiler runs</a></p></section>
 
 <section id="validator"><h2>Validator</h2><div id="vsum"></div></section>
 
