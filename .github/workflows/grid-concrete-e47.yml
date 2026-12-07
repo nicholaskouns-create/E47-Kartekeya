@@ -1,0 +1,47 @@
+name: Grid concrete E47 dual proof
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'website/interfaces/grid-stability/formal/ConcreteE47.*'
+      - '.github/workflows/grid-concrete-e47.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan.sh
+          sh /tmp/elan.sh -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile concrete bridge
+        working-directory: website/interfaces/grid-stability/formal
+        run: |
+          set -o pipefail
+          lean --version
+          lean -o GridBounds.olean GridBounds.lean > /tmp/GridBounds-lean.log
+          LEAN_PATH=. lean ConcreteE47.lean 2>&1 | tee /tmp/concrete-lean.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: concrete-lean-receipt
+          path: /tmp/concrete-lean.log
+  coq:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container: coqorg/coq:8.20.1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile concrete bridge
+        working-directory: website/interfaces/grid-stability/formal
+        run: |
+          bash -o pipefail -c 'coqc --version && coqc -q GridBounds.v >/tmp/GridBounds-coq.log && coqc -q ConcreteE47.v 2>&1 | tee /tmp/concrete-coq.log'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: concrete-coq-receipt
+          path: /tmp/concrete-coq.log
