@@ -63,3 +63,7 @@ Measured RoCoF vs bound ① (`results.json` → `bounds.1_rocof.measured_summary
 - Flags kept: Δf∞ not settled (6 of the other 15, plus 9 Aug null), scheduled-like (14 Jul 21:00:31, 11 Aug 22:59:59 UTC), two-stage (11 Jul 07:53:15 UTC).
 
 `sample_machine_certificates_row-002.json` (MC-GRID-STABILITY-20261207-002) is the follow-up certificate; it has not been inserted into Supabase.
+
+## Bound ⑨ — nonlinear physical-to-Casimir composition
+
+[Formal theorem mapping](formal/README_nonlinear.md), [bridge laboratory](bridge.html), [executed nonlinear witness](formal/nonlinear-python-receipt.json). The composite theorem applies to a calibrated lift satisfying the nonlinear energy balance and physical hypotheses, not automatically to all public telemetry. Original independent checks remain available.
