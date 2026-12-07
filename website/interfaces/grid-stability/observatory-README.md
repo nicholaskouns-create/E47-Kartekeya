@@ -23,3 +23,7 @@ Open [the original scenario instrument](./index.html) or [Observed Dynamics](./o
 ## Boundaries
 
 The original nine-group stability validation and existing Lean/Coq sources are separate from this empirical extension. A successful numerical check, a satisfied conditional inequality, a measured frequency excursion, a fitted model, and an environmental observation are independent evidence. The 1 s NESO and approximately 10 s ERCOT sample rates cannot resolve sub-second initial RoCoF. Public relay availability and deployed browser behavior depend on upstream services. No operational control or safety certification is claimed.
+
+## Conditional nonlinear recovery envelope
+
+The [bridge laboratory](bridge.html) and [formal mapping](formal/README_nonlinear.md) give the composed bound. Measured-event fitting and spectral feature contraction remain distinct from physical recovery certification. No frequency-only or environmental observation establishes the required physical-to-Casimir lift.
