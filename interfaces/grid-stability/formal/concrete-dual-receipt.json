@@ -1,0 +1,30 @@
+{
+  "schema": "e47-concrete-dual-prover-receipt-v1",
+  "compiled_revision": "9562fa33ed71207db295f246463981961a1bc0f5",
+  "workflow_run": 47939974256,
+  "run_url": "https://github.com/nicholaskouns-create/E47-Kartekeya/actions/runs/47939974256",
+  "lean": {
+    "version": "4.36.0",
+    "job_id": 147050626992,
+    "source_blob_sha": "b834d72fb3193206a44c60090f197656db1a1408",
+    "conclusion": "success",
+    "reported_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "coq": {
+    "version": "8.20.1",
+    "ocaml": "4.13.1",
+    "job_id": 147050627388,
+    "source_blob_sha": "924661277bfa3719eb88b9fc310fddc213e3ecf8",
+    "conclusion": "success",
+    "census_and_rank": "Closed under the global context",
+    "reported_real_theorem_axioms": [
+      "ClassicalDedekindReals.sig_forall_dec",
+      "FunctionalExtensionality.functional_extensionality_dep"
+    ]
+  },
+  "proof_scope": "Exact finite weighted block certificates, census, diagonal mask identities, minimax endpoints, actual complementary-coordinate squared norm bound and uniform epsilon-N convergence. Library matrix-norm equivalence is explained mathematically, not a separate mechanized Mathlib theorem."
+}
