@@ -246,7 +246,7 @@ Proof.
  assert (Hg : Rabs g <= q) by (apply (H (g,x)); simpl; auto).
  assert (Htail:Valid xs) by (intros z Hz; apply H; simpl; auto).
  specialize (IH Htail).
- apply abs_interval in Hg. unfold q in *. 
+ apply (proj1 (abs_interval g q)) in Hg. unfold q in *. 
  assert (Hsq : g*g <= (15/17)*(15/17)) by nra.
  assert (Hmul : (g*g)*(x*x) <= ((15/17)*(15/17))*(x*x)).
  { apply Rmult_le_compat_r; nra. }
@@ -293,7 +293,7 @@ Theorem optimal_minimax (eps:R) : q <= Rabs (1-eps*11664) \/ q <= Rabs (1-eps*18
 Proof.
  destruct (Rle_dec eps (1/99144)) as [H|H].
  - left. pose proof (Rle_abs (1-eps*11664)). unfold q. lra.
- - right. pose proof (Ropp_le_abs (1-eps*186624)). unfold q. lra.
+ - right. assert (Ha : -(1-eps*186624) <= Rabs (1-eps*186624)) by (unfold Rabs; destruct Rcase_abs; lra). unfold q. lra.
 Qed.
 Print Assumptions census.
 Print Assumptions protected_rank.
