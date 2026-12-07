@@ -111,3 +111,6 @@ sha256sum -c SHA256SUMS
 ## ⑨ Composed nonlinear Casimir–Lagrangian invariant
 
 See [README_nonlinear.md](README_nonlinear.md) for the physical premise record, dissipative nonlinear stage, concrete Casimir filter, geometric error and flow readout envelope, and kernel-confinement theorem. The original ①–⑧ mapping above describes the original proof layer. Prior build logs are historical; the nonlinear receipt identifies the extended source revision. A calibrated physical lift and its per-step hypotheses are required before applying the theorem to measured telemetry.
+
+## Sequential angular momentum reconstruction and public source index
+[CG reconstruction](cg/README.md) · [Searchable index](cg/index.html) · [Exact matrices](cg/cg-matrices.json) · [Pinned compiler runs](https://github.com/nicholaskouns-create/E47-Kartekeya/actions/workflows/e47-cg-cascade.yml). This additive layer checks the Clebsch–Gordan census against ConcreteE47 and the five-stage exact polynomial mask. The radical-valued CG basis is checked independently in Python.
