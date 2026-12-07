@@ -1,0 +1,72 @@
+name: Grid observed dynamics
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'website/interfaces/grid-stability/observatory.html'
+      - 'website/interfaces/grid-stability/frequency/build_replay.py'
+      - '.github/workflows/grid-observed-dynamics.yml'
+permissions:
+  contents: write
+concurrency:
+  group: grid-observed-dynamics
+  cancel-in-progress: true
+jobs:
+  mathematics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Execute published computational functions
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          const html=fs.readFileSync('website/interfaces/grid-stability/observatory.html','utf8');
+          const module=html.split('<script type="module">')[1].split('</script>')[0];
+          fs.writeFileSync('/tmp/grid-observatory.mjs',module);
+          const core=module.split('const $=id=>')[0];
+          const result=vm.runInNewContext(core+'\nselfTest()');
+          console.log(result);
+          if(result.status!=='PASS')process.exit(1);
+          JS
+          node --check /tmp/grid-observatory.mjs
+      - name: Validate replay extractor on synthetic fixture
+        run: |
+          python3 - <<'PY'
+          import importlib.util,datetime
+          p='website/interfaces/grid-stability/frequency/build_replay.py'
+          spec=importlib.util.spec_from_file_location('replay',p)
+          m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+          t=datetime.datetime(2019,8,9,15,52,33,tzinfo=datetime.timezone.utc)
+          raw=('dtm,f\n'+'\n'.join(f'{(t+datetime.timedelta(seconds=i)).isoformat()},49.9' for i in range(241))).encode()
+          r=m.windows(raw,[{'event':'fixture','timestamp':t.isoformat()}])
+          assert len(r[0]['samples'])==241
+          try: m.windows(raw.splitlines()[0]+b'\n',[{'event':'fixture','timestamp':t.isoformat()}])
+          except ValueError: pass
+          else: raise AssertionError('missing rows accepted')
+          print('Replay extractor fixture PASS')
+          PY
+  replay:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    needs: mathematics
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract checksum-verified NESO observations
+        run: python3 website/interfaces/grid-stability/frequency/build_replay.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neso-replay-windows
+          path: website/interfaces/grid-stability/frequency/replay-windows.json
+      - name: Publish compact observation archive
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add website/interfaces/grid-stability/frequency/replay-windows.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Publish checksum-verified NESO replay windows'
+          git pull --rebase origin main
+          git push origin HEAD:main
