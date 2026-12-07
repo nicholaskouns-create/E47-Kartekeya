@@ -1,0 +1,271 @@
+Grid nonlinear bridge compiler output (GitHub Actions log excerpt)
+run=47942403409 job=147059031976 compiled_revision=9de1db5a0e602e15f04fb167aecf284468d73424
+job_conclusion=success
+2026-12-07T23:15:47.2119299Z The Coq Proof Assistant, version 8.20.1
+2026-12-07T23:15:47.2119774Z compiled with OCaml 4.13.1
+2026-12-07T23:15:48.0116725Z Axioms:
+2026-12-07T23:15:48.0117294Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:48.0117734Z   forall P : nat -> Prop,
+2026-12-07T23:15:48.0118283Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:48.0118672Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:48.0119143Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:48.0119653Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:48.0120075Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:48.2886810Z Axioms:
+2026-12-07T23:15:48.2887427Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:48.2888223Z   forall P : nat -> Prop,
+2026-12-07T23:15:48.2888591Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:48.2888975Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:48.2889507Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:48.2890006Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:48.2890428Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:48.5403789Z Axioms:
+2026-12-07T23:15:48.5404606Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:48.5405131Z   forall P : nat -> Prop,
+2026-12-07T23:15:48.5405448Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:48.5405818Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:48.5406423Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:48.5407139Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:48.5407586Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:48.7596175Z Axioms:
+2026-12-07T23:15:48.7596574Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:48.7597267Z   forall P : nat -> Prop,
+2026-12-07T23:15:48.7597680Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:48.7598447Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:48.7599014Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:48.7599583Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:48.7600000Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:48.9743110Z Axioms:
+2026-12-07T23:15:48.9743423Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:48.9744038Z   forall P : nat -> Prop,
+2026-12-07T23:15:48.9744327Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:48.9744618Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:48.9744963Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:48.9745358Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:48.9745690Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:49.2193553Z Axioms:
+2026-12-07T23:15:49.2194169Z ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+2026-12-07T23:15:49.2194674Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:49.2195155Z   forall P : nat -> Prop,
+2026-12-07T23:15:49.2195456Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:49.2195822Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:49.2196222Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:49.2197424Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:49.2197935Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:49.4974664Z Axioms:
+2026-12-07T23:15:49.4975518Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:49.4976167Z   forall P : nat -> Prop,
+2026-12-07T23:15:49.4977279Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:49.4977800Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:49.4978163Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:49.4978568Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:49.4978939Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:49.7574550Z Axioms:
+2026-12-07T23:15:49.7574952Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:49.7575319Z   forall P : nat -> Prop,
+2026-12-07T23:15:49.7575638Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:49.7575949Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:49.7576331Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:49.7576705Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:49.7577213Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:49.9817644Z Axioms:
+2026-12-07T23:15:49.9817956Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:49.9818584Z   forall P : nat -> Prop,
+2026-12-07T23:15:49.9818896Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:49.9819181Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:49.9819555Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:49.9819912Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:49.9820295Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:50.1988759Z Axioms:
+2026-12-07T23:15:50.1989426Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:50.1989800Z   forall P : nat -> Prop,
+2026-12-07T23:15:50.1990081Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:50.1990402Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:50.1990746Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:50.1991175Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:50.1991484Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:50.4155661Z Axioms:
+2026-12-07T23:15:50.4155980Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:50.4156601Z   forall P : nat -> Prop,
+2026-12-07T23:15:50.4156859Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:50.4157326Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:50.4157741Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:50.4158441Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:50.4158793Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:50.7056055Z Axioms:
+2026-12-07T23:15:50.7056675Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:50.7057238Z   forall P : nat -> Prop,
+2026-12-07T23:15:50.7057537Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:50.7057847Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:50.7058208Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:50.7058616Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:50.7058930Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:50.9613583Z Axioms:
+2026-12-07T23:15:50.9613980Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:50.9614792Z   forall P : nat -> Prop,
+2026-12-07T23:15:50.9615124Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:50.9615547Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:50.9616050Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:50.9616619Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:50.9617282Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:51.1800209Z Axioms:
+2026-12-07T23:15:51.1801070Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:51.1801905Z   forall P : nat -> Prop,
+2026-12-07T23:15:51.1802240Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:51.1803318Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:51.1803921Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:51.1804762Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:51.1805268Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:51.3867707Z Axioms:
+2026-12-07T23:15:51.3868080Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:51.3868423Z   forall P : nat -> Prop,
+2026-12-07T23:15:51.3868723Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:51.3868999Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:51.5899897Z Axioms:
+2026-12-07T23:15:51.5900289Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:51.5901659Z   forall P : nat -> Prop,
+2026-12-07T23:15:51.5901994Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:51.5902348Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:51.7949999Z Axioms:
+2026-12-07T23:15:51.7950384Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:51.7951157Z   forall P : nat -> Prop,
+2026-12-07T23:15:51.7951531Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:51.7951970Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:51.9976503Z Axioms:
+2026-12-07T23:15:51.9976867Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:51.9977830Z   forall P : nat -> Prop,
+2026-12-07T23:15:51.9978182Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:51.9978610Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:52.2151319Z Axioms:
+2026-12-07T23:15:52.2152247Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:52.2153045Z   forall P : nat -> Prop,
+2026-12-07T23:15:52.2153575Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:52.2154130Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:52.4352973Z Axioms:
+2026-12-07T23:15:52.4353663Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:52.4354691Z   forall P : nat -> Prop,
+2026-12-07T23:15:52.4355254Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:52.4355768Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:52.4356322Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:52.4357154Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:52.4357713Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:52.6488996Z Axioms:
+2026-12-07T23:15:52.6490502Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:52.6491453Z   forall P : nat -> Prop,
+2026-12-07T23:15:52.6491948Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:52.6492639Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:52.6493643Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:52.6494242Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:52.6494763Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:52.8643331Z Axioms:
+2026-12-07T23:15:52.8643726Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:52.8644086Z   forall P : nat -> Prop,
+2026-12-07T23:15:52.8644415Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:52.8644698Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:52.8645030Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:52.8645406Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:52.8645718Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:53.0679845Z Axioms:
+2026-12-07T23:15:53.0680165Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:53.0680770Z   forall P : nat -> Prop,
+2026-12-07T23:15:53.0681034Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:53.0681355Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:53.2858299Z Axioms:
+2026-12-07T23:15:53.2858662Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:53.2859439Z   forall P : nat -> Prop,
+2026-12-07T23:15:53.2859737Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:53.2860399Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:53.2860861Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:53.2861312Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:53.2861710Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:53.5590287Z Axioms:
+2026-12-07T23:15:53.5591217Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:53.5591698Z   forall P : nat -> Prop,
+2026-12-07T23:15:53.5592075Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:53.5592508Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:53.5592996Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:53.5593625Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:53.5594017Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:53.7771076Z Axioms:
+2026-12-07T23:15:53.7771500Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:53.7772239Z   forall P : nat -> Prop,
+2026-12-07T23:15:53.7772556Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:53.7772877Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:53.7773224Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:53.7773595Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:53.7773912Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:54.0721510Z Axioms:
+2026-12-07T23:15:54.0722059Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:54.0722420Z   forall P : nat -> Prop,
+2026-12-07T23:15:54.0722734Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:54.0723015Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:54.0723412Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:54.0723789Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:54.0724099Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:55.1329710Z Closed under the global context
+2026-12-07T23:15:55.1343536Z Closed under the global context
+2026-12-07T23:15:55.4440748Z Axioms:
+2026-12-07T23:15:55.4441049Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:55.4441623Z   forall P : nat -> Prop,
+2026-12-07T23:15:55.4441897Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:55.4442174Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:55.4442538Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:55.4442899Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:55.4443194Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:55.6987645Z Axioms:
+2026-12-07T23:15:55.6988287Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:55.6989162Z   forall P : nat -> Prop,
+2026-12-07T23:15:55.6989525Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:55.6989991Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:55.6990508Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:55.6991077Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:55.6991494Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:55.9124772Z Axioms:
+2026-12-07T23:15:55.9125094Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:55.9125452Z   forall P : nat -> Prop,
+2026-12-07T23:15:55.9125732Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:55.9126014Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:55.9126548Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:55.9127156Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:55.9127504Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:56.1525194Z Axioms:
+2026-12-07T23:15:56.1525782Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:56.1526317Z   forall P : nat -> Prop,
+2026-12-07T23:15:56.1526584Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:56.1527049Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:56.1527431Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:56.1528065Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:56.1528420Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:56.3736060Z Axioms:
+2026-12-07T23:15:56.3736435Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:56.3736776Z   forall P : nat -> Prop,
+2026-12-07T23:15:56.3737307Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:56.3737614Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:56.3737948Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:56.3738323Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:56.3738622Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:56.6934214Z Axioms:
+2026-12-07T23:15:56.6934741Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:56.6935378Z   forall P : nat -> Prop,
+2026-12-07T23:15:56.6935719Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:56.6936106Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:56.6936634Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:56.6937357Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:56.6937844Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:56.9519487Z Axioms:
+2026-12-07T23:15:56.9519806Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:56.9520192Z   forall P : nat -> Prop,
+2026-12-07T23:15:56.9520486Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:56.9520762Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:56.9521237Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:56.9521627Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:56.9521969Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:57.2006718Z Axioms:
+2026-12-07T23:15:57.2007327Z ClassicalDedekindReals.sig_forall_dec :
+2026-12-07T23:15:57.2007780Z   forall P : nat -> Prop,
+2026-12-07T23:15:57.2008515Z   (forall n : nat, {P n} + {~ P n}) ->
+2026-12-07T23:15:57.2008892Z   {n : nat | ~ P n} + {forall n : nat, P n}
+2026-12-07T23:15:57.2009322Z FunctionalExtensionality.functional_extensionality_dep :
+2026-12-07T23:15:57.2009802Z   forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+2026-12-07T23:15:57.2010153Z   (forall x : A, f x = g x) -> f = g
+2026-12-07T23:15:57.2010532Z Closed under the global context

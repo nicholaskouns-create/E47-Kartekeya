@@ -1,0 +1,35 @@
+{
+  "schema": "e47-nonlinear-grid-dual-prover-receipt-v1",
+  "status": "PASS",
+  "revision": "9de1db5a0e602e15f04fb167aecf284468d73424",
+  "run_id": 47942403409,
+  "run_url": "https://github.com/nicholaskouns-create/E47-Kartekeya/actions/runs/47942403409",
+  "lean": {
+    "version": "4.36.0",
+    "job_id": 147059032269,
+    "status": "PASS",
+    "axiom_output": [
+      "'GridBounds.nonlinear_casimir_energy_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GridBounds.nonlinear_casimir_lagrangian_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GridBounds.euler_lyapunov_implies_e47_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ConcreteE47.concrete_nonlinear_grid_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ConcreteE47.concrete_nonlinear_energy_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ConcreteE47.explicit_euler_grid_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ConcreteE47.protectedStage_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "coq": {
+    "version": "8.20.1",
+    "job_id": 147059031976,
+    "status": "PASS",
+    "compiler_output": "Successful coqc compilation of GridBounds.v and ConcreteE47.v; standard real-number foundational assumptions printed in job log."
+  },
+  "source_git_blobs": {
+    "GridBounds.lean": "1ffc6125ddddc4ba1503ff034ce3d4387605c0d9",
+    "GridBounds.v": "bd029227e8fdc2edd1c176152d30203ee07b6bec",
+    "ConcreteE47.lean": "6700ed13144c1a680bc89813b9fbc182a93ff65a",
+    "ConcreteE47.v": "b34daa140cceee96c29ab32ab51efe28c1e4a13b"
+  },
+  "scope": "Conditional physical bounds at every certified state; explicit nonlinear Euler stage and actual Casimir spectral-coordinate filter; uniform energy and norm bounds, calibrated flow readout, protected coordinate preservation. No empirical physical recovery certification.",
+  "telemetry_coupling": "NOT_ESTABLISHED"
+}

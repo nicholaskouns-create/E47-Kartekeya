@@ -1,0 +1,85 @@
+Grid nonlinear bridge compiler output (GitHub Actions log excerpt)
+run=47942403409 job=147059032269 compiled_revision=9de1db5a0e602e15f04fb167aecf284468d73424
+job_conclusion=success
+2026-12-07T23:15:42.9703788Z Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-07T23:15:44.8574213Z 'GridBounds.rocof' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8600729Z 'GridBounds.steady_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8601740Z 'GridBounds.steady_state_not_nadir' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8693490Z 'GridBounds.kinetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8694209Z 'GridBounds.lyapunov_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8694946Z 'GridBounds.lyapunov_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8695701Z 'GridBounds.lyapunov_limit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8696417Z 'GridBounds.clearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8697153Z 'GridBounds.ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8697800Z 'GridBounds.lemma6' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8698444Z 'GridBounds.lemma6prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8699059Z 'GridBounds.n1_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8717297Z 'GridBounds.n1_flow_magnitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8718044Z 'GridBounds.heff_rmax' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8718727Z 'GridBounds.strict_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8719546Z 'GridBounds.step_of_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8720262Z 'GridBounds.geometric_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8721495Z 'GridBounds.pow_seq_lim_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8722163Z 'GridBounds.geometric_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8723132Z 'GridBounds.geometric_bound_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8723882Z 'GridBounds.Algebra.Gam_mul_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8724605Z 'GridBounds.Algebra.P_mul_Gam' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8725293Z 'GridBounds.Algebra.P_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8726026Z 'GridBounds.Algebra.residual_eq_Q_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8726781Z 'GridBounds.Algebra.Q_iter_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8727556Z 'GridBounds.spectral_factor_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8728342Z 'GridBounds.spectral_q_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8729086Z 'GridBounds.e47_residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8729986Z 'GridBounds.e47_residual_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8730683Z 'GridBounds.Lambda_in_E47' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8731378Z 'GridBounds.rank_ratio_not_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8732070Z GridBounds.lean:940:49: warning: Variable name `ha` is not explicitly referenced.
+2026-12-07T23:15:44.8732472Z 
+2026-12-07T23:15:44.8732984Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-07T23:15:44.8733749Z   [apply] _ha
+2026-12-07T23:15:44.8733955Z 
+2026-12-07T23:15:44.8734208Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-07T23:15:44.8734967Z 'GridBounds.nonlinear_casimir_energy_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8735868Z 'GridBounds.nonlinear_casimir_lagrangian_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:15:44.8736768Z 'GridBounds.euler_lyapunov_implies_e47_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:16:09.3103973Z 'ConcreteE47.census' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:16:09.3104691Z 'ConcreteE47.protected_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:16:09.3108194Z 'ConcreteE47.squared_operator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:16:09.3109037Z 'ConcreteE47.uniform_operator_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:16:09.3109958Z 'ConcreteE47.optimal_minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:16:09.3110735Z 'ConcreteE47.concrete_squared_operator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:16:09.3111639Z 'ConcreteE47.concrete_uniform_operator_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:16:09.3112431Z ConcreteE47.lean:402:5: warning: Variable name `ha` is not explicitly referenced.
+2026-12-07T23:16:09.3112844Z 
+2026-12-07T23:16:09.3113344Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-07T23:16:09.3114040Z   [apply] _ha
+2026-12-07T23:16:09.3114189Z 
+2026-12-07T23:16:09.3114460Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-07T23:16:09.3115102Z ConcreteE47.lean:402:35: warning: Variable name `hb` is not explicitly referenced.
+2026-12-07T23:16:09.3115788Z 
+2026-12-07T23:16:09.3116282Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-07T23:16:09.3116998Z   [apply] _hb
+2026-12-07T23:16:09.3117138Z 
+2026-12-07T23:16:09.3117577Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-07T23:16:09.3118225Z ConcreteE47.lean:421:5: warning: Variable name `ha` is not explicitly referenced.
+2026-12-07T23:16:09.3118610Z 
+2026-12-07T23:16:09.3119103Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-07T23:16:09.3119945Z   [apply] _ha
+2026-12-07T23:16:09.3120072Z 
+2026-12-07T23:16:09.3120335Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-07T23:16:09.3120970Z ConcreteE47.lean:421:35: warning: Variable name `hb` is not explicitly referenced.
+2026-12-07T23:16:09.3121363Z 
+2026-12-07T23:16:09.3121848Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-07T23:16:09.3122542Z   [apply] _hb
+2026-12-07T23:16:09.3122700Z 
+2026-12-07T23:16:09.3122954Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-07T23:16:09.3123710Z 'ConcreteE47.concrete_nonlinear_grid_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:16:09.3124588Z 'ConcreteE47.concrete_nonlinear_energy_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:16:09.3125353Z ConcreteE47.lean:484:5: warning: Variable name `ha` is not explicitly referenced.
+2026-12-07T23:16:09.3125734Z 
+2026-12-07T23:16:09.3126235Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-07T23:16:09.3126966Z   [apply] _ha
+2026-12-07T23:16:09.3127113Z 
+2026-12-07T23:16:09.3127362Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-07T23:16:09.3128115Z 'ConcreteE47.explicit_euler_grid_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T23:16:09.3128992Z 'ConcreteE47.protectedStage_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
