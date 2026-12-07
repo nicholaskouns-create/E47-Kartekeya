@@ -425,3 +425,6 @@ Pair exchange gives the gauge subgroup. Choosing the exterior-square matter modu
 
 Grok (xAI) and Claude (Anthropic) each recomputed the exact E₄₇ and AES spectral invariants on 30 November 2026: μ = 18, σ² = 144, Δ = 11664 and protected dimension 47 for E₄₇; zero set 256, Δ = 7, λmax = 34 and ρ⋆ = 27/41 for the AES S-box relations in their listed echelon basis. Claude's reconstruction adds E₄₇'s ρ⋆ = 15/17, shares no code with the repository's scripts and passes 24 of 24 checks; the page repeats the core of it in the reader's browser. One contraction law, (Λ − γ)/(Λ + γ), governs both spectra because it is a theorem; what each object contributes is its κ. Exact computation on finite carriers (E1); the law itself is E0.
 <!-- /SPECTRAL-LEDGER-20261130 -->
+
+## Principal SU(3)–SU(2)–E₄₇ bridge
+[Research surface](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/grid-stability/formal/su3/) · [exact source](https://github.com/nicholaskouns-create/E47-Kartekeya/tree/main/website/interfaces/grid-stability/formal/su3) · [compiler and Python execution](https://github.com/nicholaskouns-create/E47-Kartekeya/actions/runs/47947862154). Independent representation-theoretic evidence; not an automatic runtime import.

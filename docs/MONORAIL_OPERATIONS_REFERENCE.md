@@ -23,3 +23,6 @@ Dual-compiled conditional invariant, Lean 4.36.0 and Coq 8.20.1: [execution rece
 
 ## Casimir cohomology
 [Weyl and cohomology certificate](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/grid-stability/formal/cohomology/) · [dual-prover receipt](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/grid-stability/formal/cohomology/ce-dual-receipt.json) · [SHA-256](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/grid-stability/formal/cohomology/SHA256SUMS). Finite homotopy and exact numerical rank certificate; independent research evidence, not an automatic Monorail runtime import.
+
+## Principal SU(3)–SU(2)–E₄₇ bridge
+[Research surface](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/grid-stability/formal/su3/) · [exact source](https://github.com/nicholaskouns-create/E47-Kartekeya/tree/main/website/interfaces/grid-stability/formal/su3) · [compiler and Python execution](https://github.com/nicholaskouns-create/E47-Kartekeya/actions/runs/47947862154). Independent representation-theoretic evidence; not an automatic runtime import.
