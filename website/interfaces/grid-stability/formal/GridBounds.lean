@@ -824,3 +824,183 @@ namespace GridBounds
 #print axioms GridBounds.rank_ratio_not_q
 
 end GridBounds
+
+
+/-! ## ⑨ Nonlinear Casimir–Lagrangian / physical-grid bridge.
+The physical hypotheses are required at each sample. The nonlinear stage has
+a Lagrangian energy balance; the following Casimir step is certified by the
+concrete spectral module. V is the complementary energy of a calibrated lift,
+not an arbitrary decreasing physical Lyapunov function. -/
+namespace GridBounds
+
+abbrev gridQ : Rat := 15/17
+
+structure GridPoint where
+  H : Rat
+  f0 : Rat
+  dP : Rat
+  dPmax : Rat
+  fdot : Rat
+  K : Rat
+  df : Rat
+  loss : Rat
+  dfcrit : Rat
+  M : Rat
+  w : Rat
+  wmax : Rat
+  Pacc : Rat
+  tclear : Rat
+  tcrit : Rat
+  dw : Rat
+  dwcrit : Rat
+  den : Rat
+  lodf : Rat
+  Fpre : Rat
+  Fout : Rat
+  Fpost : Rat
+  Fmax : Rat
+  Hsync : Rat
+  Hvirt : Rat
+  Hmin : Rat
+  Rmax : Rat
+  worstRate : Rat
+
+structure GridHyp (g : GridPoint) : Prop where
+  hH : 0 < g.H
+  hf : 0 < g.f0
+  hP : g.dP.abs ≤ g.dPmax
+  hswing : 2*g.H*g.fdot = g.f0*g.dP
+  hK : 0 < g.K
+  hdroop : -g.K*g.df = g.loss
+  hloss : g.loss < g.K*g.dfcrit
+  hM : 0 ≤ g.M
+  hw : g.w.abs ≤ g.wmax
+  hacc : 0 ≤ g.Pacc
+  ht : g.tclear ≤ g.tcrit
+  hdyn : 2*g.H*g.dw = g.f0*g.Pacc*g.tclear
+  hcrit : g.f0*g.Pacc*g.tcrit ≤ 2*g.H*g.dwcrit
+  hden : 0 < g.den
+  hL : g.lodf.abs ≤ g.den
+  hout : 0 ≤ g.Fout
+  hpre : g.Fpre + g.Fout ≤ g.Fmax
+  habspre : g.Fpre.abs + g.Fout.abs ≤ g.Fmax
+  hflow : g.den*g.Fpost = g.den*g.Fpre + g.lodf*g.Fout
+  hmin : 0 < g.Hmin
+  hge : g.Hmin ≤ g.Hsync + g.Hvirt
+  hrate : 0 ≤ g.worstRate
+  heff : 2*(g.Hsync+g.Hvirt)*g.worstRate = g.f0*g.dPmax
+  hR : g.f0*g.dPmax ≤ 2*g.Hmin*g.Rmax
+
+structure GridSafe (g : GridPoint) : Prop where
+  b1 : g.fdot.abs ≤ g.f0*g.dPmax/(2*g.H)
+  b2 : -g.dfcrit < g.df
+  b3 : 0 ≤ (1/2)*g.M*(g.w*g.w) ∧ (1/2)*g.M*(g.w*g.w) ≤ (1/2)*g.M*(g.wmax*g.wmax)
+  b5 : g.dw ≤ g.dwcrit
+  b6 : g.Fpost ≤ g.Fmax
+  b6p : g.Fpost.abs ≤ g.Fmax
+  b7 : g.worstRate ≤ g.Rmax
+
+theorem grid_physical_bounds (g : GridPoint) (h : GridHyp g) : GridSafe g :=
+  ⟨rocof h.hH h.hf h.hP h.hswing,
+   steady_state h.hK h.hdroop h.hloss,
+   kinetic h.hM h.hw,
+   clearing h.hH (Rat.le_of_lt h.hf) h.hacc h.ht h.hdyn h.hcrit,
+   n1_flow h.hden h.hL h.hout h.hpre h.hflow,
+   n1_flow_magnitude h.hden h.hL h.habspre h.hflow,
+   heff_rmax h.hmin h.hge h.hrate h.heff h.hR⟩
+
+-- The nonlinear stage may be any map with this dissipative energy balance.
+-- The filter bound is supplied by the actual ConcreteE47 step theorem.
+theorem nonlinear_casimir_energy_bridge
+    (V U w r : Nat → Rat) (D : Rat)
+    (hV : ∀ k, 0 ≤ V k)
+    (hbal : ∀ k, U k - V k = -D*(w k*w k)+r k)
+    (hdiss : ∀ k, r k ≤ D*(w k*w k))
+    (hfilter : ∀ k, V (k+1) ≤ (gridQ*gridQ)*U k) :
+    (∀ k, V (k+1) ≤ V k) ∧
+    (∀ n, V n ≤ (gridQ*gridQ)^n * V 0) ∧ SeqLim V 0 := by
+  have hU : ∀ k, U k ≤ V k := by
+    intro k
+    have hb := hbal k
+    have hd := hdiss k
+    grind
+  have hq0 : 0 ≤ gridQ*gridQ := by grind
+  have hq1 : gridQ*gridQ < 1 := by grind
+  have hstep : ∀ k, V (k+1) ≤ (gridQ*gridQ)*V k := by
+    intro k
+    exact Rat.le_trans (hfilter k) (Rat.mul_le_mul_of_nonneg_left (hU k) hq0)
+  have hmono : ∀ k, V (k+1) ≤ V k := by
+    intro k
+    have hs := hstep k
+    have hn := hV k
+    have hm := Rat.mul_le_mul_of_nonneg_right (Rat.le_of_lt hq1) hn
+    grind
+  exact ⟨hmono, geometric_bound hq0 hstep, geometric_limit hq0 hq1 hV hstep⟩
+
+theorem nonnegative_le_of_square_le {a b : Rat} (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hs : a*a ≤ b*b) : a ≤ b := by
+  by_cases h : a ≤ b
+  · exact h
+  · have hp : 0 < a-b := by grind
+    have hs' : 0 < a+b := by grind
+    have hh := Rat.mul_pos hp hs'
+    grind
+
+-- Norm version uses a nonnegative norm representative; no rational square-root axiom.
+theorem nonlinear_casimir_norm_bridge
+    (V U w r e : Nat → Rat) (D : Rat)
+    (he : ∀ k, 0 ≤ e k) (henergy : ∀ k, V k = e k*e k)
+    (hbal : ∀ k, U k - V k = -D*(w k*w k)+r k)
+    (hdiss : ∀ k, r k ≤ D*(w k*w k))
+    (hfilter : ∀ k, V (k+1) ≤ (gridQ*gridQ)*U k) :
+    (∀ n, e n ≤ gridQ^n*e 0) ∧ SeqLim e 0 ∧
+    (e 0 = 0 → ∀ n, e n = 0) := by
+  have hU : ∀ k, U k ≤ V k := by
+    intro k
+    have hb := hbal k
+    have hd := hdiss k
+    grind
+  have hq : 0 ≤ gridQ := by grind
+  have hq0 : 0 ≤ gridQ*gridQ := by grind
+  have hstep : ∀ k, e (k+1) ≤ gridQ*e k := by
+    intro k
+    have hs := Rat.le_trans (hfilter k) (Rat.mul_le_mul_of_nonneg_left (hU k) hq0)
+    rw [henergy (k+1), henergy k] at hs
+    apply nonnegative_le_of_square_le (he (k+1)) (Rat.mul_nonneg hq (he k))
+    grind
+  have hb := geometric_bound hq hstep
+  refine ⟨hb, geometric_limit hq (by grind) he hstep, ?_⟩
+  intro hz n
+  have h := hb n
+  rw [hz] at h
+  have hn := he n
+  grind
+
+-- A single invariant: ①–⑦ on every state, dissipative ④, actual ⑧/⑧′
+-- filter interface, and calibrated post-contingency readout error.
+theorem nonlinear_casimir_lagrangian_bridge
+    (g : Nat → GridPoint) (V U r e target : Nat → Rat) (D c : Rat)
+    (hg : ∀ k, GridHyp (g k))
+    (he : ∀ k, 0 ≤ e k) (henergy : ∀ k, V k = e k*e k)
+    (hbal : ∀ k, U k - V k = -D*((g k).w*(g k).w)+r k)
+    (hdiss : ∀ k, r k ≤ D*((g k).w*(g k).w))
+    (hfilter : ∀ k, V (k+1) ≤ (gridQ*gridQ)*U k)
+    (hc : 0 ≤ c)
+    (hreadout : ∀ k, ((g k).Fpost-target k).abs ≤ c*e k) :
+    (∀ k, GridSafe (g k) ∧ V (k+1) ≤ V k) ∧
+    (∀ n, V n ≤ (gridQ*gridQ)^n*V 0) ∧
+    (∀ n, e n ≤ gridQ^n*e 0) ∧
+    (∀ n, ((g n).Fpost-target n).abs ≤ c*(gridQ^n*e 0)) ∧
+    SeqLim e 0 ∧ (e 0 = 0 → ∀ n, e n = 0) := by
+  have hV : ∀ k, 0 ≤ V k := by
+    intro k
+    rw [henergy k]
+    exact mul_sq_nonneg' (e k)
+  obtain ⟨hm,hb,_⟩ := nonlinear_casimir_energy_bridge V U (fun k => (g k).w) r D hV hbal hdiss hfilter
+  obtain ⟨hn,hl,hz⟩ := nonlinear_casimir_norm_bridge V U (fun k => (g k).w) r e D he henergy hbal hdiss hfilter
+  exact ⟨fun k => ⟨grid_physical_bounds (g k) (hg k),hm k⟩,hb,hn,
+    fun n => Rat.le_trans (hreadout n) (Rat.mul_le_mul_of_nonneg_left (hn n) hc),hl,hz⟩
+
+#print axioms GridBounds.nonlinear_casimir_energy_bridge
+#print axioms GridBounds.nonlinear_casimir_lagrangian_bridge
+end GridBounds
