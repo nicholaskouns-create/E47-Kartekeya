@@ -1,0 +1,68 @@
+name: E47 principal SU3 bridge
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'website/interfaces/grid-stability/formal/su3/**'
+      - '.github/workflows/e47-su3.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan.sh
+          sh /tmp/elan.sh -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile SU3E47
+        working-directory: website/interfaces/grid-stability/formal/su3/
+        run: |
+          set -o pipefail
+          lean --version
+          lean SU3E47.lean 2>&1 | tee lean.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: su3-lean
+          path: website/interfaces/grid-stability/formal/su3/lean.log
+  coq:
+    runs-on: ubuntu-24.04
+    container:
+      image: coqorg/coq:8.20.1
+      options: --user root
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile SU3E47
+        shell: bash
+        working-directory: website/interfaces/grid-stability/formal/su3/
+        run: |
+          set -o pipefail
+          COQC=$(find /home/coq /opt -name coqc -print -quit 2>/dev/null || true)
+          test -n "$COQC"
+          "$COQC" --version
+          "$COQC" -q SU3E47.v 2>&1 | tee coq.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: su3-coq
+          path: website/interfaces/grid-stability/formal/su3/coq.log
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install sympy==1.14.0
+      - working-directory: website/interfaces/grid-stability/formal/su3/
+        run: |
+          python validate_su3.py
+          sha256sum SU3E47.lean SU3E47.v validate_su3.py python-receipt.json README.md index.html > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: su3-python-evidence
+          path: |
+            website/interfaces/grid-stability/formal/su3/python-receipt.json
+            website/interfaces/grid-stability/formal/su3/SHA256SUMS
