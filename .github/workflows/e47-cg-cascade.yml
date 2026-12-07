@@ -1,0 +1,89 @@
+name: E47 angular momentum and proof index
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'website/interfaces/grid-stability/formal/cg/*.py'
+      - 'website/interfaces/grid-stability/formal/cg/*.lean'
+      - 'website/interfaces/grid-stability/formal/cg/*.v'
+      - '.github/workflows/e47-cg-cascade.yml'
+permissions:
+  contents: write
+concurrency:
+  group: e47-cg-cascade
+  cancel-in-progress: false
+jobs:
+  numerical-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install sympy==1.14.0 numpy
+      - name: Reconstruct matrices and enumerate public proof sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          cd website/interfaces/grid-stability/formal/cg
+          python validate_cg.py
+          python build_proof_index.py
+          sha256sum validate_cg.py build_proof_index.py CGCascade.lean CGCascade.v cg-matrices.json cg-receipt.json proof-index.json > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cg-cascade-and-proof-index
+          path: website/interfaces/grid-stability/formal/cg/*.json
+      - name: Publish generated numerical and source index artifacts
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add website/interfaces/grid-stability/formal/cg/*.json website/interfaces/grid-stability/formal/cg/SHA256SUMS
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Publish exact CG matrices, numerical receipt and public proof-source index'
+          git pull --rebase origin main
+          git push origin HEAD:main
+  lean:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan.sh
+          sh /tmp/elan.sh -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile exact finite spectral cascade
+        working-directory: website/interfaces/grid-stability/formal
+        run: |
+          set -o pipefail
+          lean -o GridBounds.olean GridBounds.lean
+          LEAN_PATH=. lean -o ConcreteE47.olean ConcreteE47.lean
+          LEAN_PATH=. lean cg/CGCascade.lean 2>&1 | tee /tmp/cg-lean.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cg-lean
+          path: /tmp/cg-lean.log
+  coq:
+    runs-on: ubuntu-24.04
+    container:
+      image: coqorg/coq:8.20.1
+      options: --user root
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact finite spectral cascade
+        shell: bash
+        working-directory: website/interfaces/grid-stability/formal
+        run: |
+          set -o pipefail
+          COQC=$(find /home/coq /opt -name coqc -print -quit 2>/dev/null || true)
+          test -n "$COQC"
+          export PATH="$(dirname "$COQC"):$PATH"
+          coqc -q GridBounds.v
+          coqc -q ConcreteE47.v
+          coqc -q -Q . '' cg/CGCascade.v 2>&1 | tee /tmp/cg-coq.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cg-coq
+          path: /tmp/cg-coq.log
