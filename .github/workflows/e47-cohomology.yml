@@ -1,0 +1,78 @@
+name: E47 Weyl and Chevalley Eilenberg certificates
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'website/interfaces/grid-stability/formal/cohomology/*.lean'
+      - 'website/interfaces/grid-stability/formal/cohomology/*.v'
+      - 'website/interfaces/grid-stability/formal/cohomology/*.py'
+      - '.github/workflows/e47-cohomology.yml'
+permissions:
+  contents: write
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install sympy==1.14.0
+      - run: python website/interfaces/grid-stability/formal/cohomology/validate_ce.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ce-numerical-receipt
+          path: website/interfaces/grid-stability/formal/cohomology/ce-receipt.json
+      - name: Publish exact numerical receipt
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add website/interfaces/grid-stability/formal/cohomology/ce-receipt.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Publish exact Weyl and cohomology numerical receipt'
+          git pull --rebase origin main
+          git push origin HEAD:main
+  lean:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan.sh
+          sh /tmp/elan.sh -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile finite Casimir cochain certificate
+        working-directory: website/interfaces/grid-stability/formal
+        run: |
+          set -o pipefail
+          lean -o GridBounds.olean GridBounds.lean
+          LEAN_PATH=. lean -o ConcreteE47.olean ConcreteE47.lean
+          LEAN_PATH=. lean cohomology/CohomologyE47.lean 2>&1 | tee /tmp/ce-lean.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ce-lean
+          path: /tmp/ce-lean.log
+  coq:
+    runs-on: ubuntu-24.04
+    container:
+      image: coqorg/coq:8.20.1
+      options: --user root
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile finite Casimir cochain certificate
+        shell: bash
+        working-directory: website/interfaces/grid-stability/formal
+        run: |
+          set -o pipefail
+          COQC=$(find /home/coq /opt -name coqc -print -quit 2>/dev/null || true)
+          test -n "$COQC"
+          export PATH="$(dirname "$COQC"):$PATH"
+          coqc -q GridBounds.v
+          coqc -q ConcreteE47.v
+          coqc -q -Q . '' cohomology/CohomologyE47.v 2>&1 | tee /tmp/ce-coq.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ce-coq
+          path: /tmp/ce-coq.log
