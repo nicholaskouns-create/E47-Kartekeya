@@ -19,6 +19,7 @@ jobs:
           sh /tmp/elan.sh -y --default-toolchain leanprover/lean4:v4.36.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Compile concrete bridge
+        shell: bash
         working-directory: website/interfaces/grid-stability/formal
         run: |
           set -o pipefail
@@ -39,6 +40,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Compile concrete bridge
+        shell: bash
         working-directory: website/interfaces/grid-stability/formal
         run: |
           set -o pipefail
