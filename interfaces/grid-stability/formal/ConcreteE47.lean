@@ -308,4 +308,55 @@ theorem optimal_minimax (eps : Rat) :
 #print axioms ConcreteE47.squared_operator_bound
 #print axioms ConcreteE47.uniform_operator_limit
 #print axioms ConcreteE47.optimal_minimax
+
+-- Use the actual checked complementary modes, with independently supplied amplitudes.
+def complementModes : List Mode := allModes.filter (fun m => !(m.l == 6 || m.l == 30))
+def factor (m : Mode) : Rat := (Rat.ofInt (numerator m.l))/99144
+theorem all_mode_factors :
+    complementModes.all (fun m => decide ((factor m).abs ≤ q)) = true := by decide
+theorem factors_from_certificate (m : Mode) (hm : m ∈ complementModes) : (factor m).abs ≤ q := by
+  have hh := (List.all_eq_true.mp all_mode_factors) m hm
+  exact of_decide_eq_true hh
+
+def coordinates : List Mode → List Rat → List (Rat × Rat)
+  | m::ms, a::as => (factor m,a)::coordinates ms as
+  | _, _ => []
+theorem coordinates_valid (ms : List Mode) (a : List Rat)
+    (h : ∀ m ∈ ms, (factor m).abs ≤ q) : Valid (coordinates ms a) := by
+  induction ms generalizing a with
+  | nil => simp [coordinates, Valid]
+  | cons m ms ih =>
+    cases a with
+    | nil => simp [coordinates, Valid]
+    | cons x xs =>
+      intro z hz
+      simp only [coordinates, List.mem_cons] at hz
+      cases hz with
+      | inl he =>
+        subst z
+        exact h m (by simp)
+      | inr ht =>
+        exact ih xs (fun w hw => h w (by simp [hw])) z ht
+
+theorem concrete_squared_operator_bound (a : List Rat) (n : Nat) :
+    energy (orbit (coordinates complementModes a) n) ≤ (q*q)^n * energy (coordinates complementModes a) :=
+  squared_operator_bound _ (coordinates_valid _ _ factors_from_certificate) n
+
+theorem concrete_uniform_operator_limit :
+    ∀ δ : Rat, 0 < δ → ∃ N : Nat, ∀ n ≥ N, ∀ a : List Rat,
+      energy (coordinates complementModes a) ≤ 1 →
+      energy (orbit (coordinates complementModes a) n) < δ := by
+  intro δ hδ
+  obtain ⟨N,hN⟩ := uniform_operator_limit δ hδ
+  exact ⟨N, fun n hn a ha => hN n hn _ (coordinates_valid _ _ factors_from_certificate) ha⟩
+
+def mask (c : Int) : Int := if c == 6 || c == 30 then 1 else 0
+theorem projector_identities :
+    nodes.all (fun c => (mask c * mask c == mask c) &&
+      (ksq c * mask c == 0) &&
+      (numerator c * mask c == 99144 * mask c)) = true := by decide
+theorem extremal_sector_present : complementModes.any (fun m => m.l == 12) = true := by decide
+#print axioms ConcreteE47.concrete_squared_operator_bound
+#print axioms ConcreteE47.concrete_uniform_operator_limit
+
 end ConcreteE47
