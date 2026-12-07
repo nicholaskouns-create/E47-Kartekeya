@@ -574,7 +574,7 @@ Record GridSafe (g:GridPoint) : Prop := grid_safe {
 Theorem grid_physical_bounds g : GridHyp g -> GridSafe g.
 Proof.
  intro H. destruct H. constructor.
- - apply rocof; assumption.
+ - apply rocof with (dP:=gdP g); assumption.
  - apply steady_state with (K:=gK g) (dPloss:=gloss g); assumption.
  - apply kinetic; assumption.
  - eapply clearing with (H:=gH g) (f0:=gf0 g) (Pacc:=gPacc g) (tclear:=gtclear g) (tcrit:=gtcrit g); try assumption; lra.
