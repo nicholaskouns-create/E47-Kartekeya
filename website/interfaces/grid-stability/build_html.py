@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Build the self-contained interface index.html from aggregates.json + results.json."""
+import json
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent
+agg = json.loads((ROOT / "aggregates.json").read_text())
+res = json.loads((ROOT / "results.json").read_text())
+keep = ("code", "name", "f0", "cap_mw", "sync_avg_mw", "ibr_avg_mw", "E_disp_mws", "E_inst_mws", "E_low_mws", "E_high_mws", "dPmax_mw", "dPmax_plant", "dPmax_fuel", "ibr_share_energy", "flag")
+areas = [{k: r[k] for k in keep if k in r} for r in agg["areas"] if r["E_disp_mws"] > 0]
+b = res["bounds"]
+summary = dict(status=res["status"], per=res["summary"], gbr=res["gbr_consistency"],
+               n1_14={k: b["6_6prime_n_minus_1_case14"][k] for k in ("pairs", "hyp", "hyp_fail", "bridges", "v6", "v6p", "max_abs_lodf", "mode")},
+               n1_118={k: b["6_6prime_n_minus_1_case118"][k] for k in ("pairs", "hyp", "hyp_fail", "bridges", "v6", "v6p", "max_abs_lodf", "conclusion_fails_without_hyp", "mode")},
+               e47={k: b["8_8prime_contraction_e47"][k] for k in ("dim_E47", "q_exact", "omega_c", "max_step_ratio")},
+               events=b["1_rocof"]["measured_events"], nadir=b["2_steady_state"]["nadir_caveat"],
+               validator_sha256=res["environment"]["validator_sha256"], generated=res["generated"],
+               gppd_sha256=res["provenance"]["gppd"]["sha256"])
+H = {k: v for k, v in res["assumptions"]["H_per_fuel_s"].items() if v["central"] > 0}
+data = json.dumps(dict(areas=areas, summary=summary, H=H), separators=(",", ":"))
+
+TITLE = "Grid stability instrument · RoCoF, Δf∞, Eₖᵢₙ, N−1, Hₑff"
+DESC = "Frequency-stability bounds applied to the WRI Global Power Plant Database: inertia per country, RoCoF limit, steady-state deviation, kinetic energy, inverter share, N−1 LODF."
+html = r"""<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__TITLE__</title>
+<meta name="description" content="__DESC__">
+<meta property="og:type" content="website"><meta property="og:site_name" content="The Mathematical City"><meta property="og:title" content="__TITLE__"><meta property="og:description" content="__DESC__"><meta property="og:url" content="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/grid-stability/">
+<style>
+html{color-scheme:light dark}body{max-width:60rem;margin:auto;padding:1rem;font:1.08rem/1.6 Georgia,serif}
+h1{font-size:clamp(1.4rem,4vw,2.2rem);margin-bottom:.2rem}h2{font-size:1.2rem;margin:.2rem 0}
+section{border-top:1px solid #8888;padding:.9rem 0;overflow-wrap:anywhere}a{color:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.4rem 1.4rem}
+label{display:block;font-size:.95rem}input[type=range]{width:100%}select{font:inherit;max-width:100%}
+.out{font-variant-numeric:tabular-nums}.pass{color:#2a8a3a}.fail{color:#c0392b}.muted{opacity:.7;font-size:.9rem}
+table{border-collapse:collapse;font-size:.92rem;width:100%}td,th{border-bottom:1px solid #8884;padding:.15rem .4rem;text-align:left;vertical-align:top}
+canvas{width:100%;height:220px;border:1px solid #8886}code{font-size:.9em}
+</style>
+<main data-evidence-class="E1">
+<h1>Grid stability instrument</h1>
+<div class="muted">2H·ḟ = f₀·ΔP · −K·Δf∞ = ΔPₗₒₛₛ · Eₖᵢₙ = ½Mω² · Vₖ₊₁ ≤ Vₖ · 2H·Δω = f₀·Pₐ꜀꜀·t · F_post = F_pre + (L/D)F_out · Hₑff = Hₛᵧₙ꜀ + Hᵥᵢᵣₜ · βeₖ₊₁ ≤ αeₖ</div>
+
+<section id="area"><h2>Area</h2>
+<div class="grid">
+<label>Country or synchronous area <select id="country"></select></label>
+<label>Inertia estimate <select id="emode"><option value="disp">dispatch-weighted (lower)</option><option value="inst">installed (upper)</option><option value="low">low H × dispatch</option><option value="high">high H × installed</option></select></label>
+</div>
+<div id="areainfo" class="muted"></div>
+</section>
+
+<section id="controls"><h2>Parameters</h2>
+<div class="grid">
+<label>Synchronous kinetic energy H·S <span class="out" id="Ev"></span><input id="E" type="range" min="1" max="6000" step="1"></label>
+<label>Lost infeed ΔPₘₐₓ <span class="out" id="dPv"></span><input id="dP" type="range" min="10" max="25000" step="10"></label>
+<label>Nominal frequency f₀ <select id="f0"><option>50</option><option>60</option></select></label>
+<label>Droop stiffness K <span class="out" id="Kv"></span><input id="K" type="range" min="10" max="400000" step="10"></label>
+<label>Inverter share of energy <span class="out" id="sv"></span><input id="s" type="range" min="0" max="0.95" step="0.01"></label>
+<label>Grid-forming share of inverters <span class="out" id="gv"></span><input id="g" type="range" min="0" max="1" step="0.05" value="0"></label>
+<label>Virtual inertia Hᵥᵢᵣₜ <span class="out" id="hvv"></span><input id="hv" type="range" min="0" max="10" step="0.5" value="4"></label>
+<label>RoCoF limit Rₘₐₓ <span class="out" id="Rv"></span><input id="R" type="range" min="0.1" max="3" step="0.05" value="1"></label>
+<label>Steady-state limit Δf_crit <span class="out" id="dcv"></span><input id="dc" type="range" min="0.1" max="2" step="0.05" value="0.5"></label>
+<label>Fault clearing time <span class="out" id="tcv"></span><input id="tc" type="range" min="0.02" max="0.4" step="0.01" value="0.1"></label>
+</div></section>
+
+<section id="bounds"><h2>Bounds on this area</h2><table id="btab"></table>
+<canvas id="plot" width="900" height="220" aria-label="frequency deviation after the loss"></canvas>
+<div class="muted">Trace: aggregate swing + first-order governor (T_g = 8 s). Δf∞ is the dashed line, −Δf_crit the red line. The nadir can cross the limit while Δf∞ does not: ② bounds the steady state, not the nadir.</div>
+</section>
+
+<section id="validator"><h2>Validator</h2><div id="vsum"></div></section>
+
+<section id="assume"><h2>Data and assumptions</h2>
+<div>Plants: WRI Global Power Plant Database v1.3.0 (CC BY 4.0), the dataset Earth Engine hosts as <code>WRI/GPPD/power_plants</code> (EE copy v1.1.0). Network: MATPOWER case14 and case118.</div>
+<div id="htab"></div>
+<ul class="muted">
+<li>Plant MW rating used as MVA (pf = 1). Online kinetic energy lies between H × average output and H × installed capacity; average output from GPPD generation (2019, 2018, 2017, else WRI 2017 estimate).</li>
+<li>Wind, solar, storage and tidal carry no synchronous inertia. Raising the inverter share scales synchronous energy down by (1−s)/(1−s₀).</li>
+<li>ΔPₘₐₓ defaults to the area's largest single plant (plant, not unit: conservative). Countries in a larger synchronous area are shown alone unless you pick the area aggregate.</li>
+<li>K defaults to dispatched synchronous MW / (0.05 · f₀), i.e. 5 % droop everywhere (optimistic). Δf_crit defaults to 1 % of f₀. Rₘₐₓ 1 Hz/s.</li>
+<li>Clearing: single machine, Pₘ = 1 pu, Pₘₐₓ = 2 pu, bolted fault; Δω_crit from the equal-area critical angle.</li>
+<li>These are bounds under stated hypotheses, not a grid study. Hypotheses that fail are shown, not hidden.</li>
+</ul>
+<div class="muted"><a href="results.json">results.json</a> · <a href="aggregates.json">aggregates.json</a> · <a href="validate_grid.py">validate_grid.py</a> · <a href="SHA256SUMS">SHA256SUMS</a> · <a href="../e47-certification/">certification</a> · <a href="../instruments/">instruments</a></div>
+</section>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const fmt=(x,d=3)=>Number.isFinite(x)?(Math.abs(x)>=1e4?x.toExponential(2):x.toFixed(d)):'—';
+const sel=$('country');
+D.areas.forEach((a,i)=>{const o=document.createElement('option');o.value=i;o.textContent=a.code+' · '+a.name;sel.appendChild(o)});
+let A=D.areas[0];
+function pickArea(){
+  A=D.areas[+sel.value];const m=$('emode').value;
+  const E={disp:A.E_disp_mws,inst:A.E_inst_mws,low:A.E_low_mws,high:A.E_high_mws}[m];
+  $('E').value=Math.min(6000,Math.max(1,E/1000));
+  $('dP').value=Math.min(25000,A.dPmax_mw);$('f0').value=String(A.f0);
+  $('K').value=Math.min(400000,A.sync_avg_mw/(0.05*A.f0));
+  $('s').value=A.ibr_share_energy;$('dc').value=0.01*A.f0;
+  $('areainfo').textContent=`${A.name}: ${Math.round(A.cap_mw).toLocaleString()} MW installed; largest plant ${A.dPmax_plant} (${A.dPmax_fuel}, ${A.dPmax_mw} MW); inverter share of energy ${(100*A.ibr_share_energy).toFixed(1)} %; kinetic energy ${fmt(A.E_disp_mws/1000,1)}–${fmt(A.E_inst_mws/1000,1)} GW·s (dispatch–installed).`+(A.flag?' Note: '+A.flag+'.':'');
+  update();
+}
+function sim(E,f0,dP,K){const dt=0.01,Tg=8;let df=0,pg=0,nad=0,tr=[];for(let k=0;k<6000;k++){df+=dt*f0*(pg-dP)/(2*E);pg+=dt*(-K*df-pg)/Tg;if(df<nad)nad=df;if(k%20==0)tr.push(df)}return{df,nad,tr}}
+function row(name,val,ok,hyp){return `<tr><td>${name}</td><td class="out">${val}</td><td class="${ok?'pass':'fail'}">${ok?'holds':'violated'}</td><td class="muted">${hyp}</td></tr>`}
+function update(){
+  const f0=+$('f0').value,dP=+$('dP').value,K=+$('K').value,s=+$('s').value,g=+$('g').value,hv=+$('hv').value,R=+$('R').value,dc=+$('dc').value,tc=+$('tc').value;
+  const s0=A.ibr_share_energy,E0=+$('E').value*1000;
+  const Es=E0*(1-s)/Math.max(1e-9,1-s0);
+  const totMW=A.sync_avg_mw+A.ibr_avg_mw, Ev=hv*g*s*totMW;
+  const Heff=Es+Ev;
+  $('Ev').textContent=fmt(E0/1000,1)+' GW·s';$('dPv').textContent=dP+' MW';$('Kv').textContent=Math.round(K).toLocaleString()+' MW/Hz';
+  $('sv').textContent=(100*s).toFixed(0)+' %';$('gv').textContent=(100*g).toFixed(0)+' %';$('hvv').textContent=hv+' s';
+  $('Rv').textContent=R+' Hz/s';$('dcv').textContent=dc+' Hz';$('tcv').textContent=Math.round(tc*1000)+' ms';
+  const rocof=f0*dP/(2*Heff), Emin=f0*dP/(2*R);
+  const dfinf=-dP/K, sm=sim(Heff,f0,dP,K);
+  const Ekin=Heff, EkinMax=Heff*Math.pow((f0+dc)/f0,2);
+  const H=4.25,d0=Math.asin(.5),dm=Math.PI-d0,dcr=Math.acos(.5*(dm-d0)+Math.cos(dm)),tcr=Math.sqrt(4*H*(dcr-d0)/(2*Math.PI*f0)),dw=f0*tc/(2*H),dwc=f0*tcr/(2*H);
+  $('btab').innerHTML='<tr><th>Bound</th><th>Value</th><th>Check</th><th>Hypothesis / formula</th></tr>'+
+   row('① RoCoF |ḟ| ≤ f₀ΔPₘₐₓ/(2Hₑff)',fmt(rocof,3)+' Hz/s',rocof<=R,`vs Rₘₐₓ = ${R} Hz/s`)+
+   row('② Δf∞ = −ΔP/K',fmt(dfinf,3)+' Hz',dfinf>-dc,`ΔP < K·Δf_crit ⇔ ${dP} < ${fmt(K*dc,0)}; nadir (model) ${fmt(sm.nad,3)} Hz ${sm.nad>-dc?'within':'beyond'} limit`)+
+   row('③ Eₖᵢₙ ≤ ½Mωₘₐₓ²',fmt(Ekin/1000,1)+' GW·s',Ekin<=EkinMax,`≤ ${fmt(EkinMax/1000,1)} GW·s at f₀+Δf_crit`)+
+   row('④ Vₖ₊₁ ≤ Vₖ (Euler step)','h ≤ 2M/D = '+fmt(2*2*H/1,1)+' s',true,'r_k ≤ Dω_k² ⇔ h ≤ 2M/D (exact; validator)')+
+   row('⑤ t_clear ≤ t_crit ⇒ Δω ≤ Δω_crit',fmt(dw,3)+' Hz vs '+fmt(dwc,3),dw<=dwc,`t_crit = ${fmt(tcr*1000,0)} ms (H = 4.25 s, equal-area)`)+
+   row('⑥/⑥′ N−1 LODF |F_post| ≤ |F_pre|+|F_out|',`case14 ${D.summary.n1_14.v6p} / case118 ${D.summary.n1_118.v6p} violations`,D.summary.n1_14.v6p+D.summary.n1_118.v6p==0,`|L| ≤ D failed on ${D.summary.n1_118.hyp_fail} of ${D.summary.n1_118.pairs} case118 pairs (max |LODF| ${fmt(D.summary.n1_118.max_abs_lodf,6)})`)+
+   row('⑦ Hₑff = Hₛᵧₙ꜀ + Hᵥᵢᵣₜ ≥ Hₘᵢₙ ⇒ ḟ ≤ Rₘₐₓ',fmt(Heff/1000,1)+' GW·s',Heff>=Emin,`Hₘᵢₙ = f₀ΔP/(2Rₘₐₓ) = ${fmt(Emin/1000,1)} GW·s; virtual ${fmt(Ev/1000,1)} GW·s`)+
+   row('⑧/⑧′ E₄₇ eₙ ≤ qⁿe₀',`q = ${D.summary.e47.q_exact}`,true,`dim E₄₇ = ${D.summary.e47.dim_E47}; q ≠ Ω꜀ = ${D.summary.e47.omega_c}`);
+  draw(sm,dfinf,dc);
+}
+function draw(sm,dfinf,dc){
+  const c=$('plot'),x=c.getContext('2d'),W=c.width,Hh=c.height;x.clearRect(0,0,W,Hh);
+  const lo=Math.min(-dc*1.3,sm.nad*1.15,dfinf*1.2),hi=Math.max(0.05*Math.abs(lo),...sm.tr)*1.1;
+  const Y=v=>(hi-v)/(hi-lo)*(Hh-20)+10, X=i=>i/(sm.tr.length-1)*(W-40)+30;
+  const fg=getComputedStyle(document.body).color;x.strokeStyle=fg;x.fillStyle=fg;x.font='12px Georgia';
+  x.globalAlpha=.4;x.beginPath();x.moveTo(30,Y(0));x.lineTo(W-10,Y(0));x.stroke();x.globalAlpha=1;
+  x.strokeStyle='#c0392b';x.beginPath();x.moveTo(30,Y(-dc));x.lineTo(W-10,Y(-dc));x.stroke();
+  x.strokeStyle=fg;x.setLineDash([5,4]);x.beginPath();x.moveTo(30,Y(dfinf));x.lineTo(W-10,Y(dfinf));x.stroke();x.setLineDash([]);
+  x.strokeStyle='#2a6fb0';x.lineWidth=2;x.beginPath();sm.tr.forEach((v,i)=>i?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v)));x.stroke();x.lineWidth=1;
+  x.fillText('Δf (Hz), 0–60 s',34,Hh-6);x.fillText(fmt(lo,2),2,Hh-12);
+}
+(function(){const S=D.summary;let h=`<div>Overall: <b class="${S.status=='PASS'?'pass':'fail'}">${S.status}</b> · generated ${S.generated}</div><table><tr><th>Bound</th><th>Result</th></tr>`;
+ for(const[k,v]of Object.entries(S.per))h+=`<tr><td>${k}</td><td class="${v=='PASS'?'pass':'fail'}">${v}</td></tr>`;h+='</table>';
+ h+=`<div class="muted">GB check: ESO's estimate of 219,632 MVA·s just before the 9 Aug 2019 trip lies ${S.gbr.inside_bracket?'inside':'outside'} this model's GB bracket ${fmt(S.gbr.gppd_bracket_mws[0]/1000,1)}–${fmt(S.gbr.gppd_bracket_mws[1]/1000,1)} GW·s.</div>`;
+ if(S.events&&S.events.length){h+='<table><tr><th>Measured event</th><th>|ḟ| measured</th><th>bound</th><th></th></tr>';S.events.forEach(e=>h+=`<tr><td>${e.event}</td><td>${fmt(e.measured_rocof_hz_s,3)}</td><td>${fmt(e.bound_hz_s,3)}</td><td class="${e.status=='PASS'?'pass':'fail'}">${e.status}</td></tr>`);h+='</table>'}
+ else h+='<div class="muted">Measured-frequency events: not yet attached.</div>';
+ h+=`<div class="muted">validator sha256 ${S.validator_sha256.slice(0,16)}… · GPPD sha256 ${S.gppd_sha256.slice(0,16)}…</div>`;$('vsum').innerHTML=h;
+ let t='<table><tr><th>Fuel</th><th>H low</th><th>central</th><th>high</th><th>source</th></tr>';for(const[k,v]of Object.entries(D.H))t+=`<tr><td>${k}</td><td>${v.low}</td><td>${v.central}</td><td>${v.high}</td><td class="muted">${v.source}</td></tr>`;$('htab').innerHTML=t+'</table>';})();
+sel.onchange=pickArea;$('emode').onchange=pickArea;document.querySelectorAll('input,#f0').forEach(e=>e.oninput=update);
+const gb=D.areas.findIndex(a=>a.code=='GBR');sel.value=gb>=0?gb:0;pickArea();
+</script>
+</html>
+"""
+html = html.replace("__TITLE__", TITLE).replace("__DESC__", DESC).replace("__DATA__", data.replace("</", "<\\/"))
+(ROOT / "index.html").write_text(html)
+print("index.html", len(html), "bytes,", len(areas), "areas")

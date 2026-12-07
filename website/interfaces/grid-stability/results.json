@@ -1,0 +1,460 @@
+{
+  "instrument": "E47 grid stability instrument",
+  "generated": "2026-12-07T13:27:04-0800",
+  "status": "PASS",
+  "summary": {
+    "1_rocof": "PASS",
+    "2_steady_state": "PASS",
+    "3_kinetic_energy": "PASS",
+    "4_lyapunov": "PASS",
+    "5_clearing_time": "PASS",
+    "6_6prime_n_minus_1_case14": "PASS",
+    "6_6prime_n_minus_1_case118": "PASS",
+    "7_heff_rmax": "PASS",
+    "8_8prime_contraction_e47": "PASS"
+  },
+  "bounds": {
+    "1_rocof": {
+      "status": "PASS",
+      "exact": {
+        "symbolic_gap": "f0*(dPmax-|dP|)/(2H)",
+        "symbolic_ok": true,
+        "exact_cases": 20000,
+        "exact_violations": 0
+      },
+      "measured_events": [],
+      "measured_events_note": "frequency/events.json not present; measured-RoCoF check not run",
+      "per_area_count": 166
+    },
+    "2_steady_state": {
+      "status": "PASS",
+      "symbolic_ok": true,
+      "areas": 166,
+      "areas_meeting_hypothesis": 29,
+      "implication_violations": 0,
+      "nadir_caveat": {
+        "model": "aggregate swing + first-order governor (Tg = 8 s), GBR dispatch-weighted E and K",
+        "dP_mw": 2180.0,
+        "dfinf_hz": -0.18654208027078945,
+        "nadir_hz": -0.8571519071919816,
+        "dfcrit_hz": 0.5,
+        "steady_state_within": true,
+        "nadir_within": false,
+        "demonstrates_non_implication": true
+      }
+    },
+    "3_kinetic_energy": {
+      "status": "PASS",
+      "exact_cases": 34307,
+      "violations": 0,
+      "world_installed_kinetic_energy_GWs": 21056.1
+    },
+    "4_lyapunov": {
+      "status": "PASS",
+      "h_crit": "17",
+      "cases": [
+        {
+          "h": "1/10",
+          "hypothesis": true,
+          "monotone": true,
+          "implication_ok": true
+        },
+        {
+          "h": "1",
+          "hypothesis": true,
+          "monotone": true,
+          "implication_ok": true
+        },
+        {
+          "h": "17",
+          "hypothesis": true,
+          "monotone": true,
+          "implication_ok": true
+        },
+        {
+          "h": "35/2",
+          "hypothesis": false,
+          "monotone": false,
+          "implication_ok": true
+        }
+      ],
+      "note": "hypothesis r_k <= D w_k^2 holds exactly iff h <= 2M/D; past it V grows (control)"
+    },
+    "5_clearing_time": {
+      "status": "PASS",
+      "critical_angle_deg": 79.562,
+      "implication_violations": 0,
+      "cases": [
+        {
+          "fuel": "Coal",
+          "H": 4.25,
+          "t_clear": 0.08,
+          "t_crit": 0.2164,
+          "dw_hz": 0.4706,
+          "dw_crit_hz": 1.2727,
+          "hypothesis": true,
+          "conclusion": true
+        },
+        {
+          "fuel": "Coal",
+          "H": 4.25,
+          "t_clear": 0.1,
+          "t_crit": 0.2164,
+          "dw_hz": 0.5882,
+          "dw_crit_hz": 1.2727,
+          "hypothesis": true,
+          "conclusion": true
+        },
+        {
+          "fuel": "Coal",
+          "H": 4.25,
+          "t_clear": 0.15,
+          "t_crit": 0.2164,
+          "dw_hz": 0.8824,
+          "dw_crit_hz": 1.2727,
+          "hypothesis": true,
+          "conclusion": true
+        },
+        {
+          "fuel": "Coal",
+          "H": 4.25,
+          "t_clear": 0.25,
+          "t_crit": 0.2164,
+          "dw_hz": 1.4706,
+          "dw_crit_hz": 1.2727,
+          "hypothesis": false,
+          "conclusion": false
+        },
+        {
+          "fuel": "Nuclear",
+          "H": 4.4,
+          "t_clear": 0.08,
+          "t_crit": 0.2201,
+          "dw_hz": 0.4545,
+          "dw_crit_hz": 1.2508,
+          "hypothesis": true,
+          "conclusion": true
+        },
+        {
+          "fuel": "Nuclear",
+          "H": 4.4,
+          "t_clear": 0.1,
+          "t_crit": 0.2201,
+          "dw_hz": 0.5682,
+          "dw_crit_hz": 1.2508,
+          "hypothesis": true,
+          "conclusion": true
+        },
+        {
+          "fuel": "Nuclear",
+          "H": 4.4,
+          "t_clear": 0.15,
+          "t_crit": 0.2201,
+          "dw_hz": 0.8523,
+          "dw_crit_hz": 1.2508,
+          "hypothesis": true,
+          "conclusion": true
+        },
+        {
+          "fuel": "Nuclear",
+          "H": 4.4,
+          "t_clear": 0.25,
+          "t_crit": 0.2201,
+          "dw_hz": 1.4205,
+          "dw_crit_hz": 1.2508,
+          "hypothesis": false,
+          "conclusion": false
+        },
+        {
+          "fuel": "Hydro",
+          "H": 3.0,
+          "t_clear": 0.08,
+          "t_crit": 0.1818,
+          "dw_hz": 0.6667,
+          "dw_crit_hz": 1.5148,
+          "hypothesis": true,
+          "conclusion": true
+        },
+        {
+          "fuel": "Hydro",
+          "H": 3.0,
+          "t_clear": 0.1,
+          "t_crit": 0.1818,
+          "dw_hz": 0.8333,
+          "dw_crit_hz": 1.5148,
+          "hypothesis": true,
+          "conclusion": true
+        },
+        {
+          "fuel": "Hydro",
+          "H": 3.0,
+          "t_clear": 0.15,
+          "t_crit": 0.1818,
+          "dw_hz": 1.25,
+          "dw_crit_hz": 1.5148,
+          "hypothesis": true,
+          "conclusion": true
+        },
+        {
+          "fuel": "Hydro",
+          "H": 3.0,
+          "t_clear": 0.25,
+          "t_crit": 0.1818,
+          "dw_hz": 2.0833,
+          "dw_crit_hz": 1.5148,
+          "hypothesis": false,
+          "conclusion": false
+        }
+      ]
+    },
+    "6_6prime_n_minus_1_case14": {
+      "pairs": 361,
+      "hyp": 361,
+      "hyp_fail": 0,
+      "bridges": 1,
+      "lodf_identity_err": 0.0,
+      "v6": 0,
+      "v6p": 0,
+      "conclusion_fails_without_hyp": 0,
+      "max_abs_lodf": 1.0,
+      "status": "PASS",
+      "mode": "exact rational DC power flow"
+    },
+    "6_6prime_n_minus_1_case118": {
+      "pairs": 32745,
+      "hyp": 32681,
+      "hyp_fail": 64,
+      "bridges": 9,
+      "lodf_identity_err": 1.5432100042289676e-14,
+      "v6": 0,
+      "v6p": 0,
+      "conclusion_fails_without_hyp": 0,
+      "max_abs_lodf": 1.0000000000000047,
+      "status": "PASS",
+      "mode": "float64 DC power flow"
+    },
+    "7_heff_rmax": {
+      "status": "PASS",
+      "symbolic_ok": true,
+      "areas": 166,
+      "areas_sync_alone_meet": 25,
+      "areas_with_gfm_meet": 25,
+      "implication_violations": 0
+    },
+    "8_8prime_contraction_e47": {
+      "status": "PASS",
+      "dim_E47": 47,
+      "sigma_K2_nonzero": [
+        11664,
+        12544,
+        19600,
+        32400,
+        186624
+      ],
+      "epsilon": "1/99144",
+      "q_exact": "15/17",
+      "q_ne_omega_c": true,
+      "omega_c": "47/125",
+      "max_step_ratio": 0.8818972762974234,
+      "last_step_ratio": 0.8818972762974234,
+      "strict_decrease_all_steps": true
+    }
+  },
+  "gppd": {
+    "rows": 34936,
+    "countries": 167,
+    "capacity_mw": 5706975.4,
+    "median_cf_by_fuel": {
+      "Biomass": 0.5173,
+      "Coal": 0.5562,
+      "Cogeneration": 0.4593,
+      "Gas": 0.4424,
+      "Geothermal": 0.6093,
+      "Hydro": 0.3899,
+      "Nuclear": 0.8378,
+      "Oil": 0.206,
+      "Other": 0.3774,
+      "Petcoke": 0.3355,
+      "Solar": 0.183,
+      "Storage": 0.0,
+      "Waste": 0.2402,
+      "Wave and Tidal": NaN,
+      "Wind": 0.2648
+    }
+  },
+  "gbr_consistency": {
+    "reference_inertia_mvas": 219632,
+    "reference": "National Grid ESO, LFDD 09/08/2019 incident report, appendices Q42 (inertia immediately prior to the trip, 16:52 BST)",
+    "reference_url": "https://www.ofgem.gov.uk/sites/default/files/docs/eso_technical_report_-_appendices_-_final.pdf",
+    "gppd_bracket_mws": [
+      123192.2,
+      266838.9
+    ],
+    "inside_bracket": true,
+    "note": "consistency check of the inertia model, not a proof; ESO figure is itself a model estimate incl. demand-side inertia"
+  },
+  "gbr_example": {
+    "E_disp_mws": 123192.2,
+    "E_inst_mws": 266838.9,
+    "E_low_mws": 82788.8,
+    "E_high_mws": 408999.6,
+    "dPmax_mw": 2180.0,
+    "dPmax_plant": "Pembroke",
+    "ibr_share_energy": 0.2183
+  },
+  "provenance": {
+    "gppd": {
+      "file": "data/gppd_github.csv",
+      "sha256": "4b1f93e0fd93664f18684d9b05d0a52ed9658c6a8cf0d21ff2520791379ba7fc",
+      "version": "1.3.0",
+      "url": "https://raw.githubusercontent.com/wri/global-power-plant-database/master/output_database/global_power_plant_database.csv",
+      "mirror": "https://wri-dataportal-prod.s3.amazonaws.com/manual/global_power_plant_database_v_1_3.zip (identical CSV)",
+      "earth_engine_id": "WRI/GPPD/power_plants",
+      "earth_engine_version": "1.1.0",
+      "licence": "CC-BY-4.0",
+      "citation": "Global Energy Observatory, Google, KTH, University of Groningen, WRI (2018/2021). Global Power Plant Database."
+    },
+    "matpower": {
+      "case14.m": {
+        "sha256": "2ffc4e1b734ae6c5e92dbe68b4e36010ed695a4bbcc4d065c74c4fbc39fcf3c1",
+        "url": "https://raw.githubusercontent.com/MATPOWER/matpower/master/data/case14.m",
+        "licence": "BSD-3-Clause"
+      },
+      "case118.m": {
+        "sha256": "bc2e6f22b4b9e776572885ee4b50e4f4ab2ee0c5577e9126e86d906f14c4b5f7",
+        "url": "https://raw.githubusercontent.com/MATPOWER/matpower/master/data/case118.m",
+        "licence": "BSD-3-Clause"
+      }
+    },
+    "frequency_events": {
+      "present": false,
+      "sha256": null,
+      "path": "frequency/events.json"
+    },
+    "earth_engine_catalog_other_relevant": [
+      "BNU/FGS/CCNL/v1 (night lights, demand proxy)",
+      "ECMWF/ERA5/HOURLY (wind/solar resource)",
+      "EDF/OGIM/current (oil and gas infrastructure)"
+    ]
+  },
+  "formal": {
+    "present": false,
+    "files": {},
+    "note": "formal/ is maintained by HEPData Cert; hashes recorded only, provers not run here"
+  },
+  "assumptions": {
+    "H_per_fuel_s": {
+      "Coal": {
+        "low": 2.5,
+        "central": 4.25,
+        "high": 6.0,
+        "source": "Kundur T3.2 thermal 2-pole"
+      },
+      "Gas": {
+        "low": 2.5,
+        "central": 4.25,
+        "high": 6.0,
+        "source": "Kundur T3.2 thermal 2-pole (gas/CC treated as thermal)"
+      },
+      "Oil": {
+        "low": 2.5,
+        "central": 4.25,
+        "high": 6.0,
+        "source": "Kundur T3.2 thermal 2-pole"
+      },
+      "Petcoke": {
+        "low": 2.5,
+        "central": 4.25,
+        "high": 6.0,
+        "source": "Kundur T3.2 thermal 2-pole"
+      },
+      "Cogeneration": {
+        "low": 2.5,
+        "central": 4.25,
+        "high": 6.0,
+        "source": "Kundur T3.2 thermal 2-pole"
+      },
+      "Biomass": {
+        "low": 2.5,
+        "central": 4.25,
+        "high": 6.0,
+        "source": "Kundur T3.2 thermal 2-pole"
+      },
+      "Waste": {
+        "low": 2.5,
+        "central": 4.25,
+        "high": 6.0,
+        "source": "Kundur T3.2 thermal 2-pole"
+      },
+      "Geothermal": {
+        "low": 2.5,
+        "central": 4.25,
+        "high": 6.0,
+        "source": "Kundur T3.2 thermal 2-pole"
+      },
+      "Nuclear": {
+        "low": 4.0,
+        "central": 4.4,
+        "high": 10.0,
+        "source": "Ayamolowo 2022 T4 (4.0-4.8) central; Kundur T3.2 4-pole high"
+      },
+      "Hydro": {
+        "low": 2.0,
+        "central": 3.0,
+        "high": 4.0,
+        "source": "Kundur T3.2 hydraulic"
+      },
+      "Wind": {
+        "low": 0.0,
+        "central": 0.0,
+        "high": 0.0,
+        "source": "inverter-coupled (type 3/4); no synchronous inertia assumed"
+      },
+      "Solar": {
+        "low": 0.0,
+        "central": 0.0,
+        "high": 0.0,
+        "source": "inverter-coupled; no synchronous inertia"
+      },
+      "Storage": {
+        "low": 0.0,
+        "central": 0.0,
+        "high": 0.0,
+        "source": "GPPD 'Storage' treated as battery (inverter); pumped hydro is mostly under 'Hydro'"
+      },
+      "Wave and Tidal": {
+        "low": 0.0,
+        "central": 0.0,
+        "high": 0.0,
+        "source": "treated as inverter-coupled"
+      },
+      "Other": {
+        "low": 0.0,
+        "central": 0.0,
+        "high": 0.0,
+        "source": "unknown technology: excluded (0)"
+      }
+    },
+    "mva_equals_mw": "plant MW capacity used as machine MVA rating (pf = 1)",
+    "dispatch": "average dispatched MW = first available of generation_gwh_2019, generation_gwh_2018, generation_gwh_2017, estimated_generation_gwh_2017 (GWh*1000/8760, capped at capacity); plants with no value use the global median capacity factor of their fuel",
+    "inertia_bracket": "E_dispatch (H x average MW) and E_installed (H x capacity) bracket online kinetic energy; online MVA lies between average output and installed capacity",
+    "country_as_area": "each country treated as one synchronous area (not true for e.g. USA, JPN, DNK, interconnected EU states); see XCE / XNO aggregates",
+    "f0": "50 Hz except listed 60 Hz countries; JPN: east 50 Hz / west 60 Hz; 60 Hz used",
+    "dP_max": "largest single GPPD plant in the area (plant, not unit; conservative N-1 loss proxy)",
+    "droop": "K = dispatched synchronous MW / (R f0), R = 0.05",
+    "df_crit": "0.01 x f0",
+    "R_max_Hz_per_s": 1.0,
+    "H_virt_s": 4.0,
+    "clearing": "SMIB, Pm = 1 pu, Pmax = 2 pu pre/post fault, bolted fault Pe = 0 during fault; dw_crit from the equal-area critical clearing angle",
+    "lyapunov": "single-machine forward-Euler swing step, pu, H = 4.25 s, D = 1 pu",
+    "nadir_model": "aggregate swing + first-order governor, labelled model, not a measurement"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.5.5",
+    "pandas": "3.0.6",
+    "sympy": "1.14.0",
+    "validator_sha256": "92cb1f09ad83876df7ab505433625ba14a03bf664dd4b15772a58c13e2b0fa2f",
+    "runtime_s": 6.01
+  }
+}
