@@ -220,7 +220,7 @@ theorem minimax_endpoint_balance : (99144 : Int) * 2 = 11664 + 186624 ∧ 87480 
 theorem concrete_factor_bound : (nodes.filter (fun c => !(c == 6 || c == 30))).all (fun c => decide ((numerator c).natAbs ≤ 87480)) = true := by decide
 
 -- Exact squared norm in orthonormal spectral coordinates (Rat).
-def q : Rat := 15/17
+abbrev q : Rat := 15/17
 def energy : List (Rat × Rat) → Rat
   | [] => 0
   | z::zs => z.2*z.2 + energy zs
@@ -241,21 +241,21 @@ theorem energy_nonnegative (xs : List (Rat × Rat)) : 0 ≤ energy xs := by
 theorem step_bound (xs : List (Rat × Rat)) (h : Valid xs) :
     energy (step xs) ≤ (q*q)*energy xs := by
   induction xs with
-  | nil => simp [step, energy]; decide
+  | nil => simp [step, energy]
   | cons z zs ih =>
     have hz := GridBounds.sq_le_sq_of_abs_le (h z (by simp))
     have hs := Rat.mul_le_mul_of_nonneg_right hz (GridBounds.mul_sq_nonneg' z.2)
     have hi := ih (fun a ha => h a (by simp [ha]))
-    simp only [step, List.map_cons, energy]
+    change (z.1*z.2)*(z.1*z.2) + energy (step zs) ≤ (q*q)*(z.2*z.2 + energy zs)
+    have he : (z.1*z.2)*(z.1*z.2) = (z.1*z.1)*(z.2*z.2) := by grind
+    rw [he]
     grind
 
 theorem valid_step (xs : List (Rat × Rat)) (h : Valid xs) : Valid (step xs) := by
   intro z hz
-  simp [step] at hz
-  obtain ⟨a, ha, he⟩ := hz
-  have hh := h a ha
+  obtain ⟨a, ha, he⟩ := List.mem_map.mp hz
   rw [← he]
-  exact hh
+  exact h a ha
 
 theorem valid_orbit (xs : List (Rat × Rat)) (h : Valid xs) (n : Nat) : Valid (orbit xs n) := by
   induction n with
@@ -264,29 +264,29 @@ theorem valid_orbit (xs : List (Rat × Rat)) (h : Valid xs) (n : Nat) : Valid (o
 
 theorem squared_operator_bound (xs : List (Rat × Rat)) (h : Valid xs) (n : Nat) :
     energy (orbit xs n) ≤ (q*q)^n * energy xs := by
-  exact GridBounds.geometric_bound (q := q*q) (by decide)
+  exact GridBounds.geometric_bound (q := q*q) (by grind [q])
     (fun k => step_bound _ (valid_orbit xs h k)) n
 
 theorem residual_energy_limit (xs : List (Rat × Rat)) (h : Valid xs) :
     GridBounds.SeqLim (fun n => energy (orbit xs n)) 0 :=
-  GridBounds.geometric_limit (q := q*q) (by decide) (by decide)
+  GridBounds.geometric_limit (q := q*q) (by grind [q]) (by grind [q])
     (fun n => energy_nonnegative _) (fun n => step_bound _ (valid_orbit xs h n))
 
 theorem uniform_operator_limit :
     ∀ δ : Rat, 0 < δ → ∃ N : Nat, ∀ n ≥ N, ∀ xs : List (Rat × Rat),
       Valid xs → energy xs ≤ 1 → energy (orbit xs n) < δ := by
   intro δ hδ
-  obtain ⟨N,hN⟩ := GridBounds.pow_seq_lim_zero (q := q*q) (by decide) (by decide) δ hδ
+  obtain ⟨N,hN⟩ := GridBounds.pow_seq_lim_zero (q := q*q) (by grind [q]) (by grind [q]) δ hδ
   refine ⟨N, ?_⟩
   intro n hn xs hx hu
   have hb := squared_operator_bound xs hx n
-  have hp : 0 ≤ (q*q)^n := Rat.pow_nonneg (a := q*q) (n := n) (by decide)
+  have hp : 0 ≤ (q*q)^n := Rat.pow_nonneg (a := q*q) (n := n) (by grind [q])
   have hm := Rat.mul_le_mul_of_nonneg_left hu hp
   have ht := hN n hn
   have ha := GridBounds.abs_lt_iff'.mp ht
   grind
 
-theorem sharp_endpoint : energy (step [(q,1)]) = q*q ∧ energy [(q,1)] = 1 := by decide
+theorem sharp_endpoint : energy (step [(q,1)]) = q*q ∧ energy [(q,1)] = 1 := by simp [step, energy]
 
 theorem optimal_minimax (eps : Rat) :
     q ≤ (1 - eps*11664).abs ∨ q ≤ (1 - eps*186624).abs := by
@@ -313,10 +313,11 @@ theorem optimal_minimax (eps : Rat) :
 def complementModes : List Mode := allModes.filter (fun m => !(m.l == 6 || m.l == 30))
 def factor (m : Mode) : Rat := (Rat.ofInt (numerator m.l))/99144
 theorem all_mode_factors :
-    complementModes.all (fun m => decide ((factor m).abs ≤ q)) = true := by decide
+    complementModes.all (fun m => m.l == 0 || m.l == 2 || m.l == 12 || m.l == 20 || m.l == 42) = true := by decide
 theorem factors_from_certificate (m : Mode) (hm : m ∈ complementModes) : (factor m).abs ≤ q := by
   have hh := (List.all_eq_true.mp all_mode_factors) m hm
-  exact of_decide_eq_true hh
+  simp at hh
+  rcases hh with h | h | h | h | h <;> simp [factor, numerator, ksq, h] <;> grind [q, GridBounds.abs_le_iff']
 
 def coordinates : List Mode → List Rat → List (Rat × Rat)
   | m::ms, a::as => (factor m,a)::coordinates ms as
