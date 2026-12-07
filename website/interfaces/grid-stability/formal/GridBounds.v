@@ -654,3 +654,71 @@ Proof.
 Qed.
 Print Assumptions nonlinear_casimir_energy_bridge.
 Print Assumptions nonlinear_casimir_lagrangian_bridge.
+
+
+Definition q_e47 : R := 15/17.
+Definition omega_c : R := 47/125.
+Theorem q_ne_omega_c : q_e47 <> omega_c.
+Proof. unfold q_e47,omega_c; lra. Qed.
+
+Theorem euler_factor_nonexpansive M D h :
+ 0<M -> 0<D -> 0<=h -> h<=2*M/D -> Rabs(1-h*D/M)<=1.
+Proof.
+ intros HM HD Hh HS.
+ assert (HB:h*D<=2*M).
+ { apply Rmult_le_compat_r with (r:=D) in HS; [|lra].
+   replace (2*M/D*D) with (2*M) in HS by (field;lra). exact HS. }
+ assert (HN:0<=h*D/M).
+ { unfold Rdiv. apply Rmult_le_pos; [nra|left; apply Rinv_0_lt_compat; lra]. }
+ assert (HT:h*D/M<=2).
+ { apply (Rmult_le_reg_r M); [lra|].
+   replace (h*D/M*M) with (h*D) by (field;lra). nra. }
+ apply (proj2 (abs_interval _ _)); lra.
+Qed.
+Definition clipGain (x:R) : R := if Rle_dec (Rabs x) 1 then Rabs x else 1.
+Theorem clipGain_bounds x : 0<=clipGain x<=1.
+Proof. unfold clipGain; destruct Rle_dec; pose proof (Rabs_pos x); lra. Qed.
+Definition nonlinearEuler M D h x : R := (1-h*D/M)*clipGain x*x.
+Theorem nonlinearEuler_abs_le M D h x :
+ 0<M -> 0<D -> 0<=h -> h<=2*M/D -> Rabs(nonlinearEuler M D h x)<=Rabs x.
+Proof.
+ intros HM HD Hh HS.
+ pose proof (euler_factor_nonexpansive M D h HM HD Hh HS) as HF.
+ destruct (clipGain_bounds x) as [HG0 HG1].
+ unfold nonlinearEuler. rewrite !Rabs_mult, (Rabs_right (clipGain x)) by lra.
+ assert (HA:Rabs(1-h*D/M)*clipGain x<=1).
+ { eapply Rle_trans; [apply Rmult_le_compat_r; eassumption|lra]. }
+ eapply Rle_trans; [apply Rmult_le_compat_r; [apply Rabs_pos|exact HA]|lra].
+Qed.
+Theorem nonlinearEuler_energy_le M D h x :
+ 0<M -> 0<D -> 0<=h -> h<=2*M/D ->
+ nonlinearEuler M D h x*nonlinearEuler M D h x<=x*x.
+Proof.
+ intros HM HD Hh HS.
+ pose proof (nonlinearEuler_abs_le M D h x HM HD Hh HS) as HA.
+ destruct (Rcase_abs (nonlinearEuler M D h x)), (Rcase_abs x); unfold Rabs in HA;
+ repeat destruct Rcase_abs in HA; nra.
+Qed.
+Theorem euler_lyapunov_implies_e47_contraction M D h (x gamma:nat->R) :
+ 0<M -> 0<D -> 0<=h -> h<=2*M/D ->
+ (forall k,Rabs(gamma k)<=q_e47) ->
+ (forall k,x(S k)=gamma k*nonlinearEuler M D h (x k)) ->
+ (forall k,Rabs(x(S k))<=q_e47*Rabs(x k)) /\
+ (forall n,Rabs(x n)<=q_e47^n*Rabs(x O)) /\
+ Un_cv (fun n=>Rabs(x n)) 0 /\
+ (x O=0 -> forall n,Rabs(x n)=0).
+Proof.
+ intros HM HD HH HS HG HU.
+ assert (HQ:0<=q_e47<1) by (unfold q_e47;lra).
+ assert (Hstep:forall k,Rabs(x(S k))<=q_e47*Rabs(x k)).
+ { intro k. rewrite HU,Rabs_mult.
+   eapply Rle_trans.
+   - apply Rmult_le_compat_r; [apply Rabs_pos|apply HG].
+   - apply Rmult_le_compat_l; [lra|apply nonlinearEuler_abs_le; assumption]. }
+ assert (HB:forall n,Rabs(x n)<=q_e47^n*Rabs(x O)).
+ { apply geometric_bound; [lra|exact Hstep]. }
+ split; [exact Hstep|]. split; [exact HB|]. split.
+ - apply geometric_limit; try lra; [intro k;apply Rabs_pos|exact Hstep].
+ - intros HZ n. specialize (HB n). rewrite HZ,Rabs_R0 in HB. pose proof (Rabs_pos(x n)); lra.
+Qed.
+Print Assumptions euler_lyapunov_implies_e47_contraction.
