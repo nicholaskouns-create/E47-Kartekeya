@@ -1,0 +1,40 @@
+{
+  "schema": "e47-ce-dual-prover-v1",
+  "status": "PASS",
+  "revision": "626196d26a4677d0caa3cb108ffe9a85689df0ac",
+  "run_id": 47945363325,
+  "run_url": "https://github.com/nicholaskouns-create/E47-Kartekeya/actions/runs/47945363325",
+  "lean": {
+    "version": "4.36.0",
+    "job_id": 147069327087,
+    "status": "PASS",
+    "axiom_output": [
+      "2026-12-07T23:34:35.9994868Z 'CohomologyE47.sector2' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-12-07T23:34:35.9995776Z 'CohomologyE47.sector5' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-12-07T23:34:35.9996427Z 'CohomologyE47.sector10' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-12-07T23:34:35.9997088Z 'CohomologyE47.weyl_concrete_match' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "coq": {
+    "version": "8.20.1",
+    "job_id": 147069326659,
+    "status": "PASS",
+    "assumption_output": [
+      "2026-12-07T23:34:20.0654737Z Closed under the global context",
+      "2026-12-07T23:34:20.0655158Z Closed under the global context",
+      "2026-12-07T23:34:20.0657805Z Closed under the global context",
+      "2026-12-07T23:34:20.0678310Z Closed under the global context",
+      "2026-12-07T23:34:20.0679546Z Closed under the global context"
+    ]
+  },
+  "python": {
+    "job_id": 147069327035,
+    "status": "PASS"
+  },
+  "source_git_blobs": {
+    "CohomologyE47.lean": "55fbd72836faa0ac6fb69ca0679b18845bc59ce5",
+    "CohomologyE47.v": "11c1281b14f44de16d8131c8ce4164b9f246bad5",
+    "validate_ce.py": "b5941986c2b0f6562d1ee763a5663d7fa98a8ec7"
+  },
+  "scope": "Explicit finite CE d² and scaled homotopy identities on basis vectors for spin 0 through 10, Weyl weight census matches concrete Casimir, End(E47) census and scalar exactness. Python exact differential ranks and direct-sum Betti numbers. No library-level quotient cohomology mechanization or physical identification claimed."
+}
