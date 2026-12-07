@@ -114,3 +114,6 @@ See [README_nonlinear.md](README_nonlinear.md) for the physical premise record, 
 
 ## Sequential angular momentum reconstruction and public source index
 [CG reconstruction](cg/README.md) · [Searchable index](cg/index.html) · [Exact matrices](cg/cg-matrices.json) · [Pinned compiler runs](https://github.com/nicholaskouns-create/E47-Kartekeya/actions/workflows/e47-cg-cascade.yml). This additive layer checks the Clebsch–Gordan census against ConcreteE47 and the five-stage exact polynomial mask. The radical-valued CG basis is checked independently in Python.
+
+## Weyl and Casimir cohomology
+[New research surface](cohomology/index.html) · [Exact homotopy and nonlinear witness](cohomology/README.md) · [Lean](cohomology/CohomologyE47.lean) · [Coq](cohomology/CohomologyE47.v). Finite d² and homotopy certificates, independent Weyl census and exact rational Euler witness. Inspect compiler status separately.
