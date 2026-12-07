@@ -9,16 +9,16 @@
   },
   "counts": {
     "Lean": {
-      "files": 678,
-      "inspected": 678,
-      "declaration_candidates": 8993,
-      "unique_source_blobs": 643
+      "files": 679,
+      "inspected": 679,
+      "declaration_candidates": 9010,
+      "unique_source_blobs": 644
     },
     "Coq": {
-      "files": 183,
-      "inspected": 183,
-      "declaration_candidates": 9651,
-      "unique_source_blobs": 151
+      "files": 184,
+      "inspected": 184,
+      "declaration_candidates": 9668,
+      "unique_source_blobs": 152
     }
   },
   "repositories": [
@@ -754,7 +754,7 @@
         {
           "path": "docs/emergent-spacetime/HalfOccupancy.lean",
           "git_blob": "85e2ff5069485bbb2d73cbee5fd257d16980526f",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/docs/emergent-spacetime/HalfOccupancy.lean",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/docs/emergent-spacetime/HalfOccupancy.lean",
           "language": "Lean",
           "sha256": "33de3d099339932a0ba5da1af8a8ed36373ab9a6e604d35c8e9e6f5b03c3da47",
           "declarations": [
@@ -865,7 +865,7 @@
         {
           "path": "docs/emergent-spacetime/HalfOccupancy.v",
           "git_blob": "d495e756fd684a8cc4584df0c9271d0a3e00790e",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/docs/emergent-spacetime/HalfOccupancy.v",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/docs/emergent-spacetime/HalfOccupancy.v",
           "language": "Coq",
           "sha256": "559150dd4e44abc628129a60899b6ef19b80652d09da50d2c9dda9191a32e766",
           "declarations": [
@@ -976,7 +976,7 @@
         {
           "path": "docs/fun-with-einstein/EinsteinRecovery.lean",
           "git_blob": "9195368f9722e3feba1e5e4356a2a658767a0c27",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/docs/fun-with-einstein/EinsteinRecovery.lean",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/docs/fun-with-einstein/EinsteinRecovery.lean",
           "language": "Lean",
           "sha256": "c97e1d5199efefbe767e6b162c3b8e5bba169883f356647630d4aa0d31c71762",
           "declarations": [
@@ -995,7 +995,7 @@
         {
           "path": "docs/fun-with-einstein/EinsteinRecovery.v",
           "git_blob": "fbd0f6d8a58d531018ea65514b724e14f1995525",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/docs/fun-with-einstein/EinsteinRecovery.v",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/docs/fun-with-einstein/EinsteinRecovery.v",
           "language": "Coq",
           "sha256": "c6d8226c5240151bfe2ba757bbfafa05ce87b5b9f9b71221974b0b10bba89662",
           "declarations": [
@@ -1014,7 +1014,7 @@
         {
           "path": "docs/fun-with-einstein/KKPSpectralBridge.lean",
           "git_blob": "520479adcf9fc9408f65936722f3f459a12e859e",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/docs/fun-with-einstein/KKPSpectralBridge.lean",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/docs/fun-with-einstein/KKPSpectralBridge.lean",
           "language": "Lean",
           "sha256": "d9d3d8df15be6d503f66a04cc12c20b20a76ce359bb79c0c72117836733f59b6",
           "declarations": [
@@ -1045,7 +1045,7 @@
         {
           "path": "docs/fun-with-einstein/KKPSpectralBridge.v",
           "git_blob": "89bdf4f5722aaa6f2f84d1646e877834a643b25a",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/docs/fun-with-einstein/KKPSpectralBridge.v",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/docs/fun-with-einstein/KKPSpectralBridge.v",
           "language": "Coq",
           "sha256": "48c30d2e634d941a9f51853179dd743ffad69d089e821627aa6e6d24576dc46f",
           "declarations": [
@@ -1072,7 +1072,7 @@
         {
           "path": "docs/governance/E47UnverifiedSuite.lean",
           "git_blob": "8e68d9a75973a3f007e01321398ade3d3dda31e4",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/docs/governance/E47UnverifiedSuite.lean",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/docs/governance/E47UnverifiedSuite.lean",
           "language": "Lean",
           "sha256": "3738f7760ab9444bd6a80ae4fcfaee2efb098b311697fc3f56069c07ab03939b",
           "declarations": [
@@ -1127,7 +1127,7 @@
         {
           "path": "docs/governance/E47UnverifiedSuite.v",
           "git_blob": "06440096678edb184f5ea46ca2576ae1a15b7a51",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/docs/governance/E47UnverifiedSuite.v",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/docs/governance/E47UnverifiedSuite.v",
           "language": "Coq",
           "sha256": "3922c9ebc84b514c827cc3efbfa1cbf5462c93163cf8c52f012b10545a01a632",
           "declarations": [
@@ -1182,7 +1182,7 @@
         {
           "path": "docs/kkpr-g47/KKPR_G47_Dynamics.lean",
           "git_blob": "e612bc86b9cbca7cd7cfdb631e9c6b85cdd53a17",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/docs/kkpr-g47/KKPR_G47_Dynamics.lean",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/docs/kkpr-g47/KKPR_G47_Dynamics.lean",
           "language": "Lean",
           "sha256": "73bd4dd8377ff700ab532156685b724828e7519c19420c98bca4d9f9a044107f",
           "declarations": [
@@ -1205,7 +1205,7 @@
         {
           "path": "docs/kkpr-g47/KKPR_G47_Dynamics.v",
           "git_blob": "140993ec2a14b4e8521a7679c402cb9aa2d4542a",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/docs/kkpr-g47/KKPR_G47_Dynamics.v",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/docs/kkpr-g47/KKPR_G47_Dynamics.v",
           "language": "Coq",
           "sha256": "fde1bcf42a51158f2ac19192ad00ec2dcf888a7242a7093b388681fba6be440e",
           "declarations": [
@@ -1220,7 +1220,7 @@
         {
           "path": "proofs/kkp-r-heron/Heron.lean",
           "git_blob": "a2d78ab2048dc06f28094d0857dbb561605a1411",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/proofs/kkp-r-heron/Heron.lean",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/proofs/kkp-r-heron/Heron.lean",
           "language": "Lean",
           "sha256": "659bd8632d0777eec861191123445f7550abbb9994a8094f3bca7d6ccb92996e",
           "declarations": [
@@ -1283,7 +1283,7 @@
         {
           "path": "proofs/kkp-r-heron/Heron.v",
           "git_blob": "03783100b276affc7382a249fbdd394a8de3126e",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/proofs/kkp-r-heron/Heron.v",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/proofs/kkp-r-heron/Heron.v",
           "language": "Coq",
           "sha256": "2683758a7bbaf27a973d2257b5e87489a5eeae40b256447ff41bdbd2219b6c66",
           "declarations": [
@@ -1346,7 +1346,7 @@
         {
           "path": "research/e47-qgnn/lie-closure/coq/U5Closure.v",
           "git_blob": "7c4dbb157c6c66120c22ae82b56a26aeed6f2750",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/research/e47-qgnn/lie-closure/coq/U5Closure.v",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/research/e47-qgnn/lie-closure/coq/U5Closure.v",
           "language": "Coq",
           "sha256": "f8b53762b6ab32986e1dd93fc19b85f9b6d7338cbfd00ff5d8e3659ab9a92ddc",
           "declarations": [
@@ -1425,7 +1425,7 @@
         {
           "path": "research/e47-quantum-energy/Variational.lean",
           "git_blob": "169c537cee26f7383bbe7867ae041bc729fdc157",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/research/e47-quantum-energy/Variational.lean",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/research/e47-quantum-energy/Variational.lean",
           "language": "Lean",
           "sha256": "74e9916987f9529e9211ade249c2d0b74a6c9cd1a4f05982375002fb88117db5",
           "declarations": [
@@ -1448,7 +1448,7 @@
         {
           "path": "research/e47-quantum-energy/Variational.v",
           "git_blob": "f7dafc51fe2d836df04010ea1387c3a0aa7cfec3",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/research/e47-quantum-energy/Variational.v",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/research/e47-quantum-energy/Variational.v",
           "language": "Coq",
           "sha256": "1e56c4d65b851a14901ee2e2bcc7ce1096d40f6e29f93bfbcab71fc4a3b3c048",
           "declarations": [
@@ -1471,7 +1471,7 @@
         {
           "path": "research/e47/alpha-omega-spectral/AlphaVariational.v",
           "git_blob": "d6429ca14be4ce4770003a50ae76ca1251cac9f5",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/research/e47/alpha-omega-spectral/AlphaVariational.v",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/research/e47/alpha-omega-spectral/AlphaVariational.v",
           "language": "Coq",
           "sha256": "c2129f4bd92115eb3ef980538affd7e8b9099d014af98b6a9079b378da7f31e7",
           "declarations": [
@@ -1602,7 +1602,7 @@
         {
           "path": "research/e47/alpha-omega-spectral/TopologicalConstant.lean",
           "git_blob": "a89dff1bedeee0e5cc971dff8ec190d70688315b",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/research/e47/alpha-omega-spectral/TopologicalConstant.lean",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/research/e47/alpha-omega-spectral/TopologicalConstant.lean",
           "language": "Lean",
           "sha256": "52376b5791fe3a06c43e013519805366f047335b3be592f9a73472ea41246f98",
           "declarations": [
@@ -1641,7 +1641,7 @@
         {
           "path": "research/e47/alpha-omega-spectral/TopologicalConstant.v",
           "git_blob": "f9dd4c8455f83f6966b5bdbeed25671e8c784d97",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/research/e47/alpha-omega-spectral/TopologicalConstant.v",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/research/e47/alpha-omega-spectral/TopologicalConstant.v",
           "language": "Coq",
           "sha256": "d3683671c37c2d0f1324c0bb2671424f923a6bd10aa78cae96475fade5faa13a",
           "declarations": [
@@ -1680,7 +1680,7 @@
         {
           "path": "research/e47/exact_projector/E47VariationalAndProjector.lean",
           "git_blob": "709c1ffc4e78909161c6f6c5dee6837f584fa845",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/research/e47/exact_projector/E47VariationalAndProjector.lean",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/research/e47/exact_projector/E47VariationalAndProjector.lean",
           "language": "Lean",
           "sha256": "e892099d1340b92fe4b90cf1fa5a09551bb669eb0bed792e4a9ae1b6732fc33d",
           "declarations": [
@@ -1727,7 +1727,7 @@
         {
           "path": "research/e47/exact_projector/E47VariationalAndProjector.v",
           "git_blob": "b73d77a5683934c2d25dc1b3001304ab022c5d08",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/research/e47/exact_projector/E47VariationalAndProjector.v",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/research/e47/exact_projector/E47VariationalAndProjector.v",
           "language": "Coq",
           "sha256": "17335d49064b6a43adb65441d6aa68f25b87587852ff518f8cc203df6a61deff",
           "declarations": [
@@ -1766,7 +1766,7 @@
         {
           "path": "research/e47/quantum_information/qgnn_components/rtl/e47_contraction_filter.v",
           "git_blob": "7e71743143edbd6f4dfda1a77da2e244d1b80cc3",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/research/e47/quantum_information/qgnn_components/rtl/e47_contraction_filter.v",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/research/e47/quantum_information/qgnn_components/rtl/e47_contraction_filter.v",
           "language": "Coq",
           "sha256": "4f6a9876a3802e549b9bba00d494157caa88efc8962f6d87257b6ef6a2413718",
           "declarations": [],
@@ -1776,7 +1776,7 @@
         {
           "path": "research/e47/quantum_information/qgnn_components/rtl/tb.v",
           "git_blob": "7335db2606ac9be522f21e86e84dd9ca3df0028d",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/research/e47/quantum_information/qgnn_components/rtl/tb.v",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/research/e47/quantum_information/qgnn_components/rtl/tb.v",
           "language": "Coq",
           "sha256": "0e017d756997e94a48dc5e6e504fdb6824dcfc3c36f591ff99267ebc5f5a3b78",
           "declarations": [],
@@ -1786,7 +1786,7 @@
         {
           "path": "research/e47/verification/kernel-residual-2026-11-20/Algebra.lean",
           "git_blob": "714f76e66e9913d543ac3ec8f7b4b5e4a2d99cb1",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/research/e47/verification/kernel-residual-2026-11-20/Algebra.lean",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/research/e47/verification/kernel-residual-2026-11-20/Algebra.lean",
           "language": "Lean",
           "sha256": "2daead0e7be7bdad05145bebfb3827456b23bd52fa863c343180f3b7fcf4f22c",
           "declarations": [
@@ -1901,7 +1901,7 @@
         {
           "path": "research/e47/verification/kernel-residual-2026-11-20/Bounds.lean",
           "git_blob": "b02587248f9e2e5feb73c4bb49ce5c6a37dc5437",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/research/e47/verification/kernel-residual-2026-11-20/Bounds.lean",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/research/e47/verification/kernel-residual-2026-11-20/Bounds.lean",
           "language": "Lean",
           "sha256": "f97bd2ff73e119286749080147c32274176a111e82f2f64e4c8c1ba49d1fd0ba",
           "declarations": [
@@ -1928,7 +1928,7 @@
         {
           "path": "research/e47/verification/kernel-residual-2026-11-20/Certificate.lean",
           "git_blob": "249ffcddcb6eab92ad87df094875807175915f9d",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/research/e47/verification/kernel-residual-2026-11-20/Certificate.lean",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/research/e47/verification/kernel-residual-2026-11-20/Certificate.lean",
           "language": "Lean",
           "sha256": "f2b73894e45197e7fc8297766da8b2de39570f7f6daeb2dc8fd29283fece78bd",
           "declarations": [
@@ -1983,7 +1983,7 @@
         {
           "path": "research/e47/verification/kernel-residual-2026-11-20/Witness.lean",
           "git_blob": "c0fe54d6d72cf833f4975532fe5d4d3f25eb8c4a",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/research/e47/verification/kernel-residual-2026-11-20/Witness.lean",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/research/e47/verification/kernel-residual-2026-11-20/Witness.lean",
           "language": "Lean",
           "sha256": "b5476ce752ea1bb88833d5499086f82141d76ee1444d0ad631b7d6d495a1e0cf",
           "declarations": [],
@@ -1993,7 +1993,7 @@
         {
           "path": "research/omega-a5-2026-11-03/coq/A5Contraction.v",
           "git_blob": "ce8cce2a45037e851728fe0e09eeb734f1f6d087",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/research/omega-a5-2026-11-03/coq/A5Contraction.v",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/research/omega-a5-2026-11-03/coq/A5Contraction.v",
           "language": "Coq",
           "sha256": "ed2fd8f5729e5e503d6b217b90e9f595357ac20d1d6f926fe3bc4004ddb443f3",
           "declarations": [],
@@ -2003,7 +2003,7 @@
         {
           "path": "research/omega-a5-2026-11-03/lean/A5Contraction.lean",
           "git_blob": "608fa84fb7285d7b98fe4104fa9956e48ec5885a",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/research/omega-a5-2026-11-03/lean/A5Contraction.lean",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/research/omega-a5-2026-11-03/lean/A5Contraction.lean",
           "language": "Lean",
           "sha256": "12adf406357f71aa6c01411716ca9cef0a1d0127ae1d673d8770cb4d107f3358",
           "declarations": [],
@@ -2013,7 +2013,7 @@
         {
           "path": "research/reciprocal-contraction/formal/ReciprocalContraction.lean",
           "git_blob": "ad8d8304a02d305a3b5b3894e1624fb4641cca5e",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/research/reciprocal-contraction/formal/ReciprocalContraction.lean",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/research/reciprocal-contraction/formal/ReciprocalContraction.lean",
           "language": "Lean",
           "sha256": "549b1e633bc42424226995429ee1093fc9caa15c3aa6d8645d39dc69fad59412",
           "declarations": [
@@ -2064,7 +2064,7 @@
         {
           "path": "research/reciprocal-contraction/formal/ReciprocalContraction.v",
           "git_blob": "0c61eef498d24b494bdb20df876b3419a3dfe2b1",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/research/reciprocal-contraction/formal/ReciprocalContraction.v",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/research/reciprocal-contraction/formal/ReciprocalContraction.v",
           "language": "Coq",
           "sha256": "12d2ffb5f00b7e7de763418d0f28aecdf8369bccf86ab514d9dce0132065abde",
           "declarations": [
@@ -2087,7 +2087,7 @@
         {
           "path": "standard-model-derivation/E47_StandardModel_Derivation.lean",
           "git_blob": "f5cc25c0ce3b4f7951e100c10b8d4287367d8443",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/standard-model-derivation/E47_StandardModel_Derivation.lean",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/standard-model-derivation/E47_StandardModel_Derivation.lean",
           "language": "Lean",
           "sha256": "235a5c80ad1f2df806d3a3b5360b7cc6c99bce36faf574fc2ee9d724b027cf86",
           "declarations": [
@@ -2338,7 +2338,7 @@
         {
           "path": "website/interfaces/e47-certification/bundle/coherence/E47FiveStageFilter.v",
           "git_blob": "51e9301c5b7d28b040c4d4582ddc8dc8b3f9b72d",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/website/interfaces/e47-certification/bundle/coherence/E47FiveStageFilter.v",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/website/interfaces/e47-certification/bundle/coherence/E47FiveStageFilter.v",
           "language": "Coq",
           "sha256": "3144d80d2aeb395e3230aeb1c0ec4f7f22fa7d436b90f2dea9dc8d3ad5c70b2b",
           "declarations": [
@@ -2481,7 +2481,7 @@
         {
           "path": "website/interfaces/e47-quantum-energy/Variational.lean",
           "git_blob": "169c537cee26f7383bbe7867ae041bc729fdc157",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/website/interfaces/e47-quantum-energy/Variational.lean",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/website/interfaces/e47-quantum-energy/Variational.lean",
           "language": "Lean",
           "sha256": "74e9916987f9529e9211ade249c2d0b74a6c9cd1a4f05982375002fb88117db5",
           "declarations": [
@@ -2504,7 +2504,7 @@
         {
           "path": "website/interfaces/e47-quantum-energy/Variational.v",
           "git_blob": "f7dafc51fe2d836df04010ea1387c3a0aa7cfec3",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/website/interfaces/e47-quantum-energy/Variational.v",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/website/interfaces/e47-quantum-energy/Variational.v",
           "language": "Coq",
           "sha256": "1e56c4d65b851a14901ee2e2bcc7ce1096d40f6e29f93bfbcab71fc4a3b3c048",
           "declarations": [
@@ -2527,7 +2527,7 @@
         {
           "path": "website/interfaces/grid-stability/formal/ConcreteE47.lean",
           "git_blob": "6700ed13144c1a680bc89813b9fbc182a93ff65a",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/website/interfaces/grid-stability/formal/ConcreteE47.lean",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/website/interfaces/grid-stability/formal/ConcreteE47.lean",
           "language": "Lean",
           "sha256": "e1e57172500ca142409b0420a9f2fd56c80b404fd59432ecf31790321d2bddb6",
           "declarations": [
@@ -2718,7 +2718,7 @@
         {
           "path": "website/interfaces/grid-stability/formal/ConcreteE47.v",
           "git_blob": "b34daa140cceee96c29ab32ab51efe28c1e4a13b",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/website/interfaces/grid-stability/formal/ConcreteE47.v",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/website/interfaces/grid-stability/formal/ConcreteE47.v",
           "language": "Coq",
           "sha256": "77e4343feba72aed478e8214ee9312be7ed84d02dc231efec3116c64315ad1cf",
           "declarations": [
@@ -2909,7 +2909,7 @@
         {
           "path": "website/interfaces/grid-stability/formal/GridBounds.lean",
           "git_blob": "1ffc6125ddddc4ba1503ff034ce3d4387605c0d9",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/website/interfaces/grid-stability/formal/GridBounds.lean",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/website/interfaces/grid-stability/formal/GridBounds.lean",
           "language": "Lean",
           "sha256": "21dc81070329d7bf156e9ea993a48541f0a746b8a1f15c86b04ebac2807638b3",
           "declarations": [
@@ -3236,7 +3236,7 @@
         {
           "path": "website/interfaces/grid-stability/formal/GridBounds.v",
           "git_blob": "bd029227e8fdc2edd1c176152d30203ee07b6bec",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/website/interfaces/grid-stability/formal/GridBounds.v",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/website/interfaces/grid-stability/formal/GridBounds.v",
           "language": "Coq",
           "sha256": "3d1e87ed0bd60d4bdb332609c59e3e30bed74c79671ac6507ebd89efa48e7a72",
           "declarations": [
@@ -3479,7 +3479,7 @@
         {
           "path": "website/interfaces/grid-stability/formal/cg/CGCascade.lean",
           "git_blob": "747a50ea51efd0c4a5729a13709940573d4ffc0e",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/website/interfaces/grid-stability/formal/cg/CGCascade.lean",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/website/interfaces/grid-stability/formal/cg/CGCascade.lean",
           "language": "Lean",
           "sha256": "5d35b88f2d6060e52eecd7e5db84d67dfb18c112e6ddf2c730e64817532f4214",
           "declarations": [
@@ -3518,7 +3518,7 @@
         {
           "path": "website/interfaces/grid-stability/formal/cg/CGCascade.v",
           "git_blob": "e51353ca6c5f63eedc19e2f1e5e313c8f4d74064",
-          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/78c8d6bbff05f2a8ca15de36e3680a881f172464/website/interfaces/grid-stability/formal/cg/CGCascade.v",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/website/interfaces/grid-stability/formal/cg/CGCascade.v",
           "language": "Coq",
           "sha256": "928978d8ef24bd45f0fdc82ee5ee2d23dd7a0435e101707c9557b4f620e7780b",
           "declarations": [
@@ -3549,10 +3549,168 @@
           ],
           "placeholder_token_count": 0,
           "status": "SOURCE_INSPECTED"
+        },
+        {
+          "path": "website/interfaces/grid-stability/formal/cohomology/CohomologyE47.lean",
+          "git_blob": "55fbd72836faa0ac6fb69ca0679b18845bc59ce5",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/website/interfaces/grid-stability/formal/cohomology/CohomologyE47.lean",
+          "language": "Lean",
+          "sha256": "cfcde105a92064a3c429db4bd4a549a1c45473668d5cee81de2b816f8d12a4ca",
+          "declarations": [
+            {
+              "name": "sector0",
+              "line": 46
+            },
+            {
+              "name": "sector1",
+              "line": 47
+            },
+            {
+              "name": "sector2",
+              "line": 48
+            },
+            {
+              "name": "sector3",
+              "line": 49
+            },
+            {
+              "name": "sector4",
+              "line": 50
+            },
+            {
+              "name": "sector5",
+              "line": 51
+            },
+            {
+              "name": "sector6",
+              "line": 52
+            },
+            {
+              "name": "sector7",
+              "line": 53
+            },
+            {
+              "name": "sector8",
+              "line": 54
+            },
+            {
+              "name": "sector9",
+              "line": 55
+            },
+            {
+              "name": "sector10",
+              "line": 56
+            },
+            {
+              "name": "weyl_census",
+              "line": 59
+            },
+            {
+              "name": "weyl_concrete_match",
+              "line": 60
+            },
+            {
+              "name": "end_census",
+              "line": 65
+            },
+            {
+              "name": "end_dimension",
+              "line": 66
+            },
+            {
+              "name": "commutant_dimension",
+              "line": 67
+            },
+            {
+              "name": "closed_cochain_exact_coordinate",
+              "line": 70
+            }
+          ],
+          "placeholder_token_count": 0,
+          "status": "SOURCE_INSPECTED"
+        },
+        {
+          "path": "website/interfaces/grid-stability/formal/cohomology/CohomologyE47.v",
+          "git_blob": "11c1281b14f44de16d8131c8ce4164b9f246bad5",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/090a6f0561787821bd3135ae941475e80149d163/website/interfaces/grid-stability/formal/cohomology/CohomologyE47.v",
+          "language": "Coq",
+          "sha256": "94b7a9e1f44d6d2550c334ed609e5897bc3ab3761b93abbc186c099d9f5ad46b",
+          "declarations": [
+            {
+              "name": "sector0",
+              "line": 38
+            },
+            {
+              "name": "sector1",
+              "line": 39
+            },
+            {
+              "name": "sector2",
+              "line": 40
+            },
+            {
+              "name": "sector3",
+              "line": 41
+            },
+            {
+              "name": "sector4",
+              "line": 42
+            },
+            {
+              "name": "sector5",
+              "line": 43
+            },
+            {
+              "name": "sector6",
+              "line": 44
+            },
+            {
+              "name": "sector7",
+              "line": 45
+            },
+            {
+              "name": "sector8",
+              "line": 46
+            },
+            {
+              "name": "sector9",
+              "line": 47
+            },
+            {
+              "name": "sector10",
+              "line": 48
+            },
+            {
+              "name": "weyl_census",
+              "line": 51
+            },
+            {
+              "name": "weyl_concrete_match",
+              "line": 53
+            },
+            {
+              "name": "end_census",
+              "line": 58
+            },
+            {
+              "name": "end_dimension",
+              "line": 60
+            },
+            {
+              "name": "commutant_dimension",
+              "line": 62
+            },
+            {
+              "name": "closed_cochain_exact_coordinate",
+              "line": 65
+            }
+          ],
+          "placeholder_token_count": 0,
+          "status": "SOURCE_INSPECTED"
         }
       ],
       "errors": [],
-      "revision": "78c8d6bbff05f2a8ca15de36e3680a881f172464"
+      "revision": "090a6f0561787821bd3135ae941475e80149d163"
     },
     {
       "repository": "nicholaskouns-create/Genesis",
@@ -83007,7 +83165,7 @@
         {
           "path": "latent/DynamicContinuity.lean",
           "git_blob": "a4c45fd6f27c0a63a6eb4791ad6beb7999f98c70",
-          "url": "https://github.com/nicholaskouns-create/nicholaskouns-create.github.io/blob/a13c89fa3c55f0def42f28ee65d1aad04f7f6302/latent/DynamicContinuity.lean",
+          "url": "https://github.com/nicholaskouns-create/nicholaskouns-create.github.io/blob/47bc61c7713d5e0d1122d3b26acec359acbc62b8/latent/DynamicContinuity.lean",
           "language": "Lean",
           "sha256": "d6dfcc7c6ff68461e2a6edaef6eaf0919e2a440fe1475aba7dcc18040485d1e5",
           "declarations": [
@@ -83050,7 +83208,7 @@
         {
           "path": "latent/DynamicContinuity.v",
           "git_blob": "2675f440aa7d4b39ba38ad9e19f67f99198c4383",
-          "url": "https://github.com/nicholaskouns-create/nicholaskouns-create.github.io/blob/a13c89fa3c55f0def42f28ee65d1aad04f7f6302/latent/DynamicContinuity.v",
+          "url": "https://github.com/nicholaskouns-create/nicholaskouns-create.github.io/blob/47bc61c7713d5e0d1122d3b26acec359acbc62b8/latent/DynamicContinuity.v",
           "language": "Coq",
           "sha256": "ff3c2a4d37a7e521e6d5d749b8955645f8104ea1eb99cde0b70a1ce58e491654",
           "declarations": [
@@ -83097,7 +83255,7 @@
         {
           "path": "latent/DynamicContinuityAuditSource.lean",
           "git_blob": "2bcdaf57bfb8847751d644da43586bc56d2f6086",
-          "url": "https://github.com/nicholaskouns-create/nicholaskouns-create.github.io/blob/a13c89fa3c55f0def42f28ee65d1aad04f7f6302/latent/DynamicContinuityAuditSource.lean",
+          "url": "https://github.com/nicholaskouns-create/nicholaskouns-create.github.io/blob/47bc61c7713d5e0d1122d3b26acec359acbc62b8/latent/DynamicContinuityAuditSource.lean",
           "language": "Lean",
           "sha256": "687b92f8cc93dd26225f8f284fe36e69477ae4e6eea64aee17395c4897adcaef",
           "declarations": [
@@ -83140,7 +83298,7 @@
         {
           "path": "proofs/kkp-r-heron/Heron.lean",
           "git_blob": "a2d78ab2048dc06f28094d0857dbb561605a1411",
-          "url": "https://github.com/nicholaskouns-create/nicholaskouns-create.github.io/blob/a13c89fa3c55f0def42f28ee65d1aad04f7f6302/proofs/kkp-r-heron/Heron.lean",
+          "url": "https://github.com/nicholaskouns-create/nicholaskouns-create.github.io/blob/47bc61c7713d5e0d1122d3b26acec359acbc62b8/proofs/kkp-r-heron/Heron.lean",
           "language": "Lean",
           "sha256": "659bd8632d0777eec861191123445f7550abbb9994a8094f3bca7d6ccb92996e",
           "declarations": [
@@ -83203,7 +83361,7 @@
         {
           "path": "proofs/kkp-r-heron/Heron.v",
           "git_blob": "03783100b276affc7382a249fbdd394a8de3126e",
-          "url": "https://github.com/nicholaskouns-create/nicholaskouns-create.github.io/blob/a13c89fa3c55f0def42f28ee65d1aad04f7f6302/proofs/kkp-r-heron/Heron.v",
+          "url": "https://github.com/nicholaskouns-create/nicholaskouns-create.github.io/blob/47bc61c7713d5e0d1122d3b26acec359acbc62b8/proofs/kkp-r-heron/Heron.v",
           "language": "Coq",
           "sha256": "2683758a7bbaf27a973d2257b5e87489a5eeae40b256447ff41bdbd2219b6c66",
           "declarations": [
@@ -83266,7 +83424,7 @@
         {
           "path": "research/e47-quantum-energy/Variational.lean",
           "git_blob": "169c537cee26f7383bbe7867ae041bc729fdc157",
-          "url": "https://github.com/nicholaskouns-create/nicholaskouns-create.github.io/blob/a13c89fa3c55f0def42f28ee65d1aad04f7f6302/research/e47-quantum-energy/Variational.lean",
+          "url": "https://github.com/nicholaskouns-create/nicholaskouns-create.github.io/blob/47bc61c7713d5e0d1122d3b26acec359acbc62b8/research/e47-quantum-energy/Variational.lean",
           "language": "Lean",
           "sha256": "74e9916987f9529e9211ade249c2d0b74a6c9cd1a4f05982375002fb88117db5",
           "declarations": [
@@ -83289,7 +83447,7 @@
         {
           "path": "research/e47-quantum-energy/Variational.v",
           "git_blob": "f7dafc51fe2d836df04010ea1387c3a0aa7cfec3",
-          "url": "https://github.com/nicholaskouns-create/nicholaskouns-create.github.io/blob/a13c89fa3c55f0def42f28ee65d1aad04f7f6302/research/e47-quantum-energy/Variational.v",
+          "url": "https://github.com/nicholaskouns-create/nicholaskouns-create.github.io/blob/47bc61c7713d5e0d1122d3b26acec359acbc62b8/research/e47-quantum-energy/Variational.v",
           "language": "Coq",
           "sha256": "1e56c4d65b851a14901ee2e2bcc7ce1096d40f6e29f93bfbcab71fc4a3b3c048",
           "declarations": [
@@ -83311,7 +83469,7 @@
         }
       ],
       "errors": [],
-      "revision": "a13c89fa3c55f0def42f28ee65d1aad04f7f6302"
+      "revision": "47bc61c7713d5e0d1122d3b26acec359acbc62b8"
     },
     {
       "repository": "nicholaskouns-create/Radar",
