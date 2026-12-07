@@ -1,0 +1,75 @@
+name: Grid observatory browser checks
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'website/interfaces/grid-stability/observatory.html'
+      - '.github/workflows/grid-observatory-browser.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser harness
+        run: |
+          npm install --prefix /tmp/grid-browser playwright
+          /tmp/grid-browser/node_modules/.bin/playwright install chromium --with-deps
+      - name: Browser replay, fit, spectral, context and receipt
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory website >/tmp/grid-observatory-http.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsSL http://127.0.0.1:8765/interfaces/grid-stability/observatory.html >/dev/null
+          curl -fsSL https://raw.githubusercontent.com/nicholaskouns-create/Identity/main/grid/engine/e47.js >/tmp/e47.mjs
+          curl -fsSL https://raw.githubusercontent.com/nicholaskouns-create/Identity/main/grid/live/pulse.js >/tmp/pulse.mjs
+          node <<'JS'
+          const {chromium}=require('/tmp/grid-browser/node_modules/playwright');
+          const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try{
+              const page=await browser.newPage({acceptDownloads:true});
+              const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+              await page.route('**/Identity/grid/engine/e47.js',r=>r.fulfill({status:200,contentType:'application/javascript',headers:{'access-control-allow-origin':'*'},body:fs.readFileSync('/tmp/e47.mjs','utf8')}));
+              await page.goto('http://127.0.0.1:8765/interfaces/grid-stability/observatory.html');
+              await page.waitForFunction(()=>document.querySelector('#observed').textContent.includes('PUBLISHED_WAVEFORM'));
+              const get=async id=>JSON.parse(await page.locator('#'+id).textContent());
+              const obs=await get('observed'),model=await get('model');
+              assert.equal(obs.count,241);assert.equal(model.observed_sample_min_Hz,48.787);
+              await page.click('#fit');await page.waitForFunction(()=>document.querySelector('#model').textContent.includes('EXPERIMENTAL FIT'));
+              const fit=await get('model');assert.ok(fit.holdoutRMSE>fit.baselineHoldoutRMSE);
+              await page.click('#spectral');await page.waitForFunction(()=>document.querySelector('#spec').textContent.includes('occupancy'));
+              const spectral=await get('spec');assert.equal(spectral.dimensions[1],47);assert.ok(spectral.curve.every(r=>r.residual<=r.bound+1e-8));
+              await page.evaluate(()=>localStorage.setItem('grid-stability-context-v1',JSON.stringify({schema:'grid-radar-sensors-v1',exported_at:'2019-08-09T15:52:33Z',sources:{fixture:{time:'2019-08-09T15:52:30Z',status:'fixture'}}})));
+              await page.click('#context-local');const context=await get('context');assert.equal(context.sources[0].source_to_electrical_event_seconds,-3);
+              const pending=page.waitForEvent('download');await page.click('#export');const dl=await pending;await dl.saveAs('/tmp/observation.json');
+              const receipt=JSON.parse(fs.readFileSync('/tmp/observation.json','utf8'));assert.equal(crypto.createHash('sha256').update(JSON.stringify(receipt.payload)).digest('hex'),receipt.sha256);
+              await page.fill('#K','12000');assert.match(await page.locator('#model').textContent(),/Parameters changed/);
+              assert.equal(errors.length,0,errors.join(';'));
+              console.log('PASS: actual replay, fit, actual Casimir module, context handoff, SHA-256 receipt, stale-parameter invalidation');
+              // Public relay module, deterministic transport fixture. Live provider availability tested separately.
+              const live=await browser.newPage();
+              await live.route('**/Identity/grid/live/pulse.js',r=>r.fulfill({status:200,contentType:'application/javascript',headers:{'access-control-allow-origin':'*'},body:'export async function fetchLive(){return {updated:new Date().toISOString(),frequency:59.99,inertia:210000,demand:40000,wind:10000,solar:5000}}'}));
+              await live.goto('http://127.0.0.1:8765/interfaces/grid-stability/observatory.html');
+              await live.waitForFunction(()=>document.querySelector('#observed').textContent.includes('PUBLISHED_WAVEFORM'));
+              await live.click('#live');await live.waitForFunction(()=>document.querySelector('#observed').textContent.includes('LIVE_RELAY'));
+              assert.equal(await live.locator('#E').inputValue(),'210000');
+              assert.equal(await live.locator('#loss').inputValue(),'');await live.click('#stop');
+              console.log('PASS: live mode using explicitly synthetic transport fixture');
+              // Independent actual deployed-page and provider probe; no success inference from fixture.
+              const real=await browser.newPage();
+              try{
+                await real.goto('https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/grid-stability/observatory.html',{timeout:30000});
+                await real.waitForSelector('#live',{timeout:15000});
+                console.log('DEPLOYED_PAGE: reachable');
+                await real.click('#live');
+                await real.waitForFunction(()=>/ERCOT relay ·|Unavailable:/.test(document.querySelector('#status').textContent),{},{timeout:30000});
+                console.log('PUBLIC_RELAY_STATUS:',await real.locator('#status').textContent());
+              }catch(e){console.log('PUBLIC_PROBE_UNVERIFIED:',String(e))}
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)})
+          JS
