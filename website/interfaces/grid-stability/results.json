@@ -11,7 +11,8 @@
     "6_6prime_n_minus_1_case14": "PASS",
     "6_6prime_n_minus_1_case118": "PASS",
     "7_heff_rmax": "PASS",
-    "8_8prime_contraction_e47": "PASS"
+    "8_8prime_contraction_e47": "PASS",
+    "9_nonlinear_casimir_bridge": "PASS"
   },
   "bounds": {
     "1_rocof": {
@@ -34,7 +35,7 @@
           "scheduled_flag": null,
           "two_stage": false,
           "gppd_envelope": {
-            "dPmax_mw": 2180.0,
+            "dPmax_mw": 2180,
             "dPmax_label": "largest GB plant in GPPD (Pembroke)",
             "E_mws": [
               123192.2,
@@ -64,7 +65,7 @@
           "scheduled_flag": null,
           "two_stage": false,
           "gppd_envelope": {
-            "dPmax_mw": 2180.0,
+            "dPmax_mw": 2180,
             "dPmax_label": "largest GB plant in GPPD (Pembroke)",
             "E_mws": [
               123192.2,
@@ -94,7 +95,7 @@
           "scheduled_flag": null,
           "two_stage": false,
           "gppd_envelope": {
-            "dPmax_mw": 2180.0,
+            "dPmax_mw": 2180,
             "dPmax_label": "largest GB plant in GPPD (Pembroke)",
             "E_mws": [
               123192.2,
@@ -124,7 +125,7 @@
           "scheduled_flag": null,
           "two_stage": true,
           "gppd_envelope": {
-            "dPmax_mw": 2180.0,
+            "dPmax_mw": 2180,
             "dPmax_label": "largest GB plant in GPPD (Pembroke)",
             "E_mws": [
               123192.2,
@@ -137,7 +138,7 @@
             "inside_all": true,
             "inside_some": false,
             "implied_min_loss_mw": [
-              138.0,
+              138,
               298.9
             ],
             "implied_label": "loss needed for the measured |RoCoF| to equal the bound, for inertia at each end of the GPPD bracket"
@@ -154,7 +155,7 @@
           "scheduled_flag": null,
           "two_stage": false,
           "gppd_envelope": {
-            "dPmax_mw": 2180.0,
+            "dPmax_mw": 2180,
             "dPmax_label": "largest GB plant in GPPD (Pembroke)",
             "E_mws": [
               123192.2,
@@ -184,7 +185,7 @@
           "scheduled_flag": "starts 31 s after 22:00 BST settlement-period boundary; part of the drop may be scheduled",
           "two_stage": false,
           "gppd_envelope": {
-            "dPmax_mw": 2180.0,
+            "dPmax_mw": 2180,
             "dPmax_label": "largest GB plant in GPPD (Pembroke)",
             "E_mws": [
               123192.2,
@@ -214,7 +215,7 @@
           "scheduled_flag": null,
           "two_stage": false,
           "gppd_envelope": {
-            "dPmax_mw": 2180.0,
+            "dPmax_mw": 2180,
             "dPmax_label": "largest GB plant in GPPD (Pembroke)",
             "E_mws": [
               123192.2,
@@ -227,7 +228,7 @@
             "inside_all": true,
             "inside_some": false,
             "implied_min_loss_mw": [
-              202.0,
+              202,
               437.6
             ],
             "implied_label": "loss needed for the measured |RoCoF| to equal the bound, for inertia at each end of the GPPD bracket"
@@ -244,7 +245,7 @@
           "scheduled_flag": null,
           "two_stage": false,
           "gppd_envelope": {
-            "dPmax_mw": 2180.0,
+            "dPmax_mw": 2180,
             "dPmax_label": "largest GB plant in GPPD (Pembroke)",
             "E_mws": [
               123192.2,
@@ -274,7 +275,7 @@
           "scheduled_flag": null,
           "two_stage": false,
           "gppd_envelope": {
-            "dPmax_mw": 2180.0,
+            "dPmax_mw": 2180,
             "dPmax_label": "largest GB plant in GPPD (Pembroke)",
             "E_mws": [
               123192.2,
@@ -327,7 +328,7 @@
           "scheduled_flag": "probably scheduled change rather than a trip (starts 1 s before 23:00 UTC = 00:00 BST)",
           "two_stage": false,
           "gppd_envelope": {
-            "dPmax_mw": 2180.0,
+            "dPmax_mw": 2180,
             "dPmax_label": "largest GB plant in GPPD (Pembroke)",
             "E_mws": [
               123192.2,
@@ -341,7 +342,7 @@
             "inside_some": false,
             "implied_min_loss_mw": [
               211.9,
-              459.0
+              459
             ],
             "implied_label": "loss needed for the measured |RoCoF| to equal the bound, for inertia at each end of the GPPD bracket"
           }
@@ -357,7 +358,7 @@
           "scheduled_flag": null,
           "two_stage": false,
           "gppd_envelope": {
-            "dPmax_mw": 2180.0,
+            "dPmax_mw": 2180,
             "dPmax_label": "largest GB plant in GPPD (Pembroke)",
             "E_mws": [
               123192.2,
@@ -370,8 +371,8 @@
             "inside_all": true,
             "inside_some": false,
             "implied_min_loss_mw": [
-              271.0,
-              587.0
+              271,
+              587
             ],
             "implied_label": "loss needed for the measured |RoCoF| to equal the bound, for inertia at each end of the GPPD bracket"
           }
@@ -387,7 +388,7 @@
           "scheduled_flag": null,
           "two_stage": false,
           "gppd_envelope": {
-            "dPmax_mw": 2180.0,
+            "dPmax_mw": 2180,
             "dPmax_label": "largest GB plant in GPPD (Pembroke)",
             "E_mws": [
               123192.2,
@@ -417,7 +418,7 @@
           "scheduled_flag": null,
           "two_stage": false,
           "gppd_envelope": {
-            "dPmax_mw": 2180.0,
+            "dPmax_mw": 2180,
             "dPmax_label": "largest GB plant in GPPD (Pembroke)",
             "E_mws": [
               123192.2,
@@ -447,7 +448,7 @@
           "scheduled_flag": null,
           "two_stage": false,
           "gppd_envelope": {
-            "dPmax_mw": 2180.0,
+            "dPmax_mw": 2180,
             "dPmax_label": "largest GB plant in GPPD (Pembroke)",
             "E_mws": [
               123192.2,
@@ -477,7 +478,7 @@
           "scheduled_flag": null,
           "two_stage": false,
           "gppd_envelope": {
-            "dPmax_mw": 2180.0,
+            "dPmax_mw": 2180,
             "dPmax_label": "largest GB plant in GPPD (Pembroke)",
             "E_mws": [
               123192.2,
@@ -507,7 +508,7 @@
           "scheduled_flag": null,
           "two_stage": false,
           "gppd_envelope": {
-            "dPmax_mw": 2180.0,
+            "dPmax_mw": 2180,
             "dPmax_label": "largest GB plant in GPPD (Pembroke)",
             "E_mws": [
               123192.2,
@@ -560,7 +561,7 @@
       "implication_violations": 0,
       "nadir_caveat": {
         "model": "aggregate swing + first-order governor (Tg = 8 s), GBR dispatch-weighted E and K",
-        "dP_mw": 2180.0,
+        "dP_mw": 2180,
         "dfinf_hz": -0.18654208027078945,
         "nadir_hz": -0.8571519071919816,
         "dfcrit_hz": 0.5,
@@ -693,7 +694,7 @@
         },
         {
           "fuel": "Hydro",
-          "H": 3.0,
+          "H": 3,
           "t_clear": 0.08,
           "t_crit": 0.1818,
           "dw_hz": 0.6667,
@@ -703,7 +704,7 @@
         },
         {
           "fuel": "Hydro",
-          "H": 3.0,
+          "H": 3,
           "t_clear": 0.1,
           "t_crit": 0.1818,
           "dw_hz": 0.8333,
@@ -713,7 +714,7 @@
         },
         {
           "fuel": "Hydro",
-          "H": 3.0,
+          "H": 3,
           "t_clear": 0.15,
           "t_crit": 0.1818,
           "dw_hz": 1.25,
@@ -723,7 +724,7 @@
         },
         {
           "fuel": "Hydro",
-          "H": 3.0,
+          "H": 3,
           "t_clear": 0.25,
           "t_crit": 0.1818,
           "dw_hz": 2.0833,
@@ -738,11 +739,11 @@
       "hyp": 361,
       "hyp_fail": 0,
       "bridges": 1,
-      "lodf_identity_err": 0.0,
+      "lodf_identity_err": 0,
       "v6": 0,
       "v6p": 0,
       "conclusion_fails_without_hyp": 0,
-      "max_abs_lodf": 1.0,
+      "max_abs_lodf": 1,
       "status": "PASS",
       "mode": "exact rational DC power flow"
     },
@@ -784,6 +785,48 @@
       "max_step_ratio": 0.8818972762974234,
       "last_step_ratio": 0.8818972762974234,
       "strict_decrease_all_steps": true
+    },
+    "9_nonlinear_casimir_bridge": {
+      "status": "PASS",
+      "scope": "synthetic normalized physical witness and concrete encoded nonlinear map; no measured physical recovery certification",
+      "q": "15/17",
+      "energy_ratio": "225/289",
+      "exact_physical_steps": 5,
+      "physical_hypothesis_sets": 6,
+      "carrier_dimension": 125,
+      "protected_dimension": 47,
+      "complement_dimension": 78,
+      "nonlinear_steps": 220,
+      "max_step_ratio": 0.8823160828718273,
+      "energy_violations": 0,
+      "protected_coordinate_drift": 0,
+      "initial_error": 0.7905799613727181,
+      "final_error": 0,
+      "bound_220": 8.694809900627756e-13,
+      "quantum_qubits": 8,
+      "unitarity_residual": 4.601654815396301e-15,
+      "linear_stage_postselection_error": 0,
+      "telemetry_coupling": "NOT_ESTABLISHED",
+      "explicit_euler": {
+        "M": "40",
+        "D": "1/2",
+        "h": "20",
+        "euler_multiplier": "3/4",
+        "exact_physical_steps": 5,
+        "exact_final_error": 6.439494430198727e-16,
+        "spectral_steps": 220,
+        "max_step_ratio": 0.0934397319082569,
+        "violations": 0,
+        "protected_drift": 0,
+        "zero_at_float_norm_resolution": 8,
+        "final_error": 0,
+        "bound_220": 8.694809900627756e-13
+      },
+      "workflow_run": 47942412710,
+      "job_id": 147059057238,
+      "revision": "e6d932827aeee35e3ddbd82e87a08404560ffba1",
+      "source": "formal/validate_nonlinear_bridge.py",
+      "source_git_blob": "deb3789dd76c723fcb6a0fdab68f9985d7cf35de"
     }
   },
   "gppd": {
@@ -802,9 +845,9 @@
       "Other": 0.3774,
       "Petcoke": 0.3355,
       "Solar": 0.183,
-      "Storage": 0.0,
+      "Storage": 0,
       "Waste": 0.2402,
-      "Wave and Tidal": NaN,
+      "Wave and Tidal": null,
       "Wind": 0.2648
     }
   },
@@ -824,7 +867,7 @@
     "E_inst_mws": 266838.9,
     "E_low_mws": 82788.8,
     "E_high_mws": 408999.6,
-    "dPmax_mw": 2180.0,
+    "dPmax_mw": 2180,
     "dPmax_plant": "Pembroke",
     "ibr_share_energy": 0.2183
   },
@@ -877,105 +920,119 @@
   "formal": {
     "present": true,
     "files": {
-      "GridBounds.lean": "e7f85ecef81c56c8fe6a0635c3ed3a82794948a7204572dfe974650398b1bebe",
-      "GridBounds.v": "bae11670919a06a8d461f442980308d13a4fc664ce95926211956dfe0f949fcd",
-      "README_formal.md": "aab5ecaac969e526293f2969084fcd1c59e2c3aab9f7de65c429a8d3ef60c0be",
-      "SHA256SUMS": "97b75ea0ddbec1e57bc3a7c43dbe13c24812bbf465f0c3cc273b1c5faf3ca764",
+      "GridBounds.lean": "21dc81070329d7bf156e9ea993a48541f0a746b8a1f15c86b04ebac2807638b3",
+      "GridBounds.v": "3d1e87ed0bd60d4bdb332609c59e3e30bed74c79671ac6507ebd89efa48e7a72",
+      "README_formal.md": "4a5b21f38a53497a88b9c56d98d619aee54b9d475a4da9d8e1623aa085cf89b5",
+      "build_lean.log": "643ed221b29d22fab38bec13a75b986aef1bcf8220f78cf93e20b0a48a8d2cdd",
       "build_coq.log": "825e82b96f514cbd197492c5eeecb83b72b01ac82af4c0eb108745257611a25a",
-      "build_lean.log": "643ed221b29d22fab38bec13a75b986aef1bcf8220f78cf93e20b0a48a8d2cdd"
+      "SHA256SUMS": "f0986c4491d4d95f1f7981f35e9ee568854701c917cd2d22971af16fb65b77ef",
+      "ConcreteE47.lean": "e1e57172500ca142409b0420a9f2fd56c80b404fd59432ecf31790321d2bddb6",
+      "ConcreteE47.v": "77e4343feba72aed478e8214ee9312be7ed84d02dc231efec3116c64315ad1cf",
+      "README_concrete.md": "55a4eaf7cd74ca28161ec210cec17af381c34dd2fb244eb1756cdd08c3b9574f",
+      "validate_concrete_e47.py": "5dae36a4f92b3491ecdc99782ff0fc44f2bc70040187c13a2ee0fbd5f07d5a8f",
+      "concrete-python-receipt.json": "295329e211364e77b1555d9aef1a2b5fcedf7ca3711b36ba93e71f98611e2c23",
+      "concrete-dual-receipt.json": "34a3dbe61f37dee05b1e945a7e888b15352e4d6fe2cbaec4df74326c828f3bd1",
+      "CONCRETE_SHA256SUMS": "b03a681c0b84e2d9d4d1488f64f0b780a3eeb7918c63b14b8c06deeaaa85079f",
+      "README_nonlinear.md": "7b15e591f673d7a2ddb0a1aaa417be4e1b117df8a838b18b4d0681f3775cc09a",
+      "validate_nonlinear_bridge.py": "b327b4d767307448fe5b20634f2e9cec9f774734bd84a3ff1c7c5a7bd2a6871a",
+      "nonlinear-dual-receipt.json": "0619891b6cada8fbc4e6956fcad22493f6aadd164c60bce7a02b50bd2afe12c9",
+      "nonlinear-python-receipt.json": "1f8f0dd0855b989f9101260c6d1a2306354cddc44c36c4b307826976cf3d2839",
+      "BRIDGE_SHA256SUMS": "c70045e091a0c976668e7720f8bf31490fe092c1533842a13830e523298f63b5"
     },
-    "sha256sums_ok": true
+    "sha256sums_ok": true,
+    "bridge_sha256sums_ok": true,
+    "integrity_scope": "current text hashes; original logs historical; current nonlinear logs separately pinned"
   },
   "assumptions": {
     "H_per_fuel_s": {
       "Coal": {
         "low": 2.5,
         "central": 4.25,
-        "high": 6.0,
+        "high": 6,
         "source": "Kundur T3.2 thermal 2-pole"
       },
       "Gas": {
         "low": 2.5,
         "central": 4.25,
-        "high": 6.0,
+        "high": 6,
         "source": "Kundur T3.2 thermal 2-pole (gas/CC treated as thermal)"
       },
       "Oil": {
         "low": 2.5,
         "central": 4.25,
-        "high": 6.0,
+        "high": 6,
         "source": "Kundur T3.2 thermal 2-pole"
       },
       "Petcoke": {
         "low": 2.5,
         "central": 4.25,
-        "high": 6.0,
+        "high": 6,
         "source": "Kundur T3.2 thermal 2-pole"
       },
       "Cogeneration": {
         "low": 2.5,
         "central": 4.25,
-        "high": 6.0,
+        "high": 6,
         "source": "Kundur T3.2 thermal 2-pole"
       },
       "Biomass": {
         "low": 2.5,
         "central": 4.25,
-        "high": 6.0,
+        "high": 6,
         "source": "Kundur T3.2 thermal 2-pole"
       },
       "Waste": {
         "low": 2.5,
         "central": 4.25,
-        "high": 6.0,
+        "high": 6,
         "source": "Kundur T3.2 thermal 2-pole"
       },
       "Geothermal": {
         "low": 2.5,
         "central": 4.25,
-        "high": 6.0,
+        "high": 6,
         "source": "Kundur T3.2 thermal 2-pole"
       },
       "Nuclear": {
-        "low": 4.0,
+        "low": 4,
         "central": 4.4,
-        "high": 10.0,
+        "high": 10,
         "source": "Ayamolowo 2022 T4 (4.0-4.8) central; Kundur T3.2 4-pole high"
       },
       "Hydro": {
-        "low": 2.0,
-        "central": 3.0,
-        "high": 4.0,
+        "low": 2,
+        "central": 3,
+        "high": 4,
         "source": "Kundur T3.2 hydraulic"
       },
       "Wind": {
-        "low": 0.0,
-        "central": 0.0,
-        "high": 0.0,
+        "low": 0,
+        "central": 0,
+        "high": 0,
         "source": "inverter-coupled (type 3/4); no synchronous inertia assumed"
       },
       "Solar": {
-        "low": 0.0,
-        "central": 0.0,
-        "high": 0.0,
+        "low": 0,
+        "central": 0,
+        "high": 0,
         "source": "inverter-coupled; no synchronous inertia"
       },
       "Storage": {
-        "low": 0.0,
-        "central": 0.0,
-        "high": 0.0,
+        "low": 0,
+        "central": 0,
+        "high": 0,
         "source": "GPPD 'Storage' treated as battery (inverter); pumped hydro is mostly under 'Hydro'"
       },
       "Wave and Tidal": {
-        "low": 0.0,
-        "central": 0.0,
-        "high": 0.0,
+        "low": 0,
+        "central": 0,
+        "high": 0,
         "source": "treated as inverter-coupled"
       },
       "Other": {
-        "low": 0.0,
-        "central": 0.0,
-        "high": 0.0,
+        "low": 0,
+        "central": 0,
+        "high": 0,
         "source": "unknown technology: excluded (0)"
       }
     },
@@ -987,8 +1044,8 @@
     "dP_max": "largest single GPPD plant in the area (plant, not unit; conservative N-1 loss proxy)",
     "droop": "K = dispatched synchronous MW / (R f0), R = 0.05",
     "df_crit": "0.01 x f0",
-    "R_max_Hz_per_s": 1.0,
-    "H_virt_s": 4.0,
+    "R_max_Hz_per_s": 1,
+    "H_virt_s": 4,
     "clearing": "SMIB, Pm = 1 pu, Pmax = 2 pu pre/post fault, bolted fault Pe = 0 during fault; dw_crit from the equal-area critical clearing angle",
     "lyapunov": "single-machine forward-Euler swing step, pu, H = 4.25 s, D = 1 pu",
     "nadir_model": "aggregate swing + first-order governor, labelled model, not a measurement"
@@ -1000,5 +1057,87 @@
     "sympy": "1.14.0",
     "validator_sha256": "1e97b93f53ae022946adb51b7442a9ee656e304d1e69ad92fe0ab3cb1016309f",
     "runtime_s": 3.2
+  },
+  "nonlinear_bridge": {
+    "numerical": {
+      "status": "PASS",
+      "scope": "synthetic normalized physical witness and concrete encoded nonlinear map; no measured physical recovery certification",
+      "q": "15/17",
+      "energy_ratio": "225/289",
+      "exact_physical_steps": 5,
+      "physical_hypothesis_sets": 6,
+      "carrier_dimension": 125,
+      "protected_dimension": 47,
+      "complement_dimension": 78,
+      "nonlinear_steps": 220,
+      "max_step_ratio": 0.8823160828718273,
+      "energy_violations": 0,
+      "protected_coordinate_drift": 0,
+      "initial_error": 0.7905799613727181,
+      "final_error": 0,
+      "bound_220": 8.694809900627756e-13,
+      "quantum_qubits": 8,
+      "unitarity_residual": 4.601654815396301e-15,
+      "linear_stage_postselection_error": 0,
+      "telemetry_coupling": "NOT_ESTABLISHED",
+      "explicit_euler": {
+        "M": "40",
+        "D": "1/2",
+        "h": "20",
+        "euler_multiplier": "3/4",
+        "exact_physical_steps": 5,
+        "exact_final_error": 6.439494430198727e-16,
+        "spectral_steps": 220,
+        "max_step_ratio": 0.0934397319082569,
+        "violations": 0,
+        "protected_drift": 0,
+        "zero_at_float_norm_resolution": 8,
+        "final_error": 0,
+        "bound_220": 8.694809900627756e-13
+      },
+      "workflow_run": 47942412710,
+      "job_id": 147059057238,
+      "revision": "e6d932827aeee35e3ddbd82e87a08404560ffba1",
+      "source": "formal/validate_nonlinear_bridge.py",
+      "source_git_blob": "deb3789dd76c723fcb6a0fdab68f9985d7cf35de"
+    },
+    "dual": {
+      "schema": "e47-nonlinear-grid-dual-prover-receipt-v1",
+      "status": "PASS",
+      "revision": "9de1db5a0e602e15f04fb167aecf284468d73424",
+      "run_id": 47942403409,
+      "run_url": "https://github.com/nicholaskouns-create/E47-Kartekeya/actions/runs/47942403409",
+      "lean": {
+        "version": "4.36.0",
+        "job_id": 147059032269,
+        "status": "PASS",
+        "axiom_output": [
+          "'GridBounds.nonlinear_casimir_energy_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GridBounds.nonlinear_casimir_lagrangian_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'GridBounds.euler_lyapunov_implies_e47_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'ConcreteE47.concrete_nonlinear_grid_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'ConcreteE47.concrete_nonlinear_energy_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'ConcreteE47.explicit_euler_grid_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'ConcreteE47.protectedStage_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      "coq": {
+        "version": "8.20.1",
+        "job_id": 147059031976,
+        "status": "PASS",
+        "compiler_output": "Successful coqc compilation of GridBounds.v and ConcreteE47.v; standard real-number foundational assumptions printed in job log."
+      },
+      "source_git_blobs": {
+        "GridBounds.lean": "1ffc6125ddddc4ba1503ff034ce3d4387605c0d9",
+        "GridBounds.v": "bd029227e8fdc2edd1c176152d30203ee07b6bec",
+        "ConcreteE47.lean": "6700ed13144c1a680bc89813b9fbc182a93ff65a",
+        "ConcreteE47.v": "b34daa140cceee96c29ab32ab51efe28c1e4a13b"
+      },
+      "scope": "Conditional physical bounds at every certified state; explicit nonlinear Euler stage and actual Casimir spectral-coordinate filter; uniform energy and norm bounds, calibrated flow readout, protected coordinate preservation. No empirical physical recovery certification.",
+      "telemetry_coupling": "NOT_ESTABLISHED"
+    },
+    "original_bounds_provenance": "Existing ①–⑧ results retained from original validator run; not rerun in this publication.",
+    "telemetry_coupling": "NOT_ESTABLISHED",
+    "validator_current_sha256": "71f2ee99616cde7a37166b5138fdc5b601455ef35625d9b78f1130e199d650fd"
   }
 }
