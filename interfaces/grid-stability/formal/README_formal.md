@@ -107,3 +107,7 @@ lean GridBounds.lean
 coqc GridBounds.v
 sha256sum -c SHA256SUMS
 ```
+
+## ⑨ Composed nonlinear Casimir–Lagrangian invariant
+
+See [README_nonlinear.md](README_nonlinear.md) for the physical premise record, dissipative nonlinear stage, concrete Casimir filter, geometric error and flow readout envelope, and kernel-confinement theorem. The original ①–⑧ mapping above describes the original proof layer. Prior build logs are historical; the nonlinear receipt identifies the extended source revision. A calibrated physical lift and its per-step hypotheses are required before applying the theorem to measured telemetry.

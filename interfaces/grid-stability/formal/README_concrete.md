@@ -31,3 +31,7 @@ The spectral coordinate proof uses a list of independent amplitudes, whose squar
 - [Dual-prover workflow](https://github.com/nicholaskouns-create/E47-Kartekeya/actions/workflows/grid-concrete-e47.yml)
 
 Commands from this directory: `lean -o GridBounds.olean GridBounds.lean && LEAN_PATH=. lean ConcreteE47.lean`; `coqc GridBounds.v && coqc ConcreteE47.v`; `python validate_concrete_e47.py`. Inspect the current workflow run for compiler status; the Python receipt does not imply compiler success. No operational electrical-grid prediction is inferred from this exact mathematical construction.
+
+## Nonlinear composition
+
+[Bound ⑨](README_nonlinear.md) instantiates the new GridBounds nonlinear theorem with actual complementary modes and the checked Casimir filter. It preserves the existing linear certificate and adds conditional nonlinear energy decay and zero-leakage results.
