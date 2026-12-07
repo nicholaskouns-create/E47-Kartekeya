@@ -300,4 +300,57 @@ Print Assumptions protected_rank.
 Print Assumptions squared_operator_bound.
 Print Assumptions uniform_operator_limit.
 Print Assumptions optimal_minimax.
+
+(* Actual checked modes, with independent amplitudes. *)
+Definition complementModes := filter (fun m => negb (Z.eqb (l m) 6 || Z.eqb (l m) 30)) allModes.
+Definition factor (m:Mode) : R := IZR (numerator (l m))/99144.
+Theorem all_mode_factors : forallb (fun m => Z.leb (Z.abs (numerator (l m))) 87480) complementModes = true.
+Proof. vm_compute. reflexivity. Qed.
+Lemma factors_from_certificate m : In m complementModes -> Rabs (factor m) <= q.
+Proof.
+ intro H.
+ pose proof all_mode_factors as Hb.
+ apply forallb_forall with (x:=m) in Hb; [|exact H].
+ apply Z.leb_le in Hb. apply Z.abs_le in Hb.
+ destruct Hb as [Hl Hu].
+ apply IZR_le in Hl. apply IZR_le in Hu.
+ change (-87480 <= IZR (numerator (l m)))%R in Hl.
+ change (IZR (numerator (l m)) <= 87480)%R in Hu.
+ apply (proj2 (abs_interval _ _)).
+ unfold q,factor. lra.
+Qed.
+Fixpoint coordinates (ms:list Mode) (a:list R) : list (R*R) :=
+ match ms,a with m::mt,x::xt => (factor m,x)::coordinates mt xt | _,_ => [] end.
+Lemma coordinates_valid ms a :
+ (forall m, In m ms -> Rabs (factor m)<=q) -> Valid (coordinates ms a).
+Proof.
+ revert a. induction ms as [|m ms IH]; intros a H; destruct a as [|x xs]; simpl; try (intros z Hz; contradiction).
+ intros z [<-|Hz]; simpl.
+ - apply H; simpl; auto.
+ - apply (IH xs); [intros w Hw; apply H; simpl; auto|exact Hz].
+Qed.
+Theorem concrete_squared_operator_bound a n :
+ energy (orbit (coordinates complementModes a) n) <= (q*q)^n*energy (coordinates complementModes a).
+Proof. apply squared_operator_bound. apply coordinates_valid. exact factors_from_certificate. Qed.
+Theorem concrete_uniform_operator_limit :
+ forall delta:R, 0<delta -> exists N:nat, forall n:nat, (N<=n)%nat ->
+ forall a:list R, energy (coordinates complementModes a)<=1 ->
+ energy (orbit (coordinates complementModes a) n)<delta.
+Proof.
+ intros d Hd. destruct (uniform_operator_limit d Hd) as [N HN].
+ exists N. intros n Hn a Ha. apply HN; auto.
+ apply coordinates_valid. exact factors_from_certificate.
+Qed.
+Close Scope R_scope.
+Open Scope Z_scope.
+Definition mask (c:Z) : Z := if Z.eqb c 6 || Z.eqb c 30 then 1 else 0.
+Theorem projector_identities : forallb (fun c =>
+ Z.eqb (mask c*mask c) (mask c) && Z.eqb (ksq c*mask c) 0 &&
+ Z.eqb (numerator c*mask c) (99144*mask c)) nodes = true.
+Proof. vm_compute. reflexivity. Qed.
+Theorem extremal_sector_present : existsb (fun m => Z.eqb (l m) 12) complementModes = true.
+Proof. vm_compute. reflexivity. Qed.
+Print Assumptions concrete_squared_operator_bound.
+Print Assumptions concrete_uniform_operator_limit.
+
 End ConcreteE47.
