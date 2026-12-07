@@ -1,0 +1,25 @@
+# Bound ⑨ — nonlinear Casimir–Lagrangian grid bridge
+
+Theorem sources: [GridBounds.lean](GridBounds.lean), [GridBounds.v](GridBounds.v), [ConcreteE47.lean](ConcreteE47.lean), [ConcreteE47.v](ConcreteE47.v). [Pinned compiler runs](https://github.com/nicholaskouns-create/E47-Kartekeya/actions/workflows/grid-concrete-e47.yml).
+
+## Composed invariant
+Let P=P47, Q=I-P, K=(C-6I)(C-30I), Gamma=I-K²/99144, q=15/17. For a nonlinear step N and rho_next=Gamma N(rho), define V=||Q rho||², U=||Q N(rho)||². Require U-V=-D omega²+r, r<=D omega². From the exact concrete filter certificate, V_next<=q² U<=q² V. Hence V_n<= (225/289)^n V_0, e_n<=q^n e_0 for e=||Q rho||, and e_0=0 implies e_n=0. For a calibrated readout |Fpost-Ftarget|<=c e with c>=0, the corresponding envelope is c q^n e_0. Physical hypotheses from ①–③ and ⑤–⑦ must hold at every certified sample; the composed theorem proves ④ and ⑧/⑧′ along the trajectory. It does not derive persistence of every physical hypothesis from an initial grid point.
+
+| Obligation | Lean / Coq identifier |
+|---|---|
+| Physical premise record and all conditional conclusions | GridHyp, GridSafe, grid_physical_bounds |
+| Nonlinear dissipation and geometric energy | nonlinear_casimir_energy_bridge |
+| Norm and zero leakage | nonlinear_casimir_norm_bridge |
+| Physical bounds, energy, norm, flow readout, limit and zero leakage | nonlinear_casimir_lagrangian_bridge |
+| Exact certified Casimir filter (no externally supplied q inequality) | ConcreteE47.grid_filter_step |
+| Concrete 78-amplitude realization | ConcreteE47.concrete_nonlinear_grid_bridge, concrete_nonlinear_energy_bridge |
+
+Lean core has rational amplitudes and the norm formulation explicitly takes a nonnegative square-root representative; the squared-energy formulation needs no square root. Coq uses real amplitudes. The original concrete mode certificate is retained. The nonlinear balance is an assumption on a calibrated physical lift, not a consequence of generic Lyapunov monotonicity or a frequency-only time series. No claim is made that arbitrary nonlinear torsion or gravitational dynamics meet it. Kernel confinement does not freeze the protected component; conservation of P rho requires a separate preservation identity for N.
+
+## Executed witness
+[Python and eight-qubit simulation receipt](nonlinear-python-receipt.json). Independent exact rational synthetic grid points satisfy the original physical hypotheses and the composed envelope. In all 125 spectral coordinates use N(rho)=P rho+Q rho/(1+||Q rho||²). The eight-qubit unitary simulates Gamma after classical nonlinear preprocessing, not a nonlinear quantum gate.
+
+## Telemetry and publication
+NESO, ERCOT and GPPD observations retain their existing independent bounds. Recovery certification remains NOT_ESTABLISHED until the lift, nonlinear balance and readout comparison are supplied for a physical model, with provenance and parameter units. A finite measured trace alone does not prove an infinite-horizon envelope. Existing warnings remain distinct from certified conditional bounds. [Instrument](../index.html) · [Observed Dynamics](../observatory.html) · [Bridge laboratory](../bridge.html).
+
+The prior build logs and receipts are historical snapshots. The current bridge compilation receipt and SHA-256 manifest identify the exact extended source revision. This is a proof-carrying architecture research artifact, not an operational grid security guarantee or a submitted funding application.
