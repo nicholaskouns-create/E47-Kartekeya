@@ -163,36 +163,71 @@ def exact_rocof():
     return dict(symbolic_gap="f0*(dPmax-|dP|)/(2H)", symbolic_ok=bool(symbolic_ok), exact_cases=n, exact_violations=bad)
 
 
+ESO_9AUG = dict(
+    event="GB-2019-08-09-155233",
+    inertia_prior_mvas=219632, inertia_label="reported: National Grid ESO LFDD 09/08/2019 incident report, appendices Q42, inertia immediately prior to the trip (16:52 BST)",
+    inertia_url="https://www.ofgem.gov.uk/sites/default/files/docs/eso_technical_report_-_appendices_-_final.pdf",
+    loss_stages=[("initial: 150 MW embedded (vector shift) + 737 MW Hornsea + 244 MW Little Barford steam turbine", 1131),
+                 ("+ 350 MW embedded tripped on RoCoF protection (cumulative)", 1481)])
+SCHEDULED_HINTS = {"GB-2019-08-11-225959": "probably scheduled change rather than a trip (starts 1 s before 23:00 UTC = 00:00 BST)",
+                   "GB-2019-07-14-210031": "starts 31 s after 22:00 BST settlement-period boundary; part of the drop may be scheduled"}
+ROCOF_CAVEAT = "NESO data are 1 s samples: measured RoCoF is a 1 s average, so the inertial RoCoF just after a step can be larger. 'Inside the bound' is therefore weaker than a proof."
+
+
 def check_b1(aggs, events):
     exact = exact_rocof()
     table = []
     for r in aggs:
-        for key in ("E_disp_mws", "E_inst_mws"):
-            if r[key] <= 0:
-                continue
         if r["E_disp_mws"] > 0 and r["E_inst_mws"] > 0:
             table.append(dict(code=r["code"], f0=r["f0"], dPmax_mw=r["dPmax_mw"],
                               rocof_bound_disp=r["f0"] * r["dPmax_mw"] / (2 * r["E_disp_mws"]),
                               rocof_bound_inst=r["f0"] * r["dPmax_mw"] / (2 * r["E_inst_mws"])))
-    ev_out = []
+    gb = next(r for r in aggs if r["code"] == "GBR")
+    f0 = gb["f0"]
+    E_lo, E_hi = gb["E_disp_mws"], gb["E_inst_mws"]      # GPPD GB kinetic-energy bracket
+    dp_gb = gb["dPmax_mw"]                                # largest GB plant (Pembroke), N-1 loss proxy
+    rows = []
     for e in events:
-        try:
-            f0 = float(e.get("f0", e.get("f0_hz", 50)))
-            dp = float(e.get("dP_max_mw", e.get("dPmax_mw", e.get("loss_mw"))))
-            E = e.get("kinetic_energy_mws", e.get("inertia_mws", e.get("E_mws")))
-            if E is None and "inertia_gvas" in e:
-                E = float(e["inertia_gvas"]) * 1000
-            E = float(E)
-            meas = abs(float(e.get("measured_rocof_hz_s", e.get("rocof_hz_s", e.get("max_rocof_hz_s")))))
-        except (TypeError, ValueError):
-            ev_out.append(dict(event=e.get("id", e.get("name")), status="SKIPPED (fields missing)"))
-            continue
-        bound = f0 * dp / (2 * E)
-        ev_out.append(dict(event=e.get("id", e.get("name")), f0=f0, dP_max_mw=dp, kinetic_energy_mws=E,
-                           measured_rocof_hz_s=meas, bound_hz_s=bound, margin=1 - meas / bound,
-                           status="PASS" if meas <= bound else "FAIL"))
-    ok = exact["symbolic_ok"] and exact["exact_violations"] == 0 and all(x["status"] != "FAIL" for x in ev_out)
-    return dict(status="PASS" if ok else "FAIL", exact=exact, measured_events=ev_out,
+        meas_fit = abs(float(e["measured_rocof_hz_per_s"]))
+        meas_1s = abs(float(e["rocof_alternatives_hz_per_s"]["steepest_1s_difference_within_5s"]))
+        st = e.get("delta_f_inf_status", "")
+        row = dict(event=e["event"], timestamp_utc=e["timestamp"],
+                   measured_rocof_2s_fit_hz_s=meas_fit, measured_rocof_steepest_1s_hz_s=meas_1s,
+                   nadir_hz=e.get("nadir_hz"), delta_f_inf_hz=e.get("delta_f_inf_hz"),
+                   delta_f_inf_settled=st.startswith("quasi-steady"),
+                   scheduled_flag=SCHEDULED_HINTS.get(e["event"]),
+                   two_stage="two-stage" in (e.get("onset_override_note") or ""))
+        # GPPD GB envelope: loss <= largest plant, inertia in [E_lo, E_hi]
+        b_lo = f0 * dp_gb / (2 * E_lo)   # lower-inertia end -> larger bound
+        b_hi = f0 * dp_gb / (2 * E_hi)   # upper-inertia end -> tighter bound
+        row["gppd_envelope"] = dict(
+            dPmax_mw=dp_gb, dPmax_label=f"largest GB plant in GPPD ({gb['dPmax_plant']})",
+            E_mws=[E_lo, E_hi], bound_hz_s=[round(b_hi, 4), round(b_lo, 4)],
+            inside_all=meas_1s <= min(b_lo, b_hi), inside_some=(min(b_lo, b_hi) < meas_1s <= max(b_lo, b_hi)),
+            implied_min_loss_mw=[round(meas_1s * 2 * E_lo / f0, 1), round(meas_1s * 2 * E_hi / f0, 1)],
+            implied_label="loss needed for the measured |RoCoF| to equal the bound, for inertia at each end of the GPPD bracket")
+        if e["event"] == ESO_9AUG["event"]:
+            E = ESO_9AUG["inertia_prior_mvas"]
+            rep = []
+            for lab, dp in ESO_9AUG["loss_stages"]:
+                b = f0 * dp / (2 * E)
+                rep.append(dict(loss_stage=lab, dP_mw=dp, inertia_mvas=E, bound_hz_s=round(b, 4),
+                                fit_inside=meas_fit <= b, steepest_1s_inside=meas_1s <= b))
+            row["reported_eso"] = dict(label=ESO_9AUG["inertia_label"], url=ESO_9AUG["inertia_url"], cases=rep,
+                                       implied_loss_at_reported_inertia_mw=round(meas_1s * 2 * E / f0, 1))
+        rows.append(row)
+    n = len(rows)
+    env_all = sum(r["gppd_envelope"]["inside_all"] for r in rows)
+    rep = next((r["reported_eso"] for r in rows if "reported_eso" in r), None)
+    ok = exact["symbolic_ok"] and exact["exact_violations"] == 0
+    summary = dict(events=n, envelope_inside_all=env_all,
+                   envelope_inside_some=sum(r["gppd_envelope"]["inside_some"] for r in rows),
+                   envelope_outside_all=n - env_all - sum(r["gppd_envelope"]["inside_some"] for r in rows),
+                   reported_9aug=[dict(loss_stage=c["loss_stage"], bound=c["bound_hz_s"], fit_inside=c["fit_inside"],
+                                       steepest_1s_inside=c["steepest_1s_inside"]) for c in (rep or {}).get("cases", [])],
+                   caveat=ROCOF_CAVEAT,
+                   envelope_note="For events other than 9 Aug the infeed loss is not published; the envelope uses GPPD inputs (GB inertia bracket, largest GB plant as loss). It is informative only if the actual loss did not exceed that plant.")
+    return dict(status="PASS" if ok else "FAIL", exact=exact, measured_events=rows, measured_summary=summary,
                 measured_events_note=None if events else "frequency/events.json not present; measured-RoCoF check not run",
                 per_area_count=len(table)), table
 
@@ -448,24 +483,37 @@ def check_b8():
 
 def formal_hook():
     fdir = ROOT / "formal"
-    files = sorted(p for p in fdir.glob("*") if p.suffix in (".lean", ".v")) if fdir.exists() else []
-    return dict(present=bool(files), files={p.name: sha(p) for p in files},
-                note="formal/ is maintained by HEPData Cert; hashes recorded only, provers not run here")
+    files = sorted(p for p in fdir.glob("*") if p.is_file()) if fdir.exists() else []
+    out = dict(present=any(p.suffix in (".lean", ".v") for p in files), files={p.name: sha(p) for p in files})
+    sums = fdir / "SHA256SUMS"
+    if sums.exists():
+        chk = {}
+        for line in sums.read_text().splitlines():
+            if line.strip():
+                h, n = line.split(None, 1); chk[n.strip()] = (fdir / n.strip()).exists() and sha(fdir / n.strip()) == h
+        out["sha256sums_ok"] = all(chk.values())
+    return out
 
 
 def load_events():
     p = ROOT / "frequency" / "events.json"
     if not p.exists():
-        return [], None
+        return [], None, {}
     d = json.loads(p.read_text())
     ev = d.get("events", d) if isinstance(d, dict) else d
-    return (ev if isinstance(ev, list) else []), sha(p)
+    fdir = ROOT / "frequency"
+    files = sorted(str(x.relative_to(ROOT)) for x in fdir.rglob("*") if x.is_file() and "data" not in x.relative_to(fdir).parts)
+    meta = dict(files={f: sha(ROOT / f) for f in files}, dataset=d.get("dataset", {}).get("name"),
+                licence=d.get("dataset", {}).get("license"),
+                attribution="Supported by National Energy SO Open Data",
+                raw_data="frequency/data/ (NESO monthly 1 s CSVs, ~270 MB) not committed; see frequency/README.md")
+    return (ev if isinstance(ev, list) else []), sha(p), meta
 
 
 def main():
     t0 = time.time()
     aggs, gsum = gppd_aggregates()
-    events, ev_sha = load_events()
+    events, ev_sha, freq_meta = load_events()
     b1, rocof_table = check_b1(aggs, events)
     b2, b2_rows = check_b2(aggs)
     b3 = check_b3(aggs)
@@ -498,7 +546,7 @@ def main():
                       earth_engine_id="WRI/GPPD/power_plants", earth_engine_version="1.1.0", licence="CC-BY-4.0",
                       citation="Global Energy Observatory, Google, KTH, University of Groningen, WRI (2018/2021). Global Power Plant Database."),
             matpower={p: dict(sha256=sha(DATA / p), url=f"https://raw.githubusercontent.com/MATPOWER/matpower/master/data/{p}", licence="BSD-3-Clause") for p in ("case14.m", "case118.m")},
-            frequency_events=dict(present=bool(events), sha256=ev_sha, path="frequency/events.json"),
+            frequency_events=dict(present=bool(events), sha256=ev_sha, path="frequency/events.json", **freq_meta),
             earth_engine_catalog_other_relevant=["BNU/FGS/CCNL/v1 (night lights, demand proxy)", "ECMWF/ERA5/HOURLY (wind/solar resource)", "EDF/OGIM/current (oil and gas infrastructure)"]),
         formal=formal_hook(), assumptions=ASSUMPTIONS,
         environment=dict(python=platform.python_version(), numpy=np.__version__, pandas=pd.__version__, sympy=sp.__version__,
@@ -508,11 +556,6 @@ def main():
     (ROOT / "aggregates.json").write_text(json.dumps(dict(
         source="WRI GPPD v1.3.0 (EE WRI/GPPD/power_plants)", assumptions=ASSUMPTIONS, areas=aggs,
         steady_state=b2_rows, heff=b7_rows, rocof=rocof_table), indent=1) + "\n")
-    files = ["validate_grid.py", "fetch_data.sh", "results.json", "aggregates.json"]
-    files += [f"formal/{n}" for n in res["formal"]["files"]]
-    if events:
-        files.append("frequency/events.json")
-    (ROOT / "SHA256SUMS").write_text("".join(f"{sha(ROOT / f)}  {f}\n" for f in files))
     print(json.dumps(res["summary"], indent=1)); print("overall", res["status"])
     return 0 if res["status"] == "PASS" else 1
 
