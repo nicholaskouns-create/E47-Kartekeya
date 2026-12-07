@@ -644,13 +644,13 @@ Proof.
  assert (HV:forall k, 0<=V k) by (intro k; rewrite Henergy; nra).
  destruct (nonlinear_casimir_energy_bridge V U (fun k=>gw(g k)) r D HV HB HD HF) as [HM [HVb HVl]].
  destruct (nonlinear_casimir_norm_bridge V U (fun k=>gw(g k)) r e D HE Henergy HB HD HF) as [HN [HL HZ]].
- repeat split.
+ split.
  - intro k. split; [apply grid_physical_bounds; apply HG|apply HM].
- - exact HVb.
- - exact HN.
- - intro n. eapply Rle_trans; [apply HR|]. apply Rmult_le_compat_l; auto.
- - exact HL.
- - exact HZ.
+ - split; [exact HVb|].
+   split; [exact HN|].
+   split.
+   + intro n. eapply Rle_trans; [apply HR|]. apply Rmult_le_compat_l; auto.
+   + split; [exact HL|exact HZ].
 Qed.
 Print Assumptions nonlinear_casimir_energy_bridge.
 Print Assumptions nonlinear_casimir_lagrangian_bridge.

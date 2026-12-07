@@ -6,7 +6,7 @@ QF=F(15,17)
 def physical(e):
     H=F(1000); f0=F(50); dp=2*e; dpmax=F(4); fd=f0*dp/(2*H)
     K=F(100); loss=2*e; df=-loss/K; dfcrit=F(1,2)
-    M=F(2); w=e; wmax=F(1); acc=2*e; tc=F(1,10); tcrit=F(1,5)
+    M=2*H/f0; w=e; wmax=F(1); acc=2*e; tc=F(1,10); tcrit=F(1,5)
     dw=f0*acc*tc/(2*H); dwcrit=F(1,10)
     den=F(2); L=F(1); pre=F(10); out=2*e; post=pre+L*out/den; cap=F(15)
     hs=F(800); hv=F(200); hm=F(500); R=F(1); worst=f0*dpmax/(2*(hs+hv))
@@ -55,5 +55,36 @@ def run():
     pre=a.copy(); pre[~keep]/=1+initial**2; pre7=np.pad(S@pre,(0,3))
     actual=(W@np.r_[pre7,np.zeros(128)])[:128]
     unit=float(np.linalg.norm(W.T@W-np.eye(256),ord=2)); err=float(np.linalg.norm(actual-G7@pre7)); assert unit<1e-12 and err<1e-12
-    return dict(status='PASS',scope='synthetic normalized physical witness and concrete encoded nonlinear map; no measured physical recovery certification',q='15/17',energy_ratio='225/289',exact_physical_steps=exact_steps,physical_hypothesis_sets=exact_steps+1,carrier_dimension=125,protected_dimension=47,complement_dimension=78,nonlinear_steps=220,max_step_ratio=max_ratio,energy_violations=energy_violations,protected_coordinate_drift=max_leak,initial_error=initial,final_error=float(np.linalg.norm(x[~keep])),bound_220=q**220*initial,quantum_qubits=8,unitarity_residual=unit,linear_stage_postselection_error=err,telemetry_coupling='NOT_ESTABLISHED')
+    # Explicit Euler specialization from GridBounds: M=2H/f0, D>0.
+    M,D,h=F(40),F(1,2),F(20)
+    assert 0<h<=2*M/D
+    ef=1-h*D/M
+    for hh in (F(0),M/D,2*M/D,h):
+        assert abs(1-hh*D/M)<=1
+    e=F(1,2); e0=e
+    for k in range(5):
+        physical(e)
+        V=e*e; u=ef*min(F(1),abs(e))*e; U=u*u
+        r=U-V+D*e*e; en=QF*u
+        assert U<=V and r<=D*e*e and en*en<=QF*QF*V
+        assert 0<=en<=QF**(k+1)*e0
+        e=en
+    physical(e)
+    x=a.copy(); eratio=0.; zero_at=None; ebad=0
+    for k in range(220):
+        v=x[~keep]; oldnorm=float(np.linalg.norm(v)); y=x.copy()
+        y[~keep]=factors[~keep]*float(ef)*np.minimum(1,np.abs(v))*v
+        newnorm=float(np.linalg.norm(y[~keep]))
+        ebad+=int(newnorm>q*oldnorm+1e-300)
+        eratio=max(eratio,newnorm/oldnorm if oldnorm>0 else 0.)
+        assert np.array_equal(y[keep],p)
+        if newnorm==0 and zero_at is None: zero_at=k+1
+        x=y
+    assert ebad==0
+    explicit=dict(M=str(M),D=str(D),h=str(h),euler_multiplier=str(ef),
+        exact_physical_steps=5,exact_final_error=float(e),spectral_steps=220,
+        max_step_ratio=eratio,violations=ebad,protected_drift=0.,
+        zero_at_float_norm_resolution=zero_at,final_error=float(np.linalg.norm(x[~keep])),
+        bound_220=q**220*initial)
+    return dict(status='PASS',scope='synthetic normalized physical witness and concrete encoded nonlinear map; no measured physical recovery certification',q='15/17',energy_ratio='225/289',exact_physical_steps=exact_steps,physical_hypothesis_sets=exact_steps+1,carrier_dimension=125,protected_dimension=47,complement_dimension=78,nonlinear_steps=220,max_step_ratio=max_ratio,energy_violations=energy_violations,protected_coordinate_drift=max_leak,initial_error=initial,final_error=float(np.linalg.norm(x[~keep])),bound_220=q**220*initial,quantum_qubits=8,unitarity_residual=unit,linear_stage_postselection_error=err,telemetry_coupling='NOT_ESTABLISHED',explicit_euler=explicit)
 if __name__=='__main__': print(json.dumps(run(),indent=2))
