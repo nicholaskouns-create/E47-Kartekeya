@@ -1004,3 +1004,83 @@ theorem nonlinear_casimir_lagrangian_bridge
 #print axioms GridBounds.nonlinear_casimir_energy_bridge
 #print axioms GridBounds.nonlinear_casimir_lagrangian_bridge
 end GridBounds
+
+
+namespace GridBounds
+
+/-- The two constants refer to different mathematical quantities. -/
+abbrev q_e47 : Rat := 15/17
+abbrev omega_c : Rat := 47/125
+theorem q_ne_omega_c : q_e47 ≠ omega_c := by grind
+
+/-- The scalar Euler damping multiplier is nonexpansive on the entire closed stability interval. -/
+theorem euler_factor_nonexpansive {M D h : Rat}
+    (hM : 0 < M) (hD : 0 < D) (hh : 0 ≤ h) (hs : h ≤ 2*M/D) :
+    (1-h*D/M).abs ≤ 1 := by
+  have hp : 0 ≤ h*D := Rat.mul_nonneg hh (Rat.le_of_lt hD)
+  have hb := (le_div_iff_pos hD).mp hs
+  have hn : 0 ≤ h*D/M := (le_div_iff_pos hM).mpr (by grind)
+  have ht : h*D/M ≤ 2 := (div_le_iff_pos hM).mpr (by grind)
+  apply abs_le_iff'.mpr
+  constructor <;> grind
+
+/-- A state-dependent nonlinear gain, not a presumed contraction recurrence. -/
+def clipGain (x : Rat) : Rat := if x.abs ≤ 1 then x.abs else 1
+
+theorem clipGain_bounds (x : Rat) : 0 ≤ clipGain x ∧ clipGain x ≤ 1 := by
+  unfold clipGain
+  split
+  · exact ⟨Rat.abs_nonneg, by assumption⟩
+  · constructor <;> grind
+
+def nonlinearEuler (M D h x : Rat) : Rat := (1-h*D/M)*clipGain x*x
+
+theorem nonlinearEuler_abs_le {M D h : Rat}
+    (hM : 0 < M) (hD : 0 < D) (hh : 0 ≤ h) (hs : h ≤ 2*M/D) (x : Rat) :
+    (nonlinearEuler M D h x).abs ≤ x.abs := by
+  have hg := clipGain_bounds x
+  have hf := euler_factor_nonexpansive hM hD hh hs
+  unfold nonlinearEuler
+  rw [abs_mul', abs_mul', Rat.abs_of_nonneg hg.1]
+  have ha := Rat.mul_le_mul_of_nonneg_right hf hg.1
+  have hb : (1-h*D/M).abs * clipGain x ≤ 1 := by grind
+  have hc := Rat.mul_le_mul_of_nonneg_right hb (Rat.abs_nonneg (x := x))
+  grind
+
+theorem nonlinearEuler_energy_le {M D h : Rat}
+    (hM : 0 < M) (hD : 0 < D) (hh : 0 ≤ h) (hs : h ≤ 2*M/D) (x : Rat) :
+    nonlinearEuler M D h x * nonlinearEuler M D h x ≤ x*x := by
+  have H := sq_le_sq_of_abs_le (nonlinearEuler_abs_le hM hD hh hs x)
+  have E : x.abs*x.abs = x*x := by
+    by_cases hx : 0 ≤ x
+    · rw [Rat.abs_of_nonneg hx]
+    · rw [Rat.abs_of_nonpos (Rat.le_of_lt (Rat.not_le.mp hx))]
+      grind
+  rw [E] at H
+  exact H
+
+/-- Modal Euler-Lyapunov to Casimir contraction; gamma is supplied by the concrete census. -/
+theorem euler_lyapunov_implies_e47_contraction
+    {M D h : Rat} (hM : 0 < M) (hD : 0 < D) (hh : 0 ≤ h) (hs : h ≤ 2*M/D)
+    (x gamma : Nat → Rat) (hg : ∀ k, (gamma k).abs ≤ q_e47)
+    (hu : ∀ k, x (k+1) = gamma k * nonlinearEuler M D h (x k)) :
+    (∀ k, (x (k+1)).abs ≤ q_e47*(x k).abs) ∧
+    (∀ n, (x n).abs ≤ q_e47^n*(x 0).abs) ∧
+    SeqLim (fun n => (x n).abs) 0 ∧
+    (x 0 = 0 → ∀ n, (x n).abs = 0) := by
+  have hq : 0 ≤ q_e47 := by grind
+  have hstep : ∀ k, (x (k+1)).abs ≤ q_e47*(x k).abs := by
+    intro k
+    rw [hu k, abs_mul']
+    exact Rat.le_trans (Rat.mul_le_mul_of_nonneg_right (hg k) Rat.abs_nonneg)
+      (Rat.mul_le_mul_of_nonneg_left (nonlinearEuler_abs_le hM hD hh hs (x k)) hq)
+  have hb := geometric_bound hq hstep
+  refine ⟨hstep, hb, geometric_limit hq (by grind) (fun _ => Rat.abs_nonneg) hstep, ?_⟩
+  intro hz n
+  have h := hb n
+  rw [hz, Rat.abs_zero] at h
+  have hn : 0 ≤ (x n).abs := Rat.abs_nonneg
+  grind
+
+#print axioms GridBounds.euler_lyapunov_implies_e47_contraction
+end GridBounds
