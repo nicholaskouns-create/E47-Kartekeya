@@ -8,6 +8,8 @@ on:
       - 'website/interfaces/grid-stability/formal/cg/*.v'
       - 'website/interfaces/grid-stability/formal/cohomology/*.lean'
       - 'website/interfaces/grid-stability/formal/cohomology/*.v'
+      - 'website/interfaces/grid-stability/formal/su3/*.lean'
+      - 'website/interfaces/grid-stability/formal/su3/*.v'
       - '.github/workflows/e47-cg-cascade.yml'
 permissions:
   contents: write
