@@ -71,4 +71,6 @@ files = ["validate_grid.py", "build_html.py", "make_certificate.py", "fetch_data
 files += sorted(f"formal/{p.name}" for p in (R / "formal").glob("*") if p.is_file())
 files += sorted(str(p.relative_to(R)) for p in (R / "frequency").rglob("*")
                 if p.is_file() and "data" not in p.relative_to(R / "frequency").parts)
+if (R / "og-image.png").exists():
+    files.append("og-image.png")  # link-share (Open Graph) image
 (R / "SHA256SUMS").write_text("".join(f"{sha(R / f)}  {f}\n" for f in files))
