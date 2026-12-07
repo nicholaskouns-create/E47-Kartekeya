@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "basis_rank": 8,
+  "adjoint_casimir": [
+    2,
+    2,
+    2,
+    6,
+    6,
+    6,
+    6,
+    6
+  ],
+  "tensor_dimension": 125,
+  "casimir_nodes": [
+    0,
+    2,
+    6,
+    12,
+    20,
+    30,
+    42
+  ],
+  "multiplicities": [
+    1,
+    9,
+    25,
+    28,
+    27,
+    22,
+    13
+  ],
+  "kernel_rank": 47,
+  "selector_rank": 78,
+  "q": "15/17",
+  "gap": 11664,
+  "top": 186624,
+  "scope": "Exact matrix and spectral census; principal SO(3) image, not full SU(3) invariance."
+}
