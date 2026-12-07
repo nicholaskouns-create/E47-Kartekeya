@@ -1,0 +1,41 @@
+GridBounds.lean build log
+date: 2026-12-07 13:47 PST
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib: not used (import Init only)
+command: lean GridBounds.lean
+----------------------------------------------------------------
+'GridBounds.rocof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.steady_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.steady_state_not_nadir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.kinetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.lyapunov_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.lyapunov_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.lyapunov_limit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.clearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.lemma6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.lemma6prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.n1_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.n1_flow_magnitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.heff_rmax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.strict_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.step_of_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.geometric_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.pow_seq_lim_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.geometric_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.geometric_bound_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.Algebra.Gam_mul_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.Algebra.P_mul_Gam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.Algebra.P_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.Algebra.residual_eq_Q_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.Algebra.Q_iter_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.spectral_factor_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.spectral_q_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.e47_residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.e47_residual_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.Lambda_in_E47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridBounds.rank_ratio_not_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code=0
+----------------------------------------------------------------
+grep -nE '\b(sorry|admit|Admitted)\b|^\s*axiom\b' GridBounds.lean
+matches: 0

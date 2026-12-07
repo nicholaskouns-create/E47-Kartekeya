@@ -50,3 +50,16 @@ Run: `./fetch_data.sh && python3 validate_grid.py && python3 build_html.py && py
 
 Inertia constants: Kundur, *Power System Stability and Control* (1994) Table 3.2; nuclear central value from Ayamolowo et al. (2022) Table 4.
 These are bounds under stated hypotheses, not a grid security study. Where a hypothesis fails (e.g. |LODF| > 1 on 64 case118 pairs, or areas whose kinetic energy is below Hₘᵢₙ) the instrument says so.
+
+## Follow-up: measured events and formal proofs
+
+- `frequency/` (CERN Spectral): 16 NESO GB frequency events, Jul–Sep 2019, 1 s resolution (`events.json`, `extract_events.py`, `plots/`). NESO Open Data Licence v1.0 — **Supported by National Energy SO Open Data**. Raw monthly CSVs in `frequency/data/` (~170 MB) are not committed.
+- `formal/` (HEPData Cert): `GridBounds.lean` (Lean 4.36 core) and `GridBounds.v` (Coq 8.20 stdlib) with build logs; `README_formal.md` maps each bound to its theorems. Gaps noted there: ④ limit existence only in Coq; operator-level lim Γⁿ = P₄₇ not formalized. (Earlier drafts of the same files, written before the split, are kept locally in `formal-draft-sf/`, not committed.)
+
+Measured RoCoF vs bound ① (`results.json` → `bounds.1_rocof.measured_summary`):
+- All 16 events have their steepest 1 s |ḟ| inside the GPPD-based GB envelope (0.204–0.442 Hz/s; GB inertia bracket 123.2–266.8 GW·s, largest GB plant 2,180 MW as loss proxy).
+- 9 Aug 2019, ESO reported inputs (inertia 219,632 MVA·s): with the initial 1,131 MW loss the bound is 0.1287 Hz/s — the 2 s-fit 0.1125 is inside, the steepest 1 s 0.151 is outside. With the cumulative 1,481 MW loss (incl. 350 MW tripped on RoCoF protection) the bound is 0.1686 Hz/s — both inside. Implied loss at the reported inertia: 1,327 MW.
+- RoCoF from 1 s samples is a 1 s average; sub-second inertial RoCoF can be larger.
+- Flags kept: Δf∞ not settled (6 of the other 15, plus 9 Aug null), scheduled-like (14 Jul 21:00:31, 11 Aug 22:59:59 UTC), two-stage (11 Jul 07:53:15 UTC).
+
+`sample_machine_certificates_row-002.json` (MC-GRID-STABILITY-20261207-002) is the follow-up certificate; it has not been inserted into Supabase.

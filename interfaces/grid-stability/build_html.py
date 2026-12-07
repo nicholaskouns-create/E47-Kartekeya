@@ -12,7 +12,7 @@ summary = dict(status=res["status"], per=res["summary"], gbr=res["gbr_consistenc
                n1_14={k: b["6_6prime_n_minus_1_case14"][k] for k in ("pairs", "hyp", "hyp_fail", "bridges", "v6", "v6p", "max_abs_lodf", "mode")},
                n1_118={k: b["6_6prime_n_minus_1_case118"][k] for k in ("pairs", "hyp", "hyp_fail", "bridges", "v6", "v6p", "max_abs_lodf", "conclusion_fails_without_hyp", "mode")},
                e47={k: b["8_8prime_contraction_e47"][k] for k in ("dim_E47", "q_exact", "omega_c", "max_step_ratio")},
-               events=b["1_rocof"]["measured_events"], nadir=b["2_steady_state"]["nadir_caveat"],
+               measured=b["1_rocof"].get("measured_summary", {}), events=b["1_rocof"]["measured_events"], formal=res.get("formal", {}), freq=res["provenance"].get("frequency_events", {}), nadir=b["2_steady_state"]["nadir_caveat"],
                validator_sha256=res["environment"]["validator_sha256"], generated=res["generated"],
                gppd_sha256=res["provenance"]["gppd"]["sha256"])
 H = {k: v for k, v in res["assumptions"]["H_per_fuel_s"].items() if v["central"] > 0}
@@ -27,12 +27,13 @@ html = r"""<!doctype html>
 <style>
 html{color-scheme:light dark}body{max-width:60rem;margin:auto;padding:1rem;font:1.08rem/1.6 Georgia,serif}
 h1{font-size:clamp(1.4rem,4vw,2.2rem);margin-bottom:.2rem}h2{font-size:1.2rem;margin:.2rem 0}
-section{border-top:1px solid #8888;padding:.9rem 0;overflow-wrap:anywhere}a{color:inherit}
+section{border-top:1px solid #8888;padding:.9rem 0;overflow-wrap:break-word}a{color:inherit}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.4rem 1.4rem}
 label{display:block;font-size:.95rem}input[type=range]{width:100%}select{font:inherit;max-width:100%}
 .out{font-variant-numeric:tabular-nums}.pass{color:#2a8a3a}.fail{color:#c0392b}.muted{opacity:.7;font-size:.9rem}
 table{border-collapse:collapse;font-size:.92rem;width:100%}td,th{border-bottom:1px solid #8884;padding:.15rem .4rem;text-align:left;vertical-align:top}
-canvas{width:100%;height:220px;border:1px solid #8886}code{font-size:.9em}
+canvas{display:block;width:100%;height:220px;border:1px solid #8886}code{font-size:.9em}
+#mtab td,#mtab th{white-space:nowrap}
 </style>
 <main data-evidence-class="E1">
 <h1>Grid stability instrument</h1>
@@ -65,9 +66,20 @@ canvas{width:100%;height:220px;border:1px solid #8886}code{font-size:.9em}
 <div class="muted">Trace: aggregate swing + first-order governor (T_g = 8 s). Δf∞ is the dashed line, −Δf_crit the red line. The nadir can cross the limit while Δf∞ does not: ② bounds the steady state, not the nadir.</div>
 </section>
 
+
+<section id="measured"><h2>Measured grid-frequency events (Great Britain, NESO, Jul–Sep 2019)</h2>
+<div id="msum"></div>
+<div style="overflow-x:auto"><table id="mtab"></table></div>
+<div id="mrep"></div>
+<div class="muted">Frequency data: NESO Data Portal, System Frequency, 1 s resolution, NESO Open Data Licence v1.0. <b>Supported by National Energy SO Open Data.</b> No NESO endorsement is implied. Events extracted by CERN Spectral (<a href="frequency/events.json">frequency/events.json</a>, <a href="frequency/README.md">README</a>, <a href="frequency/plots/events_overview.png">plot</a>).</div>
+</section>
+
+<section id="formal"><h2>Formal proofs (Lean 4.36 core, Coq 8.20)</h2><div id="fsum"></div></section>
+
 <section id="validator"><h2>Validator</h2><div id="vsum"></div></section>
 
 <section id="assume"><h2>Data and assumptions</h2>
+<div>Measured frequency: NESO System Frequency (GB, 1 s), NESO Open Data Licence v1.0 — Supported by National Energy SO Open Data.</div>
 <div>Plants: WRI Global Power Plant Database v1.3.0 (CC BY 4.0), the dataset Earth Engine hosts as <code>WRI/GPPD/power_plants</code> (EE copy v1.1.0). Network: MATPOWER case14 and case118.</div>
 <div id="htab"></div>
 <ul class="muted">
@@ -139,12 +151,28 @@ function draw(sm,dfinf,dc){
 (function(){const S=D.summary;let h=`<div>Overall: <b class="${S.status=='PASS'?'pass':'fail'}">${S.status}</b> · generated ${S.generated}</div><table><tr><th>Bound</th><th>Result</th></tr>`;
  for(const[k,v]of Object.entries(S.per))h+=`<tr><td>${k}</td><td class="${v=='PASS'?'pass':'fail'}">${v}</td></tr>`;h+='</table>';
  h+=`<div class="muted">GB check: ESO's estimate of 219,632 MVA·s just before the 9 Aug 2019 trip lies ${S.gbr.inside_bracket?'inside':'outside'} this model's GB bracket ${fmt(S.gbr.gppd_bracket_mws[0]/1000,1)}–${fmt(S.gbr.gppd_bracket_mws[1]/1000,1)} GW·s.</div>`;
- if(S.events&&S.events.length){h+='<table><tr><th>Measured event</th><th>|ḟ| measured</th><th>bound</th><th></th></tr>';S.events.forEach(e=>h+=`<tr><td>${e.event}</td><td>${fmt(e.measured_rocof_hz_s,3)}</td><td>${fmt(e.bound_hz_s,3)}</td><td class="${e.status=='PASS'?'pass':'fail'}">${e.status}</td></tr>`);h+='</table>'}
- else h+='<div class="muted">Measured-frequency events: not yet attached.</div>';
  h+=`<div class="muted">validator sha256 ${S.validator_sha256.slice(0,16)}… · GPPD sha256 ${S.gppd_sha256.slice(0,16)}…</div>`;$('vsum').innerHTML=h;
  let t='<table><tr><th>Fuel</th><th>H low</th><th>central</th><th>high</th><th>source</th></tr>';for(const[k,v]of Object.entries(D.H))t+=`<tr><td>${k}</td><td>${v.low}</td><td>${v.central}</td><td>${v.high}</td><td class="muted">${v.source}</td></tr>`;$('htab').innerHTML=t+'</table>';})();
 sel.onchange=pickArea;$('emode').onchange=pickArea;document.querySelectorAll('input,#f0').forEach(e=>e.oninput=update);
 const gb=D.areas.findIndex(a=>a.code=='GBR');sel.value=gb>=0?gb:0;pickArea();
+
+(function(){const S=D.summary,M=S.measured||{};
+ if(!S.events||!S.events.length){$('msum').textContent='No measured events attached.';return}
+ const mark=(ok,txt)=>`<span class="${ok?'pass':'fail'}">${txt||(ok?'inside':'outside')}</span>`;
+ $('msum').innerHTML=`<div>${S.events.length} events; ${M.envelope_inside_all} of ${S.events.length} have steepest-1 s |ḟ| inside the GPPD-based GB envelope (bounds ${S.events[0].gppd_envelope.bound_hz_s[0]}–${S.events[0].gppd_envelope.bound_hz_s[1]} Hz/s).</div><div class="muted">${M.caveat}</div><div class="muted">${M.envelope_note}</div>`;
+ let h='<tr><th>Event (UTC)</th><th>|ḟ| 2 s fit</th><th>|ḟ| steepest 1 s</th><th>Envelope bound Hz/s</th><th>Envelope</th><th>Implied loss MW (bracket)</th><th>Δf∞</th><th>Flags</th></tr>';
+ S.events.forEach(e=>{const g=e.gppd_envelope;const fl=[];if(!e.delta_f_inf_settled)fl.push('Δf∞ not settled');if(e.scheduled_flag)fl.push('scheduled? '+e.scheduled_flag);if(e.two_stage)fl.push('two-stage');
+  h+=`<tr><td>${e.event}<br><span class="muted">${e.timestamp_utc}</span></td><td>${e.measured_rocof_2s_fit_hz_s.toFixed(4)}</td><td>${e.measured_rocof_steepest_1s_hz_s.toFixed(3)}</td><td>${g.bound_hz_s[0]}–${g.bound_hz_s[1]}</td><td>${mark(g.inside_all,g.inside_all?'inside':'outside')}</td><td>${g.implied_min_loss_mw[0]}–${g.implied_min_loss_mw[1]}</td><td>${e.delta_f_inf_hz==null?'—':e.delta_f_inf_hz}</td><td class="muted">${fl.join('; ')}</td></tr>`});
+ $('mtab').innerHTML=h;
+ const r=S.events.find(e=>e.reported_eso);
+ if(r){let t=`<h3 style="font-size:1.05rem">9 Aug 2019: ESO reported loss and inertia</h3><table><tr><th>Loss stage (reported)</th><th>ΔP MW</th><th>Inertia MVA·s (reported)</th><th>Bound Hz/s</th><th>2 s fit ${r.measured_rocof_2s_fit_hz_s.toFixed(4)}</th><th>Steepest 1 s ${r.measured_rocof_steepest_1s_hz_s.toFixed(3)}</th></tr>`;
+  r.reported_eso.cases.forEach(c=>t+=`<tr><td>${c.loss_stage}</td><td>${c.dP_mw}</td><td>${c.inertia_mvas.toLocaleString()}</td><td>${c.bound_hz_s}</td><td>${mark(c.fit_inside)}</td><td>${mark(c.steepest_1s_inside)}</td></tr>`);
+  t+=`</table><div class="muted">Loss implied by the steepest 1 s RoCoF at ESO's reported inertia: ${r.reported_eso.implied_loss_at_reported_inertia_mw} MW. The steepest 1 s step on the NESO trace (${r.measured_rocof_steepest_1s_hz_s} Hz/s) falls in the second after onset, so it is consistent with the RoCoF-protection losses (cumulative 1,481 MW) already acting, but the timing is not resolved at 1 s.</div>`;
+  $('mrep').innerHTML=t}
+})();
+(function(){const F=D.summary.formal||{};let h=F.present?'<div>Formal layer: <a href="formal/README_formal.md">README_formal.md</a> maps each bound to its theorems. SHA256SUMS '+(F.sha256sums_ok?'<span class="pass">verified</span>':'<span class="fail">mismatch</span>')+'.</div><table><tr><th>File</th><th>sha256</th></tr>':'<div class="muted">formal/ not present</div>';
+ for(const[k,v]of Object.entries(F.files||{}))h+=`<tr><td><a href="formal/${k}">${k}</a></td><td class="muted">${v.slice(0,16)}…</td></tr>`;
+ $('fsum').innerHTML=h+(F.present?'</table>':'');})();
 </script>
 </html>
 """

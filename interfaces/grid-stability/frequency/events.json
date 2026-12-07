@@ -1,0 +1,812 @@
+{
+  "title": "Measured GB frequency events (rapid drops), NESO 1 s historic frequency, Jul-Sep 2019",
+  "produced_by": "CERN Spectral (executor) for Spectral Fabric's grid stability instrument",
+  "dataset": {
+    "name": "NESO Data Portal - System Frequency (historic frequency data, Great Britain, 1 second resolution)",
+    "publisher": "National Energy System Operator (NESO), formerly National Grid ESO",
+    "portal_url": "https://www.neso.energy/data-portal/system-frequency-data",
+    "license": "NESO Open Data Licence v1.0 (attribution required: 'Supported by National Energy SO Open Data')",
+    "license_url": "https://www.neso.energy/data-portal/neso-open-licence",
+    "resolution": "1 s",
+    "value_quantisation": "0.001 Hz",
+    "timestamp_note": "2019 monthly files carry an explicit '+0100' offset (British Summer Time); all timestamps here are converted to UTC. Cross-check: the 9 Aug 2019 onset is 15:52:33 UTC = 16:52:33 BST, matching the ESO/Ofgem timeline.",
+    "files": {
+      "2019-07": {
+        "path": "data/f-2019-7.csv",
+        "url": "https://api.neso.energy/dataset/cb1cc925-ecd8-4406-b021-3a3f368196e1/resource/da48b1fe-8e54-48fc-87b9-f6b0362422e2/download/f-2019-7.csv",
+        "sha256": "8e6c865ea6148ea832dd958d49c3667d03c33ad3109ec3596f16069157a54800",
+        "bytes": 90752632,
+        "symlink_to": null
+      },
+      "2019-08": {
+        "path": "data/f-2019-8.csv",
+        "url": "https://api.neso.energy/dataset/cb1cc925-ecd8-4406-b021-3a3f368196e1/resource/819a0821-cc6d-4909-a1ea-7dba5cab0c33/download/f-2019-8.csv",
+        "sha256": "8a519e06951d52438f5a5d178e3ca40ddb1c40d2c6b235835efa6e667d7be6b1",
+        "bytes": 90749154,
+        "symlink_to": "../../data/neso_f-2019-8.csv"
+      },
+      "2019-09": {
+        "path": "data/f-2019-9.csv",
+        "url": "https://api.neso.energy/dataset/cb1cc925-ecd8-4406-b021-3a3f368196e1/resource/9ffafdfb-cf42-46b3-802f-a6d9a45794aa/download/f-2019-9.zip",
+        "sha256": "710615de0a5195ddc3ec9a82c8bba765287f75f2f5ee02e313824f802a178e7c",
+        "bytes": 87830542,
+        "symlink_to": null
+      }
+    },
+    "continuity_checks": {
+      "2019-07": {
+        "rows": 2678400,
+        "first_utc": "2019-07-01T00:00:00+00:00",
+        "last_utc": "2019-07-31T23:59:59+00:00",
+        "timestamp_offsets_in_file": [
+          "+0100"
+        ],
+        "step_seconds_counts": {
+          "1.0": 2678399
+        },
+        "duplicate_timestamps": 0,
+        "nan_values": 0
+      },
+      "2019-08": {
+        "rows": 2678400,
+        "first_utc": "2019-08-01T00:00:00+00:00",
+        "last_utc": "2019-08-31T23:59:59+00:00",
+        "timestamp_offsets_in_file": [
+          "+0100"
+        ],
+        "step_seconds_counts": {
+          "1.0": 2678399
+        },
+        "duplicate_timestamps": 0,
+        "nan_values": 0
+      },
+      "2019-09": {
+        "rows": 2592000,
+        "first_utc": "2019-09-01T00:00:00+00:00",
+        "last_utc": "2019-09-30T23:59:59+00:00",
+        "timestamp_offsets_in_file": [
+          "+0100"
+        ],
+        "step_seconds_counts": {
+          "1.0": 2591999
+        },
+        "duplicate_timestamps": 0,
+        "nan_values": 0
+      },
+      "combined": {
+        "rows": 7948800,
+        "expected_1s_rows": 7948800,
+        "missing_seconds": 0
+      }
+    },
+    "artefact_spikes_exact_50hz_isolated": [
+      "2019-07-26T15:13:27Z",
+      "2019-08-09T12:44:13Z",
+      "2019-09-04T14:29:07Z",
+      "2019-09-04T15:27:50Z",
+      "2019-09-20T12:53:05Z"
+    ]
+  },
+  "methods": {
+    "detection": {
+      "onset_trigger": "1 s step <= -15 mHz",
+      "onset_walkback": "onset moved back to the start of the contiguous run of 1 s steps <= -10 mHz",
+      "onset_definition": "onset sample = last sample before the rapid descent begins; the disturbance lies in the 1 s interval after it",
+      "drop_criterion": "min f over [onset, onset+5 s] - f(onset) <= -120 mHz",
+      "merge": "candidates within 900 s are one event; later candidates are listed as additional_detector_hits_within_900s (same event; on 9 Aug 2019 these hits fall in the strongly oscillating part of the trace and are not interpreted as separate physical stages)",
+      "artefacts": "isolated single-sample values of exactly 50 Hz deviating > 30 mHz from both neighbours are treated as missing"
+    },
+    "pre_event_hz": "mean of samples in [onset-60 s, onset-1 s]",
+    "measured_rocof_hz_per_s": "ordinary least-squares slope of f over the 3 samples onset, onset+1 s, onset+2 s (2 s window from onset). Alternatives: first 1 s difference, steepest 1 s difference within 5 s, 3 s fit.",
+    "rocof_limitation": "At 1 s resolution the initial (inertial) RoCoF cannot be resolved below 1 s; if the disturbance starts mid-interval the first 1 s difference is diluted, and primary response within 1-2 s reduces the slope. Treat values as 1 s-averaged estimates; sub-second RoCoF can be larger in magnitude.",
+    "nadir": "minimum sample in [onset, onset+120 s]; earliest occurrence if tied (9 Aug 2019: 180 s)",
+    "delta_f_inf_hz": "mean of f over [nadir+20 s, nadir+60 s] minus pre_event_hz; window judged settled if std <= 20 mHz and |trend| <= 1.0 mHz/s"
+  },
+  "n_events": 16,
+  "events": [
+    {
+      "event": "GB-2019-07-01-072734",
+      "timestamp": "2019-07-01T07:27:34Z",
+      "onset_local_gb": "2019-07-01 08:27:34 BST",
+      "grid": "Great Britain (NESO synchronous area)",
+      "measured_rocof_hz_per_s": -0.1035,
+      "rocof_alternatives_hz_per_s": {
+        "first_1s_difference_from_onset": -0.089,
+        "steepest_1s_difference_within_5s": -0.118,
+        "steepest_1s_difference_interval_s_after_onset": [
+          1,
+          2
+        ],
+        "lsq_fit_3s_from_onset": -0.0988
+      },
+      "nadir_hz": 49.62,
+      "nadir_timestamp": "2019-07-01T07:27:40Z",
+      "nadir_seconds_after_onset": 6.0,
+      "nadir_minus_pre_event_hz": -0.3484,
+      "delta_f_inf_hz": -0.178,
+      "delta_f_inf_status": "quasi-steady (window std <= 20 mHz and |trend| <= 1 mHz/s)",
+      "pre_event_hz": 49.9684,
+      "pre_event_std_mhz": 15.4,
+      "pre_event_trend_mhz_per_s": 0.63,
+      "steady_state_window_mean_hz": 49.7904,
+      "steady_state_window_std_mhz": 14.5,
+      "steady_state_window_slope_mhz_per_s": 0.93,
+      "steady_state_window_utc": [
+        "2019-07-01T07:28:00Z",
+        "2019-07-01T07:28:40Z"
+      ],
+      "additional_detector_hits_within_900s": [],
+      "first_turning_point_hz": 49.62,
+      "first_turning_point_timestamp": "2019-07-01T07:27:40Z",
+      "first_turning_point_seconds_after_onset": 6.0,
+      "first_turning_point_rebound_mhz": 197.0,
+      "method_notes": "RoCoF: least-squares slope over onset, +1 s, +2 s (1 s sampling; see rocof_alternatives_hz_per_s). Nadir: minimum in [onset, onset+120 s]. delta_f_inf: mean over [nadir+20 s, nadir+60 s] minus pre-event mean (pre-event = mean over [onset-60 s, onset-1 s]).",
+      "source_url": "https://api.neso.energy/dataset/cb1cc925-ecd8-4406-b021-3a3f368196e1/resource/da48b1fe-8e54-48fc-87b9-f6b0362422e2/download/f-2019-7.csv",
+      "source_file": "data/f-2019-7.csv"
+    },
+    {
+      "event": "GB-2019-07-03-061509",
+      "timestamp": "2019-07-03T06:15:09Z",
+      "onset_local_gb": "2019-07-03 07:15:09 BST",
+      "grid": "Great Britain (NESO synchronous area)",
+      "measured_rocof_hz_per_s": -0.0535,
+      "rocof_alternatives_hz_per_s": {
+        "first_1s_difference_from_onset": -0.027,
+        "steepest_1s_difference_within_5s": -0.08,
+        "steepest_1s_difference_interval_s_after_onset": [
+          1,
+          2
+        ],
+        "lsq_fit_3s_from_onset": -0.0638
+      },
+      "nadir_hz": 49.633,
+      "nadir_timestamp": "2019-07-03T06:15:21Z",
+      "nadir_seconds_after_onset": 12.0,
+      "nadir_minus_pre_event_hz": -0.4139,
+      "delta_f_inf_hz": -0.3511,
+      "delta_f_inf_status": "not settled: the [nadir+20 s, nadir+60 s] window is still trending/varying (window std > 20 mHz or |trend| > 1 mHz/s), so this is a window mean, not a demonstrated steady state; secondary/tertiary restoration or further imbalance may be acting",
+      "pre_event_hz": 50.0469,
+      "pre_event_std_mhz": 20.6,
+      "pre_event_trend_mhz_per_s": 0.94,
+      "steady_state_window_mean_hz": 49.6958,
+      "steady_state_window_std_mhz": 32.8,
+      "steady_state_window_slope_mhz_per_s": 2.25,
+      "steady_state_window_utc": [
+        "2019-07-03T06:15:41Z",
+        "2019-07-03T06:16:21Z"
+      ],
+      "additional_detector_hits_within_900s": [],
+      "first_turning_point_hz": 49.633,
+      "first_turning_point_timestamp": "2019-07-03T06:15:21Z",
+      "first_turning_point_seconds_after_onset": 12.0,
+      "first_turning_point_rebound_mhz": 130.0,
+      "method_notes": "RoCoF: least-squares slope over onset, +1 s, +2 s (1 s sampling; see rocof_alternatives_hz_per_s). Nadir: minimum in [onset, onset+120 s]. delta_f_inf: mean over [nadir+20 s, nadir+60 s] minus pre-event mean (pre-event = mean over [onset-60 s, onset-1 s]).",
+      "source_url": "https://api.neso.energy/dataset/cb1cc925-ecd8-4406-b021-3a3f368196e1/resource/da48b1fe-8e54-48fc-87b9-f6b0362422e2/download/f-2019-7.csv",
+      "source_file": "data/f-2019-7.csv"
+    },
+    {
+      "event": "GB-2019-07-04-111609",
+      "timestamp": "2019-07-04T11:16:09Z",
+      "onset_local_gb": "2019-07-04 12:16:09 BST",
+      "grid": "Great Britain (NESO synchronous area)",
+      "measured_rocof_hz_per_s": -0.038,
+      "rocof_alternatives_hz_per_s": {
+        "first_1s_difference_from_onset": -0.019,
+        "steepest_1s_difference_within_5s": -0.057,
+        "steepest_1s_difference_interval_s_after_onset": [
+          1,
+          2
+        ],
+        "lsq_fit_3s_from_onset": -0.0444
+      },
+      "nadir_hz": 49.7,
+      "nadir_timestamp": "2019-07-04T11:16:33Z",
+      "nadir_seconds_after_onset": 24.0,
+      "nadir_minus_pre_event_hz": -0.291,
+      "delta_f_inf_hz": -0.2052,
+      "delta_f_inf_status": "not settled: the [nadir+20 s, nadir+60 s] window is still trending/varying (window std > 20 mHz or |trend| > 1 mHz/s), so this is a window mean, not a demonstrated steady state; secondary/tertiary restoration or further imbalance may be acting",
+      "pre_event_hz": 49.991,
+      "pre_event_std_mhz": 16.0,
+      "pre_event_trend_mhz_per_s": 0.82,
+      "steady_state_window_mean_hz": 49.7858,
+      "steady_state_window_std_mhz": 19.0,
+      "steady_state_window_slope_mhz_per_s": 1.23,
+      "steady_state_window_utc": [
+        "2019-07-04T11:16:53Z",
+        "2019-07-04T11:17:33Z"
+      ],
+      "additional_detector_hits_within_900s": [],
+      "first_turning_point_hz": 49.704,
+      "first_turning_point_timestamp": "2019-07-04T11:16:29Z",
+      "first_turning_point_seconds_after_onset": 20.0,
+      "first_turning_point_rebound_mhz": 99.0,
+      "nadir_note": "a lower minimum occurs after the first turning point (later stage or later drift); see first_turning_point_* for the nadir of the initial fall",
+      "method_notes": "RoCoF: least-squares slope over onset, +1 s, +2 s (1 s sampling; see rocof_alternatives_hz_per_s). Nadir: minimum in [onset, onset+120 s]. delta_f_inf: mean over [nadir+20 s, nadir+60 s] minus pre-event mean (pre-event = mean over [onset-60 s, onset-1 s]).",
+      "source_url": "https://api.neso.energy/dataset/cb1cc925-ecd8-4406-b021-3a3f368196e1/resource/da48b1fe-8e54-48fc-87b9-f6b0362422e2/download/f-2019-7.csv",
+      "source_file": "data/f-2019-7.csv"
+    },
+    {
+      "event": "GB-2019-07-11-075315",
+      "timestamp": "2019-07-11T07:53:15Z",
+      "onset_local_gb": "2019-07-11 08:53:15 BST",
+      "grid": "Great Britain (NESO synchronous area)",
+      "measured_rocof_hz_per_s": -0.0235,
+      "rocof_alternatives_hz_per_s": {
+        "first_1s_difference_from_onset": -0.022,
+        "steepest_1s_difference_within_5s": -0.028,
+        "steepest_1s_difference_interval_s_after_onset": [
+          2,
+          3
+        ],
+        "lsq_fit_3s_from_onset": -0.025
+      },
+      "nadir_hz": 49.587,
+      "nadir_timestamp": "2019-07-11T07:53:40Z",
+      "nadir_seconds_after_onset": 25.0,
+      "nadir_minus_pre_event_hz": -0.4203,
+      "delta_f_inf_hz": -0.2383,
+      "delta_f_inf_status": "not settled: the [nadir+20 s, nadir+60 s] window is still trending/varying (window std > 20 mHz or |trend| > 1 mHz/s), so this is a window mean, not a demonstrated steady state; secondary/tertiary restoration or further imbalance may be acting",
+      "pre_event_hz": 50.0073,
+      "pre_event_std_mhz": 15.5,
+      "pre_event_trend_mhz_per_s": -0.49,
+      "steady_state_window_mean_hz": 49.769,
+      "steady_state_window_std_mhz": 37.1,
+      "steady_state_window_slope_mhz_per_s": 2.71,
+      "steady_state_window_utc": [
+        "2019-07-11T07:54:00Z",
+        "2019-07-11T07:54:40Z"
+      ],
+      "additional_detector_hits_within_900s": [
+        {
+          "time_utc": "2019-07-11T07:53:29Z",
+          "seconds_after_onset": 14.0,
+          "first_1s_step_hz": -0.07,
+          "rocof_2s_lsq_fit_from_stage_hz_per_s": -0.0605
+        }
+      ],
+      "first_turning_point_hz": 49.589,
+      "first_turning_point_timestamp": "2019-07-11T07:53:36Z",
+      "first_turning_point_seconds_after_onset": 21.0,
+      "first_turning_point_rebound_mhz": 223.0,
+      "nadir_note": "a lower minimum occurs after the first turning point (later stage or later drift); see first_turning_point_* for the nadir of the initial fall",
+      "onset_override_note": "two-stage event; detector onset was the second step at 2019-07-11T07:53:29Z; onset set to the first step at 2019-07-11T07:53:15Z",
+      "method_notes": "RoCoF: least-squares slope over onset, +1 s, +2 s (1 s sampling; see rocof_alternatives_hz_per_s). Nadir: minimum in [onset, onset+120 s]. delta_f_inf: mean over [nadir+20 s, nadir+60 s] minus pre-event mean (pre-event = mean over [onset-60 s, onset-1 s]). Two-stage: first step at 07:53:15Z (2 s-fit RoCoF -0.0235 Hz/s), second steeper step at 07:53:29Z (2 s-fit -0.0605 Hz/s). Onset set to the first step (see onset_override_note).",
+      "source_url": "https://api.neso.energy/dataset/cb1cc925-ecd8-4406-b021-3a3f368196e1/resource/da48b1fe-8e54-48fc-87b9-f6b0362422e2/download/f-2019-7.csv",
+      "source_file": "data/f-2019-7.csv"
+    },
+    {
+      "event": "GB-2019-07-14-152015",
+      "timestamp": "2019-07-14T15:20:15Z",
+      "onset_local_gb": "2019-07-14 16:20:15 BST",
+      "grid": "Great Britain (NESO synchronous area)",
+      "measured_rocof_hz_per_s": -0.032,
+      "rocof_alternatives_hz_per_s": {
+        "first_1s_difference_from_onset": -0.032,
+        "steepest_1s_difference_within_5s": -0.032,
+        "steepest_1s_difference_interval_s_after_onset": [
+          0,
+          1
+        ],
+        "lsq_fit_3s_from_onset": -0.0308
+      },
+      "nadir_hz": 49.801,
+      "nadir_timestamp": "2019-07-14T15:20:25Z",
+      "nadir_seconds_after_onset": 10.0,
+      "nadir_minus_pre_event_hz": -0.1516,
+      "delta_f_inf_hz": -0.0747,
+      "delta_f_inf_status": "not settled: the [nadir+20 s, nadir+60 s] window is still trending/varying (window std > 20 mHz or |trend| > 1 mHz/s), so this is a window mean, not a demonstrated steady state; secondary/tertiary restoration or further imbalance may be acting",
+      "pre_event_hz": 49.9526,
+      "pre_event_std_mhz": 7.4,
+      "pre_event_trend_mhz_per_s": 0.16,
+      "steady_state_window_mean_hz": 49.8779,
+      "steady_state_window_std_mhz": 15.0,
+      "steady_state_window_slope_mhz_per_s": 1.14,
+      "steady_state_window_utc": [
+        "2019-07-14T15:20:45Z",
+        "2019-07-14T15:21:25Z"
+      ],
+      "additional_detector_hits_within_900s": [],
+      "first_turning_point_hz": 49.801,
+      "first_turning_point_timestamp": "2019-07-14T15:20:25Z",
+      "first_turning_point_seconds_after_onset": 10.0,
+      "first_turning_point_rebound_mhz": 103.0,
+      "method_notes": "RoCoF: least-squares slope over onset, +1 s, +2 s (1 s sampling; see rocof_alternatives_hz_per_s). Nadir: minimum in [onset, onset+120 s]. delta_f_inf: mean over [nadir+20 s, nadir+60 s] minus pre-event mean (pre-event = mean over [onset-60 s, onset-1 s]).",
+      "source_url": "https://api.neso.energy/dataset/cb1cc925-ecd8-4406-b021-3a3f368196e1/resource/da48b1fe-8e54-48fc-87b9-f6b0362422e2/download/f-2019-7.csv",
+      "source_file": "data/f-2019-7.csv"
+    },
+    {
+      "event": "GB-2019-07-14-210031",
+      "timestamp": "2019-07-14T21:00:31Z",
+      "onset_local_gb": "2019-07-14 22:00:31 BST",
+      "grid": "Great Britain (NESO synchronous area)",
+      "measured_rocof_hz_per_s": -0.033,
+      "rocof_alternatives_hz_per_s": {
+        "first_1s_difference_from_onset": -0.034,
+        "steepest_1s_difference_within_5s": -0.034,
+        "steepest_1s_difference_interval_s_after_onset": [
+          0,
+          1
+        ],
+        "lsq_fit_3s_from_onset": -0.0317
+      },
+      "nadir_hz": 49.794,
+      "nadir_timestamp": "2019-07-14T21:01:01Z",
+      "nadir_seconds_after_onset": 30.0,
+      "nadir_minus_pre_event_hz": -0.2404,
+      "delta_f_inf_hz": -0.1717,
+      "delta_f_inf_status": "quasi-steady (window std <= 20 mHz and |trend| <= 1 mHz/s)",
+      "pre_event_hz": 50.0344,
+      "pre_event_std_mhz": 35.1,
+      "pre_event_trend_mhz_per_s": -1.85,
+      "steady_state_window_mean_hz": 49.8628,
+      "steady_state_window_std_mhz": 10.5,
+      "steady_state_window_slope_mhz_per_s": 0.57,
+      "steady_state_window_utc": [
+        "2019-07-14T21:01:21Z",
+        "2019-07-14T21:02:01Z"
+      ],
+      "additional_detector_hits_within_900s": [],
+      "first_turning_point_hz": 49.806,
+      "first_turning_point_timestamp": "2019-07-14T21:00:39Z",
+      "first_turning_point_seconds_after_onset": 8.0,
+      "first_turning_point_rebound_mhz": 60.0,
+      "nadir_note": "a lower minimum occurs after the first turning point (later stage or later drift); see first_turning_point_* for the nadir of the initial fall",
+      "method_notes": "RoCoF: least-squares slope over onset, +1 s, +2 s (1 s sampling; see rocof_alternatives_hz_per_s). Nadir: minimum in [onset, onset+120 s]. delta_f_inf: mean over [nadir+20 s, nadir+60 s] minus pre-event mean (pre-event = mean over [onset-60 s, onset-1 s]). Onset is 31 s after a GB settlement-period boundary (22:00 BST); pre-event frequency was already drifting down (pre-event trend -1.85 mHz/s), so part of the drop may be scheduled.",
+      "source_url": "https://api.neso.energy/dataset/cb1cc925-ecd8-4406-b021-3a3f368196e1/resource/da48b1fe-8e54-48fc-87b9-f6b0362422e2/download/f-2019-7.csv",
+      "source_file": "data/f-2019-7.csv"
+    },
+    {
+      "event": "GB-2019-07-26-112229",
+      "timestamp": "2019-07-26T11:22:29Z",
+      "onset_local_gb": "2019-07-26 12:22:29 BST",
+      "grid": "Great Britain (NESO synchronous area)",
+      "measured_rocof_hz_per_s": -0.035,
+      "rocof_alternatives_hz_per_s": {
+        "first_1s_difference_from_onset": -0.029,
+        "steepest_1s_difference_within_5s": -0.041,
+        "steepest_1s_difference_interval_s_after_onset": [
+          1,
+          2
+        ],
+        "lsq_fit_3s_from_onset": -0.035
+      },
+      "nadir_hz": 49.704,
+      "nadir_timestamp": "2019-07-26T11:22:37Z",
+      "nadir_seconds_after_onset": 8.0,
+      "nadir_minus_pre_event_hz": -0.1595,
+      "delta_f_inf_hz": -0.0592,
+      "delta_f_inf_status": "not settled: the [nadir+20 s, nadir+60 s] window is still trending/varying (window std > 20 mHz or |trend| > 1 mHz/s), so this is a window mean, not a demonstrated steady state; secondary/tertiary restoration or further imbalance may be acting",
+      "pre_event_hz": 49.8635,
+      "pre_event_std_mhz": 5.7,
+      "pre_event_trend_mhz_per_s": 0.12,
+      "steady_state_window_mean_hz": 49.8042,
+      "steady_state_window_std_mhz": 17.9,
+      "steady_state_window_slope_mhz_per_s": 1.46,
+      "steady_state_window_utc": [
+        "2019-07-26T11:22:57Z",
+        "2019-07-26T11:23:37Z"
+      ],
+      "additional_detector_hits_within_900s": [],
+      "first_turning_point_hz": 49.704,
+      "first_turning_point_timestamp": "2019-07-26T11:22:37Z",
+      "first_turning_point_seconds_after_onset": 8.0,
+      "first_turning_point_rebound_mhz": 123.0,
+      "method_notes": "RoCoF: least-squares slope over onset, +1 s, +2 s (1 s sampling; see rocof_alternatives_hz_per_s). Nadir: minimum in [onset, onset+120 s]. delta_f_inf: mean over [nadir+20 s, nadir+60 s] minus pre-event mean (pre-event = mean over [onset-60 s, onset-1 s]).",
+      "source_url": "https://api.neso.energy/dataset/cb1cc925-ecd8-4406-b021-3a3f368196e1/resource/da48b1fe-8e54-48fc-87b9-f6b0362422e2/download/f-2019-7.csv",
+      "source_file": "data/f-2019-7.csv"
+    },
+    {
+      "event": "GB-2019-08-08-162229",
+      "timestamp": "2019-08-08T16:22:29Z",
+      "onset_local_gb": "2019-08-08 17:22:29 BST",
+      "grid": "Great Britain (NESO synchronous area)",
+      "measured_rocof_hz_per_s": -0.0485,
+      "rocof_alternatives_hz_per_s": {
+        "first_1s_difference_from_onset": -0.047,
+        "steepest_1s_difference_within_5s": -0.054,
+        "steepest_1s_difference_interval_s_after_onset": [
+          2,
+          3
+        ],
+        "lsq_fit_3s_from_onset": -0.0503
+      },
+      "nadir_hz": 49.714,
+      "nadir_timestamp": "2019-08-08T16:23:10Z",
+      "nadir_seconds_after_onset": 41.0,
+      "nadir_minus_pre_event_hz": -0.275,
+      "delta_f_inf_hz": -0.2024,
+      "delta_f_inf_status": "quasi-steady (window std <= 20 mHz and |trend| <= 1 mHz/s)",
+      "pre_event_hz": 49.989,
+      "pre_event_std_mhz": 15.1,
+      "pre_event_trend_mhz_per_s": 0.66,
+      "steady_state_window_mean_hz": 49.7866,
+      "steady_state_window_std_mhz": 16.4,
+      "steady_state_window_slope_mhz_per_s": 0.84,
+      "steady_state_window_utc": [
+        "2019-08-08T16:23:30Z",
+        "2019-08-08T16:24:10Z"
+      ],
+      "additional_detector_hits_within_900s": [],
+      "first_turning_point_hz": 49.719,
+      "first_turning_point_timestamp": "2019-08-08T16:22:42Z",
+      "first_turning_point_seconds_after_onset": 13.0,
+      "first_turning_point_rebound_mhz": 79.0,
+      "nadir_note": "a lower minimum occurs after the first turning point (later stage or later drift); see first_turning_point_* for the nadir of the initial fall",
+      "method_notes": "RoCoF: least-squares slope over onset, +1 s, +2 s (1 s sampling; see rocof_alternatives_hz_per_s). Nadir: minimum in [onset, onset+120 s]. delta_f_inf: mean over [nadir+20 s, nadir+60 s] minus pre-event mean (pre-event = mean over [onset-60 s, onset-1 s]).",
+      "source_url": "https://api.neso.energy/dataset/cb1cc925-ecd8-4406-b021-3a3f368196e1/resource/819a0821-cc6d-4909-a1ea-7dba5cab0c33/download/f-2019-8.csv",
+      "source_file": "data/f-2019-8.csv"
+    },
+    {
+      "event": "GB-2019-08-09-155233",
+      "timestamp": "2019-08-09T15:52:33Z",
+      "onset_local_gb": "2019-08-09 16:52:33 BST",
+      "grid": "Great Britain (NESO synchronous area)",
+      "measured_rocof_hz_per_s": -0.1125,
+      "rocof_alternatives_hz_per_s": {
+        "first_1s_difference_from_onset": -0.074,
+        "steepest_1s_difference_within_5s": -0.151,
+        "steepest_1s_difference_interval_s_after_onset": [
+          1,
+          2
+        ],
+        "lsq_fit_3s_from_onset": -0.1237
+      },
+      "nadir_hz": 48.787,
+      "nadir_timestamp": "2019-08-09T15:53:49Z",
+      "nadir_seconds_after_onset": 76.0,
+      "nadir_minus_pre_event_hz": -1.2441,
+      "delta_f_inf_hz": null,
+      "delta_f_inf_status": "null: Multi-stage event: after the first arrest (~49.1 Hz) further generation trips drove frequency to 48.787 Hz and Low Frequency Demand Disconnection (LFDD, ~1 GW demand) acted; the post-nadir window is a restoration ramp driven by demand disconnection and operator action, not a quasi-steady settling after primary response. Window statistics are given for transparency.",
+      "pre_event_hz": 50.0311,
+      "pre_event_std_mhz": 22.9,
+      "pre_event_trend_mhz_per_s": -1.2,
+      "steady_state_window_mean_hz": 49.1096,
+      "steady_state_window_std_mhz": 117.7,
+      "steady_state_window_slope_mhz_per_s": 9.36,
+      "steady_state_window_utc": [
+        "2019-08-09T15:54:09Z",
+        "2019-08-09T15:54:49Z"
+      ],
+      "additional_detector_hits_within_900s": [
+        {
+          "time_utc": "2019-08-09T15:52:44Z",
+          "seconds_after_onset": 11.0,
+          "first_1s_step_hz": -0.049,
+          "rocof_2s_lsq_fit_from_stage_hz_per_s": -0.0345
+        },
+        {
+          "time_utc": "2019-08-09T15:53:43Z",
+          "seconds_after_onset": 70.0,
+          "first_1s_step_hz": -0.052,
+          "rocof_2s_lsq_fit_from_stage_hz_per_s": -0.036
+        }
+      ],
+      "first_turning_point_hz": 49.126,
+      "first_turning_point_timestamp": "2019-08-09T15:52:52Z",
+      "first_turning_point_seconds_after_onset": 19.0,
+      "first_turning_point_rebound_mhz": 142.0,
+      "nadir_note": "a lower minimum occurs after the first turning point (later stage or later drift); see first_turning_point_* for the nadir of the initial fall",
+      "method_notes": "RoCoF: least-squares slope over onset, +1 s, +2 s (1 s sampling; see rocof_alternatives_hz_per_s). Nadir: minimum in [onset, onset+120 s] (180 s for this event). delta_f_inf: mean over [nadir+20 s, nadir+60 s] minus pre-event mean (pre-event = mean over [onset-60 s, onset-1 s]). Documented GB power cut of 9 Aug 2019 (lightning fault 16:52:33 BST, Hornsea + Little Barford losses, LFDD). Multi-stage; the trace oscillates strongly (sample-to-sample swings up to ~60 mHz) after the initial fall. delta_f_inf set to null (see delta_f_inf_status). Official reported losses are in reported_not_measured.",
+      "source_url": "https://api.neso.energy/dataset/cb1cc925-ecd8-4406-b021-3a3f368196e1/resource/819a0821-cc6d-4909-a1ea-7dba5cab0c33/download/f-2019-8.csv",
+      "source_file": "data/f-2019-8.csv",
+      "reported_not_measured": {
+        "label": "reported, not measured (from official post-event reports)",
+        "reported_infeed_losses_mw": [
+          {
+            "stage": "embedded generation, vector-shift protection, coincident with lightning strike",
+            "mw": 150
+          },
+          {
+            "stage": "Hornsea offshore wind farm deload (799 -> 62 MW)",
+            "mw": 737
+          },
+          {
+            "stage": "Little Barford steam turbine trip",
+            "mw": 244
+          },
+          {
+            "stage": "embedded generation, RoCoF protection (cumulative 1,481 MW)",
+            "mw": 350
+          },
+          {
+            "stage": "Little Barford gas turbine trip (cumulative 1,691 MW)",
+            "mw": 210
+          },
+          {
+            "stage": "Little Barford second gas turbine, after LFDD initiation (total 1,878 MW)",
+            "mw": 187
+          }
+        ],
+        "reported_demand_disconnected_by_lfdd": "approximately 1 GW (ESO); Ofgem gives 892 MW net demand disconnected in total from distribution networks",
+        "reported_rocof": "Ofgem: power loss caused RoCoF 'above 0.125 Hz/s'",
+        "reported_frequency_points": "fall arrested 25 s after the fault at 49.1 Hz; plateau after 45 s at 49.2 Hz; later fell to 48.8 Hz, triggering LFDD (Ofgem)",
+        "sources": [
+          "National Grid ESO, 'Technical Report on the events of 9 August 2019', https://www.ofgem.gov.uk/sites/default/files/docs/eso_technical_report_-_final.pdf (also https://www.neso.energy/document/152346/download)",
+          "Ofgem, '9 August 2019 power outage report', https://www.ofgem.gov.uk/sites/default/files/docs/9_august_2019_power_outage_report.pdf"
+        ]
+      }
+    },
+    {
+      "event": "GB-2019-08-11-225959",
+      "timestamp": "2019-08-11T22:59:59Z",
+      "onset_local_gb": "2019-08-11 23:59:59 BST",
+      "grid": "Great Britain (NESO synchronous area)",
+      "measured_rocof_hz_per_s": -0.0355,
+      "rocof_alternatives_hz_per_s": {
+        "first_1s_difference_from_onset": -0.028,
+        "steepest_1s_difference_within_5s": -0.043,
+        "steepest_1s_difference_interval_s_after_onset": [
+          1,
+          2
+        ],
+        "lsq_fit_3s_from_onset": -0.037
+      },
+      "nadir_hz": 49.927,
+      "nadir_timestamp": "2019-08-11T23:01:53Z",
+      "nadir_seconds_after_onset": 114.0,
+      "nadir_minus_pre_event_hz": -0.2104,
+      "delta_f_inf_hz": -0.1837,
+      "delta_f_inf_status": "quasi-steady (window std <= 20 mHz and |trend| <= 1 mHz/s)",
+      "pre_event_hz": 50.1374,
+      "pre_event_std_mhz": 31.0,
+      "pre_event_trend_mhz_per_s": -1.76,
+      "steady_state_window_mean_hz": 49.9537,
+      "steady_state_window_std_mhz": 10.5,
+      "steady_state_window_slope_mhz_per_s": 0.64,
+      "steady_state_window_utc": [
+        "2019-08-11T23:02:13Z",
+        "2019-08-11T23:02:53Z"
+      ],
+      "additional_detector_hits_within_900s": [],
+      "first_turning_point_hz": 49.937,
+      "first_turning_point_timestamp": "2019-08-11T23:00:05Z",
+      "first_turning_point_seconds_after_onset": 6.0,
+      "first_turning_point_rebound_mhz": 83.0,
+      "nadir_note": "a lower minimum occurs after the first turning point (later stage or later drift); see first_turning_point_* for the nadir of the initial fall",
+      "method_notes": "RoCoF: least-squares slope over onset, +1 s, +2 s (1 s sampling; see rocof_alternatives_hz_per_s). Nadir: minimum in [onset, onset+120 s]. delta_f_inf: mean over [nadir+20 s, nadir+60 s] minus pre-event mean (pre-event = mean over [onset-60 s, onset-1 s]). Onset 1 s before 23:00 UTC = 00:00 BST (start of the GB settlement day). The initial dip (bottom 49.937 Hz at 23:00:05Z) recovered to ~50.0 Hz within ~20 s; the 120 s minimum (49.927 Hz at 23:01:53Z) is a later slow decline. Likely a scheduled change rather than a generation trip; kept because it meets the detection rule.",
+      "source_url": "https://api.neso.energy/dataset/cb1cc925-ecd8-4406-b021-3a3f368196e1/resource/819a0821-cc6d-4909-a1ea-7dba5cab0c33/download/f-2019-8.csv",
+      "source_file": "data/f-2019-8.csv"
+    },
+    {
+      "event": "GB-2019-08-12-080729",
+      "timestamp": "2019-08-12T08:07:29Z",
+      "onset_local_gb": "2019-08-12 09:07:29 BST",
+      "grid": "Great Britain (NESO synchronous area)",
+      "measured_rocof_hz_per_s": -0.035,
+      "rocof_alternatives_hz_per_s": {
+        "first_1s_difference_from_onset": -0.015,
+        "steepest_1s_difference_within_5s": -0.055,
+        "steepest_1s_difference_interval_s_after_onset": [
+          1,
+          2
+        ],
+        "lsq_fit_3s_from_onset": -0.0406
+      },
+      "nadir_hz": 49.787,
+      "nadir_timestamp": "2019-08-12T08:08:25Z",
+      "nadir_seconds_after_onset": 56.0,
+      "nadir_minus_pre_event_hz": -0.2269,
+      "delta_f_inf_hz": -0.1837,
+      "delta_f_inf_status": "not settled: the [nadir+20 s, nadir+60 s] window is still trending/varying (window std > 20 mHz or |trend| > 1 mHz/s), so this is a window mean, not a demonstrated steady state; secondary/tertiary restoration or further imbalance may be acting",
+      "pre_event_hz": 50.0139,
+      "pre_event_std_mhz": 13.0,
+      "pre_event_trend_mhz_per_s": 0.45,
+      "steady_state_window_mean_hz": 49.8303,
+      "steady_state_window_std_mhz": 42.0,
+      "steady_state_window_slope_mhz_per_s": 3.28,
+      "steady_state_window_utc": [
+        "2019-08-12T08:08:45Z",
+        "2019-08-12T08:09:25Z"
+      ],
+      "additional_detector_hits_within_900s": [],
+      "first_turning_point_hz": 49.792,
+      "first_turning_point_timestamp": "2019-08-12T08:07:39Z",
+      "first_turning_point_seconds_after_onset": 10.0,
+      "first_turning_point_rebound_mhz": 42.0,
+      "nadir_note": "a lower minimum occurs after the first turning point (later stage or later drift); see first_turning_point_* for the nadir of the initial fall",
+      "method_notes": "RoCoF: least-squares slope over onset, +1 s, +2 s (1 s sampling; see rocof_alternatives_hz_per_s). Nadir: minimum in [onset, onset+120 s]. delta_f_inf: mean over [nadir+20 s, nadir+60 s] minus pre-event mean (pre-event = mean over [onset-60 s, onset-1 s]).",
+      "source_url": "https://api.neso.energy/dataset/cb1cc925-ecd8-4406-b021-3a3f368196e1/resource/819a0821-cc6d-4909-a1ea-7dba5cab0c33/download/f-2019-8.csv",
+      "source_file": "data/f-2019-8.csv"
+    },
+    {
+      "event": "GB-2019-08-12-204211",
+      "timestamp": "2019-08-12T20:42:11Z",
+      "onset_local_gb": "2019-08-12 21:42:11 BST",
+      "grid": "Great Britain (NESO synchronous area)",
+      "measured_rocof_hz_per_s": -0.0455,
+      "rocof_alternatives_hz_per_s": {
+        "first_1s_difference_from_onset": -0.041,
+        "steepest_1s_difference_within_5s": -0.05,
+        "steepest_1s_difference_interval_s_after_onset": [
+          1,
+          2
+        ],
+        "lsq_fit_3s_from_onset": -0.0458
+      },
+      "nadir_hz": 49.694,
+      "nadir_timestamp": "2019-08-12T20:42:20Z",
+      "nadir_seconds_after_onset": 9.0,
+      "nadir_minus_pre_event_hz": -0.266,
+      "delta_f_inf_hz": -0.1501,
+      "delta_f_inf_status": "not settled: the [nadir+20 s, nadir+60 s] window is still trending/varying (window std > 20 mHz or |trend| > 1 mHz/s), so this is a window mean, not a demonstrated steady state; secondary/tertiary restoration or further imbalance may be acting",
+      "pre_event_hz": 49.96,
+      "pre_event_std_mhz": 13.6,
+      "pre_event_trend_mhz_per_s": -0.41,
+      "steady_state_window_mean_hz": 49.8098,
+      "steady_state_window_std_mhz": 33.0,
+      "steady_state_window_slope_mhz_per_s": 2.32,
+      "steady_state_window_utc": [
+        "2019-08-12T20:42:40Z",
+        "2019-08-12T20:43:20Z"
+      ],
+      "additional_detector_hits_within_900s": [],
+      "first_turning_point_hz": 49.694,
+      "first_turning_point_timestamp": "2019-08-12T20:42:20Z",
+      "first_turning_point_seconds_after_onset": 9.0,
+      "first_turning_point_rebound_mhz": 194.0,
+      "method_notes": "RoCoF: least-squares slope over onset, +1 s, +2 s (1 s sampling; see rocof_alternatives_hz_per_s). Nadir: minimum in [onset, onset+120 s]. delta_f_inf: mean over [nadir+20 s, nadir+60 s] minus pre-event mean (pre-event = mean over [onset-60 s, onset-1 s]).",
+      "source_url": "https://api.neso.energy/dataset/cb1cc925-ecd8-4406-b021-3a3f368196e1/resource/819a0821-cc6d-4909-a1ea-7dba5cab0c33/download/f-2019-8.csv",
+      "source_file": "data/f-2019-8.csv"
+    },
+    {
+      "event": "GB-2019-08-13-181303",
+      "timestamp": "2019-08-13T18:13:03Z",
+      "onset_local_gb": "2019-08-13 19:13:03 BST",
+      "grid": "Great Britain (NESO synchronous area)",
+      "measured_rocof_hz_per_s": -0.02,
+      "rocof_alternatives_hz_per_s": {
+        "first_1s_difference_from_onset": -0.015,
+        "steepest_1s_difference_within_5s": -0.032,
+        "steepest_1s_difference_interval_s_after_onset": [
+          2,
+          3
+        ],
+        "lsq_fit_3s_from_onset": -0.0241
+      },
+      "nadir_hz": 49.716,
+      "nadir_timestamp": "2019-08-13T18:13:14Z",
+      "nadir_seconds_after_onset": 11.0,
+      "nadir_minus_pre_event_hz": -0.1975,
+      "delta_f_inf_hz": -0.1627,
+      "delta_f_inf_status": "quasi-steady (window std <= 20 mHz and |trend| <= 1 mHz/s)",
+      "pre_event_hz": 49.9135,
+      "pre_event_std_mhz": 18.5,
+      "pre_event_trend_mhz_per_s": -0.95,
+      "steady_state_window_mean_hz": 49.7508,
+      "steady_state_window_std_mhz": 7.2,
+      "steady_state_window_slope_mhz_per_s": 0.39,
+      "steady_state_window_utc": [
+        "2019-08-13T18:13:34Z",
+        "2019-08-13T18:14:14Z"
+      ],
+      "additional_detector_hits_within_900s": [],
+      "first_turning_point_hz": 49.716,
+      "first_turning_point_timestamp": "2019-08-13T18:13:15Z",
+      "first_turning_point_seconds_after_onset": 12.0,
+      "first_turning_point_rebound_mhz": 43.0,
+      "method_notes": "RoCoF: least-squares slope over onset, +1 s, +2 s (1 s sampling; see rocof_alternatives_hz_per_s). Nadir: minimum in [onset, onset+120 s]. delta_f_inf: mean over [nadir+20 s, nadir+60 s] minus pre-event mean (pre-event = mean over [onset-60 s, onset-1 s]).",
+      "source_url": "https://api.neso.energy/dataset/cb1cc925-ecd8-4406-b021-3a3f368196e1/resource/819a0821-cc6d-4909-a1ea-7dba5cab0c33/download/f-2019-8.csv",
+      "source_file": "data/f-2019-8.csv"
+    },
+    {
+      "event": "GB-2019-08-30-134738",
+      "timestamp": "2019-08-30T13:47:38Z",
+      "onset_local_gb": "2019-08-30 14:47:38 BST",
+      "grid": "Great Britain (NESO synchronous area)",
+      "measured_rocof_hz_per_s": -0.0335,
+      "rocof_alternatives_hz_per_s": {
+        "first_1s_difference_from_onset": -0.018,
+        "steepest_1s_difference_within_5s": -0.116,
+        "steepest_1s_difference_interval_s_after_onset": [
+          2,
+          3
+        ],
+        "lsq_fit_3s_from_onset": -0.0598
+      },
+      "nadir_hz": 49.66,
+      "nadir_timestamp": "2019-08-30T13:47:44Z",
+      "nadir_seconds_after_onset": 6.0,
+      "nadir_minus_pre_event_hz": -0.275,
+      "delta_f_inf_hz": -0.0559,
+      "delta_f_inf_status": "quasi-steady (window std <= 20 mHz and |trend| <= 1 mHz/s)",
+      "pre_event_hz": 49.935,
+      "pre_event_std_mhz": 8.6,
+      "pre_event_trend_mhz_per_s": -0.42,
+      "steady_state_window_mean_hz": 49.8791,
+      "steady_state_window_std_mhz": 11.8,
+      "steady_state_window_slope_mhz_per_s": 0.74,
+      "steady_state_window_utc": [
+        "2019-08-30T13:48:04Z",
+        "2019-08-30T13:48:44Z"
+      ],
+      "additional_detector_hits_within_900s": [],
+      "first_turning_point_hz": 49.66,
+      "first_turning_point_timestamp": "2019-08-30T13:47:44Z",
+      "first_turning_point_seconds_after_onset": 6.0,
+      "first_turning_point_rebound_mhz": 241.0,
+      "method_notes": "RoCoF: least-squares slope over onset, +1 s, +2 s (1 s sampling; see rocof_alternatives_hz_per_s). Nadir: minimum in [onset, onset+120 s]. delta_f_inf: mean over [nadir+20 s, nadir+60 s] minus pre-event mean (pre-event = mean over [onset-60 s, onset-1 s]).",
+      "source_url": "https://api.neso.energy/dataset/cb1cc925-ecd8-4406-b021-3a3f368196e1/resource/819a0821-cc6d-4909-a1ea-7dba5cab0c33/download/f-2019-8.csv",
+      "source_file": "data/f-2019-8.csv"
+    },
+    {
+      "event": "GB-2019-09-07-230753",
+      "timestamp": "2019-09-07T23:07:53Z",
+      "onset_local_gb": "2019-09-08 00:07:53 BST",
+      "grid": "Great Britain (NESO synchronous area)",
+      "measured_rocof_hz_per_s": -0.0245,
+      "rocof_alternatives_hz_per_s": {
+        "first_1s_difference_from_onset": -0.015,
+        "steepest_1s_difference_within_5s": -0.035,
+        "steepest_1s_difference_interval_s_after_onset": [
+          2,
+          3
+        ],
+        "lsq_fit_3s_from_onset": -0.0286
+      },
+      "nadir_hz": 49.862,
+      "nadir_timestamp": "2019-09-07T23:08:01Z",
+      "nadir_seconds_after_onset": 8.0,
+      "nadir_minus_pre_event_hz": -0.178,
+      "delta_f_inf_hz": -0.1293,
+      "delta_f_inf_status": "quasi-steady (window std <= 20 mHz and |trend| <= 1 mHz/s)",
+      "pre_event_hz": 50.04,
+      "pre_event_std_mhz": 12.3,
+      "pre_event_trend_mhz_per_s": -0.55,
+      "steady_state_window_mean_hz": 49.9107,
+      "steady_state_window_std_mhz": 5.6,
+      "steady_state_window_slope_mhz_per_s": -0.38,
+      "steady_state_window_utc": [
+        "2019-09-07T23:08:21Z",
+        "2019-09-07T23:09:01Z"
+      ],
+      "additional_detector_hits_within_900s": [],
+      "first_turning_point_hz": 49.862,
+      "first_turning_point_timestamp": "2019-09-07T23:08:01Z",
+      "first_turning_point_seconds_after_onset": 8.0,
+      "first_turning_point_rebound_mhz": 60.0,
+      "method_notes": "RoCoF: least-squares slope over onset, +1 s, +2 s (1 s sampling; see rocof_alternatives_hz_per_s). Nadir: minimum in [onset, onset+120 s]. delta_f_inf: mean over [nadir+20 s, nadir+60 s] minus pre-event mean (pre-event = mean over [onset-60 s, onset-1 s]).",
+      "source_url": "https://api.neso.energy/dataset/cb1cc925-ecd8-4406-b021-3a3f368196e1/resource/9ffafdfb-cf42-46b3-802f-a6d9a45794aa/download/f-2019-9.zip",
+      "source_file": "data/f-2019-9.csv"
+    },
+    {
+      "event": "GB-2019-09-15-143106",
+      "timestamp": "2019-09-15T14:31:06Z",
+      "onset_local_gb": "2019-09-15 15:31:06 BST",
+      "grid": "Great Britain (NESO synchronous area)",
+      "measured_rocof_hz_per_s": -0.038,
+      "rocof_alternatives_hz_per_s": {
+        "first_1s_difference_from_onset": -0.036,
+        "steepest_1s_difference_within_5s": -0.04,
+        "steepest_1s_difference_interval_s_after_onset": [
+          1,
+          2
+        ],
+        "lsq_fit_3s_from_onset": -0.0331
+      },
+      "nadir_hz": 49.852,
+      "nadir_timestamp": "2019-09-15T14:31:14Z",
+      "nadir_seconds_after_onset": 8.0,
+      "nadir_minus_pre_event_hz": -0.1614,
+      "delta_f_inf_hz": -0.1355,
+      "delta_f_inf_status": "quasi-steady (window std <= 20 mHz and |trend| <= 1 mHz/s)",
+      "pre_event_hz": 50.0134,
+      "pre_event_std_mhz": 19.3,
+      "pre_event_trend_mhz_per_s": -0.91,
+      "steady_state_window_mean_hz": 49.8779,
+      "steady_state_window_std_mhz": 8.7,
+      "steady_state_window_slope_mhz_per_s": -0.51,
+      "steady_state_window_utc": [
+        "2019-09-15T14:31:34Z",
+        "2019-09-15T14:32:14Z"
+      ],
+      "additional_detector_hits_within_900s": [],
+      "first_turning_point_hz": 49.852,
+      "first_turning_point_timestamp": "2019-09-15T14:31:14Z",
+      "first_turning_point_seconds_after_onset": 8.0,
+      "first_turning_point_rebound_mhz": 44.0,
+      "method_notes": "RoCoF: least-squares slope over onset, +1 s, +2 s (1 s sampling; see rocof_alternatives_hz_per_s). Nadir: minimum in [onset, onset+120 s]. delta_f_inf: mean over [nadir+20 s, nadir+60 s] minus pre-event mean (pre-event = mean over [onset-60 s, onset-1 s]).",
+      "source_url": "https://api.neso.energy/dataset/cb1cc925-ecd8-4406-b021-3a3f368196e1/resource/9ffafdfb-cf42-46b3-802f-a6d9a45794aa/download/f-2019-9.zip",
+      "source_file": "data/f-2019-9.csv"
+    }
+  ]
+}
