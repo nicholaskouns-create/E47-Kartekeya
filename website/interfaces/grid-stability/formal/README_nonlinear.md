@@ -27,3 +27,9 @@ The prior build logs and receipts are historical snapshots. The current bridge c
 ## Executed dual-prover closure
 
 [Source-pinned dual compiler receipt](nonlinear-dual-receipt.json) · [Lean output](build_nonlinear_lean.log) · [Coq output](build_nonlinear_coq.log) · [SHA-256 manifest](BRIDGE_SHA256SUMS). Both pinned compilers and the Python witness passed in run 47942403409. The additional explicit Euler realization uses a bounded nonlinear gain and a nonexpansive Euler step under 0<=h<=2M/D; `ConcreteE47.explicit_euler_grid_bridge` composes that stage with the checked filter. `protectedStage_preserves` separately checks the protected-stage identity for that realization. The user-defined physical premises and readout calibration remain required.
+
+## Explicit Euler specialization
+
+`GridBounds.euler_factor_nonexpansive`, `nonlinearEuler_energy_le` and `euler_lyapunov_implies_e47_contraction` derive the single-step estimate from M,D>0, 0≤h≤2M/D and a state-dependent gain a(x)=min(1,|x|), not an assumed error recurrence. `ConcreteE47.explicit_euler_grid_bridge` composes the actual 78 complementary modal factors with the nonlinear Euler update, physical premise record and calibrated flow readout; `protectedStage_preserves` explicitly copies the protected coordinates. Both pinned compilers passed on revision 9de1db5a0e602e15f04fb167aecf284468d73424. [Dual-prover receipt](nonlinear-dual-receipt.json) · [Expanded numerical receipt](nonlinear-python-receipt.json) · [Manifest](BRIDGE_SHA256SUMS).
+
+The explicit gain is a constructed normalized-coordinate update; its nonlinear dissipative balance does not identify it with arbitrary physical-grid, metric or torsion dynamics. For an actual physical model M,D,h and the lift/readout must be justified in matching units.
