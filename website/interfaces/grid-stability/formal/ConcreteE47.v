@@ -353,4 +353,57 @@ Proof. vm_compute. reflexivity. Qed.
 Print Assumptions concrete_squared_operator_bound.
 Print Assumptions concrete_uniform_operator_limit.
 
+
+Open Scope R_scope.
+Definition gridEnergy (a:list R) : R := energy (coordinates complementModes a).
+Theorem grid_filter_step a b :
+ coordinates complementModes b = step (coordinates complementModes a) ->
+ gridEnergy b <= (q*q)*gridEnergy a.
+Proof.
+ intro H. unfold gridEnergy. rewrite H.
+ apply step_bound. apply coordinates_valid. exact factors_from_certificate.
+Qed.
+
+Theorem concrete_nonlinear_grid_bridge
+ (g:nat->GridPoint) (a b:nat->list R) (r e target:nat->R) (D c:R) :
+ (forall k, length(a k)=78%nat) -> (forall k, length(b k)=78%nat) ->
+ (forall k, GridHyp(g k)) ->
+ (forall k, 0<=e k) -> (forall k, gridEnergy(a k)=e k*e k) ->
+ (forall k, gridEnergy(b k)-gridEnergy(a k)= -D*(gw(g k)*gw(g k))+r k) ->
+ (forall k, r k<=D*(gw(g k)*gw(g k))) ->
+ (forall k, coordinates complementModes(a(S k))=step(coordinates complementModes(b k))) ->
+ 0<=c -> (forall k, Rabs(gFpost(g k)-target k)<=c*e k) ->
+ (forall k, GridSafe(g k) /\ gridEnergy(a(S k))<=gridEnergy(a k)) /\
+ (forall n, gridEnergy(a n)<=(q*q)^n*gridEnergy(a O)) /\
+ (forall n, e n<=q^n*e O) /\
+ (forall n, Rabs(gFpost(g n)-target n)<=c*(q^n*e O)) /\
+ Un_cv e 0 /\ (e O=0 -> forall n,e n=0).
+Proof.
+ intros HA HB HG HE Henergy Hbal Hdiss Hupdate HC Hreadout.
+ change q with gridQ.
+ apply (nonlinear_casimir_lagrangian_bridge g (fun k=>gridEnergy(a k))
+ (fun k=>gridEnergy(b k)) r e target D c); try assumption.
+ intro k. apply grid_filter_step. apply Hupdate.
+Qed.
+
+Theorem concrete_nonlinear_energy_bridge
+ (a b:nat->list R) (w r:nat->R) (D:R) :
+ (forall k, length(a k)=78%nat) -> (forall k, length(b k)=78%nat) ->
+ (forall k, gridEnergy(b k)-gridEnergy(a k)= -D*(w k*w k)+r k) ->
+ (forall k, r k<=D*(w k*w k)) ->
+ (forall k, coordinates complementModes(a(S k))=step(coordinates complementModes(b k))) ->
+ (forall k, gridEnergy(a(S k))<=gridEnergy(a k)) /\
+ (forall n, gridEnergy(a n)<=(q*q)^n*gridEnergy(a O)) /\
+ Un_cv (fun k=>gridEnergy(a k)) 0.
+Proof.
+ intros HA HB Hbal Hdiss Hupdate.
+ change q with gridQ.
+ apply (nonlinear_casimir_energy_bridge (fun k=>gridEnergy(a k))
+ (fun k=>gridEnergy(b k)) w r D); try assumption.
+ - intro k. apply energy_nonnegative.
+ - intro k. apply grid_filter_step. apply Hupdate.
+Qed.
+Print Assumptions concrete_nonlinear_grid_bridge.
+Print Assumptions concrete_nonlinear_energy_bridge.
+
 End ConcreteE47.
