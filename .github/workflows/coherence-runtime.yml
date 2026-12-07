@@ -10,6 +10,8 @@ on:
       - "tests/test_ri_pqspi_validation.py"
       - "supabase/functions/coherence-runtime/**"
       - "website/interfaces/coherence-runtime/**"
+      - "website/interfaces/amnesty/**"
+      - "contracts/nemo-guardrails/invoke_key_binding.py"
       - "website/data/coherence-runtime-contract.json"
       - "website/data/ri-pqspi-validation.json"
       - ".github/workflows/coherence-runtime.yml"
@@ -38,6 +40,7 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install -e .
       - run: python -m unittest tests.test_ri_pqspi_validation -v
+      - run: python contracts/nemo-guardrails/invoke_key_binding.py
       - name: Verify contract hash
         run: |
           python - <<'PY'

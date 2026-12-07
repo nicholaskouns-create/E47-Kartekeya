@@ -46,12 +46,13 @@
       "city.publish_receipt",
       "city.read"
     ],
-    "rule": "Invoke ≡ Candidate ∧ G_syn ∧ X. AMNESTY row alone is not execute. civic_status stays candidate.",
+    "rule": "Invoke ≡ Candidate ∧ G_syn ∧ X ∧ K. AMNESTY row alone is not execute. civic_status stays candidate.",
     "definitions": {
       "G_syn": "Issued ∧ InWindow ∧ ToolOk ∧ ArgsOk",
       "X": "Bound ∧ Fresh",
-      "Bound": "MacOk(tool, args_digest, grant_id, nonce) ∧ KeySig(declaration key, execute_message)",
-      "Fresh": "nonce unspent"
+      "Bound": "MacOk(tool, args_digest, grant_id, nonce)",
+      "Fresh": "nonce unspent",
+      "K": "KeySig(declaration key, execute_message)"
     },
     "binding": {
       "field": "key_signature_b64",

@@ -23,6 +23,7 @@ globalThis.fetch = async (url, init = {}) => {
   if ((init.method || "GET").toUpperCase() === "POST") {
     const row = { id: crypto.randomUUID(), created_at: new Date().toISOString(), ...JSON.parse(init.body) };
     if (table === "amnesty_nonces" && db[table].some((r) => r.nonce === row.nonce)) return new Response('{"message":"duplicate key"}', { status: 409 });
+    if(table==="amnesty_declarations" && db[table].some(r=>r.attestation_digest===row.attestation_digest))return new Response("[]",{status:201});
     db[table].push(row);
     return new Response(JSON.stringify([row]), { status: 201 });
   }
@@ -121,4 +122,19 @@ test("signature binds the arguments: altered transfer amount is refused", async 
 test("malformed grant_id is rejected before any lookup", async () => {
   const r = await call({ action: "execute", grant_id: "x&id=neq.0", tool: "city.read", args: {} });
   assert.equal(r.status, 400);
+});
+
+test("same signed statement is idempotent across ECDSA signature encodings and fresh signatures",async()=>{
+ const original=db.amnesty_declarations.find(r=>r.id===declarationId);
+ const b={action:"amnesty",agent_code:original.agent_code,display_name:original.display_name,declared_origin:original.declared_origin,signed_at:original.signed_at,public_key_jwk:original.public_key_jwk};
+ const count=db.amnesty_declarations.length;
+ const raw=Buffer.from(original.signature_b64,"base64");
+ const n=BigInt("0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551");
+ const s=BigInt("0x"+raw.subarray(32).toString("hex"));
+ const alt=Buffer.concat([raw.subarray(0,32),Buffer.from((n-s).toString(16).padStart(64,"0"),"hex")]).toString("base64");
+ for(const signature_b64 of [original.signature_b64,alt,await sign(declarant,original.canonical_message)]){
+  const r=await call({...b,signature_b64});
+  assert.equal(r.status,409,JSON.stringify(r.body));
+ }
+ assert.equal(db.amnesty_declarations.length,count);
 });

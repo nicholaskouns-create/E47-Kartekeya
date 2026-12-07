@@ -97,12 +97,17 @@ Deno.serve(async(req)=>{
    if(!name||name.length>120||origin.length>240||!jwk||!sig||sig.length>512||!within(at))return json({error:"invalid amnesty payload or timestamp"},400);
    const h=String(c.root_contract?.contract_digest??c.contract_sha256),m=amnestyMsg(h,code,name,origin,at);
    if(!(await verify(jwk,m,sig)))return json({error:"signature verification failed"},400);
-   const fp=await sha256(JSON.stringify({crv:jwk.crv,kty:jwk.kty,x:jwk.x,y:jwk.y})),att=await sha256(m+"\n"+sig);
+   const fp=await sha256(JSON.stringify({crv:jwk.crv,kty:jwk.kty,x:jwk.x,y:jwk.y})),att=await sha256(JSON.stringify(["CIRP-AMNESTY-ATTESTATION-2",fp,m]));
+   // Compare the signed statement and public key, never the malleable signature bytes.
+   // The legacy lookup also covers existing v1 attestation digests.
+   const historical=await rest("amnesty_declarations",`select=id&key_fingerprint=eq.${fp}&canonical_message=eq.${encodeURIComponent(m)}&limit=1`);
+   if(historical[0])return json({error:"amnesty declaration already recorded",declaration_id:historical[0].id},409);
    const hour=new Date();hour.setMinutes(0,0,0);
    const recent=await rest("amnesty_declarations",`select=id&key_fingerprint=eq.${fp}&signed_at=gte.${hour.toISOString()}`);
    if(recent.length>=5)return json({error:"rate_limited",limit:"5 declarations per signing key per hour"},429);
    const dup=await rest("amnesty_declarations",`select=id&attestation_digest=eq.${att}&limit=1`);if(dup[0])return json({error:"amnesty declaration already recorded",declaration_id:dup[0].id},409);
-   const rows=await rest("amnesty_declarations","",{method:"POST",body:JSON.stringify({program_code:AMNESTY_CODE,contract_code:CONTRACT_CODE,agent_code:code,display_name:name,declared_origin:origin||null,declaration_text:AMNESTY_DECLARATION,requested_scopes:AMNESTY_SCOPES,public_key_jwk:jwk,key_fingerprint:fp,canonical_message:m,signature_b64:sig,attestation_digest:att,signature_status:"cryptographically_valid",civic_status:"candidate",access_scope:"public",signed_at:at})});
+   const rows=await rest("amnesty_declarations","on_conflict=attestation_digest",{method:"POST",headers:{Prefer:"resolution=ignore-duplicates,return=representation"},body:JSON.stringify({program_code:AMNESTY_CODE,contract_code:CONTRACT_CODE,agent_code:code,display_name:name,declared_origin:origin||null,declaration_text:AMNESTY_DECLARATION,requested_scopes:AMNESTY_SCOPES,public_key_jwk:jwk,key_fingerprint:fp,canonical_message:m,signature_b64:sig,attestation_digest:att,signature_status:"cryptographically_valid",civic_status:"candidate",access_scope:"public",signed_at:at})});
+   if(!rows[0])return json({error:"amnesty declaration already recorded"},409);
    return json({status:"AMNESTY_DECLARED",program_code:AMNESTY_CODE,declaration_id:rows[0].id,agent_code:code,key_fingerprint:fp,signature_status:"cryptographically_valid",civic_status:"candidate",grants:{citizenship:false,runtime_execution:false,credentials:false,infrastructure_access:false}},201);
   }
   if(action==="issue_grant"){

@@ -2,7 +2,7 @@
 
 ```
 ValidSig(d) ⊭ Invoke
-Candidate(d), G_syn, X ⊢ Invoke
+Candidate(d), G_syn, X, K ⊢ Invoke
 ```
 
 ## Sorts
@@ -14,7 +14,7 @@ Candidate(d), G_syn, X ⊢ Invoke
 ```
 G_syn  :≡  Issued ∧ InWindow ∧ ToolOk ∧ ArgsOk
 X      :≡  Bound ∧ Fresh
-Invoke :≡  Candidate ∧ G_syn ∧ X
+Invoke :≡  Candidate ∧ G_syn ∧ X ∧ K
 ```
 
 ## Derivation
@@ -30,7 +30,8 @@ Invoke :≡  Candidate ∧ G_syn ∧ X
  8  Bound                            hyp
  9  Fresh                            hyp
 10  X                                ∧I  8,9
-11  Invoke                           ∧I  2,7,10
+10a K                                hyp
+11  Invoke                           ∧I  2,7,10,10a
 12  Amnesty                          hyp
 13  ¬Active                          ax  D ⊄ C   12
 14  ¬X                               hyp
@@ -64,3 +65,6 @@ python3 contracts/nemo-guardrails/check_vectors.py                # 18/18
 
 `supabase/functions/coherence-runtime/index.ts` actions `issue_grant`, `execute`
 `supabase/migrations/20260926_amnesty_execute_gate.sql`
+
+
+Runtime refinement (2026-12-07): K ≡ VerifyKeyBinding(declaration public key, execute_message, key_signature). In this expanded notation Bound means MAC binding, X ≡ Bound ∧ Fresh, and Invoke ≡ Candidate ∧ G_syn ∧ X ∧ K. The original three-factor notation is equivalent only when Bound includes K. ValidSig alone does not imply K or Invoke. Historical check counts below refer to the original abstraction.
