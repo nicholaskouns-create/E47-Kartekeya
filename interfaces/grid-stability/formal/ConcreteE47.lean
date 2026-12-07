@@ -264,29 +264,29 @@ theorem valid_orbit (xs : List (Rat × Rat)) (h : Valid xs) (n : Nat) : Valid (o
 
 theorem squared_operator_bound (xs : List (Rat × Rat)) (h : Valid xs) (n : Nat) :
     energy (orbit xs n) ≤ (q*q)^n * energy xs := by
-  exact GridBounds.geometric_bound (q := q*q) (by grind [q])
+  exact GridBounds.geometric_bound (q := q*q) (by grind)
     (fun k => step_bound _ (valid_orbit xs h k)) n
 
 theorem residual_energy_limit (xs : List (Rat × Rat)) (h : Valid xs) :
     GridBounds.SeqLim (fun n => energy (orbit xs n)) 0 :=
-  GridBounds.geometric_limit (q := q*q) (by grind [q]) (by grind [q])
+  GridBounds.geometric_limit (q := q*q) (by grind) (by grind)
     (fun n => energy_nonnegative _) (fun n => step_bound _ (valid_orbit xs h n))
 
 theorem uniform_operator_limit :
     ∀ δ : Rat, 0 < δ → ∃ N : Nat, ∀ n ≥ N, ∀ xs : List (Rat × Rat),
       Valid xs → energy xs ≤ 1 → energy (orbit xs n) < δ := by
   intro δ hδ
-  obtain ⟨N,hN⟩ := GridBounds.pow_seq_lim_zero (q := q*q) (by grind [q]) (by grind [q]) δ hδ
+  obtain ⟨N,hN⟩ := GridBounds.pow_seq_lim_zero (q := q*q) (by grind) (by grind) δ hδ
   refine ⟨N, ?_⟩
   intro n hn xs hx hu
   have hb := squared_operator_bound xs hx n
-  have hp : 0 ≤ (q*q)^n := Rat.pow_nonneg (a := q*q) (n := n) (by grind [q])
+  have hp : 0 ≤ (q*q)^n := Rat.pow_nonneg (a := q*q) (n := n) (by grind)
   have hm := Rat.mul_le_mul_of_nonneg_left hu hp
   have ht := hN n hn
   have ha := GridBounds.abs_lt_iff'.mp ht
   grind
 
-theorem sharp_endpoint : energy (step [(q,1)]) = q*q ∧ energy [(q,1)] = 1 := by simp [step, energy]
+theorem sharp_endpoint : energy (step [(q,1)]) = q*q ∧ energy [(q,1)] = 1 := by simp [step, energy]; grind
 
 theorem optimal_minimax (eps : Rat) :
     q ≤ (1 - eps*11664).abs ∨ q ≤ (1 - eps*186624).abs := by
@@ -317,7 +317,16 @@ theorem all_mode_factors :
 theorem factors_from_certificate (m : Mode) (hm : m ∈ complementModes) : (factor m).abs ≤ q := by
   have hh := (List.all_eq_true.mp all_mode_factors) m hm
   simp at hh
-  rcases hh with h | h | h | h | h <;> simp [factor, numerator, ksq, h] <;> grind [q, GridBounds.abs_le_iff']
+  by_cases h0 : m.l = 0
+  · simp [factor, numerator, ksq, h0]; grind [GridBounds.abs_le_iff']
+  by_cases h2 : m.l = 2
+  · simp [factor, numerator, ksq, h2]; grind [GridBounds.abs_le_iff']
+  by_cases h12 : m.l = 12
+  · simp [factor, numerator, ksq, h12]; grind [GridBounds.abs_le_iff']
+  by_cases h20 : m.l = 20
+  · simp [factor, numerator, ksq, h20]; grind [GridBounds.abs_le_iff']
+  have h42 : m.l = 42 := by grind
+  simp [factor, numerator, ksq, h42]; grind [GridBounds.abs_le_iff']
 
 def coordinates : List Mode → List Rat → List (Rat × Rat)
   | m::ms, a::as => (factor m,a)::coordinates ms as
