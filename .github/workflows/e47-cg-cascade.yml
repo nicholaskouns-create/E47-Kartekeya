@@ -6,6 +6,8 @@ on:
       - 'website/interfaces/grid-stability/formal/cg/*.py'
       - 'website/interfaces/grid-stability/formal/cg/*.lean'
       - 'website/interfaces/grid-stability/formal/cg/*.v'
+      - 'website/interfaces/grid-stability/formal/cohomology/*.lean'
+      - 'website/interfaces/grid-stability/formal/cohomology/*.v'
       - '.github/workflows/e47-cg-cascade.yml'
 permissions:
   contents: write
@@ -29,7 +31,14 @@ jobs:
           cd website/interfaces/grid-stability/formal/cg
           python validate_cg.py
           python build_proof_index.py
-          sha256sum validate_cg.py build_proof_index.py CGCascade.lean CGCascade.v cg-matrices.json cg-receipt.json proof-index.json > SHA256SUMS
+          sha256sum validate_cg.py build_proof_index.py CGCascade.lean CGCascade.v cg-matrices.json cg-receipt.json proof-index.json cg-dual-receipt.json README.md index.html > SHA256SUMS
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          p=Path('../../SHA256SUMS'); name='formal/cg/SHA256SUMS'; rows=[r for r in p.read_text().splitlines() if not r.endswith('  '+name)]
+          rows.append(hashlib.sha256(Path('SHA256SUMS').read_bytes()).hexdigest()+'  '+name)
+          p.write_text('\n'.join(rows)+'\n')
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: cg-cascade-and-proof-index
@@ -39,7 +48,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add website/interfaces/grid-stability/formal/cg/*.json website/interfaces/grid-stability/formal/cg/SHA256SUMS
+          git add website/interfaces/grid-stability/formal/cg/*.json website/interfaces/grid-stability/formal/cg/SHA256SUMS website/interfaces/grid-stability/SHA256SUMS
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Publish exact CG matrices, numerical receipt and public proof-source index'
           git pull --rebase origin main
