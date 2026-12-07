@@ -318,15 +318,30 @@ theorem factors_from_certificate (m : Mode) (hm : m ∈ complementModes) : (fact
   have hh := (List.all_eq_true.mp all_mode_factors) m hm
   simp at hh
   by_cases h0 : m.l = 0
-  · simp [factor, numerator, ksq, h0]; grind [GridBounds.abs_le_iff']
+  · rw [factor, h0]
+    change ((66744 : Rat)/99144).abs ≤ (15:Rat)/17
+    apply (GridBounds.abs_le_iff').mpr
+    constructor <;> grind
   by_cases h2 : m.l = 2
-  · simp [factor, numerator, ksq, h2]; grind [GridBounds.abs_le_iff']
+  · rw [factor, h2]
+    change ((86600 : Rat)/99144).abs ≤ (15:Rat)/17
+    apply (GridBounds.abs_le_iff').mpr
+    constructor <;> grind
   by_cases h12 : m.l = 12
-  · simp [factor, numerator, ksq, h12]; grind [GridBounds.abs_le_iff']
+  · rw [factor, h12]
+    change ((87480 : Rat)/99144).abs ≤ (15:Rat)/17
+    apply (GridBounds.abs_le_iff').mpr
+    constructor <;> grind
   by_cases h20 : m.l = 20
-  · simp [factor, numerator, ksq, h20]; grind [GridBounds.abs_le_iff']
+  · rw [factor, h20]
+    change ((79544 : Rat)/99144).abs ≤ (15:Rat)/17
+    apply (GridBounds.abs_le_iff').mpr
+    constructor <;> grind
   have h42 : m.l = 42 := by grind
-  simp [factor, numerator, ksq, h42]; grind [GridBounds.abs_le_iff']
+  rw [factor, h42]
+  change (((-87480) : Rat)/99144).abs ≤ (15:Rat)/17
+  apply (GridBounds.abs_le_iff').mpr
+  constructor <;> grind
 
 def coordinates : List Mode → List Rat → List (Rat × Rat)
   | m::ms, a::as => (factor m,a)::coordinates ms as
