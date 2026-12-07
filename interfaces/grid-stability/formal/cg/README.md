@@ -13,3 +13,6 @@ Let a=(186624,32400,19600,12544,11664). Then the polynomial F(t)=∏(1−t/a_i) 
 - [Existing concrete spectral certificate](../README_concrete.md) and [nonlinear Euler bridge](../README_nonlinear.md).
 - [Public proof source index](proof-index.json): default-branch tree inventory, pinned links, SHA-256, declaration candidates and coverage. Candidate counts are not unique theorems or compilation counts.
 - [Compiler and index workflow](https://github.com/nicholaskouns-create/E47-Kartekeya/actions/workflows/e47-cg-cascade.yml).
+
+## Related extension
+[Weyl-character reconstruction and Casimir cohomology](../cohomology/README.md): independent weight multiplicity census, explicit Chevalley–Eilenberg homotopy and End(E47) invariant algebra.
