@@ -433,4 +433,81 @@ theorem concrete_nonlinear_energy_bridge
 #print axioms ConcreteE47.concrete_nonlinear_grid_bridge
 #print axioms ConcreteE47.concrete_nonlinear_energy_bridge
 
+
+-- Explicit nonlinear Euler stage on the concrete 78 complementary coordinates.
+def eulerStage (M D h : Rat) (a : List Rat) : List Rat :=
+  a.map (GridBounds.nonlinearEuler M D h)
+
+theorem coordinates_euler (ms : List Mode) (a : List Rat) (M D h : Rat) :
+    coordinates ms (eulerStage M D h a) =
+      (coordinates ms a).map (fun z => (z.1, GridBounds.nonlinearEuler M D h z.2)) := by
+  induction ms generalizing a with
+  | nil => rfl
+  | cons m ms ih =>
+    cases a with
+    | nil => rfl
+    | cons x xs =>
+      simp only [eulerStage, List.map_cons, coordinates]
+      congr 1
+      exact ih xs
+
+theorem energy_euler_map (xs : List (Rat × Rat)) {M D h : Rat}
+    (hM : 0 < M) (hD : 0 < D) (hh : 0 ≤ h) (hs : h ≤ 2*M/D) :
+    energy (xs.map (fun z => (z.1, GridBounds.nonlinearEuler M D h z.2))) ≤ energy xs := by
+  induction xs with
+  | nil => exact Rat.le_refl
+  | cons z zs ih =>
+    have hz := GridBounds.nonlinearEuler_energy_le hM hD hh hs z.2
+    simp only [List.map_cons, energy]
+    grind
+
+theorem grid_euler_energy_le (a : List Rat) {M D h : Rat}
+    (hM : 0 < M) (hD : 0 < D) (hh : 0 ≤ h) (hs : h ≤ 2*M/D) :
+    gridEnergy (eulerStage M D h a) ≤ gridEnergy a := by
+  unfold gridEnergy
+  rw [coordinates_euler]
+  exact energy_euler_map _ hM hD hh hs
+
+-- Protected coordinates are copied, not contracted. This is a concrete
+-- block-preserving update, not a claim about arbitrary nonlinear dynamics.
+def protectedStage (p : List Rat) (M D h : Rat) (a : List Rat) :
+    List Rat × List (Rat × Rat) :=
+  (p, step (coordinates complementModes (eulerStage M D h a)))
+
+theorem protectedStage_preserves (p a : List Rat) (M D h : Rat) :
+    (protectedStage p M D h a).1 = p := rfl
+
+theorem explicit_euler_grid_bridge
+    (g : Nat → GridBounds.GridPoint) (a : Nat → List Rat)
+    (e target : Nat → Rat) (M D h c : Rat)
+    (hM : 0 < M) (hD : 0 < D) (hh : 0 ≤ h) (hs : h ≤ 2*M/D)
+    (ha : ∀ k, (a k).length = 78)
+    (hg : ∀ k, GridBounds.GridHyp (g k))
+    (he : ∀ k, 0 ≤ e k) (henergy : ∀ k, gridEnergy (a k) = e k*e k)
+    (hupdate : ∀ k, coordinates complementModes (a (k+1)) =
+        step (coordinates complementModes (eulerStage M D h (a k))))
+    (hc : 0 ≤ c) (hreadout : ∀ k, ((g k).Fpost-target k).abs ≤ c*e k) :
+    (∀ k, GridBounds.GridSafe (g k) ∧ gridEnergy (a (k+1)) ≤ gridEnergy (a k)) ∧
+    (∀ n, gridEnergy (a n) ≤ (q*q)^n*gridEnergy (a 0)) ∧
+    (∀ n, e n ≤ q^n*e 0) ∧
+    (∀ n, ((g n).Fpost-target n).abs ≤ c*(q^n*e 0)) ∧
+    GridBounds.SeqLim e 0 ∧ (e 0 = 0 → ∀ n, e n = 0) := by
+  let b := fun k => eulerStage M D h (a k)
+  let r := fun k => gridEnergy (b k) - gridEnergy (a k) + D*((g k).w*(g k).w)
+  have hbal : ∀ k, gridEnergy (b k) - gridEnergy (a k) = -D*((g k).w*(g k).w)+r k := by
+    intro k
+    dsimp [r]
+    grind
+  have hdiss : ∀ k, r k ≤ D*((g k).w*(g k).w) := by
+    intro k
+    have H := grid_euler_energy_le (a k) hM hD hh hs
+    dsimp [r,b]
+    grind
+  exact GridBounds.nonlinear_casimir_lagrangian_bridge g
+    (fun k => gridEnergy (a k)) (fun k => gridEnergy (b k)) r e target D c
+    hg he henergy hbal hdiss (fun k => grid_filter_step (b k) (a (k+1)) (hupdate k)) hc hreadout
+
+#print axioms ConcreteE47.explicit_euler_grid_bridge
+#print axioms ConcreteE47.protectedStage_preserves
+
 end ConcreteE47
