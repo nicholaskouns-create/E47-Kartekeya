@@ -41,7 +41,13 @@ jobs:
       - name: Compile concrete bridge
         working-directory: website/interfaces/grid-stability/formal
         run: |
-          bash -o pipefail -c 'coqc --version && coqc -q GridBounds.v >/tmp/GridBounds-coq.log && coqc -q ConcreteE47.v 2>&1 | tee /tmp/concrete-coq.log'
+          set -o pipefail
+          COQC=$(find /home/coq /opt -name coqc -print -quit 2>/dev/null || true)
+          test -n "$COQC"
+          export PATH="$(dirname "$COQC"):$PATH"
+          coqc --version
+          coqc -q GridBounds.v >/tmp/GridBounds-coq.log
+          coqc -q ConcreteE47.v 2>&1 | tee /tmp/concrete-coq.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
