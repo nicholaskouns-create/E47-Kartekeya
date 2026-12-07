@@ -77,6 +77,7 @@ canvas{display:block;width:100%;height:220px;border:1px solid #8886}code{font-si
 
 <section id="formal"><h2>Formal proofs (Lean 4.36 core, Coq 8.20)</h2><div id="fsum"></div>
 <p class="muted"><a href="formal/cohomology/"><b>Weyl characters &amp; Casimir cohomology</b></a> · exact cochain homotopy, symmetry-preserving nonlinear invariants and representation deformation directions.</p>
+<p class="muted"><a href="formal/su3/"><b>Principal SU(3) → SU(2) → E₄₇</b></a> · 8 = 3 ⊕ 5 → 125 = 47 ⊕ 78; exact matrix reconstruction and dual-prover source. No full SU(3) invariance or physical gauge equivalence is asserted.</p>
 <p class="muted"><a href="formal/cg/"><b>Angular momentum reconstruction &amp; formal proof index</b></a> · exact CG matrices, kernel basis, five-stage projector, public Lean/Coq source catalog.</p>
 <p class="muted"><a href="formal/README_concrete.md"><b>Concrete E₄₇ bridge</b> — exact Casimir blocks, rank-47 spectral certificate and uniform contraction</a> · <a href="formal/concrete-python-receipt.json">Python and quantum simulation receipt</a> · <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/actions/workflows/grid-concrete-e47.yml">compiler runs</a></p></section>
 

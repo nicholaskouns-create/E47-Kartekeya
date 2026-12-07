@@ -117,3 +117,6 @@ See [README_nonlinear.md](README_nonlinear.md) for the physical premise record, 
 
 ## Weyl and Casimir cohomology
 [New research surface](cohomology/index.html) · [Exact homotopy and nonlinear witness](cohomology/README.md) · [Lean](cohomology/CohomologyE47.lean) · [Coq](cohomology/CohomologyE47.v). Finite d² and homotopy certificates, independent Weyl census and exact rational Euler witness. Inspect compiler status separately.
+
+## Principal SU(3) → SU(2) → E₄₇
+[Derivation and exact Python reconstruction](su3/README.md) · [Lean](su3/SU3E47.lean) · [Coq](su3/SU3E47.v) · [compiler run](https://github.com/nicholaskouns-create/E47-Kartekeya/actions/runs/47947862154). The principal subgroup supplies the same spin-2 module used in ConcreteE47. The physical coupling assumptions remain unchanged.
