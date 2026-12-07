@@ -1,0 +1,83 @@
+{
+  "certificate_code": "MC-GRID-STABILITY-20261207-001",
+  "title": "Grid stability instrument: frequency-stability bounds 1-8' applied to WRI GPPD v1.3.0 and MATPOWER case14/case118",
+  "commit_sha": null,
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.5.5",
+    "pandas": "3.0.6",
+    "sympy": "1.14.0",
+    "validator_sha256": "92cb1f09ad83876df7ab505433625ba14a03bf664dd4b15772a58c13e2b0fa2f",
+    "runtime_s": 6.01,
+    "method": "validate_grid.py: exact Fraction/sympy checks + float64 DC power flow",
+    "source": "E47-Kartekeya website/interfaces/grid-stability/",
+    "data": {
+      "gppd_sha256": "4b1f93e0fd93664f18684d9b05d0a52ed9658c6a8cf0d21ff2520791379ba7fc",
+      "earth_engine_id": "WRI/GPPD/power_plants",
+      "matpower": {
+        "case14.m": "2ffc4e1b734ae6c5e92dbe68b4e36010ed695a4bbcc4d065c74c4fbc39fcf3c1",
+        "case118.m": "bc2e6f22b4b9e776572885ee4b50e4f4ab2ee0c5577e9126e86d906f14c4b5f7"
+      }
+    },
+    "results_sha256": "97342846ced1a6d144a06feacbb8b3392b1f03a092ee6955e91bb167ee6f11e0"
+  },
+  "residuals": {
+    "rocof_exact_violations": 0,
+    "steady_state_implication_violations": 0,
+    "kinetic_violations": 0,
+    "clearing_implication_violations": 0,
+    "lodf_identity_err_case14": 0.0,
+    "lodf_identity_err_case118": 1.5432100042289676e-14,
+    "n1_violations_case14": 0,
+    "n1_violations_case118": 0,
+    "heff_implication_violations": 0,
+    "e47_max_step_ratio_minus_q": -0.00045566487904713515
+  },
+  "result": {
+    "status": "PASS",
+    "per_bound": {
+      "1_rocof": "PASS",
+      "2_steady_state": "PASS",
+      "3_kinetic_energy": "PASS",
+      "4_lyapunov": "PASS",
+      "5_clearing_time": "PASS",
+      "6_6prime_n_minus_1_case14": "PASS",
+      "6_6prime_n_minus_1_case118": "PASS",
+      "7_heff_rmax": "PASS",
+      "8_8prime_contraction_e47": "PASS"
+    },
+    "key_numbers": {
+      "gbr_kinetic_energy_mws_bracket": [
+        123192.2,
+        266838.9
+      ],
+      "gbr_eso_reference_mvas": 219632,
+      "gbr_inside_bracket": true,
+      "nadir_caveat": {
+        "model": "aggregate swing + first-order governor (Tg = 8 s), GBR dispatch-weighted E and K",
+        "dP_mw": 2180.0,
+        "dfinf_hz": -0.18654208027078945,
+        "nadir_hz": -0.8571519071919816,
+        "dfcrit_hz": 0.5,
+        "steady_state_within": true,
+        "nadir_within": false,
+        "demonstrates_non_implication": true
+      },
+      "case118_pairs_hypothesis_fails": 64,
+      "areas_meeting_rmax_sync_alone": 25,
+      "areas": 166,
+      "e47_q": "15/17",
+      "omega_c": "47/125"
+    },
+    "measured_frequency_events": [],
+    "formal": {
+      "present": false,
+      "files": {},
+      "note": "formal/ is maintained by HEPData Cert; hashes recorded only, provers not run here"
+    },
+    "scope": "bounds under stated hypotheses with labelled modelling assumptions; not a grid security study"
+  },
+  "valid": true,
+  "evidence_class": "E1",
+  "access_scope": "workspace"
+}
