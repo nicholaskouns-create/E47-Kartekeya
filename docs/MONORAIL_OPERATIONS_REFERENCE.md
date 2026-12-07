@@ -17,3 +17,6 @@ No local modules are replaced and no external database or evidence-class promoti
 ## Grid nonlinear Casimir–Lagrangian bridge
 
 Dual-compiled conditional invariant, Lean 4.36.0 and Coq 8.20.1: [execution receipt](../website/interfaces/grid-stability/formal/nonlinear-dual-receipt.json), [SHA-256 manifest](../website/interfaces/grid-stability/formal/BRIDGE_SHA256SUMS), [reproducible instrument](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/grid-stability/bridge.html). The compiled proof and simulation are independent of Monorail runtime import; no external anchor, physical recovery guarantee or automatic promotion is implied.
+
+## Public formal source discovery
+[Angular momentum and public proof index](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/grid-stability/formal/cg/) enumerates public default-branch Lean and Coq source files with pinned source links, declaration candidates and hashes. Compilation status is separate from the inventory.
