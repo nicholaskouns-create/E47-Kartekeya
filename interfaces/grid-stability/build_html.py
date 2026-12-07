@@ -37,6 +37,7 @@ canvas{display:block;width:100%;height:220px;border:1px solid #8886}code{font-si
 </style>
 <main data-evidence-class="E1">
 <h1>Grid stability instrument</h1>
+<p class="muted"><a href="observatory.html"><b>Open Observed Dynamics</b> — measured replay, live ERCOT telemetry, parameter fitting, Radar exchange and E₄₇ research</a></p>
 <div class="muted">2H·ḟ = f₀·ΔP · −K·Δf∞ = ΔPₗₒₛₛ · Eₖᵢₙ = ½Mω² · Vₖ₊₁ ≤ Vₖ · 2H·Δω = f₀·Pₐ꜀꜀·t · F_post = F_pre + (L/D)F_out · Hₑff = Hₛᵧₙ꜀ + Hᵥᵢᵣₜ · βeₖ₊₁ ≤ αeₖ</div>
 
 <section id="area"><h2>Area</h2>
