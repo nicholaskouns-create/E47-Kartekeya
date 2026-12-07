@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "commit": "3d9c43d6e95fbe6c81e8ab2b2c88374c0e4aa32f",
+  "workflow_run": 47947862154,
+  "workflow_url": "https://github.com/nicholaskouns-create/E47-Kartekeya/actions/runs/47947862154",
+  "jobs": [
+    {
+      "id": 147077925032,
+      "name": "coq",
+      "conclusion": "success"
+    },
+    {
+      "id": 147077925360,
+      "name": "lean",
+      "conclusion": "success"
+    },
+    {
+      "id": 147077925503,
+      "name": "python",
+      "conclusion": "success"
+    }
+  ],
+  "source_sha256": {
+    "SU3E47.lean": "474d81726b7363915717bf719e2d52745622b38947ed2bab1b3ca3b0740816be",
+    "SU3E47.v": "3cda1c736b9370388d80273f663c1399b52c6d543cde839bf069e5cfd8c6a087",
+    "validate_su3.py": "2c533c159acb4a186fb712ebcdcfb884800c019551f5709f00eae3674861a1f0"
+  },
+  "audits": {
+    "coq": [
+      "The Coq Proof Assistant, version 8.20.1",
+      "Closed under the global context",
+      "Closed under the global context",
+      "Closed under the global context",
+      "Closed under the global context",
+      "Closed under the global context",
+      "Closed under the global context"
+    ],
+    "lean": [
+      "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "'SU3E47.principal_sl2' depends on axioms: [propext]",
+      "'SU3E47.independent_basis_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SU3E47.spin2_intertwiner' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SU3E47.compact_adjoint_casimir' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SU3E47.tensor_census' does not depend on any axioms",
+      "'SU3E47.minimax_balance' does not depend on any axioms"
+    ],
+    "python": [
+      "{\"status\": \"PASS\", \"basis_rank\": 8, \"adjoint_casimir\": [2, 2, 2, 6, 6, 6, 6, 6], \"tensor_dimension\": 125, \"casimir_nodes\": [0, 2, 6, 12, 20, 30, 42], \"multiplicities\": [1, 9, 25, 28, 27, 22, 13], \"kernel_rank\": 47, \"selector_rank\": 78, \"q\": \"15/17\", \"gap\": 11664, \"top\": 186624, \"scope\": \"Exact matrix and spectral census; principal SO(3) image, not full SU(3) invariance.\"}"
+    ]
+  },
+  "scope": "Finite matrix checks and character arithmetic; general representation interpretation uses classical highest-weight theory."
+}
