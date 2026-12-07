@@ -33,7 +33,9 @@ jobs:
   coq:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    container: coqorg/coq:8.20.1
+    container:
+      image: coqorg/coq:8.20.1
+      options: --user root
     steps:
       - uses: actions/checkout@v4
       - name: Compile concrete bridge
