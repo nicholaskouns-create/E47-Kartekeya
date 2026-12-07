@@ -600,7 +600,7 @@ Proof.
  split.
  - intro k. eapply Rle_trans; [apply HS|].
    replace (V k) with (1*V k) at 2 by ring. apply Rmult_le_compat_r; [apply HV|lra].
- - split; [apply geometric_bound|apply geometric_limit]; auto.
+ - split; [apply geometric_bound|apply geometric_limit with (q:=gridQ*gridQ)]; auto.
 Qed.
 
 Theorem nonlinear_casimir_norm_bridge (V U w r e:nat->R) (D:R) :
@@ -623,7 +623,7 @@ Proof.
    assert (Hnon:0<=gridQ*e k) by nra. nra. }
  assert (HN:forall n, e n<=gridQ^n*e O) by (apply geometric_bound; lra || exact HS).
  split; [exact HN|]. split.
- - apply geometric_limit; try lra; assumption.
+ - apply geometric_limit with (q:=gridQ); try lra; assumption.
  - intros Hz n. specialize (HN n). rewrite Hz in HN. specialize (HE n). lra.
 Qed.
 
@@ -718,7 +718,7 @@ Proof.
  assert (HB:forall n,Rabs(x n)<=q_e47^n*Rabs(x O)).
  { apply geometric_bound; [lra|exact Hstep]. }
  split; [exact Hstep|]. split; [exact HB|]. split.
- - apply geometric_limit; try lra; [intro k;apply Rabs_pos|exact Hstep].
+ - apply geometric_limit with (q:=q_e47); try lra; [intro k;apply Rabs_pos|exact Hstep].
  - intros HZ n. specialize (HB n). rewrite HZ,Rabs_R0 in HB. pose proof (Rabs_pos(x n)); lra.
 Qed.
 Print Assumptions euler_lyapunov_implies_e47_contraction.
