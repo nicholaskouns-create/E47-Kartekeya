@@ -537,3 +537,120 @@ Print Assumptions e47_residual_bound.
 Print Assumptions e47_residual_limit.
 Print Assumptions Lambda_in_E47.
 Print Assumptions rank_ratio_not_q.
+
+
+(* ⑨ Nonlinear Casimir–Lagrangian / physical-grid bridge. *)
+Open Scope R_scope.
+Definition gridQ : R := 15/17.
+Record GridPoint := grid_point {
+ gH:R; gf0:R; gdP:R; gdPmax:R; gfdot:R; gK:R; gdf:R; gloss:R; gdfcrit:R;
+ gM:R; gw:R; gwmax:R; gPacc:R; gtclear:R; gtcrit:R; gdw:R; gdwcrit:R;
+ gden:R; glodf:R; gFpre:R; gFout:R; gFpost:R; gFmax:R;
+ gHsync:R; gHvirt:R; gHmin:R; gRmax:R; gworstRate:R }.
+Record GridHyp (g:GridPoint) : Prop := grid_hyp {
+ hH:0<gH g; hf:0<gf0 g; hP:Rabs (gdP g)<=gdPmax g;
+ hswing:2*gH g*gfdot g=gf0 g*gdP g;
+ hK:0<gK g; hdroop: -gK g*gdf g=gloss g; hloss:gloss g<gK g*gdfcrit g;
+ hM:0<=gM g; hw:Rabs(gw g)<=gwmax g;
+ hacc:0<=gPacc g; ht:gtclear g<=gtcrit g;
+ hdyn:2*gH g*gdw g=gf0 g*gPacc g*gtclear g;
+ hcrit:gf0 g*gPacc g*gtcrit g<=2*gH g*gdwcrit g;
+ hden:0<gden g; hL:Rabs(glodf g)<=gden g; hout:0<=gFout g;
+ hpre:gFpre g+gFout g<=gFmax g;
+ habspre:Rabs(gFpre g)+Rabs(gFout g)<=gFmax g;
+ hflow:gden g*gFpost g=gden g*gFpre g+glodf g*gFout g;
+ hmin:0<gHmin g; hge:gHmin g<=gHsync g+gHvirt g;
+ hrate:0<=gworstRate g;
+ heff:2*(gHsync g+gHvirt g)*gworstRate g=gf0 g*gdPmax g;
+ hR:gf0 g*gdPmax g<=2*gHmin g*gRmax g }.
+Record GridSafe (g:GridPoint) : Prop := grid_safe {
+ b1:Rabs(gfdot g)<=gf0 g*gdPmax g/(2*gH g);
+ b2: -gdfcrit g<gdf g;
+ b3:0<= /2*gM g*(gw g)^2 <= /2*gM g*(gwmax g)^2;
+ b5:gdw g<=gdwcrit g;
+ b6:gFpost g<=gFmax g;
+ b6p:Rabs(gFpost g)<=gFmax g;
+ b7:gworstRate g<=gRmax g }.
+Theorem grid_physical_bounds g : GridHyp g -> GridSafe g.
+Proof.
+ intro H. destruct H. constructor.
+ - apply rocof; assumption.
+ - apply steady_state with (K:=gK g) (dPloss:=gloss g); assumption.
+ - apply kinetic; assumption.
+ - eapply clearing with (H:=gH g) (f0:=gf0 g) (Pacc:=gPacc g) (tclear:=gtclear g) (tcrit:=gtcrit g); try assumption; lra.
+ - eapply n1_flow with (D:=gden g) (L:=glodf g) (Fpre:=gFpre g) (Fout:=gFout g); eassumption.
+ - eapply n1_flow_magnitude with (D:=gden g) (L:=glodf g) (Fpre:=gFpre g) (Fout:=gFout g); eassumption.
+ - eapply heff_rmax with (Hsync:=gHsync g) (Hvirt:=gHvirt g) (Hmin:=gHmin g) (f0:=gf0 g) (dPmax:=gdPmax g); eassumption.
+Qed.
+
+Theorem nonlinear_casimir_energy_bridge (V U w r:nat->R) (D:R) :
+ (forall k, 0<=V k) ->
+ (forall k, U k-V k = -D*(w k*w k)+r k) ->
+ (forall k, r k<=D*(w k*w k)) ->
+ (forall k, V(S k)<=(gridQ*gridQ)*U k) ->
+ (forall k, V(S k)<=V k) /\
+ (forall n, V n<=(gridQ*gridQ)^n*V O) /\ Un_cv V 0.
+Proof.
+ intros HV HB HD HF.
+ assert (HU:forall k, U k<=V k) by (intro k; specialize (HB k); specialize (HD k); lra).
+ assert (HQ0:0<=gridQ*gridQ) by (unfold gridQ;lra).
+ assert (HQ1:gridQ*gridQ<1) by (unfold gridQ;lra).
+ assert (HS:forall k, V(S k)<=(gridQ*gridQ)*V k).
+ { intro k. eapply Rle_trans; [apply HF|]. apply Rmult_le_compat_l; auto. }
+ split.
+ - intro k. eapply Rle_trans; [apply HS|].
+   replace (V k) with (1*V k) at 2 by ring. apply Rmult_le_compat_r; [apply HV|lra].
+ - split; [apply geometric_bound|apply geometric_limit]; auto.
+Qed.
+
+Theorem nonlinear_casimir_norm_bridge (V U w r e:nat->R) (D:R) :
+ (forall k, 0<=e k) -> (forall k, V k=e k*e k) ->
+ (forall k, U k-V k = -D*(w k*w k)+r k) ->
+ (forall k, r k<=D*(w k*w k)) ->
+ (forall k, V(S k)<=(gridQ*gridQ)*U k) ->
+ (forall n, e n<=gridQ^n*e O) /\ Un_cv e 0 /\
+ (e O=0 -> forall n, e n=0).
+Proof.
+ intros HE Henergy HB HD HF.
+ assert (HU:forall k, U k<=V k) by (intro k; specialize (HB k); specialize (HD k); lra).
+ assert (HQ:0<=gridQ<1) by (unfold gridQ;lra).
+ assert (HS:forall k, e(S k)<=gridQ*e k).
+ { intro k.
+   assert (H:V(S k)<=(gridQ*gridQ)*V k).
+   { eapply Rle_trans; [apply HF|]. apply Rmult_le_compat_l; [nra|apply HU]. }
+   rewrite !Henergy in H.
+   pose proof (HE k); pose proof (HE (S k)).
+   assert (Hnon:0<=gridQ*e k) by nra. nra. }
+ assert (HN:forall n, e n<=gridQ^n*e O) by (apply geometric_bound; lra || exact HS).
+ split; [exact HN|]. split.
+ - apply geometric_limit; try lra; assumption.
+ - intros Hz n. specialize (HN n). rewrite Hz in HN. specialize (HE n). lra.
+Qed.
+
+Theorem nonlinear_casimir_lagrangian_bridge (g:nat->GridPoint) (V U r e target:nat->R) (D c:R) :
+ (forall k, GridHyp (g k)) ->
+ (forall k, 0<=e k) -> (forall k, V k=e k*e k) ->
+ (forall k, U k-V k = -D*(gw(g k)*gw(g k))+r k) ->
+ (forall k, r k<=D*(gw(g k)*gw(g k))) ->
+ (forall k, V(S k)<=(gridQ*gridQ)*U k) ->
+ 0<=c -> (forall k, Rabs(gFpost(g k)-target k)<=c*e k) ->
+ (forall k, GridSafe(g k) /\ V(S k)<=V k) /\
+ (forall n, V n<=(gridQ*gridQ)^n*V O) /\
+ (forall n, e n<=gridQ^n*e O) /\
+ (forall n, Rabs(gFpost(g n)-target n)<=c*(gridQ^n*e O)) /\
+ Un_cv e 0 /\ (e O=0 -> forall n, e n=0).
+Proof.
+ intros HG HE Henergy HB HD HF HC HR.
+ assert (HV:forall k, 0<=V k) by (intro k; rewrite Henergy; nra).
+ destruct (nonlinear_casimir_energy_bridge V U (fun k=>gw(g k)) r D HV HB HD HF) as [HM [HVb HVl]].
+ destruct (nonlinear_casimir_norm_bridge V U (fun k=>gw(g k)) r e D HE Henergy HB HD HF) as [HN [HL HZ]].
+ repeat split.
+ - intro k. split; [apply grid_physical_bounds; apply HG|apply HM].
+ - exact HVb.
+ - exact HN.
+ - intro n. eapply Rle_trans; [apply HR|]. apply Rmult_le_compat_l; auto.
+ - exact HL.
+ - exact HZ.
+Qed.
+Print Assumptions nonlinear_casimir_energy_bridge.
+Print Assumptions nonlinear_casimir_lagrangian_bridge.
