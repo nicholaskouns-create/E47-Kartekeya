@@ -1,0 +1,31 @@
+{
+  "openssl": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+  "provider": "default",
+  "checks": {
+    "exact reconstruction": true,
+    "orthogonal algebraic sectors": true,
+    "real ML-DSA-65 signature": true,
+    "real ML-KEM-768 agreement": true,
+    "altered signature rejected": true,
+    "altered ciphertext rejected": true,
+    "altered context rejected": true,
+    "wrong signer rejected": true,
+    "wrong KEM key rejected by AEAD": true,
+    "valid signature over corrupted ciphertext rejected by AEAD": true,
+    "context substitution despite valid signature": true,
+    "authenticated complete record recovery": true,
+    "replay rejected in process": true,
+    "64 pad recovery cases": true,
+    "noncanonical field encoding rejected": true
+  },
+  "sizes_bytes": {
+    "kem_ciphertext": 1088,
+    "signature": 3309,
+    "aead_ciphertext": 516,
+    "public_residue_padded": 500,
+    "complete_framed_signed_message": 2339,
+    "signature_plus_message": 5648
+  },
+  "scope": "Local transport prototype, ephemeral test keys and in-process replay state, OpenSSL default provider. Zero-knowledge integration, persistent replay protection and module validation are separate milestones.",
+  "provenance": "Previously executed E47_Production_Investigation.zip transport-receipt.json, 2026-12-08; copied results and scope."
+}
