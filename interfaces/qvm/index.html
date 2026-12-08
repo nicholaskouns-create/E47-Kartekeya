@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QVM · Quinary virtual machine</title>
+<meta name="theme-color" content="#0b0c0e">
+<link rel="canonical" href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/qvm/">
+<!-- city-share:start · Mathematical City link-share card -->
+<meta name="description" content="Five symbols, three ququints, one exact spectral invariant. Signed base-5 registers build the 47-dimensional kernel of 125 states as the exact integer projector B/20020₅, check seven identities, and run it on native five-level quantum states.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Mathematical City">
+<meta property="og:title" content="QVM · Quinary virtual machine">
+<meta property="og:description" content="Five symbols, three ququints, one exact spectral invariant. Signed base-5 registers build the 47-dimensional kernel of 125 states as the exact integer projector B/20020₅, check seven identities, and run it on native five-level quantum states.">
+<meta property="og:url" content="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/qvm/">
+<meta property="og:image" content="https://nicholaskouns-create.github.io/E47-Kartekeya/assets/og/interfaces-qvm.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Share card for QVM · Quinary virtual machine, showing the exact numerator matrix of the projector">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QVM · Quinary virtual machine">
+<meta name="twitter:description" content="Five symbols, three ququints, one exact spectral invariant. Signed base-5 registers build the 47-dimensional kernel of 125 states as the exact integer projector B/20020₅, check seven identities, and run it on native five-level quantum states.">
+<meta name="twitter:image" content="https://nicholaskouns-create.github.io/E47-Kartekeya/assets/og/interfaces-qvm.jpg">
+<meta name="twitter:image:alt" content="Share card for QVM · Quinary virtual machine, showing the exact numerator matrix of the projector">
+<!-- city-share:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an instrument panel; every number on it is computed here, in base 5, from five symbols.
+   COLOUR and TYPE: City grammar: near-black ground; cyan for the machine, mint for the protected kernel,
+   gold for negative entries; Newsreader over IBM Plex. Fonts are optional: nothing depends on the network. */
+:root{color-scheme:dark;--bg:#0b0c0e;--tile:#101215;--panel:#0e1013;--line:#23272b;--line2:#2e3338;--ink:#eeede9;--body:#a6aaad;--faint:#74787b;--cyan:#6edfd4;--cyan-d:#2c8c84;--mint:#c1e8ce;--gold:#dcb565;--copper:#c98f5d;--red:#e58c84;
+  --serif:'Newsreader','Iowan Old Style','Palatino Linotype',Georgia,serif;--sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,'DejaVu Sans Mono',monospace;--math:'Newsreader','STIX Two Math','Cambria Math','Times New Roman',serif}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--cyan);text-underline-offset:3px}
+sub{font-size:.62em;line-height:0;vertical-align:-.28em;letter-spacing:0}
+.band{position:relative;max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{padding-top:clamp(22px,3.4vw,40px)}
+.grid-bg{position:absolute;inset:0 0 auto 0;height:560px;pointer-events:none;background-image:linear-gradient(to right,rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent);mask-image:linear-gradient(to bottom,#000 30%,transparent)}
+.crumbs{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:500 12px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+.crumbs .sep{color:var(--faint)}
+.crumbs a{color:var(--cyan);text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.crumbs .portal{margin-left:auto;color:var(--body);letter-spacing:.12em}
+.hero{position:relative;display:grid;grid-template-columns:1fr auto;align-items:end;gap:18px 32px;margin-top:clamp(26px,5vw,56px)}
+.hero h1{margin:0;font:500 clamp(84px,15vw,196px)/.84 var(--serif);letter-spacing:-.045em}
+.hero h1 .dot{color:var(--cyan)}
+.hero .sub{grid-column:1/-1;margin:6px 0 0;font:400 clamp(17px,2.1vw,22px)/1.4 var(--serif);color:var(--body)}
+.alphabet{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-self:end;margin-bottom:12px}
+.alphabet span{display:grid;place-items:center;width:clamp(38px,5vw,58px);aspect-ratio:1;border:1px solid var(--line2);border-radius:10px;background:linear-gradient(180deg,#121519,#0d0f12);font:500 clamp(18px,2.4vw,26px)/1 var(--mono);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(110,223,212,.06)}
+.tiles{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:clamp(26px,4vw,40px) 0 0}
+.tile{background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px}
+.tile .k{display:block;font:500 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.tile .v{display:block;margin-top:10px;font:500 clamp(30px,3.6vw,44px)/1 var(--mono);color:var(--ink);letter-spacing:-.02em}
+.tile .d{display:block;margin-top:8px;font:13px/1.35 var(--sans);color:var(--body)}
+.tile.kernel{border-color:rgba(193,232,206,.32);background:linear-gradient(180deg,rgba(193,232,206,.06),rgba(193,232,206,.015))}
+.tile.kernel .v{color:var(--mint)}
+.tile .ok{color:var(--mint);font-family:var(--mono);font-size:12px;margin-left:6px}
+main.band{padding-top:clamp(22px,3vw,34px);padding-bottom:20px;display:grid;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.6vw,30px)}
+.ph{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.ph .num{font:500 13px/1 var(--mono);letter-spacing:.14em;color:var(--cyan)}
+.ph .num::after{content:" /";color:var(--faint)}
+.ph h2{margin:0;font:500 clamp(26px,3.2vw,36px)/1.1 var(--serif);letter-spacing:-.01em}
+.lede{max-width:74ch;margin:0 0 18px;color:var(--body)}
+.lede code,.note code{font-family:var(--mono);font-size:.92em;color:var(--ink)}
+.btn{appearance:none;display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line2);background:#13161a;color:var(--ink);border-radius:999px;padding:10px 17px;font:500 13px/1 var(--mono);letter-spacing:.06em;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.btn:hover:not(:disabled){border-color:var(--cyan);color:var(--cyan)}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#06211f;letter-spacing:.1em}
+.btn.primary:hover:not(:disabled){background:#8ff0e6;color:#06211f}
+.btn svg{width:15px;height:15px;flex:none}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.msg{margin:12px 0 0;font:13px/1.45 var(--mono);color:var(--body);min-height:1.45em}
+.msg.err{color:var(--red)}
+.msg.good{color:var(--mint)}
+.regs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.reg{display:grid;gap:7px}
+.reg span{font:500 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+input{width:100%;background:#0a0b0d;border:1px solid var(--line2);border-radius:12px;color:var(--ink);padding:12px 14px;font:500 clamp(18px,2.2vw,24px)/1.2 var(--mono);letter-spacing:.06em;outline:none}
+input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(110,223,212,.14)}
+input.bad{border-color:var(--red)}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.ops .btn{min-width:68px;justify-content:center}
+.ops .btn.on{border-color:var(--cyan);color:var(--cyan);background:rgba(110,223,212,.08)}
+.out{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:baseline;background:#0a0b0d;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.out .k{grid-column:1/-1;font:500 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.out output{font:500 clamp(30px,4.4vw,52px)/1.1 var(--mono);color:var(--cyan);overflow-wrap:anywhere;letter-spacing:-.01em}
+.out .d{font:13px/1.4 var(--mono);color:var(--body);overflow-wrap:anywhere}
+.out code{grid-column:1/-1;margin-top:8px;font:12.5px/1.5 var(--mono);color:var(--faint);overflow-wrap:anywhere}
+.gens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px;padding:0;list-style:none}
+.gens li{background:#0a0b0d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:400 18px/1.35 var(--math);color:var(--ink);text-align:center}
+.gens li.cas{border-color:rgba(110,223,212,.35);color:var(--cyan)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat .k{display:block;font:500 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.stat b{display:block;margin-top:9px;font:500 clamp(24px,2.8vw,34px)/1.05 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.stat .d{display:block;margin-top:6px;font:12.5px/1.4 var(--mono);color:var(--body)}
+.stat.pass b{color:var(--mint)}
+.kgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
+figure{margin:0}
+.heat{background:#0a0b0d;border:1px solid var(--line);border-radius:14px;padding:14px}
+.heat canvas{display:block;width:100%;height:auto;aspect-ratio:1}
+figcaption{margin-top:10px;font:12.5px/1.5 var(--mono);color:var(--body)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font:12px/1.4 var(--mono);color:var(--faint)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.side{display:grid;gap:16px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.checks li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:baseline;background:var(--tile);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:13px/1.35 var(--sans);color:var(--ink)}
+.checks li small{grid-column:1/-1;font:11.5px/1.4 var(--mono);color:var(--faint)}
+.checks .st{font:500 12px/1 var(--mono);letter-spacing:.12em;color:var(--faint)}
+.checks .st.pass{color:var(--mint)}
+.checks .st.fail{color:var(--red)}
+.poly{margin:0;background:#0a0b0d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:400 17px/1.5 var(--math);color:var(--ink);overflow-wrap:anywhere}
+.poly .lbl{display:block;font:500 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.poly .mono{font-family:var(--mono);font-size:.88em}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font:13.5px/1.4 var(--mono)}
+th{text-align:left;font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:10px 12px;border-bottom:1px solid var(--line);background:#0c0e11}
+td{padding:8px 12px;border-bottom:1px solid #1a1d21;color:var(--ink)}
+tr:last-child td{border-bottom:0}
+tr.sel td{color:var(--mint);background:rgba(193,232,206,.05)}
+tr.sel td:first-child::after{content:"  selected";font-size:10.5px;letter-spacing:.12em;color:var(--mint);opacity:.8}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.row .reg{flex:0 1 260px}
+.amps{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px;margin-top:14px}
+.amp{display:flex;justify-content:space-between;gap:10px;align-items:baseline;background:var(--tile);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:13.5px/1.35 var(--mono)}
+.amp .ket{color:var(--faint)}
+.amp .pos{color:var(--cyan)}
+.amp .neg{color:var(--gold)}
+.amp.self{border-color:rgba(193,232,206,.45);background:rgba(193,232,206,.05)}
+.amp.self .ket{color:var(--mint)}
+.circuit{background:#0a0b0d;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 16px}
+.circuit svg{display:block;width:100%;height:auto;max-height:190px}
+.qviz{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+.qviz figure{background:#0a0b0d;border:1px solid var(--line);border-radius:14px;padding:12px}
+.qviz canvas{display:block;width:100%;height:auto}
+.note{margin:14px 0 0;font:12.5px/1.5 var(--mono);color:var(--faint)}
+.foot{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;padding-top:18px;padding-bottom:40px;font:12px/1.5 var(--mono);letter-spacing:.08em;color:var(--faint)}
+.foot a{color:var(--body)}
+.foot .motto{color:var(--body);font:italic 400 16px/1.4 var(--serif);letter-spacing:0}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.gens{grid-template-columns:repeat(2,minmax(0,1fr))}.kgrid{grid-template-columns:1fr}}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.alphabet{margin:6px 0 0;justify-self:start}.regs{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.qviz{grid-template-columns:1fr}.crumbs .portal{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="band top">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <nav class="crumbs" aria-label="Location">
+    <span>AIMS Research Institute</span><span class="sep">/</span><a href="../../">Mathematical City</a><span class="sep">/</span><span>Local instrument</span>
+    <a class="portal" href="../instruments/">All instruments &rarr;</a>
+  </nav>
+  <header class="hero">
+    <h1>QVM<span class="dot">.</span></h1>
+    <div class="alphabet" aria-label="The five-symbol alphabet"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span></div>
+    <p class="sub">Quinary virtual machine · exact symbolic algebra · native five-level quantum simulation</p>
+  </header>
+  <section class="tiles" aria-label="Invariants">
+    <div class="tile"><span class="k">Carrier</span><b class="v">1000<sub>5</sub></b><span class="d">125 addresses<span class="ok" id="okCarrier"></span></span></div>
+    <div class="tile kernel"><span class="k">Protected kernel</span><b class="v">142<sub>5</sub></b><span class="d">47 dimensions<span class="ok" id="okKernel"></span></span></div>
+    <div class="tile"><span class="k">Complement</span><b class="v">303<sub>5</sub></b><span class="d">78 dimensions<span class="ok" id="okComp"></span></span></div>
+    <div class="tile"><span class="k">Normalized trace</span><b class="v">0.142<sub>5</sub></b><span class="d">Exact fraction 142<sub>5</sub>/1000<sub>5</sub><span class="ok" id="okTrace"></span></span></div>
+  </section>
+</div>
+
+<main class="band">
+
+<section class="panel" id="registers" aria-labelledby="h-registers">
+  <header class="ph"><span class="num">01</span><h2 id="h-registers">Symbolic registers</h2></header>
+  <p class="lede">Integers are signed quinary digit strings. ADD, SUB, MUL, DIV, MOD and GCD use lookup tables and linked digit registers. No native integer arithmetic is used for their values.</p>
+  <div class="regs">
+    <label class="reg"><span>Register A · base 5</span><input id="regA" value="142" autocomplete="off" spellcheck="false" inputmode="numeric" aria-describedby="regMsg"></label>
+    <label class="reg"><span>Register B · base 5</span><input id="regB" value="303" autocomplete="off" spellcheck="false" inputmode="numeric" aria-describedby="regMsg"></label>
+  </div>
+  <div class="ops" role="group" aria-label="Instruction">
+    <button class="btn on" data-op="ADD" type="button">ADD</button>
+    <button class="btn" data-op="SUB" type="button">SUB</button>
+    <button class="btn" data-op="MUL" type="button">MUL</button>
+    <button class="btn" data-op="DIV" type="button">DIV</button>
+    <button class="btn" data-op="MOD" type="button">MOD</button>
+    <button class="btn" data-op="GCD" type="button">GCD</button>
+  </div>
+  <div class="out" aria-live="polite">
+    <span class="k">Output register</span>
+    <output id="regOut">1000<sub>5</sub></output>
+    <span class="d" id="regDec">125 in decimal</span>
+    <code id="regProg">LOAD A 142 · LOAD B 303 · ADD C A B</code>
+  </div>
+  <div class="actions"><button class="btn primary" id="regRun" type="button">Execute registers</button></div>
+  <p class="msg" id="regMsg" role="status"></p>
+</section>
+
+<section class="panel" id="kernel" aria-labelledby="h-kernel">
+  <header class="ph"><span class="num">02</span><h2 id="h-kernel">Construct the spectral kernel</h2></header>
+  <p class="lede">Build E, F and M from all three-symbol addresses; form C = M² + M + FE. Evaluate the exact projector polynomial, reduce its denominator, and verify its identities using sparse integer maps.</p>
+  <ul class="gens" aria-label="Generators on one ququint">
+    <li>E|a⟩ = (4 − a)|a+1⟩</li>
+    <li>F|a⟩ = a|a−1⟩</li>
+    <li>M|a⟩ = (a − 2)|a⟩</li>
+    <li class="cas">C = M² + M + FE</li>
+  </ul>
+  <div class="actions">
+    <button class="btn primary" id="build" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.6 6.6a7.5 7.5 0 1 0 10.8 0"/></svg>BUILD EXACT KERNEL</button>
+    <button class="btn" id="exportCert" type="button" disabled>Export exact certificate</button>
+  </div>
+  <p class="msg" id="buildMsg" role="status">Ready — run the symbolic construction.</p>
+  <div class="stats">
+    <div class="stat" id="statDen"><span class="k">Projector denominator</span><b id="sDen">—</b><span class="d" id="sDenD">&nbsp;</span></div>
+    <div class="stat" id="statNnz"><span class="k">Nonzero numerator entries</span><b id="sNnz">—</b><span class="d" id="sNnzD">&nbsp;</span></div>
+    <div class="stat" id="statChecks"><span class="k">Exact checks</span><b id="sChecks">—</b><span class="d" id="sChecksD">&nbsp;</span></div>
+  </div>
+  <div class="kgrid">
+    <figure class="heat">
+      <canvas id="heat" width="560" height="560" role="img" aria-label="Numerator matrix B of the projector, 125 by 125"></canvas>
+      <figcaption id="heatCap">No construction executed.</figcaption>
+      <div class="legend"><span><i style="background:var(--cyan)"></i>positive</span><span><i style="background:var(--gold)"></i>negative</span><span>brightness · number of quinary digits</span></div>
+      <figcaption>Teal marks positive and gold marks negative numerator entries. Coordinates follow 000<sub>5</sub> through 444<sub>5</sub>.</figcaption>
+    </figure>
+    <div class="side">
+      <ol class="checks" id="checks" aria-label="Exact symbolic certificate"></ol>
+      <p class="poly" id="poly"><span class="lbl">Projector polynomial</span>—</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Spin <span style="text-transform:none">j</span> (base 5)</th><th>Multiplicity (base 5)</th><th>Sector dimension (base 5)</th></tr></thead>
+          <tbody id="spinBody"><tr><td>—</td><td>—</td><td>—</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="projection" aria-labelledby="h-projection">
+  <header class="ph"><span class="num">03</span><h2 id="h-projection">Exact sparse projection</h2></header>
+  <p class="lede">Apply P to a chosen computational basis ket. All output amplitudes are signed exact quinary fractions in the unnormalized polynomial basis.</p>
+  <div class="row">
+    <label class="reg"><span>Three-symbol basis address</span><input id="addr" value="222" maxlength="3" autocomplete="off" spellcheck="false" inputmode="numeric" aria-describedby="projMsg"></label>
+    <button class="btn primary" id="apply" type="button">Apply P<sub>47</sub></button>
+  </div>
+  <p class="msg" id="projMsg" role="status">Build the kernel first.</p>
+  <div class="amps" id="projOut" aria-live="polite"></div>
+</section>
+
+<section class="panel" id="quantum" aria-labelledby="h-quantum">
+  <header class="ph"><span class="num">04</span><h2 id="h-quantum">Three-ququint laboratory</h2></header>
+  <p class="lede">125 complex amplitudes. Apply native five-level Fourier gates to ququints one and two, then controlled modular SUM onto the third. Construct the orthonormal projector from the exact weighted basis and simulate its ancilla dilation on four ququints (625 amplitudes).</p>
+  <div class="circuit" aria-label="Circuit: Fourier on ququints one and two, modular SUM onto ququint three, projector dilation onto an ancilla">
+    <svg viewBox="0 0 860 190" role="img">
+      <g font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#a6aaad">
+        <text x="8" y="39">q₁ |0⟩</text><text x="8" y="79">q₂ |0⟩</text><text x="8" y="119">q₃ |0⟩</text><text x="8" y="166">a  |0⟩</text>
+      </g>
+      <g stroke="#2e3338" stroke-width="2"><line x1="78" y1="34" x2="850" y2="34"/><line x1="78" y1="74" x2="850" y2="74"/><line x1="78" y1="114" x2="850" y2="114"/><line x1="78" y1="161" x2="850" y2="161" stroke-dasharray="5 5"/></g>
+      <g font-family="IBM Plex Mono, ui-monospace, monospace" font-size="15" text-anchor="middle">
+        <rect x="120" y="18" width="48" height="32" rx="7" fill="#0e1013" stroke="#6edfd4"/><text x="144" y="39" fill="#6edfd4">F₅</text>
+        <rect x="120" y="58" width="48" height="32" rx="7" fill="#0e1013" stroke="#6edfd4"/><text x="144" y="79" fill="#6edfd4">F₅</text>
+        <line x1="250" y1="34" x2="250" y2="104" stroke="#6edfd4" stroke-width="2"/><circle cx="250" cy="34" r="5" fill="#6edfd4"/><circle cx="250" cy="114" r="11" fill="#0e1013" stroke="#6edfd4" stroke-width="2"/><text x="250" y="119" fill="#6edfd4" font-size="13">+</text>
+        <line x1="330" y1="74" x2="330" y2="104" stroke="#6edfd4" stroke-width="2"/><circle cx="330" cy="74" r="5" fill="#6edfd4"/><circle cx="330" cy="114" r="11" fill="#0e1013" stroke="#6edfd4" stroke-width="2"/><text x="330" y="119" fill="#6edfd4" font-size="13">+</text>
+        <rect x="440" y="18" width="150" height="112" rx="10" fill="rgba(193,232,206,.06)" stroke="#c1e8ce"/><text x="515" y="70" fill="#c1e8ce">P₄₇ dilation</text><text x="515" y="92" fill="#a6aaad" font-size="12">(I−P)⊗I + P⊗X₅</text>
+        <line x1="515" y1="130" x2="515" y2="150" stroke="#c1e8ce" stroke-width="2"/><circle cx="515" cy="161" r="11" fill="#0e1013" stroke="#c1e8ce" stroke-width="2"/><text x="515" y="166" fill="#c1e8ce" font-size="12">X₅</text>
+        <path d="M700 146h52v30h-52z" fill="#0e1013" stroke="#dcb565"/><path d="M710 170a16 16 0 0 1 32 0" fill="none" stroke="#dcb565" stroke-width="1.6"/><line x1="726" y1="170" x2="738" y2="152" stroke="#dcb565" stroke-width="1.6"/>
+        <text x="726" y="196" fill="#74787b" font-size="11"></text>
+      </g>
+    </svg>
+  </div>
+  <div class="actions">
+    <button class="btn primary" id="sim" type="button">Run quantum simulation</button>
+    <button class="btn" id="exportQ" type="button" disabled>Export quantum receipt</button>
+  </div>
+  <p class="msg" id="simMsg" role="status"></p>
+  <div class="stats">
+    <div class="stat" id="statProb"><span class="k">Protected probability</span><b id="qProb">—</b><span class="d" id="qProbD">&nbsp;</span></div>
+    <div class="stat" id="statNorm"><span class="k">Dilation norm²</span><b id="qNorm">—</b><span class="d" id="qNormD">&nbsp;</span></div>
+    <div class="stat" id="statRes"><span class="k">Projector residual</span><b id="qRes">—</b><span class="d" id="qResD">&nbsp;</span></div>
+  </div>
+  <div class="qviz">
+    <figure><canvas id="vizPsi" width="600" height="160" role="img" aria-label="Probabilities of the 125 basis states after the circuit"></canvas><figcaption>|ψ|² over the 125 addresses · five panels for q₁, rows q₂, columns q₃</figcaption></figure>
+    <figure><canvas id="vizProt" width="600" height="160" role="img" aria-label="Probabilities of the protected component"></canvas><figcaption>|Pψ|² · the component inside the 47-dimensional kernel</figcaption></figure>
+  </div>
+  <p class="note">Floating point is confined to this simulator.</p>
+</section>
+
+</main>
+
+<footer class="band foot">
+  <span class="motto">Five symbols. Three ququints. One exact spectral invariant.</span>
+  <span>The Mathematical City · QVM v1.0 · Ω<sub>c</sub> = 47/125 = 0.142<sub>5</sub> · <a href="../instruments/">All instruments</a></span>
+</footer>
+
+<script>
+(() => {
+'use strict';
+const $ = (id) => document.getElementById(id);
+const pause = () => new Promise((r) => setTimeout(r, 0));
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ───────────── 1 · Digit facts, tabulated once by counting on the alphabet ─────────────
+   After this block every register value is a signed digit string, and every value
+   operation goes through these six tables. */
+const SYM = ['0', '1', '2', '3', '4'];
+const SUCC = [1, 2, 3, 4, 0], PRED = [4, 0, 1, 2, 3];
+const ADDd = [], ADDc = [], SUBd = [], SUBb = [], MULl = [], MULh = [];
+for (const a of [0, 1, 2, 3, 4]) {
+  ADDd[a] = []; ADDc[a] = []; SUBd[a] = []; SUBb[a] = [];
+  for (const b of [0, 1, 2, 3, 4]) {
+    let d = a, c = 0; for (let k = 0; k !== b; k++) { if (d === 4) c = 1; d = SUCC[d]; }   // a + b: b successor steps
+    ADDd[a][b] = d; ADDc[a][b] = c;
+    let e = a, w = 0; for (let k = 0; k !== b; k++) { if (e === 0) w = 1; e = PRED[e]; }   // a − b: b predecessor steps
+    SUBd[a][b] = e; SUBb[a][b] = w;
+  }
+}
+for (const a of [0, 1, 2, 3, 4]) {
+  MULl[a] = []; MULh[a] = [];
+  for (const b of [0, 1, 2, 3, 4]) {
+    let lo = 0, hi = 0; for (let k = 0; k !== b; k++) { const c = ADDc[lo][a]; lo = ADDd[lo][a]; hi = ADDd[hi][c]; }   // a × b: a added b times to a two-digit register
+    MULl[a][b] = lo; MULh[a][b] = hi;
+  }
+}
+
+/* ───────────── 2 · Magnitudes: little-endian digit strings ───────────── */
+function trim(d) { let n = d.length; while (n && d[n - 1] === 0) n--; return n === d.length ? d : d.slice(0, n); }
+function cmpMag(a, b) {
+  if (a.length !== b.length) return a.length < b.length ? -1 : 1;
+  for (let i = a.length - 1; i >= 0; i--) { const x = a[i], y = b[i]; if (x !== y) return SUBb[x][y] ? -1 : 1; }
+  return 0;
+}
+function addMag(a, b) {
+  const n = a.length > b.length ? a.length : b.length, out = new Array(n + 1);
+  let c = 0;
+  for (let i = 0; i < n; i++) {
+    const x = i < a.length ? a[i] : 0, y = i < b.length ? b[i] : 0;
+    const s1 = ADDd[x][y], c1 = ADDc[x][y];
+    out[i] = ADDd[s1][c]; const c2 = ADDc[s1][c];
+    c = ADDd[c1][c2];
+  }
+  out[n] = c;
+  return trim(out);
+}
+function subMag(a, b) {          // requires a ≥ b
+  const out = new Array(a.length);
+  let br = 0;
+  for (let i = 0; i < a.length; i++) {
+    const y = i < b.length ? b[i] : 0;
+    const s1 = SUBd[a[i]][y], b1 = SUBb[a[i]][y];
+    out[i] = SUBd[s1][br]; const b2 = SUBb[s1][br];
+    br = ADDd[b1][b2];
+  }
+  return trim(out);
+}
+function mulDigit(a, d) {
+  if (d === 0 || !a.length) return [];
+  const out = new Array(a.length + 1);
+  let c = 0;
+  for (let i = 0; i < a.length; i++) {
+    const lo = MULl[a[i]][d], hi = MULh[a[i]][d];
+    out[i] = ADDd[lo][c]; const c1 = ADDc[lo][c];
+    c = ADDd[hi][c1];
+  }
+  out[a.length] = c;
+  return trim(out);
+}
+function mulMag(a, b) {
+  if (!a.length || !b.length) return [];
+  let acc = [];
+  for (let j = 0; j < b.length; j++) {
+    if (b[j] === 0) continue;
+    const row = mulDigit(a, b[j]);
+    acc = addMag(acc, j ? new Array(j).fill(0).concat(row) : row);
+  }
+  return acc;
+}
+function divMag(a, b) {          // long division; returns [quotient, remainder]
+  if (!b.length) throw new Error('division by zero');
+  if (cmpMag(a, b) < 0) return [[], a];
+  const mult = [[], b, mulDigit(b, 2), mulDigit(b, 3), mulDigit(b, 4)];
+  const q = new Array(a.length).fill(0);
+  let r = [];
+  for (let i = a.length - 1; i >= 0; i--) {
+    r = trim([a[i]].concat(r));
+    let k = 4;
+    while (k !== 0 && cmpMag(mult[k], r) > 0) k = PRED[k];
+    if (k !== 0) r = subMag(r, mult[k]);
+    q[i] = k;
+  }
+  return [trim(q), r];
+}
+
+/* ───────────── 3 · Signed registers ───────────── */
+const Z = Object.freeze({ neg: false, m: [] });
+const mk = (neg, m) => (m.length ? { neg, m } : Z);
+const isZ = (x) => !x.m.length;
+const neg = (x) => (x.m.length ? { neg: !x.neg, m: x.m } : Z);
+function add(x, y) {
+  if (!x.m.length) return y;
+  if (!y.m.length) return x;
+  if (x.neg === y.neg) return mk(x.neg, addMag(x.m, y.m));
+  const c = cmpMag(x.m, y.m);
+  if (c === 0) return Z;
+  return c > 0 ? mk(x.neg, subMag(x.m, y.m)) : mk(y.neg, subMag(y.m, x.m));
+}
+const sub = (x, y) => add(x, neg(y));
+const mul = (x, y) => (x.m.length && y.m.length ? mk(x.neg !== y.neg, mulMag(x.m, y.m)) : Z);
+function divmod(x, y) {          // quotient truncated toward zero; remainder carries the dividend's sign
+  const [q, r] = divMag(x.m, y.m);
+  return [mk(x.neg !== y.neg, q), mk(x.neg, r)];
+}
+function gcd(x, y) { let a = x.m, b = y.m; while (b.length) { const r = divMag(a, b)[1]; a = b; b = r; } return mk(false, a); }
+const cmp = (x, y) => { if (x.neg !== y.neg) return x.neg ? -1 : 1; const c = cmpMag(x.m, y.m); return x.neg ? -c : c; };
+const eq = (x, y) => x.neg === y.neg && cmpMag(x.m, y.m) === 0;
+const abs = (x) => mk(false, x.m);
+function divExact(x, y) { const [q, r] = divmod(x, y); if (!isZ(r)) throw new Error('inexact division'); return q; }
+function parse(text) {
+  const t = String(text).trim().replace(/^[−–]/, '-');
+  if (!/^-?[0-4]+$/.test(t)) return null;
+  const n = t[0] === '-', body = n ? t.slice(1) : t;
+  return mk(n, trim(Array.from(body).reverse().map((ch) => SYM.indexOf(ch))));
+}
+const str5 = (x) => (x.m.length ? (x.neg ? '−' : '') + x.m.slice().reverse().map((d) => SYM[d]).join('') : '0');
+const digitQ = (d) => mk(false, d === 0 ? [] : [d]);
+const ONE = parse('1'), TWO = parse('2'), TEN = parse('20');
+const DEC = {};
+{ let r = Z; for (const ch of '0123456789') { DEC[str5(r)] = ch; r = add(r, ONE); } }
+function str10(x) {
+  if (!x.m.length) return '0';
+  let a = x.m, out = '';
+  while (a.length) { const [q, r] = divMag(a, TEN.m); out = DEC[str5(mk(false, r))] + out; a = q; }
+  return (x.neg ? '−' : '') + out;
+}
+const h5 = (x) => `${esc(str5(x))}<sub>5</sub>`;
+const OPS = {
+  ADD: (a, b) => add(a, b), SUB: (a, b) => sub(a, b), MUL: (a, b) => mul(a, b),
+  DIV: (a, b) => divmod(a, b)[0], MOD: (a, b) => divmod(a, b)[1], GCD: (a, b) => gcd(a, b),
+};
+
+/* ───────────── 4 · Registers panel ───────────── */
+let op = 'ADD';
+function runRegisters() {
+  const A = parse($('regA').value), B = parse($('regB').value), msg = $('regMsg');
+  $('regA').classList.toggle('bad', !A); $('regB').classList.toggle('bad', !B);
+  if (!A || !B) { msg.textContent = 'Registers hold signed base-5 digit strings: digits 0–4, optional leading minus.'; msg.className = 'msg err'; return; }
+  let C;
+  try { C = OPS[op](A, B); }
+  catch (e) { msg.textContent = `${op}: ${e.message}.`; msg.className = 'msg err'; return; }
+  $('regOut').innerHTML = h5(C);
+  $('regDec').textContent = `${str10(C)} in decimal`;
+  $('regProg').textContent = `LOAD A ${str5(A)} · LOAD B ${str5(B)} · ${op} C A B`;
+  msg.textContent = `${op} executed on ${A.m.length + B.m.length} input digits through the digit tables.`;
+  msg.className = 'msg';
+}
+document.querySelectorAll('[data-op]').forEach((b) => b.addEventListener('click', () => {
+  op = b.dataset.op;
+  document.querySelectorAll('[data-op]').forEach((x) => x.classList.toggle('on', x === b));
+  runRegisters();
+}));
+$('regRun').addEventListener('click', runRegisters);
+['regA', 'regB'].forEach((id) => $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') runRegisters(); }));
+runRegisters();
+
+/* ───────────── 5 · Addresses and sparse integer maps ───────────── */
+const ADDR = [];
+for (const a of [0, 1, 2, 3, 4]) for (const b of [0, 1, 2, 3, 4]) for (const c of [0, 1, 2, 3, 4]) ADDR.push([a, b, c]);
+const N = ADDR.length;
+const INDEX = new Map(ADDR.map((t, i) => [t.join(''), i]));
+const addrStr = (i) => ADDR[i].map((d) => SYM[d]).join('');
+const newMat = () => Array.from({ length: N }, () => new Map());
+function put(X, i, j, v) {
+  if (!v.m.length) return;
+  const cur = X[i].get(j), s = cur ? add(cur, v) : v;
+  if (s.m.length) X[i].set(j, s); else X[i].delete(j);
+}
+function spMul(X, Y) {
+  const R = newMat();
+  for (let i = 0; i < N; i++) {
+    const acc = R[i];
+    for (const [k, x] of X[i]) for (const [j, y] of Y[k]) {
+      const p = mul(x, y), cur = acc.get(j), s = cur ? add(cur, p) : p;
+      if (s.m.length) acc.set(j, s); else acc.delete(j);
+    }
+  }
+  return R;
+}
+function spLin(X, Y, ys) { const R = newMat(); for (let i = 0; i < N; i++) { for (const [j, v] of X[i]) R[i].set(j, v); for (const [j, v] of Y[i]) put(R, i, j, mul(ys, v)); } return R; }
+function spShift(X, c) { const R = newMat(); for (let i = 0; i < N; i++) { for (const [j, v] of X[i]) R[i].set(j, v); put(R, i, i, c); } return R; }
+function spScale(X, c) { const R = newMat(); if (isZ(c)) return R; for (let i = 0; i < N; i++) for (const [j, v] of X[i]) R[i].set(j, mul(c, v)); return R; }
+const spZero = (X) => X.every((r) => r.size === 0);
+const spEq = (X, Y) => spZero(spLin(X, Y, neg(ONE)));
+function spTrace(X) { let t = Z; for (let i = 0; i < N; i++) { const v = X[i].get(i); if (v) t = add(t, v); } return t; }
+function spIdentity() { const R = newMat(); for (let i = 0; i < N; i++) R[i].set(i, ONE); return R; }
+function weightedSymmetric(X, W) {
+  for (let i = 0; i < N; i++) for (const [j, v] of X[i]) {
+    if (!eq(mul(W[i], v), mul(W[j], X[j].get(i) || Z))) return false;
+  }
+  return true;
+}
+function polyMulLinear(p, r) { // p(x)·(x − r)
+  const out = new Array(p.length + 1).fill(Z);
+  for (let k = 0; k < p.length; k++) { out[k + 1] = add(out[k + 1], p[k]); out[k] = sub(out[k], mul(r, p[k])); }
+  return out;
+}
+const polyFromRoots = (roots) => roots.reduce((p, r) => polyMulLinear(p, r), [ONE]);
+function polyDivLinear(p, r) { // p(x) = (x − r)·q(x) + remainder
+  const n = p.length - 1, q = new Array(n).fill(Z);
+  let acc = p[n];
+  for (let k = n - 1; k >= 0; k--) { q[k] = acc; acc = add(p[k], mul(r, acc)); }
+  return [q, acc];
+}
+function factorLabel(r) { return isZ(r) ? 'C' : `(C ${r.neg ? '+' : '−'} ${h5(abs(r))})`; }
+
+/* ───────────── 6 · The exact construction ───────────── */
+let K = null;   // the built kernel
+async function build(progress) {
+  const t0 = performance.now();
+  progress('Enumerating the 1000₅ three-symbol addresses…'); await pause();
+  let count = Z; for (let i = 0; i < N; i++) count = add(count, ONE);
+  const E = newMat(), F = newMat(), M = newMat(), MINUS_TWO = neg(TWO);
+  for (let i = 0; i < N; i++) {
+    const t = ADDR[i];
+    let diag = Z;
+    for (let s = 0; s < 3; s++) {
+      const d = t[s];
+      if (d !== 4) { const u = t.slice(); u[s] = SUCC[d]; put(E, INDEX.get(u.join('')), i, digitQ(SUBd[4][d])); }
+      if (d !== 0) { const u = t.slice(); u[s] = PRED[d]; put(F, INDEX.get(u.join('')), i, digitQ(d)); }
+      diag = add(diag, add(digitQ(d), MINUS_TWO));
+    }
+    put(M, i, i, diag);
+  }
+  progress('Forming C = M² + M + FE…'); await pause();
+  const C = spLin(spLin(spMul(M, M), M, ONE), spMul(F, E), ONE);
+
+  progress('Power traces tr Cᵏ and the moment selector μ ∓ σ…'); await pause();
+  const spins = []; { let j = Z; const jmax = mul(parse('3'), TWO); while (cmp(j, jmax) <= 0) { spins.push(j); j = add(j, ONE); } }
+  const lam = spins.map((j) => mul(j, add(j, ONE)));
+  const traces = [count];
+  { let X = C; for (let k = 1; k < lam.length; k++) { traces.push(spTrace(X)); if (k + 1 < lam.length) { X = spMul(X, C); await pause(); } } }
+  const mu = divExact(traces[1], count);
+  const var2 = sub(divExact(traces[2], count), mul(mu, mu));
+  let sigma = Z; while (cmp(mul(sigma, sigma), var2) < 0) sigma = add(sigma, ONE);
+  if (!eq(mul(sigma, sigma), var2)) throw new Error('σ² is not a perfect square');
+  const sel = [sub(mu, sigma), add(mu, sigma)];
+  const selIdx = sel.map((s) => lam.findIndex((l) => eq(l, s)));
+  if (selIdx.some((i) => i < 0)) throw new Error('μ ∓ σ is not in the Casimir spectrum');
+
+  progress('Multiplicities from exact spectral traces…'); await pause();
+  const lag = lam.map((l, a) => {
+    const others = lam.filter((_, b) => b !== a);
+    let d = ONE; for (const o of others) d = mul(d, sub(l, o));
+    return { num: polyFromRoots(others), den: d, others };
+  });
+  const sectors = lam.map((l, a) => {
+    let s = Z; lag[a].num.forEach((c, k) => { s = add(s, mul(c, traces[k])); });
+    const dim = divExact(s, lag[a].den);
+    const mult = divExact(dim, add(mul(TWO, spins[a]), ONE));
+    return { j: spins[a], lambda: l, mult, dim, selected: selIdx.includes(a) };
+  });
+
+  progress('Projector polynomial and its denominator…'); await pause();
+  const [ia, ib] = selIdx;
+  let Q = new Array(lam.length).fill(Z);
+  lag[ia].num.forEach((c, k) => { Q[k] = add(Q[k], mul(c, lag[ib].den)); });
+  lag[ib].num.forEach((c, k) => { Q[k] = add(Q[k], mul(c, lag[ia].den)); });
+  let den = mul(lag[ia].den, lag[ib].den);
+  let g = abs(den); for (const c of Q) g = gcd(g, abs(c));
+  Q = Q.map((c) => divExact(c, g)); den = divExact(den, g);
+  if (den.neg) { Q = Q.map(neg); den = neg(den); }
+  let rest = Q; const roots = [];
+  for (let a = 0; a < lam.length; a++) {
+    if (selIdx.includes(a)) continue;
+    const [q, r] = polyDivLinear(rest, lam[a]);
+    if (!isZ(r)) throw new Error('an unselected eigenvalue is not a root');
+    rest = q; roots.push(lam[a]);
+  }
+  const finalRoot = neg(divExact(rest[0], rest[1]));      // rest = c₁x + c₀
+  const lead = rest[1];
+
+  progress('Evaluating the polynomial on C by Horner’s rule…'); await pause();
+  let X = spScale(spIdentity(), Q[Q.length - 1]);
+  for (let k = Q.length - 2; k >= 0; k--) { X = spShift(spMul(X, C), Q[k]); await pause(); }
+  let g2 = den; for (const row of X) for (const v of row.values()) g2 = gcd(g2, abs(v));
+  const D = divExact(den, g2);
+  const B = newMat(); let nnz = Z, pos = Z, negs = Z;
+  for (let i = 0; i < N; i++) for (const [j, v] of X[i]) {
+    const b = divExact(v, g2); B[i].set(j, b); nnz = add(nnz, ONE);
+    if (b.neg) negs = add(negs, ONE); else pos = add(pos, ONE);
+  }
+
+  progress('Verifying identities exactly…'); await pause();
+  const checks = [];
+  checks.push({ id: 'carrier', label: `Carrier dimension = ${h5(count)}`, pass: str5(count) === '1000' && INDEX.size === N, note: 'all three-symbol addresses, each with its own basis ket' });
+  const trB = spTrace(B), rank = divExact(trB, D);
+  checks.push({ id: 'rank', label: `Kernel rank = ${h5(rank)}`, pass: str5(rank) === '142', note: `tr B / D = ${str5(trB)}₅ / ${str5(D)}₅` });
+  await pause();
+  let A = spIdentity(); for (const l of lam) { A = spMul(A, spShift(C, neg(l))); await pause(); }
+  checks.push({ id: 'annihilating', label: 'Casimir annihilating polynomial', pass: spZero(A), note: `∏ (C − λ) = 0 over λ = ${lam.map(str5).join(', ')} (base 5)` });
+  const BB = spMul(B, B); await pause();
+  checks.push({ id: 'idempotence', label: 'Integer projector idempotence', pass: spEq(BB, spScale(B, D)), note: `B² = ${str5(D)}₅ · B` });
+  const KB = spMul(spShift(C, neg(sel[0])), spMul(spShift(C, neg(sel[1])), B)); await pause();
+  checks.push({ id: 'annihilation', label: 'Kernel annihilation', pass: spZero(KB), note: `K B = 0 with K = (C − ${str5(sel[0])}₅)(C − ${str5(sel[1])}₅)` });
+  const fact = [ONE]; for (let k = 1; k <= 4; k++) fact.push(mul(fact[k - 1], digitQ(k)));
+  const w = [0, 1, 2, 3, 4].map((a) => mul(fact[a], fact[SUBd[4][a]]));
+  const W = ADDR.map((t) => mul(mul(w[t[0]], w[t[1]]), w[t[2]]));
+  checks.push({ id: 'weighted', label: 'Weighted self-adjointness', pass: weightedSymmetric(C, W) && weightedSymmetric(B, W), note: 'W C = Cᵀ W and W B = Bᵀ W, w(a) = a!(4 − a)!' });
+  const comm = (P, Qm) => spLin(spMul(P, Qm), spMul(Qm, P), neg(ONE));
+  const su2 = spEq(comm(E, F), spScale(M, TWO)) && spEq(comm(M, E), E) && spEq(comm(M, F), spScale(F, neg(ONE)));
+  checks.push({ id: 'su2', label: 'SU(2) commutator identity', pass: su2, note: '[E, F] = 2M, [M, E] = E, [M, F] = −F' });
+
+  const ms = performance.now() - t0;
+  K = { E, F, M, C, B, D, W, w, count, lam, spins, sectors, sel, mu, sigma, traces, Q, den, roots, finalRoot, lead, nnz, pos, negs, checks, rank, ms };
+  return K;
+}
+
+/* ───────────── 7 · Drawing the numerator ───────────── */
+const ALPHA = [0, 0.34, 0.5, 0.66, 0.8, 0.92, 1, 1, 1, 1];
+function drawHeat(B) {
+  const cv = $('heat'), dpr = Math.min(window.devicePixelRatio || 1, 2), S = 560;
+  cv.width = S * dpr; cv.height = S * dpr;
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.fillStyle = '#0a0b0d'; g.fillRect(0, 0, S, S);
+  const off = 48, cell = 4, span = cell * N;
+  g.fillStyle = '#0e1013'; g.fillRect(off, off, span, span);
+  g.strokeStyle = 'rgba(255,255,255,.07)'; g.lineWidth = 1;
+  for (let k = 0; k <= 5; k++) { const p = off + k * 25 * cell + 0.5; g.beginPath(); g.moveTo(p, off); g.lineTo(p, off + span); g.moveTo(off, p); g.lineTo(off + span, p); g.stroke(); }
+  if (B) for (let i = 0; i < N; i++) for (const [j, v] of B[i]) {
+    const a = ALPHA[Math.min(v.m.length, ALPHA.length - 1)];
+    g.fillStyle = v.neg ? `rgba(220,181,101,${a})` : `rgba(110,223,212,${a})`;
+    g.fillRect(off + j * cell, off + i * cell, cell, cell);
+  }
+  g.fillStyle = '#74787b'; g.font = '11px "IBM Plex Mono", ui-monospace, monospace'; g.textAlign = 'center';
+  for (let k = 0; k <= 4; k++) {
+    const lbl = `${SYM[k]}00`, p = off + k * 25 * cell + 6;
+    g.fillText(lbl, p + 4, off - 10);
+    g.save(); g.translate(off - 12, p + 4); g.rotate(-Math.PI / 2); g.fillText(lbl, 0, 0); g.restore();
+  }
+  g.fillText('444', off + span - 6, off - 10);
+  g.save(); g.translate(off - 12, off + span - 6); g.rotate(-Math.PI / 2); g.fillText('444', 0, 0); g.restore();
+  g.textAlign = 'left'; g.fillText('row ↓  column →  ·  addresses in base 5', off, off + span + 30);
+}
+drawHeat(null);
+
+/* ───────────── 8 · Kernel panel ───────────── */
+function renderKernel(k) {
+  const pass = k.checks.filter((c) => c.pass).length, total = k.checks.length;
+  $('sDen').innerHTML = h5(k.D); $('sDenD').textContent = `${str10(k.D)} in decimal · B = ${str5(k.D)}₅ · P₄₇`;
+  $('sNnz').innerHTML = h5(k.nnz); $('sNnzD').textContent = `${str10(k.nnz)} of 15625 · ${str10(k.pos)} positive, ${str10(k.negs)} negative`;
+  $('sChecks').textContent = `${pass}/${total}`; $('sChecksD').textContent = pass === total ? 'every identity holds exactly' : 'see the certificate below';
+  $('statChecks').classList.toggle('pass', pass === total);
+  $('checks').innerHTML = k.checks.map((c) => `<li><span>${c.label}</span><span class="st ${c.pass ? 'pass' : 'fail'}">${c.pass ? 'PASS' : 'FAIL'}</span><small>${esc(c.note)}</small></li>`).join('');
+  const factors = k.roots.map(factorLabel).concat([factorLabel(k.finalRoot)]).join('');
+  const lead = eq(k.lead, ONE) ? '' : `${h5(k.lead)}·`;
+  $('poly').innerHTML = `<span class="lbl">Projector polynomial</span><span class="mono">selector μ ∓ σ = ${h5(k.mu)} ∓ ${h5(k.sigma)} → ${h5(k.sel[0])}, ${h5(k.sel[1])}, from tr C and tr C²</span><br>P<sub>47</sub> = ${lead}${factors} / ${h5(k.den)}<br><span class="mono">= B / ${h5(k.D)} after reducing by the entries of the numerator · final factor (C − ${h5(k.finalRoot)})</span>`;
+  $('spinBody').innerHTML = k.sectors.map((s) => `<tr class="${s.selected ? 'sel' : ''}"><td>${esc(str5(s.j))}</td><td>${esc(str5(s.mult))}</td><td>${esc(str5(s.dim))}</td></tr>`).join('');
+  $('heatCap').textContent = `B, the integer numerator of P₄₇ = B/${str5(k.D)}₅ · ${str5(k.nnz)}₅ nonzero entries · built and verified in ${(k.ms / 1000).toFixed(2)} s`;
+  drawHeat(k.B);
+  const comp = sub(k.count, k.rank);
+  const mark = (id, ok) => { $(id).textContent = ok ? '✓ computed' : '✗'; $(id).style.color = ok ? 'var(--mint)' : 'var(--red)'; };
+  mark('okCarrier', str5(k.count) === '1000'); mark('okKernel', str5(k.rank) === '142'); mark('okComp', str5(comp) === '303');
+  mark('okTrace', `0.${str5(k.rank).padStart(3, '0')}` === '0.142' && str5(k.count) === '1000');
+  $('exportCert').disabled = false;
+  $('projMsg').textContent = 'Kernel ready. Choose an address and apply P₄₇.';
+}
+let building = null;
+async function ensureKernel() {
+  if (K) return K;
+  if (building) return building;
+  const btn = $('build'), msg = $('buildMsg');
+  btn.disabled = true; msg.className = 'msg';
+  building = build((t) => { msg.textContent = t; })
+    .then((k) => {
+      renderKernel(k);
+      const ok = k.checks.every((c) => c.pass);
+      msg.textContent = ok ? `PASS · seven exact identities hold · P₄₇ = B/${str5(k.D)}₅` : 'A check failed: see the certificate.';
+      msg.className = ok ? 'msg good' : 'msg err';
+      return k;
+    })
+    .catch((e) => { msg.textContent = `Construction stopped: ${e.message}`; msg.className = 'msg err'; building = null; throw e; })
+    .finally(() => { btn.disabled = false; });
+  return building;
+}
+$('build').addEventListener('click', () => { ensureKernel().catch(() => {}); });
+
+function download(name, obj) {
+  const blob = new Blob([JSON.stringify(obj, null, 2) + '\n'], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+async function sha256(text) {
+  if (!(window.crypto && crypto.subtle)) return null;
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(d), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+$('exportCert').addEventListener('click', async () => {
+  const k = K; if (!k) return;
+  const entries = [];
+  for (let i = 0; i < N; i++) for (const [j, v] of [...k.B[i]].sort((x, y) => x[0] - y[0])) entries.push([addrStr(i), addrStr(j), str5(v)]);
+  const canonical = entries.map((e) => e.join(' ')).join('\n');
+  download('qvm-exact-certificate.json', {
+    schema: 'QVM-EXACT-CERTIFICATE-1',
+    instrument: 'Mathematical City · QVM v1.0',
+    url: 'https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/qvm/',
+    generated_at: new Date().toISOString(),
+    numerals: 'every value is a base-5 digit string; a leading − marks a negative value',
+    alphabet: SYM.join(''),
+    carrier: { addresses: str5(k.count), space: '(C^5)⊗3, basis |abc⟩ for abc = 000…444' },
+    generators: { E: '|a⟩ → (4 − a)|a+1⟩', F: '|a⟩ → a|a−1⟩', M: '|a⟩ → (a − 2)|a⟩', on_three_ququints: 'X⊗I⊗I + I⊗X⊗I + I⊗I⊗X', casimir: 'C = M² + M + FE' },
+    spectrum: k.sectors.map((s) => ({ spin: str5(s.j), eigenvalue: str5(s.lambda), multiplicity: str5(s.mult), sector_dimension: str5(s.dim), selected: s.selected })),
+    selector: { mean: str5(k.mu), sigma: str5(k.sigma), eigenvalues: k.sel.map(str5), source: 'μ = tr C / 1000₅, σ² = tr C² / 1000₅ − μ²' },
+    projector: {
+      polynomial_numerator_coefficients_low_to_high: k.Q.map(str5),
+      polynomial_denominator: str5(k.den),
+      roots: k.roots.map(str5).concat([str5(k.finalRoot)]),
+      matrix_denominator: str5(k.D),
+      nonzero_entries: str5(k.nnz),
+      trace_numerator: str5(spTrace(k.B)),
+      rank: str5(k.rank),
+      entries_row_col_value: entries,
+      entries_sha256: await sha256(canonical),
+      entries_sha256_of: 'one line per entry, "row col value", rows then columns in address order, joined by newlines',
+    },
+    weights: { rule: 'W(abc) = w(a) w(b) w(c), w(a) = a!(4 − a)!', w_for_a_0_to_4: k.w.map(str5) },
+    checks: k.checks.map((c) => ({ check: c.label.replace(/<sub>5<\/sub>/g, '₅'), pass: c.pass, detail: c.note })),
+  });
+});
+
+/* ───────────── 9 · Exact sparse projection ───────────── */
+async function applyProjection() {
+  const msg = $('projMsg'), out = $('projOut');
+  const t = $('addr').value.trim();
+  if (!/^[0-4]{3}$/.test(t)) { $('addr').classList.add('bad'); msg.textContent = 'An address is three symbols from 0–4, such as 222.'; msg.className = 'msg err'; return; }
+  $('addr').classList.remove('bad');
+  if (!K) { msg.textContent = 'Building the exact kernel first…'; msg.className = 'msg'; try { await ensureKernel(); } catch { msg.textContent = 'The kernel did not build.'; msg.className = 'msg err'; return; } }
+  const j = INDEX.get(t), col = [];
+  for (let i = 0; i < N; i++) { const v = K.B[i].get(j); if (v) col.push([i, v]); }
+  const img = new Map(); for (const [i, v] of col) for (let r = 0; r < N; r++) { const b = K.B[r].get(i); if (b) img.set(r, add(img.get(r) || Z, mul(b, v))); }
+  const idem = col.every(([i, v]) => eq(img.get(i) || Z, mul(K.D, v))) && [...img].every(([r, v]) => isZ(v) || col.some(([i]) => i === r));
+  if (!col.length) {
+    out.innerHTML = '';
+    msg.innerHTML = `P<sub>47</sub>|${t}⟩ = 0 · this ket lies entirely in the 303<sub>5</sub>-dimensional complement.`; msg.className = 'msg';
+    return;
+  }
+  out.innerHTML = col.map(([i, v]) => {
+    const g = gcd(abs(v), K.D), p = divExact(v, g), q = divExact(K.D, g);
+    const frac = eq(q, ONE) ? h5(p) : `${esc(str5(p))}/${esc(str5(q))}<sub>5</sub>`;
+    return `<div class="amp${i === j ? ' self' : ''}"><span class="ket">|${addrStr(i)}⟩</span><span class="${p.neg ? 'neg' : 'pos'}">${frac}</span></div>`;
+  }).join('');
+  const d = K.B[j].get(j) || Z, gd = gcd(abs(d), K.D);
+  msg.innerHTML = `P<sub>47</sub>|${t}⟩ has ${h5(col.reduce((s) => add(s, ONE), Z))} nonzero amplitudes · applying P again returns the same vector exactly: ${idem ? 'PASS' : 'FAIL'} · diagonal ${esc(str5(divExact(d, gd)))}/${esc(str5(divExact(K.D, gd)))}<sub>5</sub>, which is also the protected probability of |${t}⟩`;
+  msg.className = idem ? 'msg good' : 'msg err';
+}
+$('apply').addEventListener('click', applyProjection);
+$('addr').addEventListener('keydown', (e) => { if (e.key === 'Enter') applyProjection(); });
+
+/* ───────────── 10 · Three-ququint laboratory (the only floating-point layer) ───────────── */
+const fl = (x) => Number(str10(x).replace('−', '-'));
+let Qs = null;
+function simulate(k) {
+  const n = N, Df = fl(k.D);
+  const sw = k.W.map((x) => Math.sqrt(fl(x)));
+  const rowPtr = new Int32Array(n + 1), cols = [], vals = [];
+  const Po = new Float64Array(n * n);
+  for (let i = 0; i < n; i++) {
+    for (const [j, v] of [...k.B[i]].sort((x, y) => x[0] - y[0])) { const x = fl(v) / Df * sw[i] / sw[j]; cols.push(j); vals.push(x); Po[i * n + j] = x; }
+    rowPtr[i + 1] = cols.length;
+  }
+  const ci = Int32Array.from(cols), cv = Float64Array.from(vals);
+  const matvec = (x, y) => { for (let i = 0; i < n; i++) { let s = 0; for (let p = rowPtr[i]; p < rowPtr[i + 1]; p++) s += cv[p] * x[ci[p]]; y[i] = s; } return y; };
+  let res = 0, sym = 0;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    let s = 0; for (let p = rowPtr[i]; p < rowPtr[i + 1]; p++) s += cv[p] * Po[ci[p] * n + j];
+    res = Math.max(res, Math.abs(s - Po[i * n + j])); sym = Math.max(sym, Math.abs(Po[i * n + j] - Po[j * n + i]));
+  }
+  // circuit on |000⟩
+  let re = new Float64Array(n), im = new Float64Array(n); re[0] = 1;
+  const w5 = [0, 1, 2, 3, 4].map((m) => [Math.cos(2 * Math.PI * m / 5), Math.sin(2 * Math.PI * m / 5)]);
+  const s5 = 1 / Math.sqrt(5);
+  const stride = [25, 5, 1];
+  function fourier(q) {
+    const nr = new Float64Array(n), ni = new Float64Array(n);
+    for (let i = 0; i < n; i++) {
+      const t = ADDR[i], base = i - t[q] * stride[q];
+      for (let kk = 0; kk < 5; kk++) {
+        const [c, s] = w5[(t[q] * kk) % 5], o = base + kk * stride[q];
+        nr[o] += s5 * (c * re[i] - s * im[i]); ni[o] += s5 * (s * re[i] + c * im[i]);
+      }
+    }
+    re = nr; im = ni;
+  }
+  function sum(ctrl) {
+    const nr = new Float64Array(n), ni = new Float64Array(n);
+    for (let i = 0; i < n; i++) { const t = ADDR[i], o = t[0] * 25 + t[1] * 5 + (t[2] + t[ctrl]) % 5; nr[o] = re[i]; ni[o] = im[i]; }
+    re = nr; im = ni;
+  }
+  fourier(0); fourier(1); sum(0); sum(1);
+  const pr = matvec(re, new Float64Array(n)), pi = matvec(im, new Float64Array(n));
+  let prob = 0, norm0 = 0; for (let i = 0; i < n; i++) { prob += pr[i] * pr[i] + pi[i] * pi[i]; norm0 += re[i] * re[i] + im[i] * im[i]; }
+  // ancilla dilation U = (I − P)⊗I + P⊗X₅ on 625 amplitudes, index = 5·s + a
+  const L = 5 * n;
+  function applyU(vr, vi, dagger) {
+    const outR = new Float64Array(L), outI = new Float64Array(L), xr = new Float64Array(n), xi = new Float64Array(n), yr = new Float64Array(n), yi = new Float64Array(n);
+    for (let a = 0; a < 5; a++) {
+      for (let s = 0; s < n; s++) { xr[s] = vr[5 * s + a]; xi[s] = vi[5 * s + a]; }
+      matvec(xr, yr); matvec(xi, yi);
+      const to = dagger ? (a + 4) % 5 : (a + 1) % 5;
+      for (let s = 0; s < n; s++) {
+        outR[5 * s + a] += xr[s] - yr[s]; outI[5 * s + a] += xi[s] - yi[s];
+        outR[5 * s + to] += yr[s]; outI[5 * s + to] += yi[s];
+      }
+    }
+    return [outR, outI];
+  }
+  const inR = new Float64Array(L), inI = new Float64Array(L);
+  for (let s = 0; s < n; s++) { inR[5 * s] = re[s]; inI[5 * s] = im[s]; }
+  const [uR, uI] = applyU(inR, inI, false);
+  let norm2 = 0, anc1 = 0;
+  for (let s = 0; s < n; s++) for (let a = 0; a < 5; a++) { const q = uR[5 * s + a] ** 2 + uI[5 * s + a] ** 2; norm2 += q; if (a === 1) anc1 += q; }
+  let unit = 0;
+  const eR = new Float64Array(L), eI = new Float64Array(L);
+  for (let c = 0; c < L; c++) {
+    eR.fill(0); eR[c] = 1;
+    const [aR, aI] = applyU(eR, eI, false);
+    const [bR, bI] = applyU(aR, aI, true);
+    for (let r = 0; r < L; r++) unit = Math.max(unit, Math.abs(bR[r] - (r === c ? 1 : 0)), Math.abs(bI[r]));
+  }
+  return { re, im, pr, pi, prob, norm0, norm2, anc1, res, sym, unit };
+}
+function drawProbs(id, pre, pim, color) {
+  const cv = $(id), dpr = Math.min(window.devicePixelRatio || 1, 2), Wd = 600, Ht = 160;
+  cv.width = Wd * dpr; cv.height = Ht * dpr;
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.fillStyle = '#0a0b0d'; g.fillRect(0, 0, Wd, Ht);
+  let mx = 0; const p = new Float64Array(N); for (let i = 0; i < N; i++) { p[i] = pre[i] * pre[i] + pim[i] * pim[i]; mx = Math.max(mx, p[i]); }
+  const cell = 21, gap = 2, panel = 5 * cell + 4 * gap, sep = (Wd - 5 * panel) / 6;
+  g.font = '11px "IBM Plex Mono", ui-monospace, monospace'; g.textAlign = 'center';
+  for (let a = 0; a < 5; a++) {
+    const x0 = sep + a * (panel + sep), y0 = 26;
+    g.fillStyle = '#74787b'; g.fillText(`q₁ = ${a}`, x0 + panel / 2, 16);
+    for (let b = 0; b < 5; b++) for (let c = 0; c < 5; c++) {
+      const v = mx > 0 ? p[a * 25 + b * 5 + c] / mx : 0;
+      g.fillStyle = '#14171b'; g.fillRect(x0 + c * (cell + gap), y0 + b * (cell + gap), cell, cell);
+      if (v > 1e-12) { g.fillStyle = color.replace('A', (0.18 + 0.82 * Math.sqrt(v)).toFixed(3)); g.fillRect(x0 + c * (cell + gap), y0 + b * (cell + gap), cell, cell); }
+    }
+  }
+}
+drawProbs('vizPsi', new Float64Array(N), new Float64Array(N), 'rgba(110,223,212,A)');
+drawProbs('vizProt', new Float64Array(N), new Float64Array(N), 'rgba(193,232,206,A)');
+$('sim').addEventListener('click', async () => {
+  const btn = $('sim'), msg = $('simMsg');
+  btn.disabled = true;
+  try {
+    if (!K) { msg.textContent = 'Building the exact kernel first…'; msg.className = 'msg'; await ensureKernel(); }
+    msg.textContent = 'Running the circuit and the 625-amplitude dilation…'; msg.className = 'msg'; await pause();
+    const t0 = performance.now(), s = simulate(K), ms = performance.now() - t0;
+    Qs = { ...s, ms, at: new Date().toISOString() };
+    $('qProb').textContent = s.prob.toFixed(12); $('qProbD').textContent = `ancilla |1⟩ after U: ${s.anc1.toFixed(12)}`;
+    $('qNorm').textContent = s.norm2.toFixed(12); $('qNormD').textContent = `|1 − norm²| = ${Math.abs(1 - s.norm2).toExponential(1)} · max |U†U − I| = ${s.unit.toExponential(2)}`;
+    $('qRes').textContent = s.res.toExponential(2); $('qResD').textContent = `max |P² − P| · symmetry ${s.sym.toExponential(2)}`;
+    drawProbs('vizPsi', s.re, s.im, 'rgba(110,223,212,A)');
+    drawProbs('vizProt', s.pr, s.pi, 'rgba(193,232,206,A)');
+    msg.textContent = `|000⟩ → F₅ ⊗ F₅ ⊗ I → SUM(q₁→q₃) → SUM(q₂→q₃) · ${(ms / 1000).toFixed(2)} s`;
+    $('exportQ').disabled = false;
+  } catch (e) { msg.textContent = `Simulation stopped: ${e.message}`; msg.className = 'msg err'; }
+  finally { btn.disabled = false; }
+});
+$('exportQ').addEventListener('click', async () => {
+  if (!Qs || !K) return;
+  const amps = []; for (let i = 0; i < N; i++) if (Math.abs(Qs.re[i]) > 1e-15 || Math.abs(Qs.im[i]) > 1e-15) amps.push([addrStr(i), Qs.re[i], Qs.im[i]]);
+  download('qvm-quantum-receipt.json', {
+    schema: 'QVM-QUANTUM-RECEIPT-1',
+    instrument: 'Mathematical City · QVM v1.0',
+    url: 'https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/qvm/',
+    generated_at: Qs.at,
+    input: '|000⟩',
+    circuit: ['F5 on q1', 'F5 on q2', 'SUM q1 → q3 (mod 5)', 'SUM q2 → q3 (mod 5)'],
+    projector: `orthonormal P = W^(1/2) (B / ${str5(K.D)}₅) W^(−1/2), W = diag(w(a)w(b)w(c)), w(a) = a!(4 − a)!`,
+    dilation: 'U = (I − P) ⊗ I₅ + P ⊗ X₅ on four ququints (625 amplitudes), ancilla prepared in |0⟩',
+    protected_probability: Qs.prob,
+    ancilla_one_probability: Qs.anc1,
+    dilation_norm2: Qs.norm2,
+    input_norm2: Qs.norm0,
+    projector_residual_max_abs: Qs.res,
+    projector_symmetry_residual_max_abs: Qs.sym,
+    unitarity_residual_max_abs: Qs.unit,
+    exact_kernel: { matrix_denominator: str5(K.D), rank: str5(K.rank), checks_passed: `${K.checks.filter((c) => c.pass).length}/${K.checks.length}` },
+    amplitudes_address_re_im: amps,
+    amplitudes_sha256: await sha256(amps.map((a) => a.join(' ')).join('\n')),
+    note: 'floating point is confined to this simulator; the exact kernel it uses is the certificate built in section 02',
+  });
+});
+
+window.QVM = Object.freeze({ parse, str5, str10, add, sub, mul, divmod, gcd, cmp, build: () => ensureKernel(), kernel: () => K });
+})();
+</script>
+</body>
+</html>
