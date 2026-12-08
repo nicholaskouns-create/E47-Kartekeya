@@ -1,0 +1,27 @@
+name: Coherent estimation and quinary pi
+on:
+  push:
+    paths:
+      - 'website/interfaces/city-edge/brouncker/advantage/**'
+      - '.github/workflows/pi-advantage.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install numpy scipy mpmath
+      - run: python website/interfaces/city-edge/brouncker/advantage/verify.py
+      - run: node website/interfaces/city-edge/brouncker/advantage/quinary-test.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coherent-estimation-quinary-receipts
+          path: website/interfaces/city-edge/brouncker/advantage/*receipt.json
