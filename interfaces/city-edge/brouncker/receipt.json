@@ -1,0 +1,72 @@
+{
+  "assertions": 2561,
+  "rounds": 256,
+  "max_norm_error": 6.661338147750939e-16,
+  "max_readout_error": 5.329070518200751e-15,
+  "rows": [
+    {
+      "n": 1,
+      "qubits": 2,
+      "pi_approx": 2.666666666666665,
+      "exact_approx": 2.6666666666666665,
+      "error_vs_pi": 0.4749259869231266,
+      "state_error": 4.440892098500626e-16,
+      "readout_error": 1.3322676295501878e-15
+    },
+    {
+      "n": 4,
+      "qubits": 4,
+      "pi_approx": 3.339682539682539,
+      "exact_approx": 3.33968253968254,
+      "error_vs_pi": 0.19808988609274644,
+      "state_error": 3.3306690738754696e-16,
+      "readout_error": 8.881784197001252e-16
+    },
+    {
+      "n": 16,
+      "qubits": 6,
+      "pi_approx": 3.200365515409546,
+      "exact_approx": 3.200365515409547,
+      "error_vs_pi": 0.058772861819754135,
+      "state_error": 4.440892098500626e-16,
+      "readout_error": 1.3322676295501878e-15
+    },
+    {
+      "n": 64,
+      "qubits": 8,
+      "pi_approx": 3.156976358911269,
+      "exact_approx": 3.156976358911272,
+      "error_vs_pi": 0.015383705321479015,
+      "state_error": 4.440892098500626e-16,
+      "readout_error": 3.1086244689504383e-15
+    },
+    {
+      "n": 124,
+      "qubits": 8,
+      "pi_approx": 3.1495925256000263,
+      "exact_approx": 3.1495925256000312,
+      "error_vs_pi": 0.007999872010238001,
+      "state_error": 6.661338147750939e-16,
+      "readout_error": 4.884981308350689e-15
+    },
+    {
+      "n": 125,
+      "qubits": 8,
+      "pi_approx": 3.1336562706199493,
+      "exact_approx": 3.1336562706199516,
+      "error_vs_pi": 0.00793638296984168,
+      "state_error": 3.3306690738754696e-16,
+      "readout_error": 2.220446049250313e-15
+    },
+    {
+      "n": 256,
+      "qubits": 10,
+      "pi_approx": 3.145483689445835,
+      "exact_approx": 3.145483689445836,
+      "error_vs_pi": 0.0038910358560426818,
+      "state_error": 2.220446049250313e-16,
+      "readout_error": 8.881784197001252e-16
+    }
+  ],
+  "scope": "NumPy statevector simulation with direct weighted state preparation; no physical quantum hardware or gate synthesis; exact rational probability identity independently checked."
+}
