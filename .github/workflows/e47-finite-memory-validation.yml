@@ -1,0 +1,29 @@
+name: E47 finite memory dual-prover
+on:
+  push:
+    branches: ['research/e47-finite-memory-validation-20261207']
+    paths: ['research/e47-finite-memory/**', '.github/workflows/e47-finite-memory-validation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -o pipefail
+          lean --version
+          lean research/e47-finite-memory/Memory.lean | tee lean-receipt.txt
+  coq:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y coq
+      - run: |
+          set -o pipefail
+          coqc --version
+          coqc research/e47-finite-memory/Memory.v | tee coq-receipt.txt
