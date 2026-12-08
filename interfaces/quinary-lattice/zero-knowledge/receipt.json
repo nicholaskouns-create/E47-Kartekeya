@@ -1,0 +1,27 @@
+{
+  "q": 8380417,
+  "shape": [
+    129,
+    6006
+  ],
+  "paired_witness_length": 6006,
+  "test_only_commitment": {
+    "salted_SHAKE": {
+      "honest": 219,
+      "simulated": 219,
+      "tamper_rejected": 219
+    },
+    "three_transcript_extraction": true
+  },
+  "naor_full_dimension_all_three_openings": [
+    0,
+    1,
+    2
+  ],
+  "naor_commitment_bytes_per_round": 46522368,
+  "theoretical_rounds": 219,
+  "soundness_term": 2.7290674326589935e-39,
+  "soundness_bits": 128.1067876579332,
+  "crs_bad_probability_bound": "2^-256",
+  "scope": "synthetic parameters; no production security estimate; Naor SHAKE is an assumed quantum-secure PRG; quantum knowledge extraction not established; no hardware or formal prover execution"
+}
