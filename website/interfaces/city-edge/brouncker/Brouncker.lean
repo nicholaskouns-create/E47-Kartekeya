@@ -41,7 +41,7 @@ theorem invariant (n : Nat) :
     rcases ih with ⟨hr, hd⟩
     have hh := step_ratio (2*(n : Int)+1) (frame n) hr
     have hh' := step_det (2*(n : Int)+1) (frame n)
-    simp only [frame, sign, Nat.cast_succ]
+    simp only [frame, sign]
     constructor
     · grind
     · rw [hh', hd]
