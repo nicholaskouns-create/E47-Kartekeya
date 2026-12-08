@@ -1,0 +1,15 @@
+{
+  "q": 8380417,
+  "test_relation_rows": 2,
+  "test_paired_witness_length": 4,
+  "boolean_variables": 1256,
+  "clauses": 5052,
+  "graph_vertices": 42931,
+  "graph_edges": 79551,
+  "public_graph_matches_witness_graph": true,
+  "honest_naor_edge_opening": true,
+  "tamper_rejected": true,
+  "witness_free_edge_simulation": true,
+  "sequential_rounds_for_128_bit_edge_term": 7057947,
+  "scope": "small relation over actual q; full E47 Stern separately executed; GMW full E47 graph not compiled; no adversarial quantum simulation or security certification"
+}
