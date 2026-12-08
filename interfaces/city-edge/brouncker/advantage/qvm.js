@@ -1,0 +1,53 @@
+/* QVM: exact algebra on quinary digit strings, linked registers, sparse maps.
+   Host containers/iteration use JS runtime; no Number/BigInt arithmetic in exact core. */
+(function(root){'use strict';
+const digits='01234', A=['01234','12340','23401','34012','40123'], AC=['00000','00001','00011','00111','01111'], M=['00000','01234','02413','03142','04321'], MC=['00000','00000','00011','00112','00123'];
+const addTable={},mulTable={};for(const a of digits){addTable[a]={};mulTable[a]={};const rowA=A.shift(),rowAC=AC.shift(),rowM=M.shift(),rowMC=MC.shift();const ia=rowA[Symbol.iterator](),ic=rowAC[Symbol.iterator](),im=rowM[Symbol.iterator](),iz=rowMC[Symbol.iterator]();for(const b of digits){addTable[a][b]=[ia.next().value,ic.next().value];mulTable[a][b]=[im.next().value,iz.next().value]}}
+const cons=(head,tail=null)=>({head,tail});
+function reg(s){let r=null;for(const d of s)r=cons(d,r);return r}
+function norm(s){if(!/^-?[0-4]+$/.test(s))throw Error('Invalid quinary integer: '+s);let neg=s.startsWith('-');let a=s.replace(/^-/,'').replace(/^0+(?=.)/,'');return neg&&a!=='0'?'-'+a:a}
+const abs=s=>s.replace(/^-/,'');const neg=s=>s==='0'?'0':s.startsWith('-')?abs(s):'-'+s;
+function cmpU(a,b){let x=reg(a),y=reg(b),cmp='=';while(x&&y){if(x.head!==y.head)cmp=x.head>y.head?'>':'<';x=x.tail;y=y.tail}return x?'>':y?'<':cmp}
+function addU(a,b){let x=reg(a),y=reg(b),c='0',out='';while(x||y||c!=='0'){let [s,k]=addTable[x?.head||'0'][y?.head||'0'];let [v,l]=addTable[s][c];out=v+out;c=addTable[k][l][0];x=x?.tail;y=y?.tail}return norm(out||'0')}
+const prev={'0':'4','1':'0','2':'1','3':'2','4':'3'};
+function subU(a,b){let x=reg(a),y=reg(b),borrow='0',out='';while(x){let v=x.head,k=y?.head||'0',c='0';while(k!=='0'){if(v==='0')c='1';v=prev[v];k=prev[k]}if(borrow==='1'){if(v==='0')c='1';v=prev[v]}out=v+out;borrow=c;x=x.tail;y=y?.tail}if(borrow!=='0'||y)throw Error('negative unsigned subtraction');return norm(out||'0')}
+function add(a,b){a=norm(a);b=norm(b);let na=a.startsWith('-'),nb=b.startsWith('-');if(na===nb){let v=addU(abs(a),abs(b));return na?neg(v):v}let x=abs(a),y=abs(b),c=cmpU(x,y);if(c==='=')return '0';return c==='>'?(na?neg(subU(x,y)):subU(x,y)):(nb?neg(subU(y,x)):subU(y,x))}
+const sub=(a,b)=>add(a,neg(norm(b)));
+function mul(a,b){a=norm(a);b=norm(b);let x=abs(a),y=reg(abs(b)),shift='',total='0';while(y){let r=reg(x),c='0',part='';while(r){let [p,k]=mulTable[r.head][y.head], [s,l]=addTable[p][c];part=s+part;c=addTable[k][l][0];r=r.tail}total=addU(total,norm(c+part+shift));shift+='0';y=y.tail}return a.startsWith('-')!==b.startsWith('-')?neg(total):total}
+function divmod(a,b){a=norm(a);b=norm(b);if(b==='0')throw Error('division by zero');let d=abs(b),r='0',q='';for(const v of abs(a)){r=norm(r+v);let digit='0';while(cmpU(r,d)!=='<'){r=subU(r,d);digit=addTable[digit]['1'][0]}q+=digit}q=norm(q);return {q:a.startsWith('-')!==b.startsWith('-')?neg(q):q,r:a.startsWith('-')?neg(r):r}}
+function gcd(a,b){a=abs(norm(a));b=abs(norm(b));while(b!=='0'){let r=divmod(a,b).r;a=b;b=r}return a}
+function exactDiv(a,b){const {q,r}=divmod(a,b);if(r!=='0')throw Error('inexact division');return q}
+function pow(a,n){let r='1';while(n!=='0'){r=mul(r,a);n=sub(n,'1')}return r}
+const states=[];for(const a of digits)for(const b of digits)for(const c of digits)states.push(a+b+c);
+const zero=()=>new Map(states.map(k=>[k,new Map()]));
+function put(A,r,c,v){const row=A.get(r),s=add(row.get(c)||'0',v);if(s==='0')row.delete(c);else row.set(c,s)}
+function eye(){let I=zero();for(const s of states)put(I,s,s,'1');return I}
+function scale(A,k){let B=zero();for(const [i,row] of A)for(const [j,v] of row)put(B,i,j,mul(v,k));return B}
+function matadd(A,B){let D=zero();for(const X of [A,B])for(const [i,row] of X)for(const [j,v] of row)put(D,i,j,v);return D}
+function shift(A,c){return matadd(A,scale(eye(),neg(c)))}
+function mm(A,B){let D=zero();for(const [i,row] of A)for(const [k,a] of row)for(const [j,b] of B.get(k))put(D,i,j,mul(a,b));return D}
+function equal(A,B){for(const [i,row] of A){for(const [j,v] of row)if(B.get(i).get(j)!==v)return false;for(const [j,v] of B.get(i))if(row.get(j)!==v)return false}return true}
+function trace(A){let r='0';for(const s of states)r=add(r,A.get(s).get(s)||'0');return r}
+function count(A){let n='0';for(const row of A.values())for(const v of row.values())n=add(n,'1');return n}
+function matrixDiv(A,d){let B=zero();for(const [i,row] of A)for(const [j,v] of row)put(B,i,j,exactDiv(v,d));return B}
+function replace(s,which,v){let out='',p='0';for(const d of s){out+=p===which?v:d;p=add(p,'1')}return out}
+function generators(){let E=zero(),F=zero(),Z=zero(),weights=new Map();for(const s of states){let w='0',p='0';for(const a of s){w=add(w,a);if(a!=='4')put(E,replace(s,p,add(a,'1')),s,sub('4',a));if(a!=='0')put(F,replace(s,p,sub(a,'1')),s,a);p=add(p,'1')}weights.set(w,add(weights.get(w)||'0','1'));put(Z,s,s,sub(w,'11'))}return {E,F,Z,weights}}
+function construct(progress=()=>{}){const {E,F,Z,weights}=generators();const C=matadd(matadd(mm(Z,Z),Z),mm(F,E));progress('Casimir constructed');const nodes=['0','2','11','22','40','110','132'];const multiplicities=new Map();let dim='0';for(const j of ['0','1','2','3','4','10','11']){let w=add('11',j),m=sub(weights.get(w)||'0',weights.get(add(w,'1'))||'0');let d=mul(m,add(mul('2',j),'1'));multiplicities.set(j,{m,d});dim=add(dim,d)}let annih=eye();for(const c of nodes)annih=mm(annih,shift(C,c));let N=eye();for(const c of ['0','2','22','40','111','132'])N=mm(N,shift(C,c));// denominator derived by evaluation below
+let denom='1';for(const c of ['0','2','22','40','111','132'])denom=mul(denom,sub('11',c));let g=abs(denom);for(const row of N.values())for(const v of row.values())g=gcd(g,v);let B=matrixDiv(N,g),d=exactDiv(denom,g);if(d.startsWith('-')){B=scale(B,'-1');d=neg(d)}progress('Reduced projector constructed');const K=mm(shift(C,'11'),shift(C,'110'));const A=mm(K,K);const metric=new Map();const metricDigit={'0':'22','1':'3','2':'2','3':'3','4':'22'};for(const s of states){let v='1';for(const a of s)v=mul(v,metricDigit[a]);metric.set(s,v)}let adj=true;for(const [i,row] of B)for(const [j,v] of row)if(mul(metric.get(i),v)!==mul(metric.get(j),B.get(j).get(i)||'0'))adj=false;
+const checks={dimension:dim==='1000',rank:trace(B)===mul(d,'142'),casimirAnnihilator:equal(annih,zero()),projector:equal(mm(B,B),scale(B,d)),kernel:equal(mm(K,B),zero()),weightedAdjoint:adj,commutator:equal(matadd(mm(E,F),scale(mm(F,E),'-1')),scale(Z,'2'))};progress('Exact identities checked');return {C,K,A,B,d,weights,multiplicities,metric,checks,nonzero:count(B),trace:trace(B)}}
+function applyInteger(A,v){let out=new Map();for(const [i,row] of A){let a='0';for(const [j,b] of row)a=add(a,mul(b,v.get(j)||'0'));if(a!=='0')out.set(i,a)}return out}
+function rationalApply(core,v,den='1'){let w=applyInteger(core.B,v),d=mul(core.d,den),g=d;for(const a of w.values())g=gcd(g,a);return {numerator:new Map([...w].map(([k,a])=>[k,exactDiv(a,g)])),denominator:exactDiv(d,g)}}
+const serialize=A=>[...A].flatMap(([i,row])=>[...row].map(([j,v])=>[i,j,v]));
+function certificate(core){return {schema:'qvm-e47-v1',radix:'10',dimension:'1000',rank:'142',complement:'303',omega:'0.142',denominator:core.d,trace:core.trace,nonzero:core.nonzero,weights:Object.fromEntries(core.weights),multiplicities:Object.fromEntries(core.multiplicities),checks:core.checks,casimir:serialize(core.C),projectorNumerator:serialize(core.B),metric:Object.fromEntries(core.metric)}}
+// Numerical boundary: native floats only here, after exact symbolic construction.
+function toNumber(s){return parseInt(s,5)}
+function quantum(core,address='000'){
+ const N=states.length,idx=new Map(states.map((s,i)=>[s,i])),g=states.map(s=>toNumber(core.metric.get(s))),P=states.map(()=>new Float64Array(N));for(const [i,row] of core.B)for(const [j,v] of row)P[idx.get(i)][idx.get(j)]=toNumber(v)/toNumber(core.d)*Math.sqrt(g[idx.get(i)]/g[idx.get(j)]);
+ // Native five-level Fourier gate on first two ququints, then cyclic controlled SUM onto third.
+ let re=new Float64Array(N),im=new Float64Array(N);re[idx.get(address)]=1;for(const axis of [0,1]){let a=new Float64Array(N),b=new Float64Array(N);for(let k=0;k<N;k++){let s=states[k];for(let j=0;j<5;j++){let t=s.slice(0,axis)+j+s.slice(axis+1),l=idx.get(t),ang=2*Math.PI*Number(s[axis])*j/5,c=Math.cos(ang)/Math.sqrt(5),d=Math.sin(ang)/Math.sqrt(5);a[l]+=c*re[k]-d*im[k];b[l]+=d*re[k]+c*im[k]}}re=a;im=b}let a=new Float64Array(N),b=new Float64Array(N);for(let k=0;k<N;k++){let s=states[k],t=s.slice(0,2)+((Number(s[0])+Number(s[2]))%5),l=idx.get(t);a[l]=re[k];b[l]=im[k]}re=a;im=b;
+ const matvec=(v)=>P.map(row=>row.reduce((s,x,i)=>s+x*v[i],0));const pr=matvec(re),pi=matvec(im),qr=Array.from(re,(v,i)=>v-pr[i]),qi=Array.from(im,(v,i)=>v-pi[i]);const norm2=(r,i)=>r.reduce((s,x,j)=>s+x*x+i[j]*i[j],0);let adj=0,idemp=0;for(let i=0;i<N;i++)for(let j=0;j<N;j++){adj=Math.max(adj,Math.abs(P[i][j]-P[j][i]));let s=0;for(let k=0;k<N;k++)s+=P[i][k]*P[k][j];idemp=Math.max(idemp,Math.abs(s-P[i][j]))}
+ // Four-ququint state: ancilla 0/1 hold Pψ/Qψ, remaining levels are untouched.
+ const ancRe=new Float64Array(625),ancIm=new Float64Array(625);ancRe.set(pr);ancRe.set(qr,125);ancIm.set(pi);ancIm.set(qi,125);const out=norm2(ancRe,ancIm),input=norm2(re,im),weight=norm2(pr,pi);return {address,encoding:'3 ququints (125) + optional ququint ancilla (625)',inputNorm:input,protectedProbability:weight,complementProbability:norm2(qr,qi),dilationNorm:out,adjointResidual:adj,idempotenceResidual:idemp,pass:Math.abs(out-1)<1e-12&&adj<1e-12&&idemp<1e-12,amplitudes:states.map((s,i)=>({s,re:pr[i],im:pi[i]}))}}
+function execute(program){const R=new Map(),log=[];const read=r=>{if(!R.has(r))throw Error('Uninitialized register '+r);return R.get(r)};for(const line of program.split(/\r?\n/)){let [op,d,a,b,...extra]=line.trim().split(/\s+/);if(!op||op.startsWith('#'))continue;if(!/^[A-Z][A-Z0-4]*$/.test(d||'')||extra.length)throw Error('Invalid instruction '+line);let v;switch(op){case 'LOAD':if(b!==undefined)throw Error('LOAD takes one operand');v=norm(a);break;case 'ADD':v=add(read(a),read(b));break;case 'SUB':v=sub(read(a),read(b));break;case 'MUL':v=mul(read(a),read(b));break;case 'DIV':v=divmod(read(a),read(b)).q;break;case 'MOD':v=divmod(read(a),read(b)).r;break;case 'GCD':v=gcd(read(a),read(b));break;default:throw Error('Unknown opcode '+op)}R.set(d,v);log.push({op,register:d,value:v})}return {registers:Object.fromEntries(R),log}}
+const api={norm,add,sub,mul,divmod,gcd,pow,states,construct,certificate,rationalApply,quantum,toNumber,execute};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.QVM=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
