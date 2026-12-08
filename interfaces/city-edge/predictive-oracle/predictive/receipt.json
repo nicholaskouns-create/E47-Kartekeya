@@ -1,0 +1,143 @@
+{
+  "E1": {
+    "assertions": 21,
+    "all_pass": true,
+    "checks": {
+      "commutator": true,
+      "idempotence": true,
+      "annihilation": true,
+      "trace": true,
+      "oracle_involution": true,
+      "memory_t1": true,
+      "memory_t2": true,
+      "memory_t3": true,
+      "memory_t4": true,
+      "memory_t5": true,
+      "memory_t6": true,
+      "memory_t7": true,
+      "memory_t8": true,
+      "closure_t1": true,
+      "closure_t2": true,
+      "closure_t3": true,
+      "closure_t4": true,
+      "closure_t5": true,
+      "closure_t6": true,
+      "closure_t7": true,
+      "closure_t8": true
+    },
+    "rank": 47,
+    "exact_denominator": 1814400
+  },
+  "E2": {
+    "trajectories": 2000,
+    "horizons": 12,
+    "state_horizon_comparisons": 24000,
+    "max_memory_error": 1.9091404983051803e-16,
+    "memory_error_by_horizon": [
+      1.9091404983051803e-16,
+      1.050556100122213e-16,
+      5.982469421699558e-17,
+      3.149684013270572e-17,
+      1.434532728843629e-17,
+      7.919302004781907e-18,
+      3.4618424002172175e-18,
+      1.606822676522913e-18,
+      7.727353220209694e-19,
+      3.346179313799266e-19,
+      1.7516646597095145e-19,
+      7.493254258416547e-20
+    ],
+    "autonomous_rmse_by_horizon": [
+      0.030379712661810096,
+      0.01547141385588999,
+      0.006985171457327613,
+      0.0030419612561279788,
+      0.0012926132581678605,
+      0.0005613764569017683,
+      0.00023951750077714194,
+      0.00010291152997493471,
+      4.482183538031191e-05,
+      1.9982040818573215e-05,
+      8.912002856342862e-06,
+      3.901478078719308e-06
+    ],
+    "fit_error": 2.0365653607967715e-15,
+    "quantum_states": 2000,
+    "quantum_probability_error": 1.0547118733938987e-15,
+    "quantum_norm_error": 2.1094237467877974e-15,
+    "projector_idempotence_error": 1.6313157411866713e-14
+  },
+  "E3": {
+    "data": "statsmodels sunspots annual 1700\u20132008, historical vintage",
+    "train_years": [
+      1825,
+      1948
+    ],
+    "test_years": [
+      1949,
+      2008
+    ],
+    "train_n": 124,
+    "test_n": 60,
+    "lag": 125,
+    "ridge_alpha": 1,
+    "aligned_encoding": {
+      "selected_lags": 11,
+      "train_validation_rmse": {
+        "3": 16.153356976236264,
+        "6": 15.922476317193139,
+        "11": 15.645987926350909,
+        "12": 15.856005780742786,
+        "24": 16.90125824903003,
+        "36": 16.901477405597426,
+        "47": 17.02623566912742
+      },
+      "max_matched_baseline_difference": 3.836930773104541e-13
+    },
+    "metrics": {
+      "persistence": {
+        "rmse": 32.89803438910396,
+        "mae": 25.05333333333333
+      },
+      "11_year_seasonal": {
+        "rmse": 37.243804853961954,
+        "mae": 27.316666666666663
+      },
+      "full125": {
+        "rmse": 102.16181215895014,
+        "mae": 80.29995401499922
+      },
+      "E47": {
+        "rmse": 86.97515488790603,
+        "mae": 72.51860929658028
+      },
+      "Q78": {
+        "rmse": 55.786068893802636,
+        "mae": 46.03080735634966
+      },
+      "PCA47": {
+        "rmse": 57.80917313831017,
+        "mae": 44.67436737613607
+      },
+      "aligned_E47": {
+        "rmse": 19.05315046494011,
+        "mae": 14.341351374331792
+      },
+      "matched_lag_ridge": {
+        "rmse": 19.053150464940124,
+        "mae": 14.34135137433181
+      }
+    },
+    "sha256_csv": "4425242e45763740928ab4e1f7357fee786cd0780f0f3bf2673c0fe4211d6957"
+  },
+  "E4": {
+    "status": "not executed",
+    "reason": "no physical experiment or future measurement available in this run"
+  },
+  "environment": {
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "numpy": "2.3.5",
+    "statsmodels": "0.14.6",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  }
+}
