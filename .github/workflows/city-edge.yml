@@ -3,13 +3,14 @@ on:
   push:
     paths:
       - 'interfaces/city-edge/**'
+      - 'website/interfaces/city-edge/**'
       - '.github/workflows/city-edge.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -19,5 +20,6 @@ jobs:
       - run: npm install --no-save playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: |
-          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/city-edge-http.log 2>&1 &
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory website >/tmp/city-edge-http.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/interfaces/city-edge/ >/dev/null && break; sleep 1; done
           node interfaces/city-edge/browser-test.cjs
