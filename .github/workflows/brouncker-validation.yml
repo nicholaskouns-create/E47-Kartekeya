@@ -1,0 +1,54 @@
+name: Brouncker algebra and quantum validation
+on:
+  push:
+    paths:
+      - 'website/interfaces/city-edge/brouncker/**'
+      - '.github/workflows/brouncker-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy mpmath
+      - run: python website/interfaces/city-edge/brouncker/verify.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brouncker-python-receipt
+          path: website/interfaces/city-edge/brouncker/receipt.json
+  lean:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -o pipefail
+          lean --version
+          lean website/interfaces/city-edge/brouncker/Brouncker.lean | tee lean-receipt.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brouncker-lean-log
+          path: lean-receipt.txt
+  coq:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y coq
+      - run: |
+          set -o pipefail
+          coqc --version
+          cd website/interfaces/city-edge/brouncker
+          coqc Brouncker.v | tee coq-receipt.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brouncker-coq-log
+          path: website/interfaces/city-edge/brouncker/coq-receipt.txt
