@@ -96,10 +96,16 @@ def run_one(e: dict, allow_network: bool, log_dir: Path | None) -> dict:
         env["PYTHONPATH"] = os.pathsep.join(filter(None, [str(ROOT / "src"), env.get("PYTHONPATH")]))
         t0 = time.monotonic()
         try:
-            p = subprocess.run([sys.executable, e["path"], *args], cwd=ROOT, env=env,
+            runtime = e.get("runtime", "python")
+            if runtime not in ("python", "node"):
+                return {**r, "status": "FAIL", "note": "unsupported validator runtime"}
+            executable = sys.executable if runtime == "python" else "node"
+            p = subprocess.run([executable, e["path"], *args], cwd=ROOT, env=env,
                                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                                stderr=subprocess.STDOUT, timeout=e["timeout"])
             out, rc, timed_out = p.stdout.decode("utf-8", "replace"), p.returncode, False
+        except FileNotFoundError as ex:
+            return {**r, "status": "FAIL", "note": str(ex)}
         except subprocess.TimeoutExpired as ex:
             out = (ex.stdout or b"").decode("utf-8", "replace") if isinstance(ex.stdout, bytes) else (ex.stdout or "")
             rc, timed_out = None, True
@@ -160,6 +166,9 @@ def main() -> int:
     entries = load_entries(json.loads(Path(a.manifest).read_text(encoding="utf-8")))
     if a.only:
         entries = [e for e in entries if a.only in e["id"]]
+    if not entries:
+        print("No validators matched; no execution performed.", file=sys.stderr)
+        return 1
     log_dir = Path(a.log_dir) if a.log_dir else None
     if log_dir:
         log_dir.mkdir(parents=True, exist_ok=True)

@@ -12,7 +12,19 @@ def projector():
     assert np.array_equal(P@P%q,P) and np.trace(P)%q==47
     return P
 
-def mv(M,x): return M@x%q
+def canonical(a, shape):
+    a=np.asarray(a)
+    if a.shape!=shape or a.dtype.kind not in 'iu' or np.any(a<0) or np.any(a>=q):
+        raise ValueError('noncanonical field array')
+    return a.astype(np.int64,copy=False)
+
+def mv(M,x):
+    M=np.asarray(M)
+    if M.ndim!=2: raise ValueError('matrix shape')
+    M=canonical(M,M.shape); x=canonical(x,(M.shape[1],))
+    if M.shape[1]*(q-1)**2>np.iinfo(np.int64).max:
+        return np.array([sum(int(a)*int(b) for a,b in zip(row,x))%q for row in M],dtype=np.int64)
+    return M@x%q
 def mask(n): return np.array([secrets.randbelow(q) for _ in range(n)],dtype=np.int64)
 def swaps(n): return np.array([secrets.randbits(1) for _ in range(n)],dtype=np.int64)
 def perm(x,s): return x.reshape(-1,2)[np.arange(len(s))[:,None],np.stack([s,1-s],axis=1)].reshape(-1)
@@ -47,11 +59,28 @@ def respond(st,b):
     if b==1:return (s,v,R[0],R[2])
     if b==2:return (s,u,R[0],R[1])
     raise ValueError('challenge')
+class SingleUseRound:
+    """One response per first message. Extraction tests use respond directly."""
+    def __init__(self,M,w,com):
+        self.commitments,self._state=first(M,w,com)
+    def answer(self,b):
+        state,self._state=self._state,None
+        if state is None: raise ValueError('round already consumed')
+        return respond(state,b)
+
 def verify(M,t,C,b,resp,com):
+    try:
+        return _verify(M,t,C,b,resp,com)
+    except (TypeError,ValueError,OverflowError,IndexError):
+        return False
+
+def _verify(M,t,C,b,resp,com):
     if b not in (0,1,2) or len(resp)!=4 or len(C)!=3:return False
     a,z,r,h=resp; N=M.shape[1]; a=np.asarray(a); z=np.asarray(z)
     if a.ndim!=1 or z.shape!=(N,) or a.dtype.kind not in 'iu' or z.dtype.kind not in 'iu':return False
     if np.any(z<0) or np.any(z>=q):return False
+    a=canonical(a,a.shape); z=canonical(z,(N,)); t=canonical(t,(M.shape[0],))
+    if not all(isinstance(v,bytes) for v in (*C,r,h)):return False
     if b==0:
         if a.shape!=(N,) or np.any(a<0) or np.any(a>=q) or not valid(z):return False
         return com.verify(C[1],enc(a),r) and com.verify(C[2],enc((a+z)%q),h)
@@ -79,13 +108,22 @@ def instance():
 def run():
     M,t,w=instance(); com=DemoHash(); counts={'honest':0,'simulated':0,'tamper_rejected':0};
     for i in range(219):
-        C,st=first(M,w,com); b=secrets.randbelow(3); resp=respond(st,b); assert verify(M,t,C,b,resp,com);counts['honest']+=1
+        one=SingleUseRound(M,w,com); C=one.commitments; b=secrets.randbelow(3); resp=one.answer(b); assert verify(M,t,C,b,resp,com);counts['honest']+=1
         Cs,rs=simulate(M,t,b,com);assert verify(M,t,Cs,b,rs,com);counts['simulated']+=1
         a,z,r,h=resp; z=z.copy(); z[0]=(z[0]+1)%q;assert not verify(M,t,C,b,(a,z,r,h),com);counts['tamper_rejected']+=1
+    for challenge in (0,1,2):
+        one=SingleUseRound(M,w,com); a,z,r,h=one.answer(challenge)
+        assert verify(M,t,one.commitments,challenge,(a.astype(np.uint64),z.astype(np.uint64),r,h),com)
+        assert not verify(M,t,one.commitments,challenge,(a,z.astype(float),r,h),com)
+        assert not verify(M,t,one.commitments,challenge,(a,z,r,None),com)
+        try: one.answer((challenge+1)%3)
+        except ValueError: pass
+        else: raise AssertionError('round reused')
+    assert np.array_equal(mv(M,w.astype(np.uint64)),mv(M,w))
     C,st=first(M,w,com); a=respond(st,0); b=respond(st,1); d=respond(st,2);assert all(verify(M,t,C,k,v,com) for k,v in enumerate([a,b,d])); ex=(b[1]-d[1])%q;assert valid(ex) and np.array_equal(mv(M,ex),t) and np.array_equal(ex,w)
     naor=Naor(); C,st=first(M,w,naor); actual=[]
     for b in range(3):
         resp=respond(st,b);assert verify(M,t,C,b,resp,naor);actual.append(b)
-    out={'q':q,'shape':list(M.shape),'paired_witness_length':len(w),'test_only_commitment':{'salted_SHAKE':counts,'three_transcript_extraction':True},'naor_full_dimension_all_three_openings':actual,'naor_commitment_bytes_per_round':sum(map(len,C)),'theoretical_rounds':219,'soundness_term':(2/3)**219,'soundness_bits':219*math.log2(1.5),'crs_bad_probability_bound':'2^-256','scope':'synthetic parameters; no production security estimate; Naor SHAKE is an assumed quantum-secure PRG; quantum knowledge extraction not established; no hardware or formal prover execution'}
+    out={'q':q,'shape':list(M.shape),'paired_witness_length':len(w),'test_only_commitment':{'salted_SHAKE':counts,'three_transcript_extraction':True},'naor_full_dimension_all_three_openings':actual,'naor_commitment_bytes_per_round':sum(map(len,C)),'theoretical_rounds':219,'soundness_term':(2/3)**219,'soundness_bits':219*math.log2(1.5),'crs_bad_probability_bound':'2^-256','regression_checks':{'mixed_integer_dtype':True,'malformed_response_rejected':True,'single_use_round':True},'scope':'synthetic parameters; no production security estimate; Naor SHAKE is an assumed quantum-secure PRG; quantum knowledge extraction not established; no hardware or formal prover execution'}
     print(json.dumps(out,indent=2));return out
 if __name__=='__main__':run()

@@ -61,6 +61,33 @@
       "id": "AES128-GCC-Make-CMake",
       "path": "website/interfaces/aes-spectral/verify_native.py",
       "timeout": 180
+    },
+    {
+      "id": "Quinary extension field Python",
+      "path": "website/interfaces/quinary-lattice/quinary_extension_fourier.py",
+      "timeout": 300
+    },
+    {
+      "id": "E47 Stern reference and regression",
+      "path": "website/interfaces/quinary-lattice/zero-knowledge/e47_zk.py",
+      "timeout": 300
+    },
+    {
+      "id": "E47 GMW circuit compiler",
+      "path": "website/interfaces/quinary-lattice/zero-knowledge/gmw.py",
+      "timeout": 300
+    },
+    {
+      "id": "Quinary browser exact engine",
+      "path": "website/interfaces/quinary-lattice/test.cjs",
+      "runtime": "node",
+      "timeout": 120
+    },
+    {
+      "id": "Shannon secrecy browser exact engine",
+      "path": "website/interfaces/quinary-lattice/zero-knowledge/shannon-secrecy/validate.js",
+      "runtime": "node",
+      "timeout": 120
     }
   ],
   "exclude": []
