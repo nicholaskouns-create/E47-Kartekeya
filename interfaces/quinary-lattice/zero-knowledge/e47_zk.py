@@ -1,5 +1,5 @@
 """E47 Stern relation demonstrator. SHAKE256 PRG is a candidate assumption, not a security certification."""
-import hashlib, secrets, json, math, sys
+import hashlib, secrets, json, math, sys, threading
 import numpy as np
 q=8380417; D=1814400; rng=np.random.default_rng(47) # reproducible SYNTHETIC public test fixtures only
 
@@ -63,8 +63,10 @@ class SingleUseRound:
     """One response per first message. Extraction tests use respond directly."""
     def __init__(self,M,w,com):
         self.commitments,self._state=first(M,w,com)
+        self._lock=threading.Lock()
     def answer(self,b):
-        state,self._state=self._state,None
+        with self._lock:
+            state,self._state=self._state,None
         if state is None: raise ValueError('round already consumed')
         return respond(state,b)
 
@@ -120,10 +122,19 @@ def run():
         except ValueError: pass
         else: raise AssertionError('round reused')
     assert np.array_equal(mv(M,w.astype(np.uint64)),mv(M,w))
+    from concurrent.futures import ThreadPoolExecutor
+    for _ in range(32):
+        one=SingleUseRound(M,w,com)
+        def attempt(b):
+            try: return verify(M,t,one.commitments,b,one.answer(b),com)
+            except ValueError: return False
+        with ThreadPoolExecutor(3) as pool:
+            results=list(pool.map(attempt,(0,1,2)))
+        assert sum(results)==1, 'concurrent round must emit one response'
     C,st=first(M,w,com); a=respond(st,0); b=respond(st,1); d=respond(st,2);assert all(verify(M,t,C,k,v,com) for k,v in enumerate([a,b,d])); ex=(b[1]-d[1])%q;assert valid(ex) and np.array_equal(mv(M,ex),t) and np.array_equal(ex,w)
     naor=Naor(); C,st=first(M,w,naor); actual=[]
     for b in range(3):
         resp=respond(st,b);assert verify(M,t,C,b,resp,naor);actual.append(b)
-    out={'q':q,'shape':list(M.shape),'paired_witness_length':len(w),'test_only_commitment':{'salted_SHAKE':counts,'three_transcript_extraction':True},'naor_full_dimension_all_three_openings':actual,'naor_commitment_bytes_per_round':sum(map(len,C)),'theoretical_rounds':219,'soundness_term':(2/3)**219,'soundness_bits':219*math.log2(1.5),'crs_bad_probability_bound':'2^-256','regression_checks':{'mixed_integer_dtype':True,'malformed_response_rejected':True,'single_use_round':True},'scope':'synthetic parameters; no production security estimate; Naor SHAKE is an assumed quantum-secure PRG; quantum knowledge extraction not established; no hardware or formal prover execution'}
+    out={'q':q,'shape':list(M.shape),'paired_witness_length':len(w),'test_only_commitment':{'salted_SHAKE':counts,'three_transcript_extraction':True},'naor_full_dimension_all_three_openings':actual,'naor_commitment_bytes_per_round':sum(map(len,C)),'theoretical_rounds':219,'soundness_term':(2/3)**219,'soundness_bits':219*math.log2(1.5),'crs_bad_probability_bound':'2^-256','regression_checks':{'mixed_integer_dtype':True,'malformed_response_rejected':True,'single_use_round':True,'concurrent_round_cases':32},'scope':'synthetic parameters; no production security estimate; Naor SHAKE is an assumed quantum-secure PRG; quantum knowledge extraction not established; no hardware or formal prover execution'}
     print(json.dumps(out,indent=2));return out
 if __name__=='__main__':run()

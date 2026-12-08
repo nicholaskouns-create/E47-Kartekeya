@@ -41,3 +41,6 @@ The GMW compiler was executed on a small two-row relation over q=8380417. 1256 B
 ## Native post-quantum transport execution
 Native transport execution: OpenSSL 3.5.5, ML-DSA-65, ML-KEM-768, HKDF-SHA256 and AES-256-GCM. All 15 named checks passed, including exact private-input recovery, signature and ciphertext tamper rejection, context binding, wrong-key rejection and in-process replay rejection. Measured envelope: 5,648 bytes excluding ZK. The transport used ephemeral test keys and the default provider; the zero-knowledge protocol and transport are independently executed components awaiting composition.
 [Execution receipt](transport-receipt.json).
+
+## Single-use protocol regression · 8 December 2026
+The single-use reference round now consumes its state under a thread lock. A local regression using the patched archived implementation passed all 32 simultaneous three-challenge trials, with exactly one response per first message. Mixed signed/unsigned field values are normalized to canonical integers before arithmetic. The ordinary prover path uses single-use rounds; deliberate extraction demonstrations remain separate. These are reference implementation repairs; distributed session persistence remains an independent deployment task.
