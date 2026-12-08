@@ -1,0 +1,42 @@
+name: Nested pi and finite predictive oracle
+on:
+  push:
+    paths:
+      - 'website/interfaces/city-edge/brouncker/nested/**'
+      - 'website/interfaces/city-edge/predictive-oracle/**'
+      - '.github/workflows/nested-pi-predictive.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-pi:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python website/interfaces/city-edge/brouncker/nested/verify.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nested-pi-receipt
+          path: website/interfaces/city-edge/brouncker/nested/receipt.json
+  predictive:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install numpy scipy sympy scikit-learn
+      - run: python website/interfaces/city-edge/predictive-oracle/predictive/validate.py
+      - run: python website/interfaces/city-edge/predictive-oracle/memory/validate.py
+      - run: python website/interfaces/city-edge/predictive-oracle/memory/empirical.py
+      - run: node website/interfaces/city-edge/predictive-oracle/memory/sensor-test.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: predictive-receipts
+          path: website/interfaces/city-edge/predictive-oracle/**/*receipt.json

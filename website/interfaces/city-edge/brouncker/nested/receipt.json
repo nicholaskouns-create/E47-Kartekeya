@@ -1,0 +1,36 @@
+{
+  "assertions": 1028,
+  "depths": 257,
+  "method": "Exact Fraction arithmetic; independent Machin alternating-series enclosure; local execution",
+  "rows": [
+    {
+      "n": 0,
+      "width_float": 1.3333333333333333
+    },
+    {
+      "n": 1,
+      "width_float": 0.5333333333333333
+    },
+    {
+      "n": 10,
+      "width_float": 0.0005049018375172635
+    },
+    {
+      "n": 47,
+      "width_float": 1.8037443136876092e-15
+    },
+    {
+      "n": 64,
+      "width_float": 1.1849656623351521e-20
+    },
+    {
+      "n": 124,
+      "width_float": 7.431920375170805e-39
+    },
+    {
+      "n": 256,
+      "width_float": 9.534471112184089e-79
+    }
+  ],
+  "note": "Summary of local receipt; workflow regenerates full exact numerators and denominators."
+}
