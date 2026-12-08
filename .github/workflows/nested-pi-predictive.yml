@@ -31,7 +31,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: pip install numpy scipy sympy scikit-learn
+      - run: pip install numpy scipy sympy scikit-learn statsmodels
       - run: python website/interfaces/city-edge/predictive-oracle/predictive/validate.py
       - run: python website/interfaces/city-edge/predictive-oracle/memory/validate.py
       - run: python website/interfaces/city-edge/predictive-oracle/memory/empirical.py
