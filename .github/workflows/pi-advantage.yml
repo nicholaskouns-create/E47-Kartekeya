@@ -21,7 +21,41 @@ jobs:
       - run: pip install numpy scipy mpmath
       - run: python website/interfaces/city-edge/brouncker/advantage/verify.py
       - run: node website/interfaces/city-edge/brouncker/advantage/quinary-test.cjs
+      - run: python website/interfaces/city-edge/brouncker/advantage/advantage_average.py
       - uses: actions/upload-artifact@v4
         with:
           name: coherent-estimation-quinary-receipts
           path: website/interfaces/city-edge/brouncker/advantage/*receipt.json
+  lean:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -o pipefail
+          lean --version
+          lean website/interfaces/city-edge/brouncker/advantage/QuinaryPi.lean | tee lean-receipt.txt
+          if grep -q sorryAx lean-receipt.txt; then echo "a theorem depends on sorry"; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quinary-pi-lean-log
+          path: lean-receipt.txt
+  coq:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y coq
+      - run: |
+          set -o pipefail
+          coqc --version
+          cd website/interfaces/city-edge/brouncker/advantage
+          coqc QuinaryPi.v | tee coq-receipt.txt
+          test "$(grep -c 'Closed under the global context' coq-receipt.txt)" -eq 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quinary-pi-coq-log
+          path: website/interfaces/city-edge/brouncker/advantage/coq-receipt.txt
