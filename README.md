@@ -431,3 +431,6 @@ Grok (xAI) and Claude (Anthropic) each recomputed the exact E₄₇ and AES spec
 
 
 > **[The Invariant Truth of Recursive Transformation](https://github.com/nicholaskouns-create/E47-Kartekeya/tree/main/research/e47/invariant-truth)** — Twenty-domain companion proof and reproducible evidence.
+
+
+> **[Invariant Truth — Cube Intertwining and Optimal Syndrome Packing](research/e47/invariant-truth/extensions/)** · Exact F₁₀₀₉ determinant certificate; fixed spin and moving geometric realizations; optimal rank-two syndrome packing.
