@@ -14,7 +14,7 @@ import argparse, collections, hashlib, json, pathlib, subprocess, sys
 HUB = "E47-Kartekeya"
 REPOS = ["E47-Kartekeya", "nicholaskouns-create.github.io", "Identity", "tower", "Time", "Radar",
          "E47-Electroweak-Identities", "E47-Foundry-Lifetime-Intersection", "auth-kernel",
-         "bi-a7-semimetal-proofs", "Genesis", "Kiliani"]
+         "bi-a7-semimetal-proofs", "Genesis"]
 MIN_REPOS = 6
 EXCLUDE_EXACT = {"LICENSE", "README.md", ".gitignore", "E47_PHI4_QSP_LCU.md", "CITATION.cff", "NOTICE",
                  "CANONICAL_BUNDLE.md"}
