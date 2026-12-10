@@ -1,0 +1,25 @@
+name: Local predictive replay
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'website/interfaces/observatory/predictive.mjs'
+      - 'website/interfaces/observatory/predictive.test.mjs'
+      - 'website/interfaces/observatory/grid-training-snapshot.json'
+      - '.github/workflows/local-predictive-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node website/interfaces/observatory/predictive.test.mjs --write
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-predictive-receipt
+          path: website/interfaces/observatory/grid-training-receipt.json
