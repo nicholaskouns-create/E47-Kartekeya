@@ -1,0 +1,290 @@
+{
+  "schema": "CITY-LOCAL-PREDICTIVE-1",
+  "source": {
+    "url": "https://nicholaskouns-create.github.io/Identity/grid/lab/forecast-e5/scorecard.json",
+    "as_of_utc": "2026-12-10T16:41:21.704441+00:00",
+    "mode": "committed snapshot",
+    "git_blob_sha": "9d74ced6c1c914e2acc81a5ee50ea875e3d70baf"
+  },
+  "scope": "CAISO aggregate demand MW; four sealed predictors unchanged; local residual calibration and fixed QGNN simulator feature with classical neural readout; no grid actuation or agent policy training",
+  "carrier_dimension": 47,
+  "carrier_source_sha256": "054c2d7e4b634c5f796c127d8452466c56fec9012ff86a1dfa6658ab7b2f04fb",
+  "scored_count": 42,
+  "pending_count": 2,
+  "train_protocol": {
+    "holdout": "last 20% of scored records; expanding prior-target training for each fold",
+    "embargo_ms": 3600000,
+    "qualification": "historical scorecard replay; target-time embargo does not prove when labels became available",
+    "hidden": 4,
+    "epochs": 500,
+    "seed": 47
+  },
+  "max_quantum_norm_error": 1.5543122344752192e-15,
+  "metrics": {
+    "candidate": {
+      "cases": 9,
+      "mae": 587.3667777777778,
+      "rmse": 786.2498385307731
+    },
+    "temporal_linear": {
+      "cases": 9,
+      "mae": 1384.7698888888885,
+      "rmse": 1635.5122851626297
+    },
+    "e47_memory": {
+      "cases": 9,
+      "mae": 733.719555555555,
+      "rmse": 887.5181877625564
+    },
+    "persistence": {
+      "cases": 9,
+      "mae": 1607.111111111111,
+      "rmse": 1913.7764875879432
+    },
+    "candidate_calibrated": {
+      "cases": 9,
+      "mae": 670.3249291896686,
+      "rmse": 787.152129707256
+    },
+    "temporal_linear_calibrated": {
+      "cases": 9,
+      "mae": 1384.9964745443156,
+      "rmse": 1651.0515743210726
+    },
+    "e47_memory_calibrated": {
+      "cases": 9,
+      "mae": 655.6633268775671,
+      "rmse": 873.0326812459027
+    },
+    "persistence_calibrated": {
+      "cases": 9,
+      "mae": 1682.1272410173697,
+      "rmse": 1997.2374164756188
+    },
+    "neural": {
+      "cases": 9,
+      "mae": 367.6236866483879,
+      "rmse": 429.131055722955
+    },
+    "qgnn_neural": {
+      "cases": 9,
+      "mae": 361.68536958590227,
+      "rmse": 422.6344186543519
+    }
+  },
+  "folds": [
+    {
+      "target": "2026-12-10T07:05:00+00:00",
+      "issued": "2026-12-10T05:41:21.171938+00:00",
+      "tick": "086c775d7a3afb00a5afb0518eeab788c586a9e9630138f985c6409f33e7ed39",
+      "actual": 24477,
+      "train_count": 31,
+      "train_last_target": "2026-12-10T04:05:00+00:00",
+      "predictions": {
+        "candidate": 25018.788,
+        "temporal_linear": 26412.368,
+        "e47_memory": 25380.413,
+        "persistence": 26876,
+        "candidate_calibrated": 25306.39993548387,
+        "temporal_linear_calibrated": 26485.120387096773,
+        "e47_memory_calibrated": 25601.983677419354,
+        "persistence_calibrated": 26981.451612903227,
+        "neural": 25083.989283164803,
+        "qgnn_neural": 25077.383466260348
+      }
+    },
+    {
+      "target": "2026-12-10T08:05:00+00:00",
+      "issued": "2026-12-10T06:41:18.132669+00:00",
+      "tick": "338bbe068ea90e666126caee1578a512f4ef735b0816a6dfc3a45df939463252",
+      "actual": 23356,
+      "train_count": 32,
+      "train_last_target": "2026-12-10T05:05:00+00:00",
+      "predictions": {
+        "candidate": 23928.9,
+        "temporal_linear": 23364.142,
+        "e47_memory": 23229.38,
+        "persistence": 25585,
+        "candidate_calibrated": 24211.148718750002,
+        "temporal_linear_calibrated": 23432.6871875,
+        "e47_memory_calibrated": 23462.77040625,
+        "persistence_calibrated": 25666.15625,
+        "neural": 23750.190495691484,
+        "qgnn_neural": 23756.464217885055
+      }
+    },
+    {
+      "target": "2026-12-10T09:05:00+00:00",
+      "issued": "2026-12-10T07:41:29.899977+00:00",
+      "tick": "ca6aebb6e468af5cb2f11a35720702bab77377e5c72fb3201040fcae9b0d4a6d",
+      "actual": 22755,
+      "train_count": 33,
+      "train_last_target": "2026-12-10T06:05:00+00:00",
+      "predictions": {
+        "candidate": 22692.092,
+        "temporal_linear": 21324.621,
+        "e47_memory": 22349.107,
+        "persistence": 23744,
+        "candidate_calibrated": 22970.33687878788,
+        "temporal_linear_calibrated": 21378.910818181816,
+        "e47_memory_calibrated": 22587.67918181818,
+        "persistence_calibrated": 23787.60606060606,
+        "neural": 22498.596639529715,
+        "qgnn_neural": 22511.05180145088
+      }
+    },
+    {
+      "target": "2026-12-10T11:05:00+00:00",
+      "issued": "2026-12-10T09:41:17.342342+00:00",
+      "tick": "601e03c5f0379a509e0db90a7511af467d061e940dc4335e1e867e6c0aa4c7df",
+      "actual": 21509,
+      "train_count": 35,
+      "train_last_target": "2026-12-10T08:05:00+00:00",
+      "predictions": {
+        "candidate": 21489.31,
+        "temporal_linear": 20750.417,
+        "e47_memory": 21381.919,
+        "persistence": 22267,
+        "candidate_calibrated": 21719.806942857143,
+        "temporal_linear_calibrated": 20746.075685714288,
+        "e47_memory_calibrated": 21584.6644,
+        "persistence_calibrated": 22175.885714285716,
+        "neural": 21443.37780118758,
+        "qgnn_neural": 21458.179277186628
+      }
+    },
+    {
+      "target": "2026-12-10T12:05:00+00:00",
+      "issued": "2026-12-10T10:41:21.051857+00:00",
+      "tick": "3271b1902940c61984d15a649cc5db1dda336608439093c1487fce0b39cf79d6",
+      "actual": 21564,
+      "train_count": 36,
+      "train_last_target": "2026-12-10T09:05:00+00:00",
+      "predictions": {
+        "candidate": 21896.801,
+        "temporal_linear": 20531.336,
+        "e47_memory": 21142.196,
+        "persistence": 21592,
+        "candidate_calibrated": 22122.642694444443,
+        "temporal_linear_calibrated": 20566.848027777778,
+        "e47_memory_calibrated": 21350.58438888889,
+        "persistence_calibrated": 21475.944444444445,
+        "neural": 21889.44077671008,
+        "qgnn_neural": 21881.799235561226
+      }
+    },
+    {
+      "target": "2026-12-10T13:05:00+00:00",
+      "issued": "2026-12-10T11:41:20.382143+00:00",
+      "tick": "406468d99c3e150a6bcb183583c4402cb7d9d98384e6518b2138c7f339c5fdd7",
+      "actual": 22549,
+      "train_count": 36,
+      "train_last_target": "2026-12-10T09:05:00+00:00",
+      "predictions": {
+        "candidate": 22859.433,
+        "temporal_linear": 21034.238,
+        "e47_memory": 21996.692,
+        "persistence": 21325,
+        "candidate_calibrated": 23085.274694444444,
+        "temporal_linear_calibrated": 21069.75002777778,
+        "e47_memory_calibrated": 22205.080388888888,
+        "persistence_calibrated": 21208.944444444445,
+        "neural": 22938.504205705554,
+        "qgnn_neural": 22896.805189380648
+      }
+    },
+    {
+      "target": "2026-12-10T14:05:00+00:00",
+      "issued": "2026-12-10T12:41:20.245375+00:00",
+      "tick": "769c7046dff49a28d35ed3e79c0435496962170fc4a8fdac7ace424c80ad7c72",
+      "actual": 24527,
+      "train_count": 37,
+      "train_last_target": "2026-12-10T11:05:00+00:00",
+      "predictions": {
+        "candidate": 24094.398,
+        "temporal_linear": 22946.497,
+        "e47_memory": 23220.591,
+        "persistence": 21905,
+        "candidate_calibrated": 24314.668027027026,
+        "temporal_linear_calibrated": 23001.551486486485,
+        "e47_memory_calibrated": 23426.781891891893,
+        "persistence_calibrated": 21771.594594594593,
+        "neural": 24399.160571246633,
+        "qgnn_neural": 24382.865037602074
+      }
+    },
+    {
+      "target": "2026-12-10T15:05:00+00:00",
+      "issued": "2026-12-10T13:41:22.768058+00:00",
+      "tick": "4273fe50861561d334ce4ac758373685f68195e1bbc747ba3ebd291f2a8a773c",
+      "actual": 26625,
+      "train_count": 38,
+      "train_last_target": "2026-12-10T12:05:00+00:00",
+      "predictions": {
+        "candidate": 25075.329,
+        "temporal_linear": 25752.037,
+        "e47_memory": 25442.24,
+        "persistence": 23208,
+        "candidate_calibrated": 25281.044526315793,
+        "temporal_linear_calibrated": 25832.818052631577,
+        "e47_memory_calibrated": 25654.104921052633,
+        "persistence_calibrated": 23077.36842105263,
+        "neural": 25792.204272875053,
+        "qgnn_neural": 25804.24895500371
+      }
+    },
+    {
+      "target": "2026-12-10T16:05:00+00:00",
+      "issued": "2026-12-10T14:41:28.427166+00:00",
+      "tick": "e1ae4f10247a944d9caa1b282524410c5cf0e94fad86785330df5e4f9d565142",
+      "actual": 26659,
+      "train_count": 39,
+      "train_last_target": "2026-12-10T13:05:00+00:00",
+      "predictions": {
+        "candidate": 25195.492,
+        "temporal_linear": 29988.565,
+        "e47_memory": 28236.188,
+        "persistence": 25861,
+        "candidate_calibrated": 25387.972948717947,
+        "temporal_linear_calibrated": 30106.11479487179,
+        "e47_memory_calibrated": 28456.78223076923,
+        "persistence_calibrated": 25765.102564102563,
+        "neural": 26349.172296597448,
+        "qgnn_neural": 26329.938711570863
+      }
+    }
+  ],
+  "current": {
+    "target": "2026-12-10T18:05:00+00:00",
+    "issued": "2026-12-10T16:41:21.424019+00:00",
+    "tick": "f71f1478b279cda96a4214bc81d6a1bb2470ab6090103cbe47da83c477f0d6b2",
+    "train_count": 41,
+    "train_last_target": "2026-12-10T15:05:00+00:00",
+    "inputs": {
+      "candidate": 22729.736,
+      "temporal_linear": 24960.122,
+      "e47_memory": 24790.643,
+      "persistence": 26120
+    },
+    "angles": [
+      -1.854331514176458,
+      -0.7159758208116586,
+      -0.8161198016539304,
+      0.35039448482871144
+    ],
+    "expectation": -0.0003160330695686417,
+    "predictions": {
+      "candidate": 22729.736,
+      "temporal_linear": 24960.122,
+      "e47_memory": 24790.643,
+      "persistence": 26120,
+      "candidate_calibrated": 22961.17575609756,
+      "temporal_linear_calibrated": 25131.778292682928,
+      "e47_memory_calibrated": 25061.187975609755,
+      "persistence_calibrated": 26176.073170731706,
+      "neural": 23819.765297359627,
+      "qgnn_neural": 23808.234985440547
+    },
+    "status": "research replay; not a precommitted new forecast"
+  }
+}
