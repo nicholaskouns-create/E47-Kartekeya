@@ -1,0 +1,51 @@
+name: DENSITY nominal and temporal replay
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'website/interfaces/density-sensitivity/nominal_replay.py'
+      - 'website/interfaces/density-sensitivity/temporal_replay.py'
+      - '.github/workflows/density-temporal-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy threadpoolctl
+      - name: Replay original ART nominal and temporal comparisons
+        working-directory: website/interfaces/density-sensitivity
+        run: |
+          set -euo pipefail
+          python nominal_replay.py | tee nominal_run.log
+          python temporal_replay.py | tee temporal_run.log
+          sha256sum nominal_replay.py temporal_replay.py art_comparison.json temporal_results.json nominal_run.log temporal_run.log > REPLAY_SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: density-temporal-replay
+          path: |
+            website/interfaces/density-sensitivity/*replay.py
+            website/interfaces/density-sensitivity/art_comparison.json
+            website/interfaces/density-sensitivity/temporal_results.json
+            website/interfaces/density-sensitivity/*run.log
+            website/interfaces/density-sensitivity/REPLAY_SHA256SUMS
+      - name: Commit reproducible output in existing instrument
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add website/interfaces/density-sensitivity/{art_comparison.json,temporal_results.json,nominal_run.log,temporal_run.log,REPLAY_SHA256SUMS}
+          if ! git diff --cached --quiet; then
+            git commit -m 'Record executed DENSITY nominal and temporal evidence'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
