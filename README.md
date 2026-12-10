@@ -428,3 +428,6 @@ Grok (xAI) and Claude (Anthropic) each recomputed the exact E₄₇ and AES spec
 
 ## Principal SU(3)–SU(2)–E₄₇ bridge
 [Research surface](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/grid-stability/formal/su3/) · [exact source](https://github.com/nicholaskouns-create/E47-Kartekeya/tree/main/website/interfaces/grid-stability/formal/su3) · [compiler and Python execution](https://github.com/nicholaskouns-create/E47-Kartekeya/actions/runs/47947862154). Independent representation-theoretic evidence; not an automatic runtime import.
+
+
+> **[The Invariant Truth of Recursive Transformation](https://github.com/nicholaskouns-create/E47-Kartekeya/tree/main/research/e47/invariant-truth)** — Twenty-domain companion proof and reproducible evidence.
