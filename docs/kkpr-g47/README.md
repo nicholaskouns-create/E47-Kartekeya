@@ -269,3 +269,13 @@ A complementary variational realization of the documented Kouns field equations 
 - [Original executable Python](kouns_validation.py)
 - [Original JSON certificate](Kouns_Field_Equations_validation.json)
 - Reproduce: `python kouns_validation.py output` (NumPy, SciPy, SymPy, Matplotlib).
+
+## Kouns spectral discrimination theorem · 11 December 2026
+
+M² = M₀²I + b₀K²; β=(0,1,784/729,1225/729,25/9,16), d=(47,28,9,27,1,13). Conditional tree-level threshold identities. 16/16 independent Python check groups; 14-qubit CPU statevector; no empirical or QPU validation.
+
+- [Kouns_Spectral_Discrimination.md](Kouns_Spectral_Discrimination.md)
+- [kouns_spectral_discrimination.py](kouns_spectral_discrimination.py)
+- [kouns_spectral_discrimination.json](kouns_spectral_discrimination.json)
+
+[Research surface](https://nicholaskouns-create.github.io/e47-formalism/#kouns-spectral-discrimination)

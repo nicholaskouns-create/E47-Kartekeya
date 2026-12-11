@@ -1,0 +1,54 @@
+{
+  "checks": {
+    "character": true,
+    "census": true,
+    "gcd": true,
+    "ratios": true,
+    "projector_values": true,
+    "projector_idempotence": true,
+    "selector_annihilation": true,
+    "CRT_36": true,
+    "CRT_partition": true,
+    "commutant_dimension": true,
+    "contraction": true,
+    "threshold_1/4": true,
+    "threshold_8/3": true,
+    "Lie_numeric": true,
+    "matrix_spectrum": true,
+    "quantum_statevector_14q": true
+  },
+  "passed": 16,
+  "total": 16,
+  "A": [
+    0,
+    11664,
+    12544,
+    19600,
+    32400,
+    186624
+  ],
+  "degeneracies": [
+    47,
+    28,
+    9,
+    27,
+    1,
+    13
+  ],
+  "ratios": [
+    "0",
+    "1",
+    "784/729",
+    "1225/729",
+    "25/9",
+    "16"
+  ],
+  "residuals": {
+    "lie_frobenius": 1.6521073609377512e-14,
+    "unitarity_frobenius": 7.319822749252427e-14,
+    "state_norm": 4.440892098500626e-16,
+    "overlap": 1.1102230246251565e-16,
+    "probabilities": 1.1102230246251565e-16
+  },
+  "scope": "CPU statevector; algebraic category decomposition; conditional tree-level physics; no QPU or empirical test"
+}
