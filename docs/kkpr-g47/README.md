@@ -258,3 +258,14 @@ Lean 4 / Coq proof obligations (not presently compiler-attested here):
 5. Covariant Bianchi conservation with stated regularity and coefficient hypotheses.
 
 Source verifier: [`kkpr_g47_exact_basis.py`](./kkpr_g47_exact_basis.py). Public live [GitHub Pages explainer](https://nicholaskouns-create.github.io/Identity/kkpr-g47/).
+
+## Kouns field equations · 11 December 2026
+
+A complementary variational realization of the documented Kouns field equations couples a nonminimally coupled informational scalar, a Dirac field and an optional E47 internal field. The metric equation is \(FG_{\mu\nu}=\kappa(T^*_{\mu\nu}-Vg_{\mu\nu})+\nabla_\mu\nabla_\nu F-g_{\mu\nu}\Box F\). The stationary scalar limit gives the normalized Einstein form under the stated hypotheses. This is distinct from deriving metric dynamics solely from the finite carrier.
+
+**29/29 computational checks:** symbolic normalization and trace, FLRW propagation, 125/47 spectrum, moving kernel transport, 8-qubit unitary dilation, density-matrix reset, nonminimal FLRW evolution and 1D periodic Schrödinger–Poisson. These are CPU numerical and symbolic results, not empirical or QPU validation.
+
+- [Monograph and field equations](https://nicholaskouns-create.github.io/e47-formalism/#kouns-field-equations)
+- [Original executable Python](kouns_validation.py)
+- [Original JSON certificate](Kouns_Field_Equations_validation.json)
+- Reproduce: `python kouns_validation.py output` (NumPy, SciPy, SymPy, Matplotlib).
