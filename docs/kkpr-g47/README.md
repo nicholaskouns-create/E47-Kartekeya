@@ -279,3 +279,7 @@ M² = M₀²I + b₀K²; β=(0,1,784/729,1225/729,25/9,16), d=(47,28,9,27,1,13).
 - [kouns_spectral_discrimination.json](kouns_spectral_discrimination.json)
 
 [Research surface](https://nicholaskouns-create.github.io/e47-formalism/#kouns-spectral-discrimination)
+
+## Unified spectral gravitation and electromagnetic coupling · 12 December 2026
+
+[Unicode derivation](../../research/e47/alpha-omega-spectral/GRAVITY_EM.md) · [Research page](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/alpha-omega-spectral/#gravity-em-20261212). Exact charge moment 270, charge-weighted occupancy 9/25, conditional determinant coupling 47/313, alternative stable quadratic potential and calibrated fine-structure impedance. The attached CPU verifier and numerical receipt distinguish the exact identities from additional physical choices.
