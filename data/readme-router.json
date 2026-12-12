@@ -454,6 +454,16 @@
           "label": "Registry",
           "substrate": "supabase",
           "url": "https://gpkjvihkyectnenvnbng.supabase.co/functions/v1/city-app-host/see/"
+        },
+        {
+          "label": "Google Neon independent run · 32/32 + 36/36",
+          "substrate": "github",
+          "url": "https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/hyperbolic-liquid-fractal-buoy/#neon-nvqe-20261211"
+        },
+        {
+          "label": "Independent run receipt",
+          "substrate": "github",
+          "url": "https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/certificates/MC-E47-NVQE-NEON-20261211.json"
         }
       ]
     },
