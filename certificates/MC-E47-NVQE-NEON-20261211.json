@@ -1,0 +1,295 @@
+{
+  "attribution": "Google Neon \u2014 user-supplied attribution; original service execution not independently authenticated",
+  "execution": "Independent local CPU rerun of supplied source; shell commands excluded from Python file",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "source_sha256": "8c739e5464684297ae89fbb1a43d167f56a6a60c5c02051268e6a536da23a4ff",
+  "runs": [
+    {
+      "status": "PASS",
+      "passed": 32,
+      "total": 32,
+      "seed": 47,
+      "algebra_spectrum": {
+        "comm_err": 1.788428409391922e-15,
+        "C_eigenvalues": [
+          0,
+          2,
+          6,
+          12,
+          20,
+          30,
+          42
+        ],
+        "C_multiplicities": [
+          1,
+          9,
+          25,
+          28,
+          27,
+          22,
+          13
+        ],
+        "rank_P47": 47,
+        "coherence_fraction": 0.37600000000000006,
+        "spectral_gap_K": 107.99999999999977,
+        "K2_positive_eigenvalues": [
+          11664,
+          12544,
+          19600,
+          32400,
+          186624
+        ]
+      },
+      "richardson_contraction": {
+        "epsilon_star": "1/99144",
+        "rho_star": "15/17",
+        "rho_numerical": 0.882352941176471,
+        "power20_error": 0.08181760331463352,
+        "power20_target": 0.08181760331463322
+      },
+      "multiradix_hilbert_lift": {
+        "lift_isometry_err": 0.0,
+        "projected_norm_sq_sum": 47.0,
+        "base5_samples": {
+          "47": "142",
+          "108": "413",
+          "125": "1000",
+          "11664": "333124"
+        }
+      },
+      "buoy_sweep": {
+        "eps=1": {
+          "rank_P_hat": 47,
+          "tilt": 0.005594942753076381,
+          "tilt_bound": 0.009345794392523364,
+          "err_mid": 0.003088775355218891,
+          "bnd_mid": 0.009302258188476076,
+          "err_late": 0.96348763651773,
+          "min_abs_perturbed_eigenvalue": 0.0007074346074890231,
+          "late_flow_norm": 0.9999949953752845
+        },
+        "eps=10": {
+          "rank_P_hat": 47,
+          "tilt": 0.0557086104814076,
+          "tilt_bound": 0.10204081632653061,
+          "err_mid": 0.032303984625935506,
+          "bnd_mid": 0.09700730592796991,
+          "err_late": 0.9599670703956985,
+          "min_abs_perturbed_eigenvalue": 0.0575400211512177,
+          "late_flow_norm": 0.9996689693993156
+        },
+        "eps=50": {
+          "rank_P_hat": 47,
+          "tilt": 0.27615493294221544,
+          "tilt_bound": 0.8620689655172413,
+          "err_mid": 0.2562335504746324,
+          "bnd_mid": 0.5777125203653877,
+          "err_late": 0.9677399992214846,
+          "min_abs_perturbed_eigenvalue": 0.44888064239763675,
+          "late_flow_norm": 0.9991943493863924
+        }
+      },
+      "checks": {
+        "algebra: su(2) total spin commutation": true,
+        "algebra: Casimir C is Hermitian": true,
+        "spectrum: C eigenvalues == [0,2,6,12,20,30,42]": true,
+        "spectrum: C multiplicities == [1,9,25,28,27,22,13]": true,
+        "spectrum: dim ker(H) == rank(P47) == 47": true,
+        "spectrum: coherence fraction Tr(P47)/125 == 0.376": true,
+        "spectrum: spectral gap min |lambda(K) != 0| == 108": true,
+        "spectrum: positive H=K^2 eigenvalues match EXPECTED_K2_POS": true,
+        "projector: P47^2 == P47 and P47 == P47^dagger": true,
+        "contraction: 2/(lam_min + lam_max) == EPSILON_STAR (1/99144)": true,
+        "contraction: (lam_max - lam_min)/(lam_max + lam_min) == RHO_STAR (15/17)": true,
+        "contraction: (I - eps* H) P47 == P47": true,
+        "contraction: ||(I - eps* H) - P47||_2 == 15/17": true,
+        "contraction: ||(I - eps* H)^20 - P47||_2 == (15/17)^20": true,
+        "multiradix: round-trip exact across all bases [2, 64]": true,
+        "multiradix: out-of-range bases raise ValueError": true,
+        "multiradix: base-5 3-digit Hilbert lift into V_2^(x3) is isometric": true,
+        "multiradix: sum_x ||P47 |x>_5||^2 == 47": true,
+        "multiradix: canonical base-{2,5,16,47,64} encodings of 47": true,
+        "multiradix: base-5 encodings of 125, 108, and 11664": true,
+        "buoy [eps=1] rank(P_hat) == 47": true,
+        "buoy [eps=1] subspace tilt <= eps/(108-eps)": true,
+        "buoy [eps=1] window flow error <= bound": true,
+        "buoy [eps=1] late flow drifts to {0}": true,
+        "buoy [eps=10] rank(P_hat) == 47": true,
+        "buoy [eps=10] subspace tilt <= eps/(108-eps)": true,
+        "buoy [eps=10] window flow error <= bound": true,
+        "buoy [eps=10] late flow drifts to {0}": true,
+        "buoy [eps=50] rank(P_hat) == 47": true,
+        "buoy [eps=50] subspace tilt <= eps/(108-eps)": true,
+        "buoy [eps=50] window flow error <= bound": true,
+        "buoy [eps=50] late flow drifts to {0}": true
+      }
+    },
+    {
+      "status": "PASS",
+      "passed": 36,
+      "total": 36,
+      "seed": 108,
+      "algebra_spectrum": {
+        "comm_err": 1.788428409391922e-15,
+        "C_eigenvalues": [
+          0,
+          2,
+          6,
+          12,
+          20,
+          30,
+          42
+        ],
+        "C_multiplicities": [
+          1,
+          9,
+          25,
+          28,
+          27,
+          22,
+          13
+        ],
+        "rank_P47": 47,
+        "coherence_fraction": 0.37600000000000006,
+        "spectral_gap_K": 107.99999999999977,
+        "K2_positive_eigenvalues": [
+          11664,
+          12544,
+          19600,
+          32400,
+          186624
+        ]
+      },
+      "richardson_contraction": {
+        "epsilon_star": "1/99144",
+        "rho_star": "15/17",
+        "rho_numerical": 0.882352941176471,
+        "power20_error": 0.08181760331463352,
+        "power20_target": 0.08181760331463322
+      },
+      "multiradix_hilbert_lift": {
+        "lift_isometry_err": 0.0,
+        "projected_norm_sq_sum": 47.0,
+        "base5_samples": {
+          "47": "142",
+          "108": "413",
+          "125": "1000",
+          "11664": "333124"
+        }
+      },
+      "buoy_sweep": {
+        "eps=0.5": {
+          "rank_P_hat": 47,
+          "tilt": 0.0027496349839137143,
+          "tilt_bound": 0.004651162790697674,
+          "err_mid": 0.0016627145232344,
+          "bnd_mid": 0.004640362883574833,
+          "err_late": 0.97206322868062,
+          "min_abs_perturbed_eigenvalue": 0.0011290566703240868,
+          "late_flow_norm": 0.9999490105414145
+        },
+        "eps=5": {
+          "rank_P_hat": 47,
+          "tilt": 0.027564130713437076,
+          "tilt_bound": 0.04854368932038835,
+          "err_mid": 0.01704782462875209,
+          "bnd_mid": 0.04738428073670009,
+          "err_late": 0.9710484407298883,
+          "min_abs_perturbed_eigenvalue": 0.022741923483594103,
+          "late_flow_norm": 0.9997931433642913
+        },
+        "eps=25": {
+          "rank_P_hat": 47,
+          "tilt": 0.13977812712236512,
+          "tilt_bound": 0.30120481927710846,
+          "err_mid": 0.10348298764310472,
+          "bnd_mid": 0.2600737939252924,
+          "err_late": 0.973396218777494,
+          "min_abs_perturbed_eigenvalue": 0.3653035526863464,
+          "late_flow_norm": 0.997867130835169
+        },
+        "eps=50": {
+          "rank_P_hat": 47,
+          "tilt": 0.2856158032462225,
+          "tilt_bound": 0.8620689655172413,
+          "err_mid": 0.2769615936427063,
+          "bnd_mid": 0.5777125203653877,
+          "err_late": 0.9767580878953254,
+          "min_abs_perturbed_eigenvalue": 0.22773348164210383,
+          "late_flow_norm": 0.9997925713616521
+        }
+      },
+      "checks": {
+        "algebra: su(2) total spin commutation": true,
+        "algebra: Casimir C is Hermitian": true,
+        "spectrum: C eigenvalues == [0,2,6,12,20,30,42]": true,
+        "spectrum: C multiplicities == [1,9,25,28,27,22,13]": true,
+        "spectrum: dim ker(H) == rank(P47) == 47": true,
+        "spectrum: coherence fraction Tr(P47)/125 == 0.376": true,
+        "spectrum: spectral gap min |lambda(K) != 0| == 108": true,
+        "spectrum: positive H=K^2 eigenvalues match EXPECTED_K2_POS": true,
+        "projector: P47^2 == P47 and P47 == P47^dagger": true,
+        "contraction: 2/(lam_min + lam_max) == EPSILON_STAR (1/99144)": true,
+        "contraction: (lam_max - lam_min)/(lam_max + lam_min) == RHO_STAR (15/17)": true,
+        "contraction: (I - eps* H) P47 == P47": true,
+        "contraction: ||(I - eps* H) - P47||_2 == 15/17": true,
+        "contraction: ||(I - eps* H)^20 - P47||_2 == (15/17)^20": true,
+        "multiradix: round-trip exact across all bases [2, 64]": true,
+        "multiradix: out-of-range bases raise ValueError": true,
+        "multiradix: base-5 3-digit Hilbert lift into V_2^(x3) is isometric": true,
+        "multiradix: sum_x ||P47 |x>_5||^2 == 47": true,
+        "multiradix: canonical base-{2,5,16,47,64} encodings of 47": true,
+        "multiradix: base-5 encodings of 125, 108, and 11664": true,
+        "buoy [eps=0.5] rank(P_hat) == 47": true,
+        "buoy [eps=0.5] subspace tilt <= eps/(108-eps)": true,
+        "buoy [eps=0.5] window flow error <= bound": true,
+        "buoy [eps=0.5] late flow drifts to {0}": true,
+        "buoy [eps=5] rank(P_hat) == 47": true,
+        "buoy [eps=5] subspace tilt <= eps/(108-eps)": true,
+        "buoy [eps=5] window flow error <= bound": true,
+        "buoy [eps=5] late flow drifts to {0}": true,
+        "buoy [eps=25] rank(P_hat) == 47": true,
+        "buoy [eps=25] subspace tilt <= eps/(108-eps)": true,
+        "buoy [eps=25] window flow error <= bound": true,
+        "buoy [eps=25] late flow drifts to {0}": true,
+        "buoy [eps=50] rank(P_hat) == 47": true,
+        "buoy [eps=50] subspace tilt <= eps/(108-eps)": true,
+        "buoy [eps=50] window flow error <= bound": true,
+        "buoy [eps=50] late flow drifts to {0}": true
+      }
+    }
+  ],
+  "combined_check_instances": {
+    "passed": 68,
+    "total": 68
+  },
+  "supplement": {
+    "radix_boundary": [
+      {
+        "base": 63,
+        "integer": 62,
+        "encoding": "+",
+        "original_decoding": "ValueError: missing digits",
+        "corrected_decoding": 62
+      },
+      {
+        "base": 64,
+        "integer": 62,
+        "encoding": "+",
+        "original_decoding": "ValueError: missing digits",
+        "corrected_decoding": 62
+      }
+    ],
+    "corrected_decoder_roundtrips": 516159,
+    "complement_only_perturbation": {
+      "epsilon": 1.0,
+      "zero_cluster": 47,
+      "description": "K+epsilon Q retains exact kernel; no universal drift to zero"
+    },
+    "scope": "Finite-dimensional CPU linear algebra; not an executed variational quantum eigensolver or QPU experiment."
+  }
+}

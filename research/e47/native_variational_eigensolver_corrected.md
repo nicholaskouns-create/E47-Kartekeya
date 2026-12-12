@@ -748,3 +748,7 @@ Run from the repository root:
 ```bash
 python research/e47/validation/golden_root_e47_convergence.py --output /tmp/golden_root_e47_results.json
 ```
+
+
+**Google Neon · independent N-VQE / E₄₇ Buoy validation · 2026-12-11.** Google Neon attribution supplied by Nicholas Kouns; independent local rerun 32/32 (seed 47) and 36/36 (seed 108), 68/68 check instances. Seven Hermitian perturbations retain rank 47 and satisfy the tilt and finite-window flow bounds. The original validator remains unchanged; a separate audit resolves radix-63/64 '+' ambiguity and distinguishes finite-time drift from the exact asymptotic projector. [Independent run](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/hyperbolic-liquid-fractal-buoy/#neon-nvqe-20261211) · [Proof](https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/validation/Neon_NVQE_Buoy_20261211.md) · [Original validator](https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/validation/validate_nvqe_e47.py) · [Supplemental audit](https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/validation/audit_neon_nvqe.py) · [Certificate](https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/certificates/MC-E47-NVQE-NEON-20261211.json). CPU matrix reconstruction; no executed VQE optimization, circuit or QPU.
+
