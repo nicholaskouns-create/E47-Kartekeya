@@ -144,3 +144,7 @@
    - note: Functional code can be tested, but cryptographic security needs a precise adversary model and a reduction/proof or empirical cryptanalysis.
 47. **NEEDS_INPUT_OR_EXPERIMENT** — E47 implies Einstein geometry / propulsion
    - note: Needs an explicit map from E47 states to a spacetime metric/stress tensor, then curvature and Einstein-residual computation.
+
+## Related later experiment · 2026-12-12
+
+The independently implemented [Quantum Interchange instrument](https://nicholaskouns-create.github.io/Identity/murmuration/graph/evolution/quantum-protocol/) extends the Babylonian residual-squaring identity into a classical recovery-strength schedule for a quantum channel. It includes [reference-entangled syndrome recovery](https://nicholaskouns-create.github.io/Identity/murmuration/graph/evolution/quantum-protocol/#reference-recovery) and [recursive X/Y/Z recovery](https://nicholaskouns-create.github.io/Identity/murmuration/graph/evolution/quantum-protocol/#babylonian-recovery), with byte-preserved Python/OpenQASM reproduction archives and numerical receipts in [Identity](https://github.com/nicholaskouns-create/Identity/tree/2f4d2aa0208e32f672f8d923cf89de63f671a727/murmuration/graph/evolution/quantum-protocol). This is later, separate CPU evidence; the original validation report above is unchanged. No physical molecular-coupling or new formal-compiler claim.
