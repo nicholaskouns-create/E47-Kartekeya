@@ -91,3 +91,7 @@ Then compute B̂(47/125) without using measured α and run a comparison **after*
 This archive does not modify or displace any existing independent formalism.
 
 Σ → Γ → Λ → Ψ → Ωₑ → α
+
+## Unified spectral gravitation and electromagnetic coupling · 12 December 2026
+
+[Unicode derivation](GRAVITY_EM.md) · [Research page](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/alpha-omega-spectral/#gravity-em-20261212). Exact charge moment 270, charge-weighted occupancy 9/25, conditional determinant coupling 47/313, alternative stable quadratic potential and calibrated fine-structure impedance. The attached CPU verifier and numerical receipt distinguish the exact identities from additional physical choices.
