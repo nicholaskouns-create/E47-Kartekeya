@@ -3,7 +3,7 @@
 <title>E47 · 45-Check Harness Correction</title>
 <meta name="description" content="Correction provenance for the E47 45-check validation harness: spectral norm, exact Pell identity, cross-object interpolation, kernel separation, and finite-search boundary.">
 <style>
-:root{color-scheme:dark;--b:#070a0c;--p:#10161a;--l:#27343a;--i:#eef4f3;--m:#9aa9ac;--a:#6fe1d1;--g:#b8e5ca}*{box-sizing:border-box}
+:root{color-scheme:light;--b:#f6f4ed;--p:#eeeee5;--l:#e3e8df;--i:#152727;--m:#4c615b;--a:#07605c;--g:#07605c}*{box-sizing:border-box}
 body{margin:0;background:var(--b);color:var(--i);font-family:Inter,system-ui,sans-serif;line-height:1.55}.w{width:min(980px,calc(100% - 32px));margin:auto}
 header{padding:64px 0 34px;border-bottom:1px solid var(--l)}small{font:11px ui-monospace,monospace;color:var(--a);letter-spacing:.13em}h1{font-size:clamp(38px,7vw,70px);line-height:.95;margin:12px 0 18px}p{color:var(--m)}.status{display:inline-block;border:1px solid var(--a);color:var(--g);padding:7px 10px;border-radius:999px;font:12px ui-monospace,monospace}
 section{padding:28px 0;border-bottom:1px solid var(--l)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:var(--p);border:1px solid var(--l);padding:18px;border-radius:10px}.eq{font:16px ui-monospace,monospace;color:var(--g);overflow-wrap:anywhere}.nums{font:13px ui-monospace,monospace;color:var(--i)}
@@ -28,6 +28,8 @@ a{color:var(--a)}footer{padding:30px 0 60px;color:var(--m);font:11px ui-monospac
 
 <!-- AIMS local share metadata -->
 <link rel="icon" type="image/svg+xml" href="../../assets/share/favicon.svg">
+
+<link rel="stylesheet" href="../../spectral-folio.css">
 </head><body><header><div class="w"><small>MC-E47-HARNESS-CORRECTION-20260930-001</small><h1>45-check harness correction</h1><span class="status">REPORTED RUN · 45/45 PASS · EXIT 0 · SHA a045a02f…</span><p>Two first-run failures are retained because they identify exactly where a validator can agree with itself while checking the wrong quantity.</p></div></header>
 <main>
 <section><div class="w grid"><article class="card"><small>CORRECTION 01 · NORM</small><h2>Spectral means spectral.</h2><div class="eq">Γ = I − K²/99144<br>‖Γⁿ − P_E‖₂ = (15/17)ⁿ</div><p>The first harness used Frobenius norm, importing complement multiplicity. The repaired assertion uses the operator 2-norm directly at 1e−9.</p><div class="nums">n=1 0.882352941 · n=2 0.778546713<br>n=4 0.606134984 · n=8 0.367399619</div></article>

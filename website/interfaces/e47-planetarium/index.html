@@ -7,41 +7,41 @@
 <link rel="canonical" href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/e47-planetarium/">
 <meta name="theme-color" content="#0b111b">
 <style>
-:root{color-scheme:dark;--bg:#0b111b;--panel:#111b29;--edge:#263344;--text:#e6edf4;--muted:#91a0b3;--cyan:#74e1d0;--gold:#d7b879;--green:#7fe08a}
+:root{color-scheme:light;--bg:#f6f4ed;--panel:#eeeee5;--edge:#e3e8df;--text:#152727;--muted:#07605c;--cyan:#07605c;--gold:#8c471c;--green:#24603f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--cyan)}button,input{font:inherit}
-header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--edge);background:#0e1724}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--edge);background:#eeeee5}
 .brand{font-weight:700;letter-spacing:.08em;font-size:12px;color:var(--muted)}.brand b{color:var(--cyan)}
-.tabs{display:flex;gap:6px}.tabs button,.btn{background:#192637;color:var(--text);border:1px solid #344459;border-radius:6px;padding:7px 13px;cursor:pointer}
-.tabs button[aria-selected=true],.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#082b2b;font-weight:700}
+.tabs{display:flex;gap:6px}.tabs button,.btn{background:#e3e8df;color:var(--text);border:1px solid #c3ccc0;border-radius:6px;padding:7px 13px;cursor:pointer}
+.tabs button[aria-selected=true],.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#eeeee5;font-weight:700}
 main{padding:16px 20px;max-width:1500px;margin:0 auto}
 h1{font-size:22px;margin:4px 0 2px}.sub{color:var(--muted);margin:0 0 14px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px}
 .panel{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:14px}
-#stage{position:relative;height:min(68vh,640px);min-height:360px;padding:0;overflow:hidden;background:radial-gradient(ellipse at center,#12233a 0%,#0b111b 70%)}
+#stage{position:relative;height:min(68vh,640px);min-height:360px;padding:0;overflow:hidden;background:radial-gradient(ellipse at center,#eeeee5 0%,#f6f4ed 70%)}
 #sky{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .legend{position:absolute;left:12px;top:10px;font-size:12px;color:var(--muted);pointer-events:none}
 .legend span{margin-right:12px}.t{color:var(--cyan)}.g{color:var(--gold)}
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
 .controls input[type=range]{flex:1;min-width:160px;accent-color:var(--cyan)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
-.stat{background:#0e1724;border:1px solid var(--edge);border-radius:8px;padding:9px 11px}
+.stat{background:#eeeee5;border:1px solid var(--edge);border-radius:8px;padding:9px 11px}
 .stat div{font-size:10.5px;letter-spacing:.08em;color:var(--muted)}.stat strong{font-size:19px;font-variant-numeric:tabular-nums}
 .proof h2,.panel h2{font-size:13px;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;text-transform:uppercase}
 .proof ol{list-style:none;padding:0;margin:0}
 .proof li{border-left:2px solid var(--edge);padding:6px 0 8px 12px;opacity:.25;transition:opacity .5s,border-color .5s}
-.proof li.on{opacity:1}.proof li.ok{border-color:var(--green)}.proof li.bad{border-color:#e06b6b}
-.proof li .chk{color:var(--green);font-weight:700;margin-right:6px}.proof li.bad .chk{color:#e06b6b}
+.proof li.on{opacity:1}.proof li.ok{border-color:var(--green)}.proof li.bad{border-color:#a03240}
+.proof li .chk{color:var(--green);font-weight:700;margin-right:6px}.proof li.bad .chk{color:#a03240}
 .proof li code{color:var(--cyan);font-size:12.5px}.proof .val{color:var(--muted);font-size:12px;display:block}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
 th,td{padding:6px 8px;border-bottom:1px solid var(--edge);text-align:right}th{color:var(--muted);font-weight:600;font-size:11.5px}
 td.ok{color:var(--green)}
 #ratio{width:100%;height:300px;display:block}
 .census{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px;font-size:12px}
-.census span{background:#0e1724;border:1px solid var(--edge);border-radius:5px;padding:3px 7px}
+.census span{background:#eeeee5;border:1px solid var(--edge);border-radius:5px;padding:3px 7px}
 .census span.sel2{border-color:var(--cyan);color:var(--cyan)}.census span.sel5{border-color:var(--gold);color:var(--gold)}
 footer{color:var(--muted);font-size:12px;padding:10px 20px 30px;max-width:1500px;margin:0 auto}
-.promo{margin:0 0 16px}.promo video{width:100%;max-width:960px;display:block;border-radius:10px;border:1px solid var(--edge);background:#000;aspect-ratio:16/9}.promo figcaption{color:var(--muted);font-size:12px;margin-top:6px}
+.promo{margin:0 0 16px}.promo video{width:100%;max-width:960px;display:block;border-radius:10px;border:1px solid var(--edge);background:#f6f4ed;aspect-ratio:16/9}.promo figcaption{color:var(--muted);font-size:12px;margin-top:6px}
 nav.city-related ul{padding-left:18px}
 @media (max-width:900px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}#stage{height:56vh}}
 </style>
@@ -65,6 +65,8 @@ nav.city-related ul{padding-left:18px}
 
 <!-- AIMS local share metadata -->
 <link rel="icon" type="image/svg+xml" href="../../assets/share/favicon.svg">
+
+<link rel="stylesheet" href="../../spectral-folio.css">
 </head>
 <body>
 <header>

@@ -31,13 +31,13 @@
 /* VOICE: a ledger: three executions, one set of exact numbers, every source a link.
    IDEA: two spectra obey one law because the law is a theorem; what each object brings is κ.
    COLOUR and TYPE: City grammar: near-black ground; cyan for E₄₇, copper for AES, mint for protected states; Newsreader over IBM Plex. */
-:root{color-scheme:dark;--bg:#0b0c0e;--tile:#101215;--panel:#0e1013;--line:#23272b;--ink:#eeede9;--body:#a0a4a7;--faint:#74787b;--cyan:#6edfd4;--mint:#c1e8ce;--copper:#c98f5d;--red:#e58c84}
+:root{color-scheme:light;--bg:#f6f4ed;--tile:#f6f4ed;--panel:#f6f4ed;--line:#e3e8df;--ink:#152727;--body:#4c615b;--faint:#4c615b;--cyan:#07605c;--mint:#07605c;--copper:#8c471c;--red:#a03240}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:var(--cyan)}
 .band{position:relative;max-width:1240px;margin:0 auto;padding:clamp(26px,4vw,48px) max(4vw,16px) 0}
-.grid-bg{position:absolute;inset:0 0 auto 0;height:420px;pointer-events:none;background-image:linear-gradient(to right,rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.045) 1px,transparent 1px);background-size:47px 47px;-webkit-mask-image:radial-gradient(ellipse 70% 90% at 30% 20%,#000 20%,transparent 80%);mask-image:radial-gradient(ellipse 70% 90% at 30% 20%,#000 20%,transparent 80%)}
+.grid-bg{position:absolute;inset:0 0 auto 0;height:420px;pointer-events:none;background-image:linear-gradient(to right,rgba(21,39,39,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(21,39,39,.045) 1px,transparent 1px);background-size:47px 47px;-webkit-mask-image:radial-gradient(ellipse 70% 90% at 30% 20%,#000 20%,transparent 80%);mask-image:radial-gradient(ellipse 70% 90% at 30% 20%,#000 20%,transparent 80%)}
 .top{position:relative}
 .home{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0 8px;color:var(--faint);font:400 13px 'IBM Plex Mono',monospace;text-decoration:none}.home:hover{color:var(--ink)}
 .eyebrow{display:flex;align-items:center;gap:10px;font:500 13px/1.4 'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
@@ -46,33 +46,33 @@ h1{font:500 clamp(38px,6.4vw,64px)/1.02 'Newsreader',Georgia,serif;font-variatio
 h2{font:500 clamp(24px,3vw,32px)/1.15 'Newsreader',Georgia,serif;font-variation-settings:'opsz' 48;margin:0 0 8px}
 .lede{max-width:70ch;color:var(--body);font-size:17px;margin:0}
 .lede strong{color:var(--ink);font-weight:500}
-.law{margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;padding:12px 14px;border-left:2px solid var(--copper);background:rgba(201,143,93,.06);font:500 12.5px/1.6 'IBM Plex Mono',monospace;letter-spacing:.04em;color:var(--ink)}
+.law{margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;padding:12px 14px;border-left:2px solid var(--copper);background:rgba(140,71,28,.06);font:500 12.5px/1.6 'IBM Plex Mono',monospace;letter-spacing:.04em;color:var(--ink)}
 .law span{white-space:nowrap}.law .c{color:var(--cyan)}.law .k{color:var(--copper)}
 @media (max-width:720px){.law span{white-space:normal}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .tag{font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;border-radius:4px;border:1px solid var(--line);color:var(--faint)}
-.tag.e0{color:var(--mint);border-color:rgba(193,232,206,.4)}.tag.e1{color:var(--cyan);border-color:rgba(110,223,212,.4)}.tag.e2{color:var(--copper);border-color:rgba(201,143,93,.45)}
+.tag.e0{color:var(--mint);border-color:rgba(7,96,92,.4)}.tag.e1{color:var(--cyan);border-color:rgba(7,96,92,.4)}.tag.e2{color:var(--copper);border-color:rgba(140,71,28,.45)}
 section{max-width:1240px;margin:0 auto;padding:44px max(4vw,16px) 0}
 .num{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:var(--faint);margin-bottom:6px}
 .sub{color:var(--body);margin:0 0 16px;max-width:74ch}
 .sub strong{color:var(--ink);font-weight:500}
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
 .btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px 'IBM Plex Sans',sans-serif;cursor:pointer}
-.btn:hover{border-color:rgba(110,223,212,.55)}
-.btn.primary{border-color:rgba(110,223,212,.65);background:rgba(110,223,212,.1)}
-.btn[aria-pressed=true]{border-color:rgba(201,143,93,.7);background:rgba(201,143,93,.12)}
+.btn:hover{border-color:rgba(7,96,92,.55)}
+.btn.primary{border-color:rgba(7,96,92,.65);background:rgba(7,96,92,.1)}
+.btn[aria-pressed=true]{border-color:rgba(140,71,28,.7);background:rgba(140,71,28,.12)}
 .status{font:400 13px 'IBM Plex Mono',monospace;color:var(--faint)}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
 table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
 th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 tr:last-child td{border-bottom:0}
-th{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);background:#0c0e10}
+th{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);background:#f6f4ed}
 td.v{font-family:'IBM Plex Mono',monospace;font-size:13.5px;color:var(--ink);white-space:nowrap}
 td.v.none{color:var(--faint)}
 td.live.ok{color:var(--mint)}td.live.ok::after{content:' ✓';color:var(--mint)}
 td.live.bad{color:var(--red)}td.live.bad::after{content:' ✗'}
-tr.group td{font:500 11.5px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);background:rgba(110,223,212,.04)}
-tr.group.aes td{color:var(--copper);background:rgba(201,143,93,.05)}
+tr.group td{font:500 11.5px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);background:rgba(7,96,92,.04)}
+tr.group.aes td{color:var(--copper);background:rgba(140,71,28,.05)}
 .entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
 .entry{border:1px solid var(--line);border-radius:8px;background:var(--tile);padding:16px 18px}
 .entry b{display:block;font:500 19px/1.3 'Newsreader',Georgia,serif;margin-bottom:4px}
@@ -89,8 +89,8 @@ label.range{display:flex;align-items:center;gap:12px;font:400 13.5px 'IBM Plex M
 input[type=range]{flex:1;accent-color:var(--cyan);min-height:44px}
 .history{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;font:400 12.5px 'IBM Plex Mono',monospace}
 .history span{padding:5px 8px;border:1px solid var(--line);border-radius:4px;color:var(--body)}
-.history span.listed{border-color:rgba(201,143,93,.6);color:var(--copper)}
-.corrected{border-left:2px solid var(--mint);background:rgba(193,232,206,.06);padding:12px 14px;margin:0 0 16px;max-width:80ch;color:var(--ink);font-size:16px}
+.history span.listed{border-color:rgba(140,71,28,.6);color:var(--copper)}
+.corrected{border-left:2px solid var(--mint);background:rgba(7,96,92,.06);padding:12px 14px;margin:0 0 16px;max-width:80ch;color:var(--ink);font-size:16px}
 .corrected small{display:block;margin-top:6px;color:var(--faint);font-size:13px}
 .checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:6px 22px}
 .checks li{display:flex;gap:10px;font-size:14.5px;color:var(--body);padding:6px 0;border-bottom:1px solid var(--line)}
@@ -98,7 +98,7 @@ input[type=range]{flex:1;accent-color:var(--cyan);min-height:44px}
 .checks li.ok i{color:var(--mint)}.checks li.bad i{color:var(--red)}
 .checks li .sys{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--cyan);flex:none;width:34px;padding-top:3px}
 .checks li .sys.aes{color:var(--copper)}
-pre{margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:#08090b;color:var(--body);font:400 13px/1.6 'IBM Plex Mono',monospace;overflow-x:auto}
+pre{margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:#f6f4ed;color:var(--body);font:400 13px/1.6 'IBM Plex Mono',monospace;overflow-x:auto}
 @media (max-width:640px){
   table{min-width:0}
   thead{display:none}
@@ -113,6 +113,8 @@ pre{margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:8px;ba
 footer{max-width:1240px;margin:56px auto 0;padding:22px max(4vw,16px) 90px;border-top:1px solid var(--line);color:var(--faint);font-size:13.5px;line-height:1.6}
 </style>
 <link rel="icon" href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/invariant-truth/favicon.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="../../spectral-folio.css">
 </head>
 <body>
 <div class="band"><div class="grid-bg"></div><div class="top">
@@ -240,7 +242,7 @@ cd research/e47/formalism-2026-11-29/aes-spectrum && python3 verify_sbox_graph.p
 <footer>SPECTRAL LEDGER · cross-model validation of the E₄₇ kernel of Nicholas Shane Kouns and of the AES S-box relations, 30 November 2026. Exact reconstruction: E1, deterministic machine reconstruction. The contraction law: E0, a theorem about positive semidefinite operators. Random states: E2, seeded sampling. No physical, cryptanalytic or security claim is made or tested.</footer>
 <script type="module" src="app.mjs"></script>
 <a id="kkp-grid-door" href="https://nicholaskouns-create.github.io/Identity/grid/" title="Grid · live U.S. power-grid monitor with a certified spectral auditor" aria-label="Open Grid, the live U.S. power-grid monitor" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;background:rgba(9,11,13,.86);border:1px solid rgba(110,223,212,.38);color:#6edfd4;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(0,0,0,.35)">GRID</a>
-<script src="../receipt-signer.js"></script><script>window.KKPReceipt?.mount(document.getElementById("signed-evidence"),"spectral-ledger",()=>({kind:"browser ledger snapshot",status:document.getElementById("runStatus").textContent,table:document.getElementById("ledgerTable").innerText,checks:document.getElementById("checkList").innerText,law:document.getElementById("lawOut").innerText,basis:document.getElementById("basisOut").innerText}));</script><aside id="reciprocal-contraction-2026" style="max-width:1000px;margin:34px auto;padding:18px 22px;border:1px solid #3b5652;border-radius:9px;background:#101719;color:#dce9e5;font:15px/1.6 system-ui,sans-serif"><strong style="color:#6edfd4">New exact theorem · 02 December 2026</strong><p style="margin:6px 0">Reciprocal real / 5-adic contraction: T∞T₅=I, the same rank-47 invariant, symbolic polynomial certificates, and independently executed eight-qubit dilation. Lean/Coq developments supplied, compiler execution pending.</p><a style="color:#6edfd4" href="../reciprocal-contraction/">Read the theorem, simulation and execution receipts ↗</a></aside>
+<script src="../receipt-signer.js"></script><script>window.KKPReceipt?.mount(document.getElementById("signed-evidence"),"spectral-ledger",()=>({kind:"browser ledger snapshot",status:document.getElementById("runStatus").textContent,table:document.getElementById("ledgerTable").innerText,checks:document.getElementById("checkList").innerText,law:document.getElementById("lawOut").innerText,basis:document.getElementById("basisOut").innerText}));</script><aside id="reciprocal-contraction-2026" style="max-width:1000px;margin:34px auto;padding:18px 22px;border:1px solid #a2afa9;border-radius:9px;background:#eeeee5;color:#152727;font:15px/1.6 system-ui,sans-serif"><strong style="color:#07605c">New exact theorem · 02 December 2026</strong><p style="margin:6px 0">Reciprocal real / 5-adic contraction: T∞T₅=I, the same rank-47 invariant, symbolic polynomial certificates, and independently executed eight-qubit dilation. Lean/Coq developments supplied, compiler execution pending.</p><a style="color:#07605c" href="../reciprocal-contraction/">Read the theorem, simulation and execution receipts ↗</a></aside>
 
 <aside id="e47-stability-research-20261206" style="margin:1rem auto;padding:1rem;max-width:70rem;border:1px solid currentColor;border-radius:.5rem"><a href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/grid-stability-formalism/" style="color:inherit">E₄₇ · Power-system stability and spectral convergence — formalism, exact data and diagrams</a></aside>
 <aside id="elliptic-spectral-20261208" style="margin:1rem auto;padding:1rem;max-width:70rem;border:1px solid currentColor;border-radius:.6rem"><strong>Elliptic–Spectral Continuity · E₄₇</strong><p>Exact order-five elliptic group, quinary contraction, Casimir character decomposition and quantum statevector laboratory.</p><a style="color:inherit" href="../elliptic-spectral/">Open independent instrument ↗</a></aside>

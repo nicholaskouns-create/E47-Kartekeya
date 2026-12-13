@@ -20,40 +20,40 @@
   <title>MATHEMATICAL CITY — Operational Surface</title>
   <style>
     :root {
-      --bg: #070B14;
-      --panel: #10182A;
-      --ink: #E8F1FF;
-      --mute: #8AA0C2;
-      --pass: #3DFF9A;
-      --line: #1C2A44;
-      --omega: #7AB8FF;
-      --accent: #FF6B9D;
+      --bg: #f6f4ed;
+      --panel: #eeeee5;
+      --ink: #152727;
+      --mute: #235582;
+      --pass: #24603f;
+      --line: #e3e8df;
+      --omega: #235582;
+      --accent: #a03240;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; background: var(--bg); color: var(--ink);
       font-family: "Segoe UI", ui-sans-serif, system-ui, sans-serif; height: 100%; }
     .lock-strip { font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      background: #0B1220; color: var(--pass); padding: 10px 16px;
+      background: #f6f4ed; color: var(--pass); padding: 10px 16px;
       border-bottom: 1px solid var(--line); font-size: 12px; position: sticky; top: 0; z-index: 10; }
     header { padding: 16px 20px 8px; border-bottom: 1px solid var(--line); }
     header h1 { margin: 0; font-size: 24px; letter-spacing: .08em; }
     header p { margin: 4px 0 0; color: var(--mute); font-size: 14px; }
-    .controls { display: flex; flex-wrap: wrap; gap: 12px; padding: 12px 20px; background: #0D1424; align-items: end; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; padding: 12px 20px; background: #eeeee5; align-items: end; }
     .controls label { display: flex; flex-direction: column; font-size: 12px; color: var(--mute); gap: 4px; }
     .controls input, .controls select, .controls button { background: var(--panel); color: var(--ink);
       border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
-    .controls button { cursor: pointer; background: #1A2744; }
-    .controls button:hover { background: #24355A; }
-    .controls button.primary { background: var(--omega); color: #000; font-weight: 600; }
+    .controls button { cursor: pointer; background: #e3e8df; }
+    .controls button:hover { background: #c3ccc0; }
+    .controls button.primary { background: var(--omega); color: #f6f4ed; font-weight: 600; }
     main { display: grid; grid-template-columns: 280px 1fr 300px; gap: 0; height: calc(100vh - 160px); }
     .sidebar, .metrics { background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto; padding: 16px; }
     .metrics { border-right: none; border-left: 1px solid var(--line); }
-    .viewport { position: relative; background: #05070E; overflow: hidden; }
+    .viewport { position: relative; background: #f6f4ed; overflow: hidden; }
     canvas { width: 100%; height: 100%; display: block; }
     .area-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .area-tabs button { font-size: 12px; padding: 6px 10px; }
-    .area-tabs button.active { background: var(--omega); color: #000; }
-    .card { background: #0D1424; border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+    .area-tabs button.active { background: var(--omega); color: #f6f4ed; }
+    .card { background: #eeeee5; border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
     .k { color: var(--mute); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
     .v { font-size: 20px; margin-top: 2px; font-variant-numeric: tabular-nums; }
     .v.omega { color: var(--omega); }
@@ -67,6 +67,8 @@
 
 <!-- AIMS local share metadata -->
 <link rel="icon" type="image/svg+xml" href="../../assets/share/favicon.svg">
+
+<link rel="stylesheet" href="../../spectral-folio.css">
 </head>
 <body>
   <div class="lock-strip">[LOCK] PASS  dimH=125  dimE47=47  rankK=78  Omega_c=47/125  Delta=11664  kappa=16  rho=15/17  TrP47=47</div>
@@ -307,7 +309,7 @@
   </script>
 <script>document.getElementById('shareOperational').addEventListener('click',async()=>{const url="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/mathematical-city-operational/";try{if(navigator.share){await navigator.share({title:document.title,url});}else if(navigator.clipboard){await navigator.clipboard.writeText(url);document.getElementById('shareOperational').textContent='Link copied';}else{window.prompt('Copy link',url);}}catch(e){if(e.name!=='AbortError')window.prompt('Copy link',url);}});</script>
 <aside id="e47-stability-research-20261206" style="margin:1rem auto;padding:1rem;max-width:70rem;border:1px solid currentColor;border-radius:.5rem"><a href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/grid-stability-formalism/" style="color:inherit">E₄₇ · Power-system stability and spectral convergence — formalism, exact data and diagrams</a></aside>
-<aside style="margin:1rem auto;padding:1rem;max-width:70rem;border:1px solid #72e4d1;border-radius:.5rem"><a href="../city-edge/" style="color:#72e4d1;font-weight:700">⏻ POWER ON · City EDGE</a> · <a href="../city-edge/arithmetic-quantum.html" style="color:inherit">Arithmetic–Quantum Bridge</a></aside>
+<aside style="margin:1rem auto;padding:1rem;max-width:70rem;border:1px solid #07605c;border-radius:.5rem"><a href="../city-edge/" style="color:#07605c;font-weight:700">⏻ POWER ON · City EDGE</a> · <a href="../city-edge/arithmetic-quantum.html" style="color:inherit">Arithmetic–Quantum Bridge</a></aside>
 <aside style="margin:1rem;padding:1rem"><a style="color:inherit" href="../city-edge/brouncker/">Brouncker–Gregory · π — rational recursion and quantum validation</a></aside><aside style="margin:1rem;padding:1rem"><a style="color:inherit" href="../city-edge/predictive-oracle/">E₄₇ finite predictive oracle · exact complementary memory</a> · <a style="color:inherit" href="../city-edge/brouncker/nested/">Nested integer π</a></aside><aside id="elliptic-spectral-20261208" style="margin:1rem auto;padding:1rem;max-width:70rem;border:1px solid currentColor;border-radius:.6rem"><strong>Elliptic–Spectral Continuity · E₄₇</strong><p>Exact order-five elliptic group, quinary contraction, Casimir character decomposition and quantum statevector laboratory.</p><a style="color:inherit" href="../elliptic-spectral/">Open independent instrument ↗</a></aside>
 <aside id="quinary-lattice-fourier" style="margin:1rem auto;padding:1rem;max-width:70rem;border:1px solid currentColor;border-radius:.6rem"><a href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/quinary-lattice/" style="color:inherit"><strong>Quinary–Lattice Fourier Laboratory</strong></a><p>Exact degree-four field · five-character Fourier · ML-DSA NTT · modular E₄₇ ranks · quantum statevector.</p><a href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/quinary-lattice/share-card.png" style="color:inherit">Share card</a></aside>
 </body>

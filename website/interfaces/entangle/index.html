@@ -24,14 +24,14 @@
 <link rel="canonical" href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/entangle/">
 <style>
 :root {
-  --bg: #0a0a0c;
-  --surface: #111114;
-  --ink: #f4f1ea;
-  --muted: #8a8680;
-  --accent: #c8b99a;
-  --soft: #2a2a2e;
-  --line: rgba(200,185,154,0.18);
-  --good: #a8c5b4;
+  --bg: #f6f4ed;
+  --surface: #f6f4ed;
+  --ink: #152727;
+  --muted: #4c615b;
+  --accent: #8c471c;
+  --soft: #e3e8df;
+  --line: rgba(140,71,28,0.18);
+  --good: #344c48;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; background: var(--bg); color: var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -58,12 +58,12 @@ button {
   transition: all 0.15s ease;
 }
 button:hover { background: var(--soft); border-color: var(--accent); }
-button.active { background: var(--accent); color: #0a0a0c; border-color: var(--accent); }
+button.active { background: var(--accent); color: #f6f4ed; border-color: var(--accent); }
 .controls { display: flex; gap: 8px; margin-top: 20px; }
 #plot-wrap {
   position: relative;
   min-height: 280px;
-  background: #111114;
+  background: #f6f4ed;
 }
 canvas { width: 100%; height: 100%; min-height: 280px; display: block; }
 .footer-note {
@@ -73,6 +73,8 @@ canvas { width: 100%; height: 100%; min-height: 280px; display: block; }
 }
 </style>
 <link rel="icon" href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/invariant-truth/favicon.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="../../spectral-folio.css">
 </head>
 <body>
 <header>
@@ -130,7 +132,7 @@ canvas { width: 100%; height: 100%; min-height: 280px; display: block; }
   </section>
 </main>
 
-<div class="footer-note"><a href="../aes-spectral/" style="color:#c8b99a">AES E₂₅₆ · independent 16-qubit reversible S-box and spectral-kernel comparison ↗</a> · 
+<div class="footer-note"><a href="../aes-spectral/" style="color:#8c471c">AES E₂₅₆ · independent 16-qubit reversible S-box and spectral-kernel comparison ↗</a> · 
   Finite spectral contraction on a two-qubit carrier · numerical receipt certifies occupancy, concurrence, and the decay bound · not a physical channel
 </div>
 
