@@ -26,17 +26,17 @@
 <script type="importmap">{"imports":{"three":"../../vendor/three-r180/build/three.module.js","three/addons/":"../../vendor/three-r180/examples/jsm/"}}</script>
 <style>
 :root{
- --ink:#e9f6f5; --dim:#8fb3b0; --key:#7fe8d6; --warn:#ffc46b; --bad:#ff7a6b;
- --glass:rgba(5,16,21,.74); --edge:rgba(127,232,214,.26); --edge-hot:rgba(127,232,214,.6);
+ --ink:#152727; --dim:#07605c; --key:#07605c; --warn:#8c471c; --bad:#a03240;
+ --glass:rgba(246,244,237,.74); --edge:rgba(7,96,92,.26); --edge-hot:rgba(7,96,92,.6);
  --mono:ui-monospace,SFMono-Regular,Menlo,monospace; --sans:system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:#04080d;color:var(--ink);font-family:var(--sans);
+html,body{margin:0;height:100%;overflow:hidden;background:#f6f4ed;color:var(--ink);font-family:var(--sans);
  -webkit-font-smoothing:antialiased;overscroll-behavior:none}
 button{font-family:inherit;color:inherit;cursor:pointer;background:var(--glass);border:1px solid var(--edge);
  border-radius:11px;backdrop-filter:blur(14px);transition:border-color .15s,background .15s}
 button:hover{border-color:var(--edge-hot)}
-button.on{border-color:var(--key);background:rgba(18,58,58,.82);color:#bffaee}
+button.on{border-color:var(--key);background:rgba(227,232,223,.82);color:#07605c}
 .hud{position:fixed;inset:0;z-index:8;pointer-events:none}
 
 /* ---- top status rail ---- */
@@ -45,22 +45,22 @@ button.on{border-color:var(--key);background:rgba(18,58,58,.82);color:#bffaee}
 .chip{background:var(--glass);border:1px solid var(--edge);border-radius:10px;padding:6px 9px;
  font:600 9.5px/1.25 var(--mono);letter-spacing:.07em;backdrop-filter:blur(14px);white-space:nowrap}
 .chip b{color:var(--key);font-weight:700}
-.chip.title{letter-spacing:.2em;color:#9fe3da;border-color:var(--edge-hot)}
-.chip.alert{border-color:var(--bad);color:#ffd9d3}
-.chip.caution{border-color:var(--warn);color:#ffe6bd}
+.chip.title{letter-spacing:.2em;color:#07605c;border-color:var(--edge-hot)}
+.chip.alert{border-color:var(--bad);color:#a03240}
+.chip.caution{border-color:var(--warn);color:#8c471c}
 .spacer{flex:1}
 
 /* ---- primary flight display ---- */
 .pfd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(70vw,560px);
  height:min(70vw,560px);max-height:62vh;pointer-events:none}
 .ret{position:absolute;left:50%;top:50%;width:52px;height:52px;transform:translate(-50%,-50%);
- border:1px solid rgba(170,255,255,.5);border-radius:50%;opacity:.6}
-.ret:after{content:"";position:absolute;left:-18px;right:-18px;top:25px;height:1px;background:rgba(170,255,255,.5)}
+ border:1px solid rgba(7,96,92,.5);border-radius:50%;opacity:.6}
+.ret:after{content:"";position:absolute;left:-18px;right:-18px;top:25px;height:1px;background:rgba(7,96,92,.5)}
 .tape{position:absolute;top:50%;transform:translateY(-50%);width:84px;padding:8px 6px;
  background:var(--glass);border:1px solid var(--edge);border-radius:12px;backdrop-filter:blur(14px);
  font:var(--mono);text-align:center}
 .tape.left{left:-10px}.tape.right{right:-10px}
-.tape .big{font:700 23px/1 var(--mono);color:#fff;letter-spacing:-.02em}
+.tape .big{font:700 23px/1 var(--mono);color:#152727;letter-spacing:-.02em}
 .tape .lbl{font:600 8px/1 var(--mono);letter-spacing:.17em;color:var(--dim);margin-bottom:5px}
 .tape .sub{font:600 10px/1.5 var(--mono);color:var(--key);margin-top:5px}
 
@@ -77,48 +77,48 @@ button.on{border-color:var(--key);background:rgba(18,58,58,.82);color:#bffaee}
 .config button{padding:7px 10px;font:650 10px var(--mono);letter-spacing:.06em;min-height:34px}
 .hint{font:8px var(--mono);letter-spacing:.05em;color:var(--dim);margin-top:7px;opacity:.85}
 .stick{pointer-events:auto;width:118px;height:118px;flex:0 0 118px;border-radius:50%;
- border:1px solid var(--edge);background:rgba(5,17,22,.6);position:relative;touch-action:none}
+ border:1px solid var(--edge);background:rgba(246,244,237,.6);position:relative;touch-action:none}
 .knob{position:absolute;width:44px;height:44px;border-radius:50%;left:37px;top:37px;
- background:rgba(140,255,240,.3);border:1px solid var(--key)}
+ background:rgba(7,96,92,.3);border:1px solid var(--key)}
 .throttle{pointer-events:auto;width:52px;height:150px;border-radius:14px;border:1px solid var(--edge);
- background:rgba(5,17,22,.6);position:relative;touch-action:none;flex:0 0 52px}
+ background:rgba(246,244,237,.6);position:relative;touch-action:none;flex:0 0 52px}
 .throttle .fill{position:absolute;left:3px;right:3px;bottom:3px;border-radius:11px;
- background:linear-gradient(180deg,var(--key),rgba(127,232,214,.22));opacity:.55}
+ background:linear-gradient(180deg,var(--key),rgba(7,96,92,.22));opacity:.55}
 .throttle .cap{position:absolute;left:0;right:0;top:4px;text-align:center;font:700 8px var(--mono);
  letter-spacing:.12em;color:var(--dim)}
 
 /* ---- side panels ---- */
 .side{position:fixed;right:12px;top:58px;z-index:10;width:min(360px,calc(100vw - 24px));
  max-height:calc(100vh - 230px);overflow:auto;padding:13px;border-radius:14px;
- background:rgba(3,13,18,.93);border:1px solid var(--edge);backdrop-filter:blur(18px);
- font:10.5px/1.62 var(--mono);color:#cfeae7;opacity:0;transform:translateY(-8px);
+ background:rgba(246,244,237,.93);border:1px solid var(--edge);backdrop-filter:blur(18px);
+ font:10.5px/1.62 var(--mono);color:#152727;opacity:0;transform:translateY(-8px);
  pointer-events:none;transition:.18s}
 .side.open{opacity:1;transform:none;pointer-events:auto}
-.side h2{margin:0 0 8px;font:700 12px/1.3 var(--sans);letter-spacing:.04em;color:#fff}
+.side h2{margin:0 0 8px;font:700 12px/1.3 var(--sans);letter-spacing:.04em;color:#152727}
 .side h3{margin:12px 0 4px;font:700 8.5px var(--mono);letter-spacing:.17em;color:var(--key)}
-.side .row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(127,232,214,.1);padding:2px 0}
-.side .row span:last-child{color:#fff}
+.side .row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(7,96,92,.1);padding:2px 0}
+.side .row span:last-child{color:#152727}
 .side .ok{color:var(--key)}.side .no{color:var(--bad)}
 .side .note{margin-top:10px;font:9.5px/1.55 var(--sans);color:var(--dim)}
-.attrib{position:fixed;right:9px;bottom:3px;z-index:9;color:rgba(205,214,208,.5);font:6.5px var(--mono);max-width:62vw;text-align:right;pointer-events:none}
-.chip.live{border-color:var(--key);box-shadow:0 0 16px rgba(96,224,208,.12)}
+.attrib{position:fixed;right:9px;bottom:3px;z-index:9;color:rgba(21,39,39,.5);font:6.5px var(--mono);max-width:62vw;text-align:right;pointer-events:none}
+.chip.live{border-color:var(--key);box-shadow:0 0 16px rgba(7,96,92,.12)}
 .toggles{position:fixed;right:12px;top:max(10px,env(safe-area-inset-top));z-index:11;display:flex;gap:6px;pointer-events:auto}
 .toggles button{padding:8px 11px;font:700 10px var(--mono);letter-spacing:.09em;min-height:36px}
 
 /* ---- launch ---- */
 .launch{position:fixed;inset:0;z-index:12;display:grid;place-items:center;padding:24px;
- background:radial-gradient(ellipse at 50% 35%,rgba(10,30,38,.5),rgba(2,6,10,.95));
+ background:radial-gradient(ellipse at 50% 35%,rgba(238,238,229,.5),rgba(246,244,237,.95));
  transition:opacity .5s,transform .5s;pointer-events:auto}
 .launch-inner{max-width:680px;text-align:left}
 .launch .ey{font:600 11px var(--mono);letter-spacing:.34em;color:var(--key)}
 .launch h1{margin:20px 0 14px;font:500 clamp(40px,7.5vw,86px)/.9 var(--sans);letter-spacing:-.05em}
-.launch p{margin:0 0 10px;color:#cfdedb;font:400 clamp(14px,1.7vw,19px)/1.5 var(--sans)}
+.launch p{margin:0 0 10px;color:#152727;font:400 clamp(14px,1.7vw,19px)/1.5 var(--sans)}
 .launch ul{margin:14px 0 0;padding-left:18px;color:var(--dim);font:13px/1.75 var(--sans)}
-.launch button{margin-top:26px;background:#eaf5f2;color:#05161a;border:0;border-radius:13px;
+.launch button{margin-top:26px;background:#152727;color:#f6f4ed;border:0;border-radius:13px;
  padding:14px 26px;font:650 16px var(--sans)}
 body.flying .launch{opacity:0;transform:scale(1.04);pointer-events:none}
 .worlds{position:fixed;left:0;right:0;bottom:0;z-index:7;padding:8px 14px calc(176px + env(safe-area-inset-bottom));
- background:linear-gradient(180deg,transparent,rgba(3,9,13,.82) 34%);transition:opacity .3s}
+ background:linear-gradient(180deg,transparent,rgba(246,244,237,.82) 34%);transition:opacity .3s}
 .worlds .lbl{font:8.5px var(--mono);letter-spacing:.1em;color:var(--dim);margin-bottom:6px}
 .world-cards{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;pointer-events:auto}
 .world-cards button{min-width:138px;text-align:left;padding:9px 11px;font:650 11px var(--sans)}
@@ -141,6 +141,8 @@ body.flying .worlds{opacity:.22}body.flying .worlds:hover{opacity:1}
 
 <!-- AIMS local share metadata -->
 <link rel="icon" type="image/svg+xml" href="../../assets/share/favicon.svg">
+
+<link rel="stylesheet" href="../../spectral-folio.css">
 </head>
 <body>
 <div class="hud">
@@ -509,5 +511,5 @@ boot().catch(err=>{
 <a id="kkp-grid-door" href="https://nicholaskouns-create.github.io/Identity/grid/" title="Grid · live U.S. power-grid monitor with a certified spectral auditor" aria-label="Open Grid, the live U.S. power-grid monitor" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;background:rgba(9,11,13,.86);border:1px solid rgba(110,223,212,.38);color:#6edfd4;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(0,0,0,.35)">GRID</a>
 <script src="https://nicholaskouns-create.github.io/Identity/grid/door.js" defer></script>
 <!-- /KKP-GRID-DOOR-1 -->
-<aside aria-label="Skyrmion S3 mathematics" style="position:fixed;right:14px;bottom:64px;z-index:1000;background:rgba(8,20,32,.96);border:1px solid #65d5c5;border-radius:12px;padding:11px 14px;max-width:230px;font:13px/1.4 system-ui,sans-serif;box-shadow:0 8px 25px #0005"><a href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/skyrmion-s3/" style="color:#8df2df;text-decoration:none;font-weight:700">S³ Skyrmion Geometry ↗</a><div style="color:#c9dbe5">Manton–Ruback identity map, Python proofs and 4-qubit simulation</div></aside>
+<aside aria-label="Skyrmion S3 mathematics" style="position:fixed;right:14px;bottom:64px;z-index:1000;background:rgba(8,20,32,.96);border:1px solid #65d5c5;border-radius:12px;padding:11px 14px;max-width:230px;font:13px/1.4 system-ui,sans-serif;box-shadow:0 8px 25px #0005"><a href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/skyrmion-s3/" style="color:#07605c;text-decoration:none;font-weight:700">S³ Skyrmion Geometry ↗</a><div style="color:#152727">Manton–Ruback identity map, Python proofs and 4-qubit simulation</div></aside>
 </body></html>

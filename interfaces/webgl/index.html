@@ -8,7 +8,7 @@
   <title>WEBGL LAB · Mathematical City</title>
   <script type="importmap">{"imports":{"three":"../../vendor/three-r180/build/three.module.js","three/addons/":"../../vendor/three-r180/examples/jsm/"}}</script>
   <style>
-    :root{--bg:#07090b;--panel:rgba(8,12,15,.78);--line:#2a3a40;--fg:#edf1ed;--muted:#8a979c;--live:#63d7cf;--lock:#c1e8ce;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--sans:Inter,ui-sans-serif,system-ui,sans-serif;--display:Georgia,"Times New Roman",serif}
+    :root{--bg:#f6f4ed;--panel:rgba(246,244,237,.78);--line:#c3ccc0;--fg:#152727;--muted:#4c615b;--live:#07605c;--lock:#07605c;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--sans:Inter,ui-sans-serif,system-ui,sans-serif;--display:Georgia,"Times New Roman",serif}
     *{box-sizing:border-box}
     html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font-family:var(--sans)}
     canvas#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
@@ -22,7 +22,7 @@
     .dock button.on{border-color:var(--live);color:var(--live)}
     .note{position:absolute;left:12px;top:58px;max-width:min(420px,calc(100vw - 24px));pointer-events:none;color:var(--muted);font:12px/1.45 var(--display)}
     .note strong{display:block;font:500 22px var(--display);color:var(--fg);margin-bottom:6px}
-    .bound{margin-top:8px;font:10px var(--mono);color:#6f7a7e}
+    .bound{margin-top:8px;font:10px var(--mono);color:#4c615b}
     @media(max-width:700px){
       .note strong{font-size:18px}
       .note{top:52px;font-size:12px}
@@ -49,6 +49,8 @@
 
 <!-- AIMS local share metadata -->
 <link rel="icon" type="image/svg+xml" href="../../assets/share/favicon.svg">
+
+<link rel="stylesheet" href="../../spectral-folio.css">
 </head>
 <body><div data-e2-contract style="position:fixed;z-index:9998;right:10px;top:10px;max-width:min(92vw,680px);padding:7px 10px;border:1px solid #8a6f4c;border-radius:9px;background:rgba(12,9,5,.92);color:#f2dfbf;font:600 10px/1.4 ui-monospace,monospace"><b>E2 CONTRACT</b> · Assumptions: renderer-only 5³ visualization with 47 display-selected sites. Falsifier: rendering state changes the underlying algebra or the displayed counts no longer match the declared data.</div>
   <canvas id="stage" aria-label="WebGL techniques stage"></canvas>

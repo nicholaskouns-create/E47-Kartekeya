@@ -31,14 +31,14 @@
    PICTURE: 108 card thumbnails, linked, starting in the first screen.
    COLOUR and TYPE: City grammar: near-black ground, cyan rules, mint for new work; Newsreader over IBM Plex.
    LAYOUT: finding, search and type row, then one drawer per type; two columns on phones. */
-:root{color-scheme:dark;--bg:#0b0c0e;--tile:#101215;--line:#23272b;--ink:#eeede9;--body:#a0a4a7;--faint:#74787b;--cyan:#6edfd4;--mint:#c1e8ce}
+:root{color-scheme:light;--bg:#f6f4ed;--tile:#f6f4ed;--line:#e3e8df;--ink:#152727;--body:#4c615b;--faint:#4c615b;--cyan:#07605c;--mint:#07605c}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .band{position:relative;padding:clamp(26px,4vw,52px) max(5vw,16px) 0;max-width:1340px;margin:0 auto}
 .grid-bg{position:absolute;inset:0 0 auto 0;height:460px;pointer-events:none;
-  background-image:linear-gradient(to right,rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-image:linear-gradient(to right,rgba(21,39,39,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(21,39,39,.045) 1px,transparent 1px);
   background-size:48px 48px;background-position:47px 47px;
   -webkit-mask-image:radial-gradient(ellipse 70% 90% at 78% 8%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 70% 90% at 78% 8%,#000 10%,transparent 75%)}
 .top{position:relative}
@@ -51,31 +51,31 @@ h1{font:500 clamp(32px,5vw,52px)/1.05 'Newsreader',Georgia,serif;font-variation-
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:24px}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--body);font:500 14px 'IBM Plex Sans',sans-serif;cursor:pointer}
 .chip b{font:500 12px 'IBM Plex Mono',monospace;color:var(--faint);margin-left:6px}
-.chip[aria-pressed=true]{border-color:rgba(110,223,212,.55);color:var(--ink);background:rgba(110,223,212,.07)}
+.chip[aria-pressed=true]{border-color:rgba(7,96,92,.55);color:var(--ink);background:rgba(7,96,92,.07)}
 .chip[aria-pressed=true] b{color:var(--cyan)}
-.find{flex:1 1 220px;max-width:360px;min-height:44px;margin-left:auto;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#0e1013;color:var(--ink);font:16px 'IBM Plex Sans',sans-serif}
+.find{flex:1 1 220px;max-width:360px;min-height:44px;margin-left:auto;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#f6f4ed;color:var(--ink);font:16px 'IBM Plex Sans',sans-serif}
 .find::placeholder{color:var(--faint)}
 .count{margin:14px 0 0;font:400 12px/1.5 'IBM Plex Mono',monospace;color:var(--faint)}
-.jump{display:flex;gap:6px;overflow-x:auto;padding:12px max(5vw,16px);margin:18px auto 0;max-width:1340px;scrollbar-width:thin;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(11,12,14,.94)}
+.jump{display:flex;gap:6px;overflow-x:auto;padding:12px max(5vw,16px);margin:18px auto 0;max-width:1340px;scrollbar-width:thin;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(246,244,237,.94)}
 .jump a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border-radius:6px;text-decoration:none;color:var(--body);font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .jump a span{color:var(--faint);margin-left:6px;letter-spacing:0}
-.jump a:hover{color:var(--ink);background:#14171a}
+.jump a:hover{color:var(--ink);background:#eeeee5}
 @media (min-width:900px){.jump{position:sticky;top:0;z-index:5;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}}
 .drawer{padding-top:30px}
 .drawer h2{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line);font:500 13px/1.4 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
 .drawer h2 span{color:var(--faint);letter-spacing:0}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,248px),1fr));gap:20px 18px}
 .t{display:flex;flex-direction:column;gap:7px;text-decoration:none;border-radius:10px;padding:6px;margin:-6px;transition:background .2s}
-.t:hover{background:#121518}
+.t:hover{background:#eeeee5}
 .t:focus-visible,.chip:focus-visible,.find:focus-visible,.jump a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-.th{display:block;aspect-ratio:1200/630;border-radius:7px;overflow:hidden;border:1px solid var(--line);background:#060708}
+.th{display:block;aspect-ratio:1200/630;border-radius:7px;overflow:hidden;border:1px solid var(--line);background:#f6f4ed}
 .th img{display:block;width:100%;height:100%;object-fit:cover}
-.t:hover .th{border-color:rgba(110,223,212,.45)}
+.t:hover .th{border-color:rgba(7,96,92,.45)}
 .tt{font:500 16px/1.28 'Newsreader',Georgia,serif;font-variation-settings:'opsz' 20;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rt{font:400 11.5px/1.4 'IBM Plex Mono',monospace;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fl{display:flex;flex-wrap:wrap;gap:6px}
 .fl span{font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;padding:4px 6px;border-radius:3px;border:1px solid var(--line);color:var(--faint)}
-.fl .new{color:var(--mint);border-color:rgba(193,232,206,.4)}
+.fl .new{color:var(--mint);border-color:rgba(7,96,92,.4)}
 .empty{color:var(--faint);padding:40px 0}
 footer{max-width:1340px;margin:40px auto 0;padding:22px max(5vw,16px) 80px;border-top:1px solid var(--line);color:var(--faint);font:400 12px/1.6 'IBM Plex Mono',monospace}
 footer a{color:var(--body)}
@@ -86,6 +86,8 @@ footer a{color:var(--body)}
 
 <!-- AIMS local share metadata -->
 <link rel="icon" type="image/svg+xml" href="../../assets/share/favicon.svg">
+
+<link rel="stylesheet" href="../../spectral-folio.css">
 </head>
 <body>
 <header class="band">

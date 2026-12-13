@@ -8,10 +8,10 @@
   <link rel="canonical" href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/manifold/" />
   <title>MANIFOLD · Mathematical City</title>
   <style>
-    :root { --bg:#020609; --panel:#061016; --ink:#eef9f8; --mute:#9bb0b7; --live:#39f3ef; --lock:#3DFF9A; --ghost:#e8b44f; --line:#1dabb1; --mono:ui-monospace,SFMono-Regular,Menlo,monospace; }
+    :root { --bg:#f6f4ed; --panel:#f6f4ed; --ink:#152727; --mute:#344c48; --live:#07605c; --lock:#24603f; --ghost:#8c471c; --line:#07605c; --mono:ui-monospace,SFMono-Regular,Menlo,monospace; }
     *{box-sizing:border-box} html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif}
     a{color:var(--live);text-decoration:none}
-    .lock-strip{font:11px/1.4 var(--mono);background:#031016;color:var(--lock);padding:10px 16px;border-bottom:1px solid #144650;letter-spacing:.02em;overflow-x:auto;white-space:nowrap}
+    .lock-strip{font:11px/1.4 var(--mono);background:#f6f4ed;color:var(--lock);padding:10px 16px;border-bottom:1px solid #c3ccc0;letter-spacing:.02em;overflow-x:auto;white-space:nowrap}
     header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 18px 8px}
     header h1{margin:0;letter-spacing:.14em;font-size:clamp(22px,4vw,36px)}
     header p{margin:4px 0 0;color:var(--mute);font:12px var(--mono)}
@@ -20,23 +20,23 @@
     nav a.active{border-color:var(--live);color:var(--live)}
     main{padding:0 18px 28px}
     .grid{display:grid;gap:12px;grid-template-columns:repeat(12,1fr)}
-    .card{background:var(--panel);border:1px solid #144650;border-radius:14px;padding:14px 16px}
+    .card{background:var(--panel);border:1px solid #c3ccc0;border-radius:14px;padding:14px 16px}
     .span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-6{grid-column:span 6}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
     .k{color:var(--mute);font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
     .v{font-size:28px;margin-top:6px;font-variant-numeric:tabular-nums;color:var(--live)}
     .v.mint{color:var(--lock)}.v.ghost{color:var(--ghost)}
     table{width:100%;border-collapse:collapse;font:12px var(--mono)}
-    th,td{text-align:left;padding:6px 4px;border-bottom:1px solid #14333a} th{color:var(--mute)}
+    th,td{text-align:left;padding:6px 4px;border-bottom:1px solid #e3e8df} th{color:var(--mute)}
     .ker{color:var(--lock)} canvas{width:100%;height:140px;display:block;background:#0B1220;border-radius:10px}
     .bars{display:grid;gap:6px}.bar{display:grid;grid-template-columns:36px 1fr 48px;gap:8px;align-items:center;font:11px var(--mono)}
-    .bar i{display:block;height:10px;background:#1a343d;border-radius:99px;overflow:hidden}.bar i b{display:block;height:100%;background:var(--live)}.bar i b.ker{background:var(--lock)}
-    .phone{width:min(390px,100%);margin:0 auto;background:#05090b;border:8px solid #0d1c22;border-radius:32px;min-height:720px;padding:18px 14px 24px}
-    .domains{display:grid;gap:8px}.dom{display:flex;justify-content:space-between;border:1px solid #144650;border-radius:10px;padding:10px;font:12px var(--mono)}
+    .bar i{display:block;height:10px;background:#e3e8df;border-radius:99px;overflow:hidden}.bar i b{display:block;height:100%;background:var(--live)}.bar i b.ker{background:var(--lock)}
+    .phone{width:min(390px,100%);margin:0 auto;background:#f6f4ed;border:8px solid #eeeee5;border-radius:32px;min-height:720px;padding:18px 14px 24px}
+    .domains{display:grid;gap:8px}.dom{display:flex;justify-content:space-between;border:1px solid #c3ccc0;border-radius:10px;padding:10px;font:12px var(--mono)}
     .modes{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
-    .modes button{border:1px solid #24636a;background:#07151a;color:var(--ink);border-radius:8px;padding:8px 10px;font:700 10px var(--mono);cursor:pointer}
+    .modes button{border:1px solid #a2afa9;background:#f6f4ed;color:var(--ink);border-radius:8px;padding:8px 10px;font:700 10px var(--mono);cursor:pointer}
     .modes button.on{border-color:var(--live);color:var(--live)}
     footer{padding:8px 18px 24px;color:var(--mute);font:11px/1.5 var(--mono)}
-    .embed-note{border:1px dashed #144650;border-radius:10px;padding:10px 12px;color:var(--mute);font:11px var(--mono)}
+    .embed-note{border:1px dashed #c3ccc0;border-radius:10px;padding:10px 12px;color:var(--mute);font:11px var(--mono)}
     @media(max-width:900px){.span-3,.span-4,.span-6,.span-8{grid-column:span 12}}
   </style>
 <!-- city-share:start · Mathematical City link-share card (generated) -->
@@ -59,6 +59,8 @@
 
 <!-- AIMS local share metadata -->
 <link rel="icon" type="image/svg+xml" href="../../assets/share/favicon.svg">
+
+<link rel="stylesheet" href="../../spectral-folio.css">
 </head>
 <body><div data-e2-contract style="position:fixed;z-index:9998;right:10px;top:10px;max-width:min(92vw,680px);padding:7px 10px;border:1px solid #8a6f4c;border-radius:9px;background:rgba(12,9,5,.92);color:#f2dfbf;font:600 10px/1.4 ui-monospace,monospace"><b>E2 CONTRACT</b> · Assumptions: the displayed surfaces are embeddings over the declared finite E47 kernel. Falsifier: an independent implementation with the same inputs fails to reproduce the displayed invariants or violates the stated kernel identities.</div>
   <div class="lock-strip" id="lockStrip">[LOCK] …</div>

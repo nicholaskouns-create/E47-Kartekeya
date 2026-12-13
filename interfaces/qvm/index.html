@@ -31,7 +31,7 @@
 /* VOICE: an instrument panel; every number on it is computed here, in base 5, from five symbols.
    COLOUR and TYPE: City grammar: near-black ground; cyan for the machine, mint for the protected kernel,
    gold for negative entries; Newsreader over IBM Plex. Fonts are optional: nothing depends on the network. */
-:root{color-scheme:dark;--bg:#0b0c0e;--tile:#101215;--panel:#0e1013;--line:#23272b;--line2:#2e3338;--ink:#eeede9;--body:#a6aaad;--faint:#74787b;--cyan:#6edfd4;--cyan-d:#2c8c84;--mint:#c1e8ce;--gold:#dcb565;--copper:#c98f5d;--red:#e58c84;
+:root{color-scheme:light;--bg:#f6f4ed;--tile:#f6f4ed;--panel:#f6f4ed;--line:#e3e8df;--line2:#c3ccc0;--ink:#152727;--body:#344c48;--faint:#4c615b;--cyan:#07605c;--cyan-d:#07605c;--mint:#07605c;--gold:#8c471c;--copper:#8c471c;--red:#a03240;
   --serif:'Newsreader','Iowan Old Style','Palatino Linotype',Georgia,serif;--sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,'DejaVu Sans Mono',monospace;--math:'Newsreader','STIX Two Math','Cambria Math','Times New Roman',serif}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
@@ -40,7 +40,7 @@ a{color:var(--cyan);text-underline-offset:3px}
 sub{font-size:.62em;line-height:0;vertical-align:-.28em;letter-spacing:0}
 .band{position:relative;max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 .top{padding-top:clamp(22px,3.4vw,40px)}
-.grid-bg{position:absolute;inset:0 0 auto 0;height:560px;pointer-events:none;background-image:linear-gradient(to right,rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent);mask-image:linear-gradient(to bottom,#000 30%,transparent)}
+.grid-bg{position:absolute;inset:0 0 auto 0;height:560px;pointer-events:none;background-image:linear-gradient(to right,rgba(21,39,39,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(21,39,39,.04) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent);mask-image:linear-gradient(to bottom,#000 30%,transparent)}
 .crumbs{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:500 12px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
 .crumbs .sep{color:var(--faint)}
 .crumbs a{color:var(--cyan);text-decoration:none}
@@ -51,13 +51,13 @@ sub{font-size:.62em;line-height:0;vertical-align:-.28em;letter-spacing:0}
 .hero h1 .dot{color:var(--cyan)}
 .hero .sub{grid-column:1/-1;margin:6px 0 0;font:400 clamp(17px,2.1vw,22px)/1.4 var(--serif);color:var(--body)}
 .alphabet{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-self:end;margin-bottom:12px}
-.alphabet span{display:grid;place-items:center;width:clamp(38px,5vw,58px);aspect-ratio:1;border:1px solid var(--line2);border-radius:10px;background:linear-gradient(180deg,#121519,#0d0f12);font:500 clamp(18px,2.4vw,26px)/1 var(--mono);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(110,223,212,.06)}
+.alphabet span{display:grid;place-items:center;width:clamp(38px,5vw,58px);aspect-ratio:1;border:1px solid var(--line2);border-radius:10px;background:linear-gradient(180deg,#eeeee5,#f6f4ed);font:500 clamp(18px,2.4vw,26px)/1 var(--mono);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(7,96,92,.06)}
 .tiles{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:clamp(26px,4vw,40px) 0 0}
 .tile{background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px}
 .tile .k{display:block;font:500 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 .tile .v{display:block;margin-top:10px;font:500 clamp(30px,3.6vw,44px)/1 var(--mono);color:var(--ink);letter-spacing:-.02em}
 .tile .d{display:block;margin-top:8px;font:13px/1.35 var(--sans);color:var(--body)}
-.tile.kernel{border-color:rgba(193,232,206,.32);background:linear-gradient(180deg,rgba(193,232,206,.06),rgba(193,232,206,.015))}
+.tile.kernel{border-color:rgba(7,96,92,.32);background:linear-gradient(180deg,rgba(7,96,92,.06),rgba(7,96,92,.015))}
 .tile.kernel .v{color:var(--mint)}
 .tile .ok{color:var(--mint);font-family:var(--mono);font-size:12px;margin-left:6px}
 main.band{padding-top:clamp(22px,3vw,34px);padding-bottom:20px;display:grid;gap:18px}
@@ -68,11 +68,11 @@ main.band{padding-top:clamp(22px,3vw,34px);padding-bottom:20px;display:grid;gap:
 .ph h2{margin:0;font:500 clamp(26px,3.2vw,36px)/1.1 var(--serif);letter-spacing:-.01em}
 .lede{max-width:74ch;margin:0 0 18px;color:var(--body)}
 .lede code,.note code{font-family:var(--mono);font-size:.92em;color:var(--ink)}
-.btn{appearance:none;display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line2);background:#13161a;color:var(--ink);border-radius:999px;padding:10px 17px;font:500 13px/1 var(--mono);letter-spacing:.06em;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.btn{appearance:none;display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line2);background:#eeeee5;color:var(--ink);border-radius:999px;padding:10px 17px;font:500 13px/1 var(--mono);letter-spacing:.06em;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
 .btn:hover:not(:disabled){border-color:var(--cyan);color:var(--cyan)}
 .btn:disabled{opacity:.42;cursor:not-allowed}
-.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#06211f;letter-spacing:.1em}
-.btn.primary:hover:not(:disabled){background:#8ff0e6;color:#06211f}
+.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#eeeee5;letter-spacing:.1em}
+.btn.primary:hover:not(:disabled){background:#07605c;color:#eeeee5}
 .btn svg{width:15px;height:15px;flex:none}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .msg{margin:12px 0 0;font:13px/1.45 var(--mono);color:var(--body);min-height:1.45em}
@@ -81,20 +81,20 @@ main.band{padding-top:clamp(22px,3vw,34px);padding-bottom:20px;display:grid;gap:
 .regs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .reg{display:grid;gap:7px}
 .reg span{font:500 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
-input{width:100%;background:#0a0b0d;border:1px solid var(--line2);border-radius:12px;color:var(--ink);padding:12px 14px;font:500 clamp(18px,2.2vw,24px)/1.2 var(--mono);letter-spacing:.06em;outline:none}
-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(110,223,212,.14)}
+input{width:100%;background:#f6f4ed;border:1px solid var(--line2);border-radius:12px;color:var(--ink);padding:12px 14px;font:500 clamp(18px,2.2vw,24px)/1.2 var(--mono);letter-spacing:.06em;outline:none}
+input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(7,96,92,.14)}
 input.bad{border-color:var(--red)}
 .ops{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
 .ops .btn{min-width:68px;justify-content:center}
-.ops .btn.on{border-color:var(--cyan);color:var(--cyan);background:rgba(110,223,212,.08)}
-.out{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:baseline;background:#0a0b0d;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.ops .btn.on{border-color:var(--cyan);color:var(--cyan);background:rgba(7,96,92,.08)}
+.out{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:baseline;background:#f6f4ed;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
 .out .k{grid-column:1/-1;font:500 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 .out output{font:500 clamp(30px,4.4vw,52px)/1.1 var(--mono);color:var(--cyan);overflow-wrap:anywhere;letter-spacing:-.01em}
 .out .d{font:13px/1.4 var(--mono);color:var(--body);overflow-wrap:anywhere}
 .out code{grid-column:1/-1;margin-top:8px;font:12.5px/1.5 var(--mono);color:var(--faint);overflow-wrap:anywhere}
 .gens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px;padding:0;list-style:none}
-.gens li{background:#0a0b0d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:400 18px/1.35 var(--math);color:var(--ink);text-align:center}
-.gens li.cas{border-color:rgba(110,223,212,.35);color:var(--cyan)}
+.gens li{background:#f6f4ed;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:400 18px/1.35 var(--math);color:var(--ink);text-align:center}
+.gens li.cas{border-color:rgba(7,96,92,.35);color:var(--cyan)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
 .stat{background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .stat .k{display:block;font:500 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
@@ -103,7 +103,7 @@ input.bad{border-color:var(--red)}
 .stat.pass b{color:var(--mint)}
 .kgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
 figure{margin:0}
-.heat{background:#0a0b0d;border:1px solid var(--line);border-radius:14px;padding:14px}
+.heat{background:#f6f4ed;border:1px solid var(--line);border-radius:14px;padding:14px}
 .heat canvas{display:block;width:100%;height:auto;aspect-ratio:1}
 figcaption{margin-top:10px;font:12.5px/1.5 var(--mono);color:var(--body)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font:12px/1.4 var(--mono);color:var(--faint)}
@@ -115,15 +115,15 @@ figcaption{margin-top:10px;font:12.5px/1.5 var(--mono);color:var(--body)}
 .checks .st{font:500 12px/1 var(--mono);letter-spacing:.12em;color:var(--faint)}
 .checks .st.pass{color:var(--mint)}
 .checks .st.fail{color:var(--red)}
-.poly{margin:0;background:#0a0b0d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:400 17px/1.5 var(--math);color:var(--ink);overflow-wrap:anywhere}
+.poly{margin:0;background:#f6f4ed;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:400 17px/1.5 var(--math);color:var(--ink);overflow-wrap:anywhere}
 .poly .lbl{display:block;font:500 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
 .poly .mono{font-family:var(--mono);font-size:.88em}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 table{width:100%;border-collapse:collapse;font:13.5px/1.4 var(--mono)}
-th{text-align:left;font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:10px 12px;border-bottom:1px solid var(--line);background:#0c0e11}
-td{padding:8px 12px;border-bottom:1px solid #1a1d21;color:var(--ink)}
+th{text-align:left;font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:10px 12px;border-bottom:1px solid var(--line);background:#f6f4ed}
+td{padding:8px 12px;border-bottom:1px solid #eeeee5;color:var(--ink)}
 tr:last-child td{border-bottom:0}
-tr.sel td{color:var(--mint);background:rgba(193,232,206,.05)}
+tr.sel td{color:var(--mint);background:rgba(7,96,92,.05)}
 tr.sel td:first-child::after{content:"  selected";font-size:10.5px;letter-spacing:.12em;color:var(--mint);opacity:.8}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
 .row .reg{flex:0 1 260px}
@@ -132,12 +132,12 @@ tr.sel td:first-child::after{content:"  selected";font-size:10.5px;letter-spacin
 .amp .ket{color:var(--faint)}
 .amp .pos{color:var(--cyan)}
 .amp .neg{color:var(--gold)}
-.amp.self{border-color:rgba(193,232,206,.45);background:rgba(193,232,206,.05)}
+.amp.self{border-color:rgba(7,96,92,.45);background:rgba(7,96,92,.05)}
 .amp.self .ket{color:var(--mint)}
-.circuit{background:#0a0b0d;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 16px}
+.circuit{background:#f6f4ed;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 16px}
 .circuit svg{display:block;width:100%;height:auto;max-height:190px}
 .qviz{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
-.qviz figure{background:#0a0b0d;border:1px solid var(--line);border-radius:14px;padding:12px}
+.qviz figure{background:#f6f4ed;border:1px solid var(--line);border-radius:14px;padding:12px}
 .qviz canvas{display:block;width:100%;height:auto}
 .note{margin:14px 0 0;font:12.5px/1.5 var(--mono);color:var(--faint)}
 .foot{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;padding-top:18px;padding-bottom:40px;font:12px/1.5 var(--mono);letter-spacing:.08em;color:var(--faint)}
@@ -149,6 +149,8 @@ tr.sel td:first-child::after{content:"  selected";font-size:10.5px;letter-spacin
 
 <!-- AIMS local share metadata -->
 <link rel="icon" type="image/svg+xml" href="../../assets/share/favicon.svg">
+
+<link rel="stylesheet" href="../../spectral-folio.css">
 </head>
 <body>
 <div class="band top">
@@ -896,7 +898,7 @@ window.QVM = Object.freeze({ parse, str5, str10, add, sub, mul, divmod, gcd, cmp
 })();
 </script>
 
-<aside id="e47-quinary-occupancy-20261207" aria-label="Exact quinary occupancy theorem" style="max-width:960px;margin:24px auto;padding:18px;border:1px solid #538c88;border-radius:10px;background:#101c21;color:#e5efec;font:16px/1.6 system-ui"><strong>E₄₇ · Exact quinary occupancy and deterministic amplification</strong><p>Three ququints: (953+42√6)/2625 ≈ 0.402239454932 → 1 by a single phase-matched unitary. Exact matrix arithmetic and numerical statevector replay; Lean/Coq compilation for this theorem pending.</p><a style="color:#92dff0" href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/qvm/occupancy/">Complete theorem and reproducible code</a> · <a style="color:#92dff0" href="https://nicholaskouns-create.github.io/Identity/research/quinary-occupancy/">Identity research mirror</a> · <a style="color:#92dff0" href="https://nicholaskouns-create.github.io/quinary-occupancy/">Root-site publication</a></aside>
+<aside id="e47-quinary-occupancy-20261207" aria-label="Exact quinary occupancy theorem" style="max-width:960px;margin:24px auto;padding:18px;border:1px solid #07605c;border-radius:10px;background:#eeeee5;color:#152727;font:16px/1.6 system-ui"><strong>E₄₇ · Exact quinary occupancy and deterministic amplification</strong><p>Three ququints: (953+42√6)/2625 ≈ 0.402239454932 → 1 by a single phase-matched unitary. Exact matrix arithmetic and numerical statevector replay; Lean/Coq compilation for this theorem pending.</p><a style="color:#07605c" href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/qvm/occupancy/">Complete theorem and reproducible code</a> · <a style="color:#07605c" href="https://nicholaskouns-create.github.io/Identity/research/quinary-occupancy/">Identity research mirror</a> · <a style="color:#07605c" href="https://nicholaskouns-create.github.io/quinary-occupancy/">Root-site publication</a></aside>
 <aside id="elliptic-spectral-20261208" style="margin:1rem auto;padding:1rem;max-width:70rem;border:1px solid currentColor;border-radius:.6rem"><strong>Elliptic–Spectral Continuity · E₄₇</strong><p>Exact order-five elliptic group, quinary contraction, Casimir character decomposition and quantum statevector laboratory.</p><a style="color:inherit" href="../elliptic-spectral/">Open independent instrument ↗</a></aside>
 <aside id="quinary-lattice-fourier" style="margin:1rem auto;padding:1rem;max-width:70rem;border:1px solid currentColor;border-radius:.6rem"><a href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/quinary-lattice/" style="color:inherit"><strong>Quinary–Lattice Fourier Laboratory</strong></a><p>Exact degree-four field · five-character Fourier · ML-DSA NTT · modular E₄₇ ranks · quantum statevector.</p><a href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/quinary-lattice/share-card.png" style="color:inherit">Share card</a></aside>
 </body>
