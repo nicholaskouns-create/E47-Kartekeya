@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wave · Harmonic Touch — Nicholas Kouns</title>
+<link rel="icon" href="./favicon.png"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="description" content="Stir a field of moving tracers and watch energy move between harmonics.">
+<meta property="og:title" content="Wave · Harmonic Touch"><meta property="og:description" content="Draw currents in a living field of mint and apricot. Explore the harmonics behind each gesture.">
+<meta property="og:image" content="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/wave/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px clamp(16px,4vw,54px) 50px;max-width:1100px;color:#152727;background:#f6f4ed;font:16px/1.5 system-ui,sans-serif}
+header,nav,section,footer,.intro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid;padding-bottom:12px}i{font:italic 25px Georgia,serif}a,summary{color:#103b3c;text-underline-offset:4px;cursor:pointer}
+h1{font:normal clamp(52px,7vw,82px)/1 Georgia,serif;letter-spacing:-.04em;margin:0}h1 span{font-size:.55em;letter-spacing:-.03em}
+.intro{margin:26px 0 18px}button,select{font:inherit;color:inherit;background:transparent;padding:9px 14px;border:1px solid #89948c;border-radius:5px;cursor:pointer}button:hover,select:hover{background:#e6e8df}#pause{background:#103b3c;color:#fff;min-width:92px}
+canvas{display:block;width:100%;height:clamp(320px,49vh,590px);border-radius:5px;background:#103b3c;cursor:crosshair;touch-action:none}
+section{padding:16px 0;border-bottom:1px solid #a3ada4}output,small{font:14px monospace}output{display:flex;gap:22px}label{display:flex;align-items:center;gap:8px}input{accent-color:#103b3c;width:110px}footer{margin-top:22px}details{margin-top:16px}p{max-width:72ch}summary{text-decoration:underline}
+@media(max-width:650px){body{padding-top:14px}i{font-size:21px}.intro{margin:18px 0 14px}nav{width:100%;gap:7px}select{flex:1;min-width:0}select,button{padding:8px}canvas{height:46svh;min-height:270px}section{gap:10px}output{gap:12px;font-size:13px}label{width:100%}input{flex:1}}
+</style>
+<header><i>Nicholas Kouns</i><a target="_top" href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/spectral-folio/">← App Collection</a></header>
+<div class="intro"><h1>Wave <span>Harmonic Touch</span></h1><nav><select aria-label="Flow pattern" id="scene"><option>Vortex pair</option><option>Shear flow</option><option>Taylor–Green</option></select><button id="pause">Pause</button><button id="reset">Reset</button></nav></div>
+<canvas tabindex="0" aria-label="Flow field. Drag to stir or use arrow keys to add a current at the center."></canvas>
+<section><span>Drag to stir the flow.</span><output><span id="energy"></span><span id="coherence"></span></output><label>Contraction <input type="range" min="0" max="1.4" step=".01" value=".55" id="loss"><small id="amount">0.55</small></label></section>
+<details><summary>How the field works</summary><p>Each stroke adds a current to a periodic flow. The dots follow that current, leaving short trails. Try dragging across the two vortices, then raising contraction to let the finer eddies fade faster. Use the arrow keys with the field focused to stir from the center.</p>
+<p>The simulation projects gestures onto 47 real, divergence-free Fourier modes. At each wavevector it keeps only the component perpendicular to that wavevector. The first five wavevector pairs form the low band. Coherence is their fraction of total kinetic energy. Energy is half the sum of squared amplitudes in normalized units, capped at 1 after each input.</p>
+<p>Each preset supplies a steady background. Gesture amplitudes decay exponentially at a rate proportional to contraction times squared wavenumber. This reduced flow model uses prescribed modes and passive tracers. The count of 47 is a design choice independent of the SU(2) projector.</p></details>
+<footer><small>SPECTRAL FOLIO &nbsp; / &nbsp; 47 MODES</small><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/tree/main/website/interfaces/wave" target="_blank" rel="noopener">View source ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d'),scene=$('#scene'),pause=$('#pause'),loss=$('#loss'),tau=2*Math.PI
+const modes=[]
+for(let x=0;x<=5;x++)for(let y=-5;y<=5;y++)if(x||y>0)for(let f of [Math.cos,Math.sin]){
+ let k=x*x+y*y;modes.push({x,y,k,f,u:-y/Math.sqrt(k),v:x/Math.sqrt(k)})}
+modes.sort((a,b)=>a.k-b.k);modes.length=47
+let W,H,stopped=matchMedia('(prefers-reduced-motion: reduce)').matches,drag=new Map(),dirty=true
+const N=64,U=new Float32Array(N*N),V=U.slice(),particles=Array.from({length:7600},()=>[0,0,0])
+function field(){
+ U.fill(0);V.fill(0);let total=0,low=0
+ modes.forEach((m,i)=>{let a=m.a;total+=a*a;if(i<10)low+=a*a;if(Math.abs(a)<1e-7)return
+ let table=Array.from({length:N},(_,j)=>Math.SQRT2*a*m.f(tau*j/N))
+ for(let y=0,i=0;y<N;y++)for(let x=0;x<N;x++,i++){let z=table[(x*m.x+y*m.y)&63];U[i]+=m.u*z;V[i]+=m.v*z}})
+ $('#energy').textContent='Energy '+(total/2).toFixed(3);$('#coherence').textContent='Coherence '+(total?low/total:0).toFixed(3);dirty=false
+}
+function paint(dt){
+ if(dirty)field()
+ ctx.fillStyle='rgba(16,59,60,.057)';ctx.fillRect(0,0,W,H)
+ for(let group=0;group<2;group++){
+ ctx.beginPath()
+ for(let j=group?6300:0;j<(group?7600:6300);j++){
+ let p=particles[j];if((p[2]-=dt)<=0){p[0]=Math.random();p[1]=Math.random();p[2]=1+Math.random()*3}
+ let x=p[0],y=p[1],X=x*N,Y=y*N,i=X|0,h=Y|0,a=h*N+i,b=h*N+((i+1)&63),c=(a+N)&4095,d=(b+N)&4095,r=X-i,s=Y-h
+ let ux=(1-s)*((1-r)*U[a]+r*U[b])+s*((1-r)*U[c]+r*U[d]),vy=(1-s)*((1-r)*V[a]+r*V[b])+s*((1-r)*V[c]+r*V[d])
+ let xn=x+dt*.16*ux,yn=y+dt*.16*vy
+ ctx.moveTo(x*W,y*H);ctx.lineTo(xn*W,yn*H);p[0]=(1+xn)%1;p[1]=(1+yn)%1}
+ ctx.lineWidth=group?1.45:1;ctx.strokeStyle=group?'#ffad68dc':'#99f4cc99';ctx.stroke()}
+}
+function redraw(){ctx.fillStyle='#103b3c';ctx.fillRect(0,0,W,H);particles.forEach(p=>p[2]=0);for(let i=0;i<32;i++)paint(.018)}
+function resetFlow(){
+ drag.clear();for(let m of modes){let {x,y,f}=m,z=0
+ if(scene.selectedIndex===0){if(x===1&&y===0)z=.61;if(!x&&y===1)z=.37;if(x===2&&y===1)z=.14;if(x===1&&y===-2)z=-.10}
+ if(scene.selectedIndex===1){if(!x&&y===1)z=.67;if(x===3&&y===1)z=.2;if(x===2&&!y)z=.14}
+ if(scene.selectedIndex===2&&x===1&&Math.abs(y)===1)z=.5*y
+ m.a=m.base=f===Math.cos?z:0}
+ dirty=true;redraw()
+}
+function resize(){let scale=Math.min(2,devicePixelRatio);W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=W*scale;canvas.height=H*scale;ctx.scale(scale,scale);redraw()}
+function stir(x,y,dx,dy){
+ let scale=.7/Math.max(1,Math.hypot(dx,dy)),sum=0
+ for(let m of modes){m.a+=scale*(m.u*dx+m.v*dy)*m.f(tau*(m.x*x+m.y*y))/(3+m.k);sum+=m.a*m.a}
+ if(sum>2)for(let m of modes)m.a*=Math.sqrt(2/sum)
+ dirty=true;if(stopped)redraw()
+}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag.set(e.pointerId,[e.clientX,e.clientY])}
+canvas.onlostpointercapture=e=>drag.delete(e.pointerId)
+canvas.onpointermove=e=>{let p=drag.get(e.pointerId);if(!p)return;let r=canvas.getBoundingClientRect();stir(e.offsetX/r.width,e.offsetY/r.height,(e.clientX-p[0])/36,(e.clientY-p[1])/36);drag.set(e.pointerId,[e.clientX,e.clientY])}
+canvas.onkeydown=e=>{let d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(d){e.preventDefault();stir(.5,.5,...d)}}
+function label(){pause.textContent=stopped?'Play':'Pause'}
+pause.onclick=()=>{stopped=!stopped;label()};label();scene.onchange=$('#reset').onclick=resetFlow;loss.oninput=()=>$('#amount').textContent=(+loss.value).toFixed(2)
+resize();resetFlow();window.addEventListener('resize',resize)
+let last=0
+function tick(t){let dt=Math.min(.035,(t-last)/1000);if(dt>=.014){last=t;if(!stopped){for(let m of modes)if(m.a!==m.base&&+loss.value){let z=(m.a-m.base)*Math.exp(-dt*loss.value*m.k*.25);m.a=m.base+(Math.abs(z)<1e-6?0:z);dirty=true}if(dirty){let s=modes.reduce((n,m)=>n+m.a*m.a,0);if(s>2)for(let m of modes)m.a*=Math.sqrt(2/s)}paint(dt)}}requestAnimationFrame(tick)}requestAnimationFrame(tick)
+</script></html>
