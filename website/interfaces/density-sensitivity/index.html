@@ -121,6 +121,7 @@ async function run(){
     $("top").innerHTML=(out.p47_top_cells||[]).map(x=>`<tr><td>${x.domain}</td><td>${x.implementation}</td><td>${x.operationality}</td><td>${Number(x.score).toFixed(3)}</td></tr>`).join("");
     $("status").textContent=`Holdout: ${out.holdout_ids.join(", ")} · projector self-test ${Number(out.gate.projector_selftest_l2).toExponential(2)}`;
     window.DENSITY_RESULT=out;
+    void import('https://nicholaskouns-create.github.io/latent/circuit.mjs').then(m=>{m.mountCircuit(document.body,'DENSITY');m.publish('DENSITY',out);}).catch(()=>{});
   }catch(e){$("status").textContent=e.message;$("status").className="error"}
 }
 function buildPacket(){
