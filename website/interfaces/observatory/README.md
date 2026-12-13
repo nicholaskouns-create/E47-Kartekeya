@@ -41,3 +41,7 @@ See `share/manifest.json` for sizes, captions, alt text, and platform use. Rebui
 ## Provenance
 
 Uses user-supplied E47_QGNN.zip and e47_qgnn Python as mathematical references; canonical `website/interfaces/e47-research-workbench/engine.mjs`; existing instrument portal and route packets; explicitly public Supabase evidence; the supplied hosted-surface list. The threshold Ring-LWE bundle is linked as a future collaboration instrument, not silently relabelled as deployed cryptographic infrastructure.
+
+## Four-predictor shared complementary-memory replay
+
+The existing `predictive.mjs` also trains four independent 78-dimensional complementary-memory ridge readouts (candidate, temporal-linear, E47-memory, persistence). Prior scored residuals publish into the diagonal Casimir-complement recurrence only when a target+one-hour eligibility proxy is satisfied. Each learner has its own weights and held-out metric; the existing four sealed E5 forecasts are never overwritten. The independent historical replay, readouts and evidence qualifications are exported inside the existing predictive receipt as `shared_memory`, and the current replay workflow tests the causal cutoffs. This is **not** a prospective sealed forecast, actual label-publication proof, or isolation/authentication boundary. No other instrument's parameters or security functions are modified.
