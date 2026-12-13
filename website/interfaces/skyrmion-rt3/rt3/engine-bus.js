@@ -90,6 +90,7 @@ export class CityEngineBus extends EventTarget{
   if(typeof globalThis.dispatchEvent==='function'&&typeof CustomEvent==='function')
    globalThis.dispatchEvent(new CustomEvent('city:flight-state',{detail}));
   this.dispatchEvent(new CustomEvent('published',{detail}));
+  if(!this.lastCircuitPublication||now-this.lastCircuitPublication>5000){this.lastCircuitPublication=now;void import('https://nicholaskouns-create.github.io/latent/circuit.mjs').then(m=>{m.mountCircuit(document.querySelector('main')||document.body,'SKYRMION');m.publish('SKYRMION',detail)}).catch(()=>{});}
   return true;
  }
  // E2 packet for an experimental craft. The physical gate stays shut here exactly

@@ -422,7 +422,8 @@ function reset(){
   epoch=0;hist={cAcc:[],eAcc:[],cRes:[],eRes:[]};
   update();
 }
-function runEpochs(n){for(let i=0;i<n;i++)trainEpoch();update()}
+let lastCircuitPublication=0;
+function runEpochs(n){for(let i=0;i<n;i++)trainEpoch();update();if(Date.now()-lastCircuitPublication>2000){lastCircuitPublication=Date.now();const s=current(),record={entrained_residual:s.eReg.residual,control_residual:s.cReg.residual};void import('https://nicholaskouns-create.github.io/latent/circuit.mjs').then(m=>{m.mountCircuit(document.body,'ENTRAIN');m.publish('ENTRAIN',record)}).catch(()=>{});}}
 
 function decisionField(ctx,net,x0,y0,W,H){
   const gx=46,gy=34,cw=W/gx,ch=H/gy;
