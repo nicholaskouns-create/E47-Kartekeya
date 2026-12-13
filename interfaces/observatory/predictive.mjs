@@ -63,5 +63,81 @@ export function runTraining(card,carrier,source={}){
  const next=pending.filter(r=>time(r.target)>time(card.as_of_utc)).at(-1);
  let current=null;
  if(next){const train=history(next);if(train.length>=8)current={target:next.target,issued:next.issued,tick:next.tick,train_count:train.length,train_last_target:train.at(-1).target,inputs:Object.fromEntries(MODELS.map(k=>[k,next[k]])),angles:next.f.angles,expectation:next.f.expectation,predictions:predictFor(fitFor(train),next),status:'research replay; not a precommitted new forecast'};}
- return {schema:'CITY-LOCAL-PREDICTIVE-1',source:{url:SOURCE,as_of_utc:card.as_of_utc,...source},scope:'CAISO aggregate demand MW; four sealed predictors unchanged; local residual calibration and fixed QGNN simulator feature with classical neural readout; no grid actuation or agent policy training',carrier_dimension:47,carrier_source_sha256:carrier.source.sha256,scored_count:scored.length,pending_count:pending.length,train_protocol:{holdout:'last 20% of scored records; expanding prior-target training for each fold',embargo_ms:3600000,qualification:'historical scorecard replay; target-time embargo does not prove when labels became available',hidden:4,epochs:500,seed:47},max_quantum_norm_error:Math.max(...all.map(r=>r.f.normError)),metrics,folds,current};
+ return {schema:'CITY-LOCAL-PREDICTIVE-1',shared_memory:runSharedMemoryReplay(card),source:{url:SOURCE,as_of_utc:card.as_of_utc,...source},scope:'CAISO aggregate demand MW; four sealed predictors unchanged; local residual calibration and fixed QGNN simulator feature with classical neural readout; no grid actuation or agent policy training',carrier_dimension:47,carrier_source_sha256:carrier.source.sha256,scored_count:scored.length,pending_count:pending.length,train_protocol:{holdout:'last 20% of scored records; expanding prior-target training for each fold',embargo_ms:3600000,qualification:'historical scorecard replay; target-time embargo does not prove when labels became available',hidden:4,epochs:500,seed:47},max_quantum_norm_error:Math.max(...all.map(r=>r.f.normError)),metrics,folds,current};
+}
+
+
+// Historical research replay: independently learned residual readouts in a
+// diagonal 78D Casimir-complement eigenbasis. NOT sealed E5 forecasts.
+// Target + 1h is a label-availability PROXY, not publication proof.
+const SHARED_SHELLS=[[32400,1],[12544,9],[11664,28],[19600,27],[186624,13]];
+const SHARED_DECAY=SHARED_SHELLS.flatMap(([v,n])=>Array(n).fill(1-v/99144));
+const SHARED_COUNT=[20,20,19,19],SHARED_EMBARGO=3600000;
+const sharedDot=(a,b)=>a.reduce((sum,v,j)=>sum+v*b[j],0);
+function sharedSolve(matrix,rhs){
+ const n=rhs.length,m=matrix.map((r,i)=>[...r,rhs[i]]);
+ for(let j=0;j<n;j++){
+  let p=j;for(let i=j+1;i<n;i++)if(Math.abs(m[i][j])>Math.abs(m[p][j]))p=i;
+  [m[j],m[p]]=[m[p],m[j]];
+  const d=m[j][j];if(!Number.isFinite(d)||Math.abs(d)<1e-12)throw Error('Ill-conditioned shared-memory ridge solve');
+  for(let k=j;k<=n;k++)m[j][k]/=d;
+  for(let i=0;i<n;i++)if(i!==j){const f=m[i][j];for(let k=j;k<=n;k++)m[i][k]-=f*m[j][k];}
+ }
+ return m.map(r=>r[n]);
+}
+function sharedState(scored,issued){
+ const z=Array(78).fill(0);
+ for(const r of scored){
+  if(time(r.target)+SHARED_EMBARGO>issued)continue;
+  for(let j=0;j<78;j++){const p=j%4;z[j]=SHARED_DECAY[j]*z[j]+(r.actual-r[MODELS[p]])/1000/Math.sqrt(SHARED_COUNT[p]);}
+ }
+ return z;
+}
+function sharedFit(scored,features,indices,key){
+ const yy=indices.map(i=>(scored[i].actual-scored[i][key])/1000),avg=mean(yy);
+ const mu=Array.from({length:78},(_,j)=>mean(indices.map(i=>features[i][j])));
+ const x=indices.map(i=>features[i].map((v,j)=>v-mu[j]));
+ const gram=x.map((v,i)=>x.map((w,j)=>sharedDot(v,w)+(i===j?3:0)));
+ const alpha=sharedSolve(gram,yy.map(v=>v-avg));
+ const weights=Array.from({length:78},(_,j)=>alpha.reduce((s,a,i)=>s+a*x[i][j],0));
+ return {weights_78:weights,intercept_1000:avg-sharedDot(weights,mu),
+         train_count:indices.length,train_last_target:scored[indices.at(-1)].target};
+}
+const sharedPredict=(fit,z,raw)=>Math.max(0,raw+1000*(fit.intercept_1000+sharedDot(fit.weights_78,z)));
+export function runSharedMemoryReplay(card){
+ const all=rowsFromScorecard(card),scored=all.filter(r=>r.actual!==null),pending=all.filter(r=>r.actual===null);
+ if(scored.length<12)throw Error('At least 12 scored cases required for shared-memory replay');
+ const features=scored.map(r=>sharedState(scored,time(r.issued)));
+ const eligible=issued=>scored.map((_,i)=>i).filter(i=>time(scored[i].target)+SHARED_EMBARGO<=issued);
+ const folds=[];
+ for(const i of scored.map((_,j)=>j).slice(Math.floor(scored.length*.8))){
+  const r=scored[i],train=eligible(time(r.issued));if(train.length<8)continue;
+  const predictions=Object.fromEntries(MODELS.map(key=>[key,sharedPredict(sharedFit(scored,features,train,key),features[i],r[key])]));
+  folds.push({target:r.target,issued:r.issued,tick:r.tick,actual:r.actual,
+              train_count:train.length,train_last_target:scored[train.at(-1)].target,predictions});
+ }
+ if(!folds.length)throw Error('No issue-time-eligible shared-memory evaluation folds');
+ const metrics=Object.fromEntries(MODELS.map(key=>{
+  const raw=folds.map(f=>scored.find(r=>r.target===f.target)[key]-f.actual);
+  const trained=folds.map(f=>f.predictions[key]-f.actual);
+  return [key,{cases:folds.length,baseline_mae:mean(raw.map(Math.abs)),
+               shared78_mae:mean(trained.map(Math.abs)),
+               shared78_rmse:Math.sqrt(mean(trained.map(v=>v*v)))}];
+ }));
+ const available=eligible(time(card.as_of_utc));
+ const learners=available.length>=8?Object.fromEntries(MODELS.map(key=>[key,sharedFit(scored,features,available,key)])):{};
+ const next=pending.filter(r=>time(r.target)>time(card.as_of_utc)).at(-1);
+ let current=null;
+ if(next){const train=eligible(time(next.issued));if(train.length>=8){
+  const z=sharedState(scored,time(next.issued));
+  current={issued:next.issued,target:next.target,tick:next.tick,train_count:train.length,
+           train_last_target:scored[train.at(-1)].target,
+           predictions:Object.fromEntries(MODELS.map(key=>[key,sharedPredict(sharedFit(scored,features,train,key),z,next[key])])),
+           status:'historical research replay; not a precommitted E5 forecast'};
+ }}
+ return {schema:'CITY-E47-SHARED-MEMORY-REPLAY-1',dimension:78,protected_dimension:47,
+         shell_multiplicities:[1,9,28,27,13],spectral_radius:15/17,publishers:[...MODELS],
+         scored_window:scored.length,folds,metrics,learners,current,
+         scope:'Read-only four-predictor historical research replay; diagonal 78D Casimir-complement memory; four independently fitted ridge readouts. No sealed predictor mutation, full-carrier quantum run, remote silo write, new agent or process-isolation guarantee.',
+         qualification:'Target+1h is an assumed release proxy, not verified label publication time. Retrospective accuracy is not prospective validation.'};
 }
