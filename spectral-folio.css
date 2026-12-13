@@ -72,3 +72,16 @@
     body :is(article,section,main)>table:not([role=grid]) {display:block;overflow-x:auto}
   }
 }
+@media screen and (max-width:640px) {
+ body .shell .packet,body main footer,body main .hero,body main .note,body main code {
+   overflow-wrap:anywhere;word-break:normal;white-space:normal;
+ }
+ body main pre code {white-space:pre}
+ body main .packet,body main .note,body main .hero,body main footer {max-width:100%;box-sizing:border-box;overflow-x:auto}
+ body .panel .sectors,body .panel .two {grid-template-columns:minmax(0,1fr);max-width:100%;overflow-x:auto}
+ body main section div:has(>table) {max-width:100%;min-width:0;overflow-x:auto}
+}
+
+@media screen {
+  body .memory-rail i,body .pipeline-arrow,body .equation-band span {color:#4c615b}
+}
