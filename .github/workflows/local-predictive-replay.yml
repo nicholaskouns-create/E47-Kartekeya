@@ -5,6 +5,8 @@ on:
     paths:
       - 'website/interfaces/observatory/predictive.mjs'
       - 'website/interfaces/observatory/predictive.test.mjs'
+      - 'website/interfaces/observatory/predictive-browser.mjs'
+      - 'website/interfaces/observatory/index.html'
       - 'website/interfaces/observatory/grid-training-snapshot.json'
       - '.github/workflows/local-predictive-replay.yml'
   workflow_dispatch:
@@ -18,6 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node --check website/interfaces/observatory/predictive-browser.mjs
       - run: node website/interfaces/observatory/predictive.test.mjs --write
       - uses: actions/upload-artifact@v4
         with:

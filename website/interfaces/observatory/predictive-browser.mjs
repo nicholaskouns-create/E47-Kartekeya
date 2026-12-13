@@ -15,7 +15,7 @@ export function mountPredictive(root){
  if(!root)return;const $=id=>root.querySelector('[data-predictive="'+id+'"]');
  const status=$('status'),body=$('rows'),input=$('input'),output=$('output');
  const td=(tr,v)=>{let e=document.createElement('td');e.textContent=v;tr.append(e);};
- function show(r){status.textContent=r.scored_count+' scored cases · '+r.folds.length+' chronological test cases · '+r.source.mode+' · '+r.source.as_of_utc;body.replaceChildren();for(const [k,m] of Object.entries(r.metrics)){let tr=document.createElement('tr');td(tr,names[k]??k);td(tr,m.mae.toFixed(1));td(tr,m.rmse.toFixed(1));body.append(tr);}
+ function show(r){status.textContent=r.scored_count+' scored cases · '+r.folds.length+' chronological test cases · '+r.source.mode+' · '+r.source.as_of_utc;body.replaceChildren();for(const [k,m] of Object.entries(r.metrics)){let tr=document.createElement('tr');td(tr,names[k]??k);td(tr,m.mae.toFixed(1));td(tr,m.rmse.toFixed(1));body.append(tr);}for(const [k,m] of Object.entries(r.shared_memory?.metrics??{})){let tr=document.createElement('tr');td(tr,'Shared Q78 · '+(names[k]??k)+' (historical replay)');td(tr,m.shared78_mae.toFixed(1));td(tr,m.shared78_rmse.toFixed(1));body.append(tr);}
  input.value=r.current?JSON.stringify({issued:r.current.issued,target:r.current.target,tick:r.current.tick,...r.current.inputs},null,2):'No pending target at scorecard time.';
  output.value=JSON.stringify(r.current??{status:'No pending target available'},null,2);
  $('download').disabled=false;$('norm').textContent='47D simulation · max norm error '+r.max_quantum_norm_error.toExponential(2);
