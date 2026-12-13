@@ -108,19 +108,23 @@ export function runSharedMemoryReplay(card){
  const all=rowsFromScorecard(card),scored=all.filter(r=>r.actual!==null),pending=all.filter(r=>r.actual===null);
  if(scored.length<12)throw Error('At least 12 scored cases required for shared-memory replay');
  const features=scored.map(r=>sharedState(scored,time(r.issued)));
+ const ownFeatures=Object.fromEntries(MODELS.map((key,p)=>[key,features.map(z=>z.map((v,j)=>j%4===p?v:0))]));
  const eligible=issued=>scored.map((_,i)=>i).filter(i=>time(scored[i].target)+SHARED_EMBARGO<=issued);
  const folds=[];
  for(const i of scored.map((_,j)=>j).slice(Math.floor(scored.length*.8))){
   const r=scored[i],train=eligible(time(r.issued));if(train.length<8)continue;
   const predictions=Object.fromEntries(MODELS.map(key=>[key,sharedPredict(sharedFit(scored,features,train,key),features[i],r[key])]));
+  const own_only_predictions=Object.fromEntries(MODELS.map(key=>[key,sharedPredict(sharedFit(scored,ownFeatures[key],train,key),ownFeatures[key][i],r[key])]));
   folds.push({target:r.target,issued:r.issued,tick:r.tick,actual:r.actual,
-              train_count:train.length,train_last_target:scored[train.at(-1)].target,predictions});
+              train_count:train.length,train_last_target:scored[train.at(-1)].target,predictions,own_only_predictions});
  }
  if(!folds.length)throw Error('No issue-time-eligible shared-memory evaluation folds');
  const metrics=Object.fromEntries(MODELS.map(key=>{
   const raw=folds.map(f=>scored.find(r=>r.target===f.target)[key]-f.actual);
   const trained=folds.map(f=>f.predictions[key]-f.actual);
+  const own=folds.map(f=>f.own_only_predictions[key]-f.actual);
   return [key,{cases:folds.length,baseline_mae:mean(raw.map(Math.abs)),
+               own_only_mae:mean(own.map(Math.abs)),
                shared78_mae:mean(trained.map(Math.abs)),
                shared78_rmse:Math.sqrt(mean(trained.map(v=>v*v)))}];
  }));
