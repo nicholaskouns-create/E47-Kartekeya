@@ -15,6 +15,8 @@ assert.equal(shared.spectral_radius,15/17);
 assert.deepEqual(shared.publishers,['candidate','temporal_linear','e47_memory','persistence']);
 for(const [key,model] of Object.entries(shared.learners)){assert.equal(model.weights_78.length,78,key);assert.ok(model.weights_78.every(Number.isFinite),key);assert.ok(Number.isFinite(model.intercept_1000));}
 for(const f of shared.folds){assert.ok(Date.parse(f.train_last_target)+3600000<=Date.parse(f.issued));assert.ok(Object.values(f.predictions).every(Number.isFinite));}
+for(const f of shared.folds)assert.ok(Object.values(f.own_only_predictions).every(Number.isFinite));
+for(const m of Object.values(shared.metrics))assert.ok(Number.isFinite(m.own_only_mae));
 const tampered=structuredClone(snap.scorecard);
 tampered.recent.filter(x=>x.status==='scored').sort((a,b)=>Date.parse(a.target)-Date.parse(b.target)).at(-1).actual='999999';
 assert.deepEqual(runTraining(tampered,carrier,{mode:'committed snapshot',git_blob_sha:snap.git_blob_sha}).shared_memory.folds[0],shared.folds[0],'later label must not affect earlier prediction');
