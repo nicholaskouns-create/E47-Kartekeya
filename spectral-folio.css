@@ -85,3 +85,8 @@
 @media screen {
   body .memory-rail i,body .pipeline-arrow,body .equation-band span {color:#4c615b}
 }
+@media screen and (max-width:640px) {
+  body .tools :is(input,select,button) {min-width:0;max-width:100%;box-sizing:border-box}
+}
+body [data-e2-contract] :is(span,a) {color:#99f4cc!important}
+body [data-e2-contract] {color:#f6f4ed!important}
