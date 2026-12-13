@@ -7,6 +7,7 @@ export async function refreshPredictive(){
  if(busy)return busy;
  busy=(async()=>{let card,source;try{const raw=await read(SOURCE);card=JSON.parse(raw);source={mode:'live public scorecard'};if(card.schema!=='GRID-E5-scorecard-v1')throw Error('schema');}catch(e){const x=JSON.parse(await read(snapshot));card=x.scorecard;source={mode:'committed snapshot',git_blob_sha:x.git_blob_sha};}
  const out=runTraining(card,await loadCarrier(),source);last=out;
+ void import('https://nicholaskouns-create.github.io/latent/circuit.mjs').then(m=>{m.mountCircuit(document.getElementById('predictive-fabric'),'GRID');m.publish('GRID',out);}).catch(()=>{});
  if(typeof window!=='undefined')window.dispatchEvent(new CustomEvent('city:predictive-receipt',{detail:structuredClone(out)}));return structuredClone(out);
  })().finally(()=>{busy=null;});return busy;
 }
