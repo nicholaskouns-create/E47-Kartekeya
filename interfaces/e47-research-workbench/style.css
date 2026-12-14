@@ -779,3 +779,6 @@ code {
     font-size:25px;
   }
 }
+
+/* Spectral Folio imprint: beside the fixed sidebar on wide screens, aligned with the shell. */
+@media(min-width:821px){body>.sf-imprint{width:auto;margin-left:calc(var(--sidebar) + 34px);margin-right:34px}}
