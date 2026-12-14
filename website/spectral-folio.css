@@ -90,3 +90,7 @@
 }
 body [data-e2-contract] :is(span,a) {color:#99f4cc!important}
 body [data-e2-contract] {color:#f6f4ed!important}
+
+@media screen {
+  body:has(>a[style*="position:fixed"][style*="right:12px"][style*="top:12px"]) .sf-imprint{padding-right:max(0px,calc(90px - (100vw - min(1180px,100vw - 36px))/2))}
+}
