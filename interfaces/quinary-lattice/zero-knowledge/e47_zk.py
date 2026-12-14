@@ -28,7 +28,25 @@ def mv(M,x):
 def mask(n): return np.array([secrets.randbelow(q) for _ in range(n)],dtype=np.int64)
 def swaps(n): return np.array([secrets.randbits(1) for _ in range(n)],dtype=np.int64)
 def perm(x,s): return x.reshape(-1,2)[np.arange(len(s))[:,None],np.stack([s,1-s],axis=1)].reshape(-1)
-def enc(*a): return b''.join(np.asarray(x,dtype='<u4').tobytes() for x in a)
+def enc(*a):
+    return b''.join(canonical(x,np.shape(x)).astype('<u4').tobytes() for x in a)
+def dec(data,count):
+    if type(count) is not int or count<0 or not isinstance(data,bytes) or len(data)!=4*count:
+        raise ValueError('noncanonical field length')
+    return canonical(np.frombuffer(data,dtype='<u4'),(count,))
+def serialization_regression():
+    x=np.array([0,1,q-1],dtype=np.uint64)
+    assert enc(x)==b'\x00\x00\x00\x00\x01\x00\x00\x00'+(q-1).to_bytes(4,'little')
+    assert np.array_equal(dec(enc(x),3),x)
+    assert enc(x[:1],x[1:])==enc(x)
+    for bad in ([-1],[q],[2**32],[1.0],[True],np.array([2**64-1],dtype=np.uint64)):
+        try: enc(bad)
+        except ValueError: pass
+        else: raise AssertionError('invalid field encoding accepted')
+    for bad in (b'',b'\x00'*5,q.to_bytes(4,'little'),b'\xff'*4):
+        try: dec(bad,1)
+        except ValueError: pass
+        else: raise AssertionError('invalid field decoding accepted')
 def valid(z): return np.all((z==0)|(z==1)) and np.all(z.reshape(-1,2).sum(axis=1)==1)
 def G(seed): return int.from_bytes(hashlib.shake_256(b'E47-NAOR-PRG-v1\0'+seed).digest(96),'little')
 class Naor:
@@ -108,6 +126,7 @@ def instance():
     return M,t,w
 
 def run():
+    serialization_regression()
     M,t,w=instance(); com=DemoHash(); counts={'honest':0,'simulated':0,'tamper_rejected':0};
     for i in range(219):
         one=SingleUseRound(M,w,com); C=one.commitments; b=secrets.randbelow(3); resp=one.answer(b); assert verify(M,t,C,b,resp,com);counts['honest']+=1
