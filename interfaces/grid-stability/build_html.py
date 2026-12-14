@@ -3,8 +3,8 @@
 import json
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent
-agg = json.loads((ROOT / "aggregates.json").read_text())
-res = json.loads((ROOT / "results.json").read_text())
+agg = json.loads((ROOT / "aggregates.json").read_text(encoding="utf-8"))
+res = json.loads((ROOT / "results.json").read_text(encoding="utf-8"))
 keep = ("code", "name", "f0", "cap_mw", "sync_avg_mw", "ibr_avg_mw", "E_disp_mws", "E_inst_mws", "E_low_mws", "E_high_mws", "dPmax_mw", "dPmax_plant", "dPmax_fuel", "ibr_share_energy", "flag")
 areas = [{k: r[k] for k in keep if k in r} for r in agg["areas"] if r["E_disp_mws"] > 0]
 b = res["bounds"]
@@ -16,12 +16,27 @@ summary = dict(status=res["status"], per=res["summary"], gbr=res["gbr_consistenc
                validator_sha256=res["environment"]["validator_sha256"], generated=res["generated"],
                gppd_sha256=res["provenance"]["gppd"]["sha256"])
 H = {k: v for k, v in res["assumptions"]["H_per_fuel_s"].items() if v["central"] > 0}
-data = json.dumps(dict(areas=areas, summary=summary, H=H), separators=(",", ":"))
+# Match the published payload: integral floats use integer JSON notation.
+# Preserve key order, nonintegral values and literal Unicode.
+def compact_numbers(value):
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    if isinstance(value, dict):
+        return {k: compact_numbers(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [compact_numbers(v) for v in value]
+    return value
+
+payload = compact_numbers(dict(areas=areas, summary=summary, H=H))
+data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
 
 TITLE = "Grid stability instrument · RoCoF, Δf∞, Eₖᵢₙ, N−1, Hₑff"
 DESC = "Frequency-stability bounds applied to the WRI Global Power Plant Database: inertia per country, RoCoF limit, steady-state deviation, kinetic energy, inverter share, N−1 LODF."
 html = r"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__TITLE__</title>
+<!-- AIMS local share metadata -->
+<link rel="icon" type="image/svg+xml" href="../../assets/share/favicon.svg">
+
 <meta name="description" content="__DESC__">
 <meta property="og:type" content="website"><meta property="og:site_name" content="The Mathematical City"><meta property="og:title" content="__TITLE__"><meta property="og:description" content="__DESC__"><meta property="og:url" content="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/grid-stability/"><meta property="og:image" content="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/grid-stability/og-image.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Share card for the Grid Stability Instrument: E47, 9 certified power-grid stability bounds, 9 / 9 validator checks PASS, GB RoCoF envelope 0.44 Hz/s at its upper end, critical clearing time 216 ms, 16 / 16 measured NESO GB events inside the GPPD-based GB envelope, and a model frequency trace for Great Britain."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="__TITLE__"><meta name="twitter:description" content="__DESC__"><meta name="twitter:image" content="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/grid-stability/og-image.png"><meta name="twitter:image:alt" content="Share card for the Grid Stability Instrument: E47, 9 certified power-grid stability bounds, 9 / 9 validator checks PASS, GB RoCoF envelope 0.44 Hz/s at its upper end, critical clearing time 216 ms, 16 / 16 measured NESO GB events inside the GPPD-based GB envelope, and a model frequency trace for Great Britain.">
 <style>
@@ -35,6 +50,8 @@ table{border-collapse:collapse;font-size:.92rem;width:100%}td,th{border-bottom:1
 canvas{display:block;width:100%;height:220px;border:1px solid #8886}code{font-size:.9em}
 #mtab td,#mtab th{white-space:nowrap}
 </style>
+
+<link rel="stylesheet" href="../../spectral-folio.css">
 <main data-evidence-class="E1">
 <h1>Grid stability instrument</h1>
 <p class="muted"><a href="observatory.html"><b>Open Observed Dynamics</b> — measured replay, live ERCOT telemetry, parameter fitting, Radar exchange and E₄₇ research</a></p>
@@ -183,5 +200,6 @@ const gb=D.areas.findIndex(a=>a.code=='GBR');sel.value=gb>=0?gb:0;pickArea();
 </html>
 """
 html = html.replace("__TITLE__", TITLE).replace("__DESC__", DESC).replace("__DATA__", data.replace("</", "<\\/"))
-(ROOT / "index.html").write_text(html)
-print("index.html", len(html), "bytes,", len(areas), "areas")
+output = html.encode("utf-8")
+(ROOT / "index.html").write_bytes(output)
+print("index.html", len(output), "bytes,", len(areas), "areas")
