@@ -44,3 +44,6 @@ Native transport execution: OpenSSL 3.5.5, ML-DSA-65, ML-KEM-768, HKDF-SHA256 an
 
 ## Single-use protocol regression · 8 December 2026
 The single-use reference round now consumes its state under a thread lock. A local regression using the patched archived implementation passed all 32 simultaneous three-challenge trials, with exactly one response per first message. Mixed signed/unsigned field values are normalized to canonical integers before arithmetic. The ordinary prover path uses single-use rounds; deliberate extraction demonstrations remain separate. These are reference implementation repairs; distributed session persistence remains an independent deployment task.
+
+## Canonical field codec
+The Stern reference commitment payload retains four-byte unsigned little-endian coordinates, with 0 ≤ x < q. The encoder checks integer dtype and field bounds before conversion; the decoder requires an exact externally specified coordinate count and rejects out-of-field words. The regression covers boundary values, malformed lengths and invalid integer representations. This codec is not a complete network transcript parser or session-binding mechanism; existing fixed protocol dimensions determine payload boundaries.
