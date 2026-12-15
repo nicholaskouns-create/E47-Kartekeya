@@ -24,3 +24,6 @@ coqc E47VariationalAndProjector.v
 The Lean/Coq commands are supplied for independent replay. Those compiler commands were not executed in this authoring session. The scalar variational statements are integer-arithmetic variants; earlier real variants require a real-number library. In the Lean file the universal identity is checked coefficientwise, not yet lifted as a theorem about arbitrary commutative rings.
 
 [Published page](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/e47-exact-projector/) · [Quantum physics portal](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/quantum-physics/) · [Quantum information](../quantum_information/README.md).
+
+## Exact Gram-metric addendum · 2026-12-15
+[Proof and executed certificate](GRAM_METRIC.md) — the rational Gram determinant has square class 42; no F=ℚ(√6) orthonormal basis exists for E₄₇. Exact weighted coordinates remain available.

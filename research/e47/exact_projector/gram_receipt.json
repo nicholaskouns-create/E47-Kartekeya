@@ -1,0 +1,154 @@
+{
+  "field": "Q(sqrt(6))",
+  "basis": "pivot columns of rational projector P_prime, lifted by D=diag(1/sqrt(binomial product))",
+  "rank": 47,
+  "blocks": [
+    {
+      "weight": -6,
+      "rank": 0,
+      "pivots": [],
+      "gram_det": "1"
+    },
+    {
+      "weight": -5,
+      "rank": 2,
+      "pivots": [
+        99,
+        119
+      ],
+      "gram_det": "1/48"
+    },
+    {
+      "weight": -4,
+      "rank": 2,
+      "pivots": [
+        74,
+        94
+      ],
+      "gram_det": "1/1200"
+    },
+    {
+      "weight": -3,
+      "rank": 2,
+      "pivots": [
+        49,
+        69
+      ],
+      "gram_det": "1/10800"
+    },
+    {
+      "weight": -2,
+      "rank": 7,
+      "pivots": [
+        24,
+        44,
+        48,
+        64,
+        68,
+        84,
+        104
+      ],
+      "gram_det": "1/409677004800"
+    },
+    {
+      "weight": -1,
+      "rank": 7,
+      "pivots": [
+        19,
+        23,
+        39,
+        43,
+        47,
+        59,
+        79
+      ],
+      "gram_det": "1/728314675200"
+    },
+    {
+      "weight": 0,
+      "rank": 7,
+      "pivots": [
+        14,
+        18,
+        22,
+        34,
+        38,
+        42,
+        54
+      ],
+      "gram_det": "1/2141245145088"
+    },
+    {
+      "weight": 1,
+      "rank": 7,
+      "pivots": [
+        9,
+        13,
+        17,
+        21,
+        29,
+        33,
+        37
+      ],
+      "gram_det": "1/1427496763392"
+    },
+    {
+      "weight": 2,
+      "rank": 7,
+      "pivots": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        28,
+        32
+      ],
+      "gram_det": "1/409677004800"
+    },
+    {
+      "weight": 3,
+      "rank": 2,
+      "pivots": [
+        3,
+        7
+      ],
+      "gram_det": "1/10800"
+    },
+    {
+      "weight": 4,
+      "rank": 2,
+      "pivots": [
+        2,
+        6
+      ],
+      "gram_det": "1/1200"
+    },
+    {
+      "weight": 5,
+      "rank": 2,
+      "pivots": [
+        1,
+        5
+      ],
+      "gram_det": "1/48"
+    },
+    {
+      "weight": 6,
+      "rank": 0,
+      "pivots": [],
+      "gram_det": "1"
+    }
+  ],
+  "gram_det": "1/144589327414060983994723647446663433889636913126838174802457395200000000000000",
+  "factorization": {
+    "2": -115,
+    "3": -35,
+    "5": -14,
+    "7": -19
+  },
+  "rational_square_class": 42,
+  "gram_projector_identity": true,
+  "orthonormal_basis_over_Qsqrt6": false,
+  "required_extension_contains_sqrt7": true
+}
