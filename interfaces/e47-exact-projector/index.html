@@ -72,5 +72,19 @@ U₄₇² = I, U₄₇†U₄₇ = I</pre>
 <tr><td>Quantum hardware</td><td>Not executed; spectral-unitary identity only</td></tr>
 </tbody></table>
 <p class="status">Evidence classes remain separate: exact polynomial computation is demonstrated; compiler acceptance and axiom-printout need actual Lean/Coq execution; no quantum hardware claims are made.</p>
+<section id="gram-metric" aria-labelledby="gram-metric-title">
+<h2 id="gram-metric-title">Ⅵ · Exact Gram metric</h2>
+<p class="ey">15 December 2026 · Quadratic number field</p>
+<p>The exact projector belongs to ℚ(√6), but its image admits no orthonormal basis over that field. The explicit rational weight-basis calculation gives rank 47 and Gram determinant square class 42.</p>
+<pre>F = ℚ(√6)
+B = DB′,  G = BᵀB = B′ᵀWB′
+det G = 2⁻¹¹⁵ · 3⁻³⁵ · 5⁻¹⁴ · 7⁻¹⁹
+[det G] = [42]
+∄ U ∈ F¹²⁵ˣ⁴⁷ : UᵀU = I₄₇ ∧ UUᵀ = P
+P = B G⁻¹ Bᵀ
+P′ = B′ G⁻¹ B′ᵀ W</pre>
+<p>If B=US, then det G=(det S)². But 42 is not a square in F. An extension admitting an orthonormal basis must contain √7; sufficiency is not asserted. The determinant magnitude is specific to the deposited pivot-column basis, while the obstruction is intrinsic. Exact Gram coordinates preserve the original number field without requiring orthonormalization.</p>
+<div class="source"><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/exact_projector/GRAM_METRIC.md">Complete proof</a><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/exact_projector/validate_gram.py">Executed exact validator</a><a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/exact_projector/gram_receipt.json">13 weight-block receipt</a><a href="https://nicholaskouns-create.github.io/Identity/leri/universal-invariant/">Universal invariant</a></div>
+<p class="status">Exact rational execution and analytic deduction. The new Gram obstruction has not been compiled in Lean or Coq. Existing <a href="https://github.com/nicholaskouns-create/Identity/actions/runs/44995508705">Coq kernel</a>, <a href="https://github.com/nicholaskouns-create/Identity/actions/runs/40100538743">Lean matrix</a>, and <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/actions/runs/46739663494">Qiskit synthesis</a> receipts retain their original scopes.</p></section>
 <footer><a href="../quantum-physics/">Return to quantum formalism</a> · <a href="../e47-qec/">E₄₇ quantum information</a> · <a href="../../">Mathematical City</a></footer><aside aria-label="Universal invariant theorem" style="margin:22px 0;padding:18px;border:1px solid #07605c;border-radius:10px"><strong>𝔼₄₇ · Universal Invariant &amp; Rational Coupling Theorem</strong><p>Fivefold spectral projector · 47/125 · 15/17 · π² cancellation · 39/100 · eight-qubit NumPy validation.</p><a href="../e47-universal-invariant/">Read the full Unicode proof and reproduce its numerical certificate</a></aside>
 </main></body></html>
