@@ -1,0 +1,36 @@
+name: BĀRÛ Spectral Folio v5 share cards
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build_baru_share.py'
+      - 'scripts/spectral_folio_texts/baru-v5.json'
+      - '.github/workflows/baru-share-cards.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y fonts-dejavu-core fonts-dejavu-extra libcairo2
+      - run: python -m pip install cairocffi Pillow fonttools
+      - run: python scripts/build_baru_share.py
+      - name: Commit only the two rendered cards and their metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add website/assets/share/sf-v5-38b883ee12328f17ee5e.png website/assets/share/sf-v5-2d4d25cb8241b21f7ff4.png website/interfaces/baru/index.html website/interfaces/baru/dossier.html website/share-cards/all/index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Render BĀRÛ Spectral Folio v5 PNGs and attach share metadata"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+          gh workflow run pages.yml --ref main

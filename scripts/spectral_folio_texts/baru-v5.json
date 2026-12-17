@@ -1,0 +1,28 @@
+{
+  "baru": {
+    "title": "BĀRÛ",
+    "deck": "The geometry of divination: anatomy, conditional grammar and invariant operators",
+    "facts": "Morphology · omen predicates · consistency kernel",
+    "kicker": "MORPHOLOGY TO GRAMMAR",
+    "foot": "ANATOMY → OPERATOR",
+    "sub": "SCHEMATIC RELATION",
+    "motif": "baru",
+    "collection": "HUMANITIES",
+    "alt": "Spectral Folio card for BĀRÛ: a schematic intestinal coil transforms through an arrow into a network of connected interpretation states.",
+    "page": "interfaces/baru/index.html",
+    "file": "sf-v5-38b883ee12328f17ee5e.png"
+  },
+  "baru-dossier": {
+    "title": "BĀRÛ · Critical Dossier",
+    "deck": "Uruk, Sumer and Babylon: inscriptions, witnesses and mathematical reconstructions",
+    "facts": "Artifact · inscription · collation · formal analysis",
+    "kicker": "SOURCE APPARATUS",
+    "foot": "WITNESS → READING → PROOF",
+    "sub": "SCHEMATIC DOSSIER",
+    "motif": "dossier",
+    "collection": "HUMANITIES",
+    "alt": "Spectral Folio card for the BĀRÛ critical dossier: three stacked schematic stages for a clay tablet, its inscription, and a relational proof.",
+    "page": "interfaces/baru/dossier.html",
+    "file": "sf-v5-2d4d25cb8241b21f7ff4.png"
+  }
+}
