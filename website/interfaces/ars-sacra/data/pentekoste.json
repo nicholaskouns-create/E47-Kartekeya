@@ -1,0 +1,240 @@
+{
+  "schema": "ars-sacra-pentekoste-v1",
+  "date": "2026-12-17",
+  "scope": "Source-critical comparative chronology; normalized excerpts, not diplomatic transcriptions. The mathematical model is modern and does not establish a single historical transmission chain.",
+  "sources": [
+    {
+      "id": "LEV",
+      "date": "Hebrew Bible",
+      "ref": "Leviticus 23:15–21; Deuteronomy 16:9–12",
+      "lang": "Hebrew",
+      "excerpt": "שֶׁבַע שַׁבָּתוֹת תְּמִימֹת",
+      "gloss": "Seven complete weeks/Sabbaths.",
+      "note": "Count fifty days; Feast of Weeks (Shavuot). Jewish reckoning and Christian inclusive Easter reckoning are distinct; do not identify their calendar dates or theological meaning.",
+      "url": "https://bible.usccb.org/bible/leviticus/23",
+      "extra": "https://www.sefaria.org/Leviticus.23.15-16"
+    },
+    {
+      "id": "ACT",
+      "date": "First century CE",
+      "ref": "Acts 2:1–13; 2:17–21",
+      "lang": "Greek",
+      "excerpt": "ἐν τῷ συμπληροῦσθαι τὴν ἡμέραν τῆς πεντηκοστῆς",
+      "gloss": "When the day of Pentecost was being fulfilled.",
+      "note": "The narrative connects the Jewish feast with the outpouring of the Spirit and multilingual proclamation. Peter cites Joel; this is not a standing-prayer rubric.",
+      "url": "https://bible.usccb.org/bible/acts/2"
+    },
+    {
+      "id": "TER1",
+      "date": "c. 200",
+      "ref": "Tertullian, De oratione 23",
+      "lang": "Latin",
+      "excerpt": null,
+      "gloss": "The period of Pentecost shares the joy of Resurrection-day observance.",
+      "note": "An early North African witness to abstention from kneeling during these times; also reports disagreement about Sabbath practice.",
+      "url": "https://www.newadvent.org/fathers/0322.htm"
+    },
+    {
+      "id": "TER2",
+      "date": "c. 211",
+      "ref": "Tertullian, De corona 3–4",
+      "lang": "Latin",
+      "excerpt": "Eadem immunitate a die Paschae in Pentecosten usque gaudemus.",
+      "gloss": "We rejoice in the same exemption from Easter until Pentecost.",
+      "note": "Sunday and Eastertide abstention from fasting or kneeling; chapter 4 appeals to tradition, custom and faith rather than an explicit scriptural command.",
+      "url": "https://www.tertullian.org/latin/de_corona.htm",
+      "extra": "https://www.newadvent.org/fathers/0304.htm"
+    },
+    {
+      "id": "ORANS",
+      "date": "Second half of third century",
+      "ref": "Priscilla, cubiculum of the Velata, Rome",
+      "lang": "Material witness",
+      "excerpt": null,
+      "gloss": "Standing figure in an orans posture.",
+      "note": "Funerary image of the deceased woman with raised arms. The painting attests a posture motif; neither the date of a depicted prayer nor compliance with Canon 20 follows from the image.",
+      "url": "https://www.catacombeditalia.va/content/archeologiasacra/en/catacombs/by-provinces/rome/catacomb-of-priscilla.html",
+      "extra": "https://www.catacombeditalia.va/content/archeologiasacra/en/publications/catacomba-priscilla1-eng.html"
+    },
+    {
+      "id": "ORANS2",
+      "date": "Late antique Roman funerary corpus",
+      "ref": "Orans imagery, Pontifical Commission of Sacred Archaeology",
+      "lang": "Material witness",
+      "excerpt": null,
+      "gloss": "Deceased person represented in prayer.",
+      "note": "Comparative iconographic register; do not assign an individual fresco a date, location or identity without object-level documentation.",
+      "url": "https://www.catacombeditalia.va/content/archeologiasacra/en/christian-catacombs.html"
+    },
+    {
+      "id": "NIC20",
+      "date": "325",
+      "ref": "Nicaea I, Canon 20",
+      "lang": "Greek",
+      "excerpt": "γόνυ κλίνοντες … ἑστῶτας … τὰς εὐχὰς ἀποδιδόναι τῷ Θεῷ",
+      "gloss": "Bending the knee … standing … to offer prayers to God.",
+      "note": "The synod prescribes standing prayer on the Lord’s Day and during the days of Pentecost for uniform observance. It does not prescribe kneeling on all other days.",
+      "url": "https://philokalia.casa/canons/nicaea-i/20/",
+      "extra": "https://www.newadvent.org/fathers/3801.htm"
+    },
+    {
+      "id": "BAS66",
+      "date": "c. 375",
+      "ref": "Basil of Caesarea, De Spiritu Sancto 27.66",
+      "lang": "Greek",
+      "excerpt": "ἑπτὰ τῆς ἱερᾶς πεντηκοστῆς ἑβδομάδας",
+      "gloss": "The seven weeks of holy Pentecost.",
+      "note": "Basil interprets the first/eighth day, upright prayer and the recurrence of Pentecost as images of Resurrection and the coming age. Kneeling and rising signify fall and restoration. His account of written and unwritten tradition in the same chapter is independently relevant to the history of ecclesiastical knowledge transmission.",
+      "url": "https://www.newadvent.org/fathers/3203.htm",
+      "extra": "https://catholiclibrary.org/library/view?chunk.id=00000093&docId=%2FSynchronized-EN%2FBasilofCaesarea.DeSpirituSancto.en.html"
+    },
+    {
+      "id": "TR90",
+      "date": "691–692",
+      "ref": "Council in Trullo, Canon 90",
+      "lang": "Greek",
+      "excerpt": null,
+      "gloss": "Sunday abstention from kneeling from Saturday evening to Sunday evening.",
+      "note": "Defines liturgical boundaries by the evening entrance. This later Eastern canon clarifies why a midnight-based civil-day model is not a complete account of ritual time.",
+      "url": "https://philokalia.casa/canons/trullo/90/",
+      "extra": "https://www.newadvent.org/fathers/3814.htm"
+    },
+    {
+      "id": "SEQ",
+      "date": "Medieval Latin tradition",
+      "ref": "Veni, Sancte Spiritus",
+      "lang": "Latin",
+      "excerpt": "Veni, Sancte Spiritus, et emitte caelitus lucis tuae radium.",
+      "gloss": "Come, Holy Spirit, and send forth from heaven the radiance of your light.",
+      "note": "Pentecost Mass sequence, distinct from Veni Creator Spiritus and from the Alleluia verse Veni Sancte Spiritus, reple tuorum corda fidelium. Authorship is disputed.",
+      "url": "https://bible.usccb.org/bible/readings/060825-Day.cfm",
+      "extra": "https://cantusdatabase.org/chant/714512/"
+    },
+    {
+      "id": "ORTH",
+      "date": "Later Byzantine practice; contemporary service text",
+      "ref": "Great Vespers of Pentecost",
+      "lang": "Greek / English service edition",
+      "excerpt": null,
+      "gloss": "Kneeling prayers at the Vespers of Pentecost.",
+      "note": "The Greek Orthodox Archdiocese describes this office as the vigil of Monday of the Holy Spirit, usually served immediately after the Sunday Divine Liturgy. Distinguish liturgical evening from clock time.",
+      "url": "https://www.goarch.org/-/the-great-vespers-of-pentecost"
+    },
+    {
+      "id": "CCC",
+      "date": "Modern Catholic reception",
+      "ref": "Catechism §§731–732; General Instruction of the Roman Missal §43",
+      "lang": "Modern teaching",
+      "excerpt": null,
+      "gloss": "The outpouring of the Spirit fulfills the Paschal mystery; present Roman Rite postures have their own rubrics.",
+      "note": "Do not apply the modern mathematical Canon 20 model as an instruction to override current liturgical rubrics.",
+      "url": "https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_three/article_8/v_the_spirit_and_the_church_in_the_last_days.html",
+      "extra": "https://www.usccb.org/prayer-and-worship/the-mass/general-instruction-of-the-roman-missal/girm-chapter-2"
+    }
+  ],
+  "witnesses": [
+    {
+      "shelf": "Vat. gr. 408",
+      "work": "Basil, De Spiritu Sancto",
+      "locator": "ff. 162–228v (work range, not exact chapter 27 folio)",
+      "catalogue": "https://pinakes.irht.cnrs.fr/notices/cote/67039/",
+      "viewer": "https://digi.vatlib.it/view/MSS_Vat.gr.408",
+      "status": "Catalogue locator; verse/line collation outstanding"
+    },
+    {
+      "shelf": "Vat. gr. 2209",
+      "work": "Basil, De Spiritu Sancto",
+      "locator": "ff. 206v–242v (work range)",
+      "catalogue": "https://pinakes.irht.cnrs.fr/notices/cote/68840/",
+      "viewer": "https://digi.vatlib.it/view/MSS_Vat.gr.2209",
+      "status": "Catalogue locator; exact §66 folio outstanding"
+    },
+    {
+      "shelf": "Vat. gr. 843",
+      "work": "Basil, De Spiritu Sancto",
+      "locator": "ff. 83–84v, 106–110v (catalogued selections; §66 presence unverified)",
+      "catalogue": "https://pinakes.irht.cnrs.fr/notices/cote/67474/",
+      "viewer": "https://digi.vatlib.it/view/MSS_Vat.gr.843",
+      "status": "Comparative excerpt lead"
+    },
+    {
+      "shelf": "Vat. gr. 1209",
+      "work": "Leviticus and Acts",
+      "locator": "Greek biblical witness; exact passage location outstanding",
+      "catalogue": "https://digi.vatlib.it/view/MSS_Vat.gr.1209",
+      "status": "Biblical manuscript lead"
+    },
+    {
+      "shelf": "BL Add MS 14528",
+      "work": "Syriac conciliar corpus",
+      "locator": "Nicene dossier ff. 25v–36v; identify Canon 20 within range",
+      "catalogue": "https://searcharchives.bl.uk/catalog/040-002086194",
+      "status": "Canon 20 diplomatic reading outstanding"
+    },
+    {
+      "shelf": "Columbia Western MS 097",
+      "work": "Veni sancte spiritus et emitte",
+      "locator": "Cantus chant record 714512; verify folio and dating against source catalogue",
+      "catalogue": "https://cantusdatabase.org/chant/714512/",
+      "status": "Medieval sequence witness lead"
+    }
+  ],
+  "lexicon": [
+    [
+      "שָׁבוּעַ",
+      "šābûaʿ",
+      "Week"
+    ],
+    [
+      "שָׁבֻעוֹת",
+      "šāvuʿôt",
+      "Weeks; Jewish feast name"
+    ],
+    [
+      "Πεντηκοστή",
+      "Pentēkostē",
+      "Fiftieth"
+    ],
+    [
+      "Κυριακή",
+      "Kyriakē",
+      "Lord’s Day"
+    ],
+    [
+      "γόνυ κλίνειν",
+      "gony klinein",
+      "Bend the knee"
+    ],
+    [
+      "ἑστῶτας",
+      "hestōtas",
+      "Standing"
+    ],
+    [
+      "αἰών",
+      "aiōn",
+      "Age; eternity in context"
+    ],
+    [
+      "πνεῦμα",
+      "pneuma",
+      "Spirit / breath"
+    ],
+    [
+      "Spiritus",
+      "Latin",
+      "Spirit / breath"
+    ],
+    [
+      "Veni",
+      "Latin imperative",
+      "Come"
+    ]
+  ],
+  "model": {
+    "weekday": "0 = Sunday, 6 = Saturday",
+    "days": "inclusive 1–50, Easter-relative",
+    "rule": "stand iff 1 <= day <= 50 or (day-1) mod 7 = 0; otherwise not specified",
+    "warning": "Civil-day abstraction; Trullo and Pentecost Vespers use liturgical boundaries. Not contemporary ritual instructions."
+  }
+}
