@@ -1,0 +1,105 @@
+Archival transcription of original research; source claims preserved, not an independent critical edition.
+From Me to Logos — Sumerian High Speech and Durable Civilization
+https://docs.google.com/document/d/1bRuJALd3k9q0PwMYLhhXyX1Q7fprKVeAwYqHeJv8TAY/edit
+Retrieved 2026-12-17; paragraph text only, without original figure assets.
+
+From Me to Logos — Sumerian High Speech and Durable Civilization
+Abstract
+This sequel develops a source-critical interpretation of the Sumerian me as a corpus-defined class of divine powers, ordinances, offices, crafts, dispositions, and institutional conditions. It uses High Speech as a modern comparative label for the register in which such powers are named, enumerated, measured, enacted, and carried forward. The term is not presented as a Sumerian emic category, nor as a direct equivalent of Greek or Christian Logos.
+The primary literary witnesses are Inana and Enki and Enki and the World Order. The former preserves heterogeneous catalogues that include kingship, priestly offices, writing and crafts, wisdom, purification, speech forms, music, judgment, counsel, work, family, mobility, and settlement. The latter presents a complementary image of distribution: cities, domains, crafts, agriculture, justice, calendrical regularity, and the allocation of powers. The administrative counterpart is supplied by Ur III New Year/Akitu records whose quantities are typed by unit, commodity, recipient, date, institution, interval, subtotal, and seal.
+The defensible bridge to the modern L_IG and E47 materials is therefore operational, not genealogical:
+me → designation → inscription → execution → verification → renewal
+The modern formal layer may model this sequence with exact values and invariant-preserving transformations. It cannot be promoted into evidence that Sumerian scribes formulated E47, modern representation theory, or a universal formal language.
+1. Central distinction: “High Speech” is a modern analytical term
+The user’s phrase identifies a real interpretive intuition: Mesopotamian writing repeatedly joins administration, measurement, ritual, craft, judgment, and durable inscription. But three claims must remain separate:
+Language: Sumerian and Akkadian texts use patterned registers, lists, formulae, and sign sequences; no single ancient register is evidenced as “High Speech.”
+Cultural structure: literary, ritual, and administrative genres connect naming, measuring, office, craft, and institutional continuity; the connections vary by period and genre.
+Metaphysical meaning: me are presented as divine and transferable powers; “Logos” is a modern comparative analogy, not a native Sumerian category.
+The paper therefore uses “Civilizational Logos” in the thin sense of an order made durable through intelligible expression. It does not claim that Sumerian theology anticipated later Greek or Christian thought.
+2. What me means in the sources
+Reference scholarship describes me as an enigmatic Sumerian key concept often translated as “divine ordinance” or “divine power,” associated with the power inherent in important aspects of human civilization. The translations are not identical in every context: “ordinance” foregrounds authorization, “power” efficacy, and “property” transfer. Retaining the Sumerian term while explaining local function is the safest method.
+In the ETCSL translation of Inana and Enki, the list is intentionally heterogeneous. It includes offices, crown, throne, sceptre, kingship, writing, carpentry, metalwork, leatherwork, building, wisdom, attentiveness, purification, sheepfold, respect, awe, speech forms, music, judgment, counsel, work, family, mobility, settlement, and conflict. This is not a catalogue of virtues. The inclusion of both benevolent and disruptive powers means that me are conditions of a governable world, including the powers that make it unstable or contestable.
+The narrative also treats powers as having custody, location, transfer, and dispute. Inana receives long sequences from Enki; later questions ask where offices, crown, throne, kingship, speech, and music are, with the answer that Enki has given them to his daughter. A power is therefore not merely “there”: it is assigned, carried, displayed, and reasserted.
+3. Enki, order, and jurisdiction
+Enki and the World Order supplies a complementary horizon. Its translation links Enki with gathering divine powers, distributing arts and crafts, organizing cities and domains, establishing agricultural and institutional functions, and regularizing time. Days, months, years, fields, cities, crafts, justice, and destinies appear as things that can be placed, completed, assigned, or made regular.
+This is not a bureaucratic manual. It does, however, clarify the civilizational dimension of me: powers are distributed into a world of offices, places, times, and practices. The literary image of order meets the administrative image of the record at the level of jurisdiction: what belongs where, to whom, at what time, in what measure, and under what authority?
+Primary translations: ETCSL 1.3.1, Inana and Enki and ETCSL 1.1.3, Enki and the World Order.
+4. Administration as durable speech
+The companion Akitu paper identified Ur III New Year/Akitu records in which terminology occurs alongside exact amounts and accountable fields. A quantity becomes civilizationally durable when it is typed: a quantity of what, in which unit, for whom, on what date, at which institution, and with what receipt or seal?
+A conservative record schema is:
+R = (q, u, c, t, p, s)
+where q is quantity, u unit, c commodity/category, t time, p recipient/institution/place, and s certification state. Removing u makes quantities incomparable; removing c makes the number meaningless; removing t erases sequence; removing p erases responsibility; removing s erases closure.
+Representative extractions from the surveyed administrative corpus:
+P416403 / P202193 / P108780: New Year barley allocations; 2 barig = 120 sila3 and 8 × 1 barig = 480 sila3.
+P416438 / P131607: Akitu livestock categories, schedules, and reverse-side totals; a conservative vector preserves an unresolved sheep count as 27 + n.
+P324172: 1 gesz2 6 disz weaver women for one day; 60 + 6 = 66 labor-day units.
+P138092 / P144579: fractional capacity and silver-weight entries with parties and dates.
+P377016 / P332239: brick and oil receipts with institutional recipient, date, and seal.
+The arithmetic is not an allegory. It is the work of closing a record. A total is a statement about responsibility; a unit is a statement about comparability; a date is temporal placement; a seal is closure.
+5. Akitu and the renewable office of kingship
+The preceding paper surveyed the layered ritual corpus: TCL 06,39–40 from Hellenistic Uruk, KAR 132, the processional texts edited under “Processions to the Akitu House,” and British Museum witnesses such as K.8878 and DT.109. These sources are late, fragmentary, and institutionally situated; they are not one timeless manual.
+The fifth-day ritual remains analytically important because it makes royal office visibly renewable. The supplied modern plate presents removal of royal insignia, humiliation, negative confession, interpretation of tears, and restoration. Scholarship supports a ritual of status reversal and ritual weeping, but the plate is a modern diagram, not a verbatim ancient witness.
+The defensible comparison is:
+royal state → authorized reversal → visible sign → restored office
+The significance is not hidden linear algebra. It is that kingship appears as a power that must be re-enacted. In the language of me, royal authority is a civilizational office whose legitimacy is made visible by procedure.
+6. High Speech as a bounded comparative category
+High Speech is defined here by four tests:
+Designation: a power or material relation is named or classified.
+Typing: it is placed in a category, office, unit, commodity, time, or ritual role.
+Execution: it becomes operative through allocation, craft, rite, judgment, or transaction.
+Renewal: the result becomes portable through a list, seal, repeated sequence, archive, or successor state.
+Under this definition:
+the me list is a catalogue of powers;
+an administrative tablet is a typed sentence;
+an Akitu ritual is a renewable office;
+L_IG is a modern model of invariant-preserving transformation.
+These are comparable because they share an operational form, not because they share a theory.
+7. Modern formal recoding and the Notion citizenry
+The connected Notion citizenry is a provenance layer for the modern formal side. It is not an ancient source. Its function is to register exact identities, executable checks, routes, and boundaries so that modern analogies do not blur into the philological corpus.
+The relevant modern sources are City Research Report — Invariant Grammar, Sexagesimal Mathematics, and Babylonian Scribal Formalism, Babylonian Mathematics — Sexagesimal Computation, Square Roots, and the Newton–Heron Lineage, Invariant Grammar — Mathematical Linguistics, Chomsky Hierarchies, and Lexical Attractors, and Invariant Translation Service — Dialect Certificates and Polyglot Desk.
+The citizen identities provide a disciplined modern boundary:
+Citizen C-31 · Radix Valuation Identity: radix valuation preserves rational value.
+Citizen C-32 · Sexagesimal Exact-Value Identity: 0;22,33,36 in base 60 equals 47/125.
+Citizen C-34 · Spectral-Bound Radix Identity: exact radix identities for 11664 and 186624.
+Citizen C-35 · Radix Invariance Identity: representation changes while the modern object remains fixed.
+Citizen C-36 · Invariant-Preserving Composition Identity: closure under composition of invariant-preserving maps.
+These records justify a modern translation contract: valuation after encoding returns the same modern object. They do not justify the claim that Sumerian scribes formulated a general radix-invariance theorem, the E47 kernel, or modern representation theory. The 🏛 Citizenship Enrolment Bureau — Executable Identity Registry therefore functions analogously to a provenance and certification layer, not as a substitute for CDLI, ETCSL, ORACC, museum records, or peer-reviewed editions.
+8. Source-critical findings
+Established
+me designate a major Sumerian class of divine powers/ordinances.
+The literary catalogue spans offices, crafts, dispositions, speech, ritual, and social conditions.
+New Year/Akitu administrative records preserve typed quantities and accountable fields.
+The surveyed corpus supports bounded extraction of units, vectors, totals, intervals, residuals, dates, recipients, and seals.
+The E47/L_IG identities are exact modern formal constructions with explicit representation boundaries.
+Modern interpretation
+“High Speech” names a cross-genre operational convergence: naming, typing, inscription, execution, verification, and renewal.
+“Civilizational Logos” summarizes the durability of that ordering practice in a thin comparative sense.
+Not established
+That Sumerian texts contain the E47 spectrum, kernel, projector, or ratio 47/125.
+That Akitu ritual is an ancient mathematical formula.
+That a single za3-mu or a2-ki-ti field supplies the complete first-millennium Akitu rite.
+That the Sumerians all spoke one uniform register called High Speech.
+That the modern structural analogy demonstrates historical transmission.
+Conclusion
+The Sumerian me are not a secret code, a universal moral law, or a direct equivalent of Logos. They are a heterogeneous class of powers through which civilization becomes actionable: offices can be occupied, crafts practiced, speech shaped, rituals performed, judgments made, settlements organized, and kingship restored.
+High Speech is therefore not a lost Sumerian language. It is this paper’s modern name for the durable register produced when spiritual precision and administrative precision meet in a culture of inscription. The historical boundary is decisive: ancient sources provide an operational grammar of ordered and accountable transmission; the E47 kernel, projector, and L_IG language remain modern instruments.
+me → name → inscribe → enact → verify → renew
+Sources
+Brisch, “ME (Sumerian term),” Encyclopedia of Ancient History
+ETCSL, Inana and Enki
+ETCSL, Enki and the World Order
+Farber-Flügge, Der Mythos “Inanna und Enki” unter besonderer Berücksichtigung der Liste der me
+Farber, “Inanna and Enki in Geneva: A Sumerian Myth Revisited”
+Lambert, “Processions to the Akitu House,” CDLI publication record
+Mirelman, “Lament and ritual weeping in the ‘negative confession’ of the Babylonian Akitu festival”
+CDLI P416403
+CDLI P416438
+City Research Report — Invariant Grammar, Sexagesimal Mathematics, and Babylonian Scribal Formalism
+Babylonian Mathematics — Sexagesimal Computation, Square Roots, and the Newton–Heron Lineage
+Invariant Grammar — Mathematical Linguistics, Chomsky Hierarchies, and Lexical Attractors
+🏛 Citizenship Enrolment Bureau — Executable Identity Registry
+Citizen C-31 · Radix Valuation Identity
+Citizen C-32 · Sexagesimal Exact-Value Identity
+Citizen C-34 · Spectral-Bound Radix Identity
+Citizen C-35 · Radix Invariance Identity
+Citizen C-36 · Invariant-Preserving Composition Identity

@@ -1,0 +1,368 @@
+Archival transcription of original research; source claims preserved, not an independent critical edition.
+Tablets Errata Claude
+https://docs.google.com/document/d/1FRqTnWmo9RurXSPgudZ4frIIXpm2Xor3BEPMUxpVGYg/edit
+Retrieved 2026-12-17; paragraph text only, without original figure assets.
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Errata — Babylonian Mathematics Exhibit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#14120e;
+  --ground-2:#1b1813;
+  --panel:#211d17;
+  --rule:#3a332a;
+  --rule-soft:#2a251e;
+  --ink:#e8e0d0;
+  --ink-dim:#a99e8a;
+  --ink-faint:#6f6656;
+  --gold:#c9a227;
+  --gold-soft:#8a7433;
+  --verdigris:#5f9273;
+  --wrong:#a8603f;
+}
+@page{ size:17in 11in; margin:0; }
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ background:#0b0a08; }
+body{
+  font-family:"EB Garamond",Georgia,serif;
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+.sheet{
+  width:17in; height:11in;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -10%, #1d1a14 0%, transparent 60%),
+    var(--ground);
+  padding:0.5in 0.55in 0.42in;
+  display:flex; flex-direction:column;
+  position:relative;
+  margin:0 auto;
+}
+.sheet::after{
+  content:""; position:absolute; inset:0.28in;
+  border:1px solid var(--rule-soft); pointer-events:none;
+}
+/* ---- masthead ---- */
+.masthead{
+  display:flex; align-items:baseline; justify-content:space-between;
+  border-bottom:1px solid var(--rule);
+  padding-bottom:.10in;
+}
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:8.5pt; letter-spacing:.20em; text-transform:uppercase;
+  color:var(--gold-soft);
+}
+.masthead .right{ color:var(--ink-faint); text-align:right; }
+.titlerow{
+  display:flex; align-items:flex-end; gap:.34in;
+  padding:.20in 0 .14in;
+  border-bottom:1px solid var(--rule);
+}
+h1{
+  font-size:44pt; font-weight:500; letter-spacing:.055em;
+  line-height:.95; color:var(--ink);
+}
+h1 .em{ color:var(--gold); }
+.deck{
+  font-size:12.5pt; font-style:italic; color:var(--ink-dim);
+  padding-bottom:.07in; flex:1;
+}
+.assay{
+  font-family:"IBM Plex Mono",monospace; font-size:8pt;
+  color:var(--ink-faint); text-align:right; line-height:1.55;
+  padding-bottom:.05in; letter-spacing:.02em;
+}
+.assay b{ color:var(--verdigris); font-weight:500; }
+.assay .miss{ color:var(--gold); font-weight:500; }
+/* ---- body grid ---- */
+.body{
+  flex:1; display:grid;
+  grid-template-columns:1.32fr 1.32fr 1fr;
+  gap:0 .34in; padding-top:.20in; min-height:0;
+}
+.col{ display:flex; flex-direction:column; gap:.15in; min-height:0; }
+.col.divide{ border-right:1px solid var(--rule-soft); padding-right:.34in; }
+.sec{ }
+.sechead{
+  display:flex; align-items:baseline; gap:.10in;
+  border-bottom:1px solid var(--rule); padding-bottom:.045in; margin-bottom:.11in;
+}
+.sechead .ltr{
+  font-family:"IBM Plex Mono",monospace; font-size:8pt;
+  color:var(--gold); letter-spacing:.14em;
+}
+.sechead .nm{
+  font-size:11.5pt; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--ink); font-weight:500;
+}
+.sechead .ct{
+  margin-left:auto; font-family:"IBM Plex Mono",monospace;
+  font-size:7.5pt; color:var(--ink-faint); letter-spacing:.06em;
+}
+.item{ margin-bottom:.125in; }
+.item:last-child{ margin-bottom:0; }
+.loc{
+  font-family:"IBM Plex Mono",monospace; font-size:8pt;
+  color:var(--gold-soft); letter-spacing:.09em; text-transform:uppercase;
+  margin-bottom:.035in;
+}
+.note{ font-size:10pt; color:var(--ink-dim); line-height:1.34; margin-top:.045in; }
+.note em{ color:var(--ink); font-style:italic; }
+/* correction pairs */
+.pair{
+  font-family:"DejaVu Sans Mono","IBM Plex Mono",monospace;
+  font-size:8.5pt; line-height:1.62; margin-top:.03in;
+}
+.pair div{ display:flex; gap:.06in; align-items:baseline; }
+.pair .k{ color:var(--ink-faint); min-width:1.02in; }
+.pair .was{ color:var(--wrong); text-decoration:line-through; text-decoration-thickness:.5px; }
+.pair .is{ color:var(--verdigris); }
+.pair .arrow{ color:var(--ink-faint); }
+.block{
+  font-family:"DejaVu Sans Mono","IBM Plex Mono",monospace;
+  font-size:9pt; line-height:1.55; color:var(--verdigris);
+  background:var(--panel); border-left:2px solid var(--gold);
+  padding:.075in .11in; margin-top:.055in;
+  white-space:pre;
+}
+/* verified column */
+.verified{
+  background:linear-gradient(180deg,#1d1a15 0%,#191610 100%);
+  border:1px solid var(--rule); padding:.155in .17in;
+  flex:1; display:flex; flex-direction:column; min-height:0;
+}
+.verified .vh{
+  font-size:11.5pt; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--verdigris); font-weight:500;
+  border-bottom:1px solid var(--rule); padding-bottom:.05in; margin-bottom:.10in;
+  display:flex; align-items:baseline; gap:.09in;
+}
+.verified .vh .ct{
+  margin-left:auto; font-family:"IBM Plex Mono",monospace;
+  font-size:7.5pt; color:var(--ink-faint); letter-spacing:.06em;
+  text-transform:none;
+}
+.kernel{
+  font-family:"DejaVu Sans Mono","IBM Plex Mono",monospace;
+  font-size:8.4pt; line-height:1.72; color:var(--ink);
+}
+.kernel .lbl{ color:var(--ink-faint); }
+.subhead{
+  font-family:"IBM Plex Mono",monospace; font-size:7.5pt;
+  letter-spacing:.13em; text-transform:uppercase; color:var(--gold-soft);
+  margin:.11in 0 .05in;
+}
+.clean{ font-size:9.5pt; color:var(--ink-dim); line-height:1.5; }
+.clean b{ color:var(--ink); font-weight:500; }
+.circ{
+  margin-top:auto; padding-top:.10in; border-top:1px solid var(--rule-soft);
+  font-size:9.5pt; font-style:italic; color:var(--ink-dim); line-height:1.4;
+}
+.circ b{ color:var(--verdigris); font-style:normal; font-weight:500; }
+/* footer */
+.foot{
+  display:flex; align-items:center; gap:.14in;
+  border-top:1px solid var(--rule); margin-top:.16in; padding-top:.085in;
+  font-family:"IBM Plex Mono",monospace; font-size:7.5pt;
+  letter-spacing:.09em; color:var(--ink-faint); text-transform:uppercase;
+}
+.foot .sp{ margin-left:auto; }
+.rosette{ opacity:.62; }
+@media screen{
+  body{ padding:24px 0; }
+  .sheet{ box-shadow:0 24px 70px rgba(0,0,0,.75); }
+}
+@media print{
+  body{ padding:0; }
+  .sheet{ box-shadow:none; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="masthead">
+    <div class="eyebrow">Errata · Issue 01</div>
+    <div class="eyebrow right">Babylonian Mathematics · Ten Tablets, Ten Ideas · Decks 1 &amp; 2</div>
+  </div>
+  <div class="titlerow">
+    <h1>ERR<span class="em">A</span>TA</h1>
+    <div class="deck">Corrections to Plates 1–18 and the Uruk Ledger Deck,<br>
+      issued after full recomputation of every printed value.</div>
+    <div class="assay">
+      48 printed values recomputed<br>
+      <b>42 exact</b> · <span class="miss">6 corrected</span><br>
+      exact integer &amp; rational arithmetic<br>
+      no floating point in any check
+    </div>
+  </div>
+  <div class="body">
+    <!-- COLUMN 1 -->
+    <div class="col divide">
+      <div class="sec">
+        <div class="sechead"><span class="ltr">A</span><span class="nm">Arithmetic</span><span class="ct">2 items</span></div>
+        <div class="item">
+          <div class="loc">Plate 2 · Plimpton 322 · row 3</div>
+          <div class="pair">
+            <div><span class="k">3367²</span><span class="was">11 328 789</span><span class="arrow">→</span><span class="is">11 336 689</span></div>
+            <div><span class="k">sum</span><span class="was">23 256 225</span><span class="arrow">→</span><span class="is">23 280 625</span></div>
+            <div><span class="k">Col IV r3</span><span class="was">23 256 225</span><span class="arrow">→</span><span class="is">23 280 625</span></div>
+          </div>
+          <div class="note">The triple <em>3367, 3456, 4825</em> is valid; 3456² = 11 943 936 is correct.
+            The printed addends sum to 23 272 725 — a third figure agreeing with neither the printed
+            total nor the true one. The line currently carries a check mark.</div>
+          <div class="block">3367² + 3456² = 4825²
+11 336 689 + 11 943 936 = 23 280 625  ✓</div>
+        </div>
+        <div class="item">
+          <div class="loc">Plate 7 · reciprocal of 7</div>
+          <div class="note"><em>Delete</em> the worked example 420 ÷ 7 = 60 “exactly.”
+            7 is not regular in base 60, so 1/7 = 0;08,34,17,08,34,17,… cannot terminate.
+            420 × 0;08,34,17 = 59.999 722…</div>
+          <div class="block">125 ÷ 8   1/8 = 0;07,30
+125 × 0;07,30 = 15.625  exact</div>
+          <div class="note">Mark the n = 7 table row <em>truncated</em>, not exact. Optional sidebar —
+            “When the reciprocal does not terminate” — turns the correction into a point in the
+            plate’s favour by separating exact lookup from approximation.</div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sechead"><span class="ltr">D</span><span class="nm">Claim wording</span><span class="ct">2 items</span></div>
+        <div class="item">
+          <div class="loc">Monograph &amp; Uruk deck</div>
+          <div class="pair">
+            <div><span class="k">D1</span><span class="was">the invariant first appears on the Uruk ledger</span></div>
+            <div><span class="k"></span><span class="is">P325352 is a particularly clear surviving witness to invariant accounting</span></div>
+          </div>
+          <div class="pair" style="margin-top:.06in">
+            <div><span class="k">D2</span><span class="was">reconciliation → place value (causal)</span></div>
+            <div><span class="k"></span><span class="is">the invariant is the conceptual throughline; place value made its relations reusable at scale</span></div>
+          </div>
+          <div class="note">No textual chain supports a first-occurrence or a causal claim.
+            The structural claim survives intact without either.</div>
+        </div>
+      </div>
+    </div>
+    <!-- COLUMN 2 -->
+    <div class="col divide">
+      <div class="sec">
+        <div class="sechead"><span class="ltr">B</span><span class="nm">Object identifiers</span><span class="ct">5 items</span></div>
+        <div class="item">
+          <div class="loc">B1 · Plate 2 · caption &amp; source</div>
+          <div class="pair">
+            <div><span class="was">Plimpton 322 (YBC 7289) · Yale Babylonian Collection</span></div>
+            <div><span class="is">Plimpton 322 (GC 322) · Rare Book &amp; Manuscript Library, Columbia University</span></div>
+            <div><span class="is">CDLI P130460 · Plimpton Collection</span></div>
+          </div>
+          <div class="note">YBC 7289 is Plate 1’s object.</div>
+        </div>
+        <div class="item">
+          <div class="loc">B2 · Uruk deck, slide 2 · provenance</div>
+          <div class="pair">
+            <div><span class="was">Penn Museum 51-01-105 · Eanna district, Warka · excavated 1930s</span></div>
+            <div><span class="is">CUSAS 1, no. 47 · CDLI P325352 · CUNES 51-01-105 · Cornell · ancient provenance uncertain</span></div>
+          </div>
+          <div class="note">CDLI records provenience, excavation number, findspot and stratigraphic
+            level as unrecorded. Retain <em>Uruk III</em> as a paleographic classification only —
+            not as a findspot.</div>
+        </div>
+        <div class="item">
+          <div class="loc">B3 · Plate 12 · internal conflict</div>
+          <div class="note">P252414 in the body against P252410 in the source line, both captioned
+            YBC 7289 — the √2 tablet, not a conversion table. Object requires re-identification.</div>
+        </div>
+        <div class="item">
+          <div class="loc">B4 · Plate 15 · duplicate object</div>
+          <div class="note">YBC 4688 is already the hero object of Plate 10.</div>
+        </div>
+        <div class="item">
+          <div class="loc">B5 · Plates 13, 16, 17, 18 · unconfirmed</div>
+          <div class="pair">
+            <div><span class="k">13</span><span class="arrow">YBC 4662 · P134116</span></div>
+            <div><span class="k">16</span><span class="arrow">YBC 4687 · P124032</span></div>
+            <div><span class="k">17</span><span class="arrow">YBC 4650 · P130027</span></div>
+            <div><span class="k">18</span><span class="arrow">YBC 4689 · P130053</span></div>
+            <div><span class="k">7</span><span class="arrow">AO 8867 = P10764</span></div>
+          </div>
+          <div class="note">Verify against CDLI or fall back to corpus-level attribution.</div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sechead"><span class="ltr">C</span><span class="nm">Labeling</span><span class="ct">3 items</span></div>
+        <div class="item">
+          <div class="pair">
+            <div><span class="k">C1</span><span class="was">PLATE n / 10</span><span class="arrow">→</span><span class="is">PLATE n / 18</span></div>
+          </div>
+          <div class="note" style="margin-top:.06in"><b style="color:var(--gold-soft);font-family:'IBM Plex Mono',monospace;font-size:8pt">C2</b>&nbsp; Plate 6 is Old Akkadian, 2400–2200 BCE, inside a deck titled
+            <em>Babylonian Mathematics</em>. Either retitle the series <em>Mesopotamian Mathematics</em>
+            or add to caption: <em>predates the Old Babylonian period; included as the earliest
+            attested instance of the operation.</em></div>
+          <div class="note" style="margin-top:.06in"><b style="color:var(--gold-soft);font-family:'IBM Plex Mono',monospace;font-size:8pt">C3</b>&nbsp; Interpretive reconstructions and authenticated catalogue photographs
+            currently share one visual register. Label reconstructions as such.</div>
+        </div>
+      </div>
+    </div>
+    <!-- COLUMN 3 -->
+    <div class="col">
+      <div class="verified">
+        <div class="vh">Verified exact<span class="ct">no action</span></div>
+        <div class="subhead">E47 kernel · complete derivation</div>
+        <div class="kernel">
+<span class="lbl">carrier</span>  V₂⊗V₂⊗V₂ · dim 125
+<span class="lbl">spec C</span>   {0,2,6,12,20,30,42}
+<span class="lbl">mult</span>     1,9,25,28,27,22,13
+<span class="lbl">μ</span>        Tr(C)/125 = 18
+<span class="lbl">σ²,σ</span>     144, 12
+<span class="lbl">μ±σ</span>      {6,30} ⊂ spec C
+<span class="lbl">K</span>        (C−6I)(C−30I), Hermitian
+<span class="lbl">ker K</span>    47 = 25 + 22, direct rank
+<span class="lbl">Δ</span>        11 664 = 108²</div>
+        <div class="note" style="margin-top:.06in">C was constructed from Jₐ⊗I⊗I + I⊗Jₐ⊗I + I⊗I⊗Jₐ
+          alone. No spectrum, no {6,30} and no 47 was inserted at any stage.
+          <em>Non-circular, as claimed.</em></div>
+        <div class="note" style="margin-top:.05in">Note for working papers: Δ = 108², not 12⁴ (= 20 736).
+          The printed 11 664 is right.</div>
+        <div class="subhead">P325352 · ledger</div>
+        <div class="kernel">22 + 19 = 41   ·   41 − 2 = 39
+16 + 6 + 17 = 39
+9 + 7 + 6 + 8 + 9 = 39</div>
+        <div class="note" style="margin-top:.05in">Both reverse decompositions agree.</div>
+        <div class="subhead">Plates clean in full</div>
+        <div class="clean">
+          <b>1</b> four sexagesimal terms, total, error magnitude ·
+          <b>2</b> rows 1–2 incl. Col IV ·
+          <b>3</b> 3–4–5 ·
+          <b>4</b> x = 3, (x+5)² = 64 ·
+          <b>5</b> 24 → 12 → 72 → 1440 ·
+          <b>6</b> 200, 90, 133⅓ ·
+          <b>7</b> 1/8, 1/9, 125 × 0;07,30 ·
+          <b>10</b> 1;24,51,10 expansion ·
+          <b>11</b> all six products of 7;30 ·
+          <b>12</b> 300 sila = 5 gur, 20 sila = ⅓ gur, 3600 gin ·
+          <b>17</b> 10 × 1.20 = 12, penalty 40
+        </div>
+        <div class="circ">Six corrections against forty-two exact values.
+          <b>The corpus holds.</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <svg class="rosette" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8a7433" stroke-width="1">
+      <circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="12" r="9.4"/>
+      <g stroke-opacity=".85">
+        <path d="M12 2.6v6.8M12 14.6v6.8M2.6 12h6.8M14.6 12h6.8"/>
+        <path d="M5.3 5.3l4.8 4.8M13.9 13.9l4.8 4.8M18.7 5.3l-4.8 4.8M10.1 13.9l-4.8 4.8"/>
+      </g>
+    </svg>
+    <span>Verification: exact symbolic and rational arithmetic · 48 printed values · scripts verify.py, verify2.py</span>
+    <span class="sp">Errata 01 · 2026-08-05 · Trim 17 × 11 in · Bleed 0.125 in</span>
+  </div>
+</div>
+</body>
+</html>

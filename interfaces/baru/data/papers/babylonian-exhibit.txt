@@ -1,0 +1,145 @@
+Archival transcription of original research; source claims preserved, not an independent critical edition.
+Babylonian Mathematics Exhibit — Discrete Identities, Operational Grammars, and Credentialed Citizenship
+https://docs.google.com/document/d/1BwjxHyV4T3fbNEUXhqFxloHPo5zym3qfszYbNm4VqpY/edit
+Retrieved 2026-12-17; paragraph text only, without original figure assets.
+
+BABYLONIAN MATHEMATICS EXHIBIT
+Discrete Identities, Operational Grammars, and Credentialed Citizenship
+Department of Linguistics · Mathematical City
+Canonical Monograph · 2026-08-05
+ABSTRACT
+This monograph consolidates the Babylonian Mathematics Exhibit into a single research and civic framework. Nine cuneiform objects or corpora are treated as discrete historical identities whose operations can be stated, verified, bounded, and credentialed without collapsing modern interpretation into ancient intent. The exhibit proceeds from physical artifact to native sign system, from operation to worked reconstruction, and from verified identity to evidence boundary. Its central claim is methodological: ancient tablets preserve reusable information structures through which approximation, geometry, algebra, measurement, lookup, law, and production accounting become durable.
+The governing sequence is:
+physical object → native sign system → discrete operation → verified identity → historical boundary.
+I. EXHIBITION METHOD
+Each exhibit plate follows seven steps:
+1. Establish object identity, period, museum or collection, and CDLI reference where available.
+2. Isolate one core operation or equation.
+3. Translate the operation into plain language without replacing the underlying structure.
+4. Reconstruct the computation or formal grammar.
+5. Separate what is observed, computed, interpreted, and open.
+6. Extract a discrete identity eligible for civic credentialing.
+7. Preserve unresolved provenance, purpose, and corpus-level questions as explicit residuals.
+This method is continuous with the Uruk livestock analysis, where P325352 preserves an accepted total of 39 after two marked ewes are excluded and two independent reverse decompositions reconcile the same scalar. The tablet therefore demonstrates classification, exception handling, projection, aggregation, and invariant preservation while leaving the exact administrative semantics of the X mark unresolved.
+II. THE NINE EXHIBIT IDENTITIES
+1. YBC 7289 — The Square Root of Two
+Title: From a Clay Square to Irrational Numbers
+Canonical identity: √2 ≈ 1;24,51,10 in sexagesimal notation.
+Operation: recover the diagonal of a square from its side.
+Credential: Babylonian Diagonal Approximant.
+Boundary: the numerical value and diagram are established; the generating algorithm and practical context remain interpreted.
+2. Plimpton 322 — The Right-Triangle Table
+Title: From Clay Numbers to Perfect Corners
+Canonical identity: a²+b²=c².
+Operation: organize exact right-triangle number relations in a durable table.
+Credential: Plimpton Right-Triangle Relation.
+Boundary: the structure is exact; the intended use and selection order remain debated.
+3. Si.427 — The Field Boundary Tablet
+Title: From a Disputed Field to Applied Geometry
+Canonical identity: field → partition → perpendicular boundaries.
+Operation: use exact geometry to divide land and stabilize cadastral boundaries.
+Credential: Si.427 Cadastral Perpendicularity.
+Boundary: the field division and geometric construction are established; instructional versus official use remains open.
+4. BM 13901 — Completing the Square
+Title: From a Missing Corner to the Quadratic Equation
+Canonical identity: (x+b/2)²=c+(b/2)².
+Operation: complete an incomplete area geometrically to solve x²+bx=c.
+Credential: BM 13901 Geometric Quadratic Completion.
+Boundary: the method is exact; its broader teaching and administrative role remains interpreted.
+5. AO 7667 — The Tapered Wall and the Brick Count
+Title: From a Tapered Wall to the Average
+Canonical identity: V=((B+T)/2)HL.
+Operation: average base and top widths, then multiply by height and length.
+Credential: AO 7667 Tapered-Wall Volume Rule.
+Boundary: the averaging procedure is established; brick standards and institutional use remain open.
+6. CMAA 016-C0005 — The Metric Division Exercise
+Title: From a Field Area to the Missing Side
+Canonical identity: W=A/L.
+Operation: divide area by a known length to recover width.
+Credential: CMAA Metric Division Identity.
+Boundary: the dimensional operation is established; intended user and frequency of deployment remain open.
+7. Old Babylonian Reciprocal Tables
+Title: From Division to the Lookup Table
+Canonical identity: n·(1/n)=1.
+Operation: replace division with multiplication by a stored reciprocal.
+Credential: Old Babylonian Reciprocal Lookup.
+Boundary: the computational role is established; selection, teaching sequence, and standardization vary by corpus.
+8. Larsa Model Contracts — Adoption and Orchard Sale
+Title: From Clay Contracts to Executable Law
+Canonical identity: parties + object + conditions + oath → valid contract.
+Operation: arrange required clauses into a reusable legal validation grammar.
+Credential: Larsa Legal Completeness Predicate.
+Boundary: the model grammar is established; object-level publication details and relation to live practice require confirmation.
+9. Beer-Production Accounts
+Title: From Barley to Beer: The Oldest Production Pipeline
+Canonical identity: barley + processed grain + allocation → beer output.
+Operation: reconcile production inputs against expected beverage output.
+Credential: Mesopotamian Brewing Reconciliation.
+Boundary: ingredient and allocation structures are secure at corpus level; a single canonical tablet must be fixed before assigning object-specific numerical values.
+III. DISCRETE CITIZENSHIP FRAMEWORK
+A tablet-derived citizen is admitted only when the following are explicit:
+Object: the tablet or corpus is identifiable.
+Identity: the relation is stated in canonical form.
+Witness: the relation is visible in the inscription, diagram, or accepted transliteration.
+Verification: arithmetic, geometry, or formal completeness can be checked.
+Boundary: unresolved historical purpose is not promoted to theorem.
+The nine citizens registered in the Mathematical City are:
+• Babylonian Diagonal Approximant
+• Plimpton Right-Triangle Relation
+• Si.427 Cadastral Perpendicularity
+• BM 13901 Geometric Quadratic Completion
+• AO 7667 Tapered-Wall Volume Rule
+• CMAA Metric Division Identity
+• Old Babylonian Reciprocal Lookup
+• Larsa Legal Completeness Predicate
+• Mesopotamian Brewing Reconciliation
+IV. OPERATIONAL GRAMMARS
+Across the exhibit, the objects instantiate nine reusable grammars:
+approximate → compare → preserve precision
+select triples → verify equality → order relations
+measure → partition → enforce perpendicularity
+decompose area → add residual → complete square
+average dimensions → compute volume → estimate material
+divide dimensional quantity → recover missing measure
+lookup inverse → multiply → replace division
+populate required clauses → validate legal state
+allocate inputs → reconcile output → certify production
+These are not claims that ancient scribes possessed modern algebraic notation, software architecture, or operator theory. They are modern analytical descriptions of structures that the tablets demonstrably enact.
+V. EVIDENCE CLASSES
+Observed:
+Physical tablet, layout, numerical signs, diagrams, lexical forms, and museum or CDLI metadata.
+Computed:
+Arithmetic equality, geometric relation, dimensional inversion, completion, reciprocal verification, and reconciliation.
+Interpreted:
+School use, surveying role, legal deployment, engineering purpose, and administrative context where not directly documented.
+Open:
+Generating algorithms, intended audiences, institutional standards, corpus selection rules, and object-level provenance gaps.
+VI. THE URUK ANCHOR
+P325352 provides the exhibit’s clearest administrative identity. Its obverse records 41 animals. Two ewes are uniquely marked by X. The reverse certifies 39 and reconciles that total through independent decompositions, including 16+6+17=39. The resulting modern analytical grammar is:
+enumerate → classify → mark exception → project → reaggregate → verify.
+The accepted total is exact. The meaning of the X status remains unresolved. This distinction defines the exhibit’s evidence discipline.
+VII. EDUCATIONAL ARCHITECTURE
+The exhibit is designed for layered access:
+Immediate level: a square, ladder, field, wall, carpet, lookup table, contract, or brewery.
+Intermediate level: approximation, invariance, dimensional analysis, or formal completeness.
+Technical level: sexagesimal computation, exact integer relations, quadratic completion, reciprocal arithmetic, and administrative reconciliation.
+The result is a transferable research paradigm:
+concrete object → discrete operation → formal abstraction → evidence boundary → open problem.
+VIII. CONCLUSION
+The Babylonian Mathematics Exhibit establishes a coherent department-scale research program rather than a collection of isolated curiosities. Its nine identities show that cuneiform tablets preserve durable operational grammars for measurement, verification, allocation, construction, law, and production. Their continuing value lies not in forcing modern concepts backward into antiquity, but in showing how exact structures survived in clay long before modern notation gave them new names.
+The exhibit therefore closes with a simple proposition:
+Ancient Mesopotamian tablets are not merely records of answers. They are records of operations.
+SOURCE CORPUS
+• BABYLONIAN MATHEMATICS: Ten Tablets, Ten Ideas.
+• P325352 as an Administrative Identity: Philology, Provenance, and Invariant Accounting in a Late Uruk Livestock Tablet.
+• From Ancient Sheep to Modern Math: The Uruk Ledger and the E47 Kernel.
+• CDLI object records and museum identifiers cited on the exhibit plates.
+IX. ERRATA AND CORRECTION RECORD
+Errata · Issue 01 — Plates 1–18
+Verification status: 48 printed values checked by exact integer and rational arithmetic; 42 reproduce exactly and 6 are corrected in the issued plate. Two corrections concern arithmetic. The remaining corrections concern catalogue identity, provenance wording, and labeling. No structural claim in the E47 derivation is altered.
+Canonical correction statement:
+What changes is the record, not the result.
+Anchor image:
+https://drive.google.com/file/d/1mt47WSem7aDK8SsLQy8A2Kpydo1IvOV9/view?usp=drivesdk
+Credential ledger update:
+The nine previously registered Babylonian citizens remain active with their stated credentials. No additional citizen is admitted solely by the errata page; the errata functions as a correction certificate bound to the exhibit corpus and Polyglot Desk provenance route.

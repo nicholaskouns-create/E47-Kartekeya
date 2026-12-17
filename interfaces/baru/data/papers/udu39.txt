@@ -1,0 +1,43 @@
+Archival transcription of original research; source claims preserved, not an independent critical edition.
+UDU39 Attractor Theorem — P325352 Projector Proof
+https://docs.google.com/document/d/189loqQrx_vTQJGkSYKPOk4jbf92xuS9Ngs8mYpoqix8/edit
+Retrieved 2026-12-17; paragraph text only, without original figure assets.
+
+THE UDU₃₉ ATTRACTOR THEOREM
+A Finite Projector Proof of Semantic-Accounting Invariance in the Uruk Livestock Ledger P325352
+Nicholas Shane Kouns · 2026-10-04
+ABSTRACT
+P325352 records 41 animals on its obverse, including two ewes distinguished by X. The reverse certifies 39 accepted animals and independently reconciles that total as 16+6+17 and 9+7+6+8+9. This note formalizes the observed accounting operation as a finite diagonal projector and proves that the accepted scalar state is invariant under the two encoded reverse decompositions. The exact administrative meaning of X remains unresolved; projector language is a modern analytical formalization, not an attribution of modern linear algebra to Late Uruk scribes.
+SOURCE STATE
+x = (5,6,4,1,3,3,6,2,2,7,2)^T,  1^T x = 41
+The ninth coordinate is the X-marked U8 entry.
+PROJECTOR
+P = diag(1,1,1,1,1,1,1,1,0,1,1)
+P² = P
+1^T P x = 39
+1^T (I-P)x = 2
+INDEPENDENT RECONCILIATIONS
+A₁ = (16,6,17),  1^T A₁ = 39
+A₂ = (9,7,6,8,9),  1^T A₂ = 39
+A₁ and A₂ are distinct representations while preserving the same accepted scalar state.
+THEOREM
+1^T P x = 1^T A₁ = 1^T A₂ = 39.
+Therefore UDU₃₉ = 39 for the tested reconciliation maps.
+EXECUTABLE CERTIFICATE
+obverse_total_41                         PASS
+P_idempotent                             PASS
+excluded_X_state_2                       PASS
+projected_state_39                       PASS
+first_reconciliation_16_6_17             PASS
+second_reconciliation_9_7_6_8_9          PASS
+representations_distinct                 PASS
+common_invariant                         PASS
+ALL 8/8 CHECKS PASS
+CANONICAL LINKS
+GitHub proof: https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47-lexical-attractor-20260923/UDU39_Attractor_Theorem_P325352_20261004.md
+Python validator: https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/validation/uruk/udu39_attractor_p325352.py
+Live Page: https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/udu39-attractor/
+Source monograph in Drive: https://docs.google.com/document/d/11nt5GkSMOkjFGeu2KIHd43-hvQbBngDo/edit
+CLAIM BOUNDARY
+The executable theorem certifies the finite arithmetic and projector identity encoded above. It does not establish that every conceivable philological interpretation of P325352 must reduce to 39, does not attribute projector theory to ancient scribes, and does not resolve the administrative semantics of X.
+One ledger. Two decompositions. One accepted invariant.
