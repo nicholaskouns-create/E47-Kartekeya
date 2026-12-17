@@ -1,0 +1,216 @@
+{
+  "schema": "ars-sacra-nicaea-v1",
+  "date": "2026-12-17",
+  "notice": "Normalized edition excerpts and editorial feature coding; not diplomatic manuscript transcriptions. Greek and Latin edition readings are distinct from Syriac and Ge’ez manuscript targets. Null means not collated, never absent.",
+  "sources": {
+    "greek325": "https://www.fourthcentury.com/urkunde-24/",
+    "greek381": "https://www.fourthcentury.com/constantinople-381-creed-greek-and-english/",
+    "latin325": "https://earlychurchtexts.com/public/creed_of_nicaea_325.htm",
+    "canons": "https://www.newadvent.org/fathers/3801.htm",
+    "eusebius": "https://www.fourthcentury.com/urkunde-22/",
+    "festal": "https://www.newadvent.org/fathers/2806039.htm",
+    "vatican": "https://www.vatican.va/roman_curia/congregations/cfaith/cti_documents/rc_cti_doc_20250403_1700-nicea_en.html",
+    "leo": "https://www.vatican.va/content/leo-xiv/en/apost_letters/documents/20251123-in-unitate-fidei.html"
+  },
+  "features": [
+    {
+      "id": "monotheism",
+      "label": "One God",
+      "gr": "Πιστεύομεν εἰς ἕνα θεόν",
+      "la": "Credimus in unum Deum",
+      "gloss": "We believe in one God.",
+      "v": [
+        1,
+        1,
+        1,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "light",
+      "label": "Light from Light",
+      "gr": "φῶς ἐκ φωτός",
+      "la": "lumen ex lumine",
+      "gloss": "Light from Light.",
+      "v": [
+        1,
+        1,
+        1,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "begotten",
+      "label": "Begotten, not made",
+      "gr": "γεννηθέντα οὐ ποιηθέντα",
+      "la": "natum non factum",
+      "gloss": "Begotten, not made.",
+      "v": [
+        1,
+        1,
+        1,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "same",
+      "label": "Consubstantial with Father",
+      "gr": "ὁμοούσιον τῷ πατρί",
+      "la": "unius substantiae cum Patre",
+      "gloss": "Of one substance with the Father.",
+      "v": [
+        1,
+        1,
+        1,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "essence",
+      "label": "Explicit from the Father's essence clause",
+      "gr": "ἐκ τῆς οὐσίας τοῦ πατρός",
+      "la": "de substantia Patris",
+      "gloss": "From the Father's essence; explicit in 325, not in the 381 form.",
+      "v": [
+        1,
+        0,
+        1,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "spirit",
+      "label": "Confession of Holy Spirit",
+      "gr": "εἰς τὸ ἅγιον πνεῦμα",
+      "la": "in Spiritum sanctum",
+      "gloss": "In the Holy Spirit.",
+      "v": [
+        1,
+        1,
+        1,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "life",
+      "label": "Spirit called life-giver",
+      "gr": "τὸ κύριον καὶ ζωοποιόν",
+      "la": null,
+      "gloss": "Lord and giver of life: explicit in 381; not in 325.",
+      "v": [
+        0,
+        1,
+        0,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "pilate",
+      "label": "Pontius Pilate named",
+      "gr": "ἐπὶ Ποντίου Πιλάτου",
+      "la": null,
+      "gloss": "Under Pontius Pilate: explicit in 381.",
+      "v": [
+        0,
+        1,
+        0,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "baptism",
+      "label": "One baptism",
+      "gr": "ἓν βάπτισμα",
+      "la": null,
+      "gloss": "One baptism: explicit in 381.",
+      "v": [
+        0,
+        1,
+        0,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "anathema",
+      "label": "Appended anathemas against Arian propositions",
+      "gr": null,
+      "la": null,
+      "gloss": "Present in 325; not part of the 381 creed.",
+      "v": [
+        1,
+        0,
+        1,
+        null,
+        null
+      ]
+    }
+  ],
+  "columns": [
+    "325 Greek",
+    "381 Greek",
+    "325 Latin (Hilary, De synodis 84)",
+    "Syriac manuscript reading",
+    "Ge’ez manuscript reading"
+  ],
+  "witnesses": [
+    {
+      "shelf": "Ott. gr. 456",
+      "lang": "Greek",
+      "type": "Athanasius, De decretis Nicaenae synodi",
+      "locator": "Pinakes lists ff. 447–463*; confirm exact text and foliation from full catalogue before recording a reading.",
+      "url": "https://pinakes.irht.cnrs.fr/notices/cote/65699/"
+    },
+    {
+      "shelf": "Ott. gr. 127",
+      "lang": "Greek",
+      "type": "Athanasius textual tradition",
+      "locator": "Pinakes catalogue lead for De decretis; exact leaves pending.",
+      "url": "https://pinakes.irht.cnrs.fr/notices/cote/65369/"
+    },
+    {
+      "shelf": "Vat. gr. 400",
+      "lang": "Greek",
+      "type": "Athanasius textual tradition",
+      "locator": "Pinakes catalogue lead; verify individual passage.",
+      "url": "https://pinakes.irht.cnrs.fr/notices/cote/67031/"
+    },
+    {
+      "shelf": "Vat. sir. 495",
+      "lang": "Greek / Syriac",
+      "type": "Signatory dossier; Constantinopolitan creed",
+      "locator": "ff. 1r–7r signers; f. 19r creed of 381. Modern copy; not an autograph of 325.",
+      "url": "https://www.syri.ac/vat-sir-495"
+    },
+    {
+      "shelf": "Add MS 14528",
+      "lang": "Syriac",
+      "type": "Conciliar canonical collection",
+      "locator": "ff. 25v–36v Nicaea-related dossier including both creeds, signatures and twenty canons; colophon f. 151r records translation at Mabbug in 501 CE.",
+      "url": "https://searcharchives.bl.uk/catalog/040-002086194"
+    },
+    {
+      "shelf": "Vat. et. 2",
+      "lang": "Ge’ez",
+      "type": "Ethiopian canonical reception",
+      "locator": "Later attributed Nicene collections; distinguish from original twenty canons.",
+      "url": "https://betamasaheft.awhamburg.de/manuscripts/BAVet2/main",
+      "facsimile": "https://digi.vatlib.it/view/MSS_Vat.et.2"
+    },
+    {
+      "shelf": "Vat. gr. 1209",
+      "lang": "Greek",
+      "type": "Fourth-century biblical codex",
+      "locator": "Scriptural background; not conciliar proceedings.",
+      "url": "https://digi.vatlib.it/view/MSS_Vat.gr.1209"
+    }
+  ]
+}
