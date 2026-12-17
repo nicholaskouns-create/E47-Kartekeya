@@ -1,0 +1,18 @@
+[
+  {
+    "objectID": 327384,
+    "source": "https://images.metmuseum.org/CRDImages/an/original/DP297593.jpg",
+    "metadata": "https://collectionapi.metmuseum.org/public/collection/v1/objects/327384",
+    "rights": "Public Domain / CC0",
+    "sha256": "f98bec6fec708b7450f646175cd52c9b4dd649915f15a508f4c7bef42dd1c81d",
+    "bytes": 1324083
+  },
+  {
+    "objectID": 329081,
+    "source": "https://images.metmuseum.org/CRDImages/an/original/DP293243.jpg",
+    "metadata": "https://collectionapi.metmuseum.org/public/collection/v1/objects/329081",
+    "rights": "Public Domain / CC0",
+    "sha256": "31dd48dd3ab375b7479a15cbebbe1b7c46601ad7c751bc4fb68e6b0f557bf386",
+    "bytes": 1014869
+  }
+]
