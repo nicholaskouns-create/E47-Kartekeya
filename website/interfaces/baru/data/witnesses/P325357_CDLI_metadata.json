@@ -1,0 +1,50 @@
+{
+  "snapshot_kind": "normalized_authoritative_source_metadata",
+  "retrieved_at_utc": "2026-08-12T01:50:09Z",
+  "artifact": {
+    "cdli_id": "P325357",
+    "numeric_id": 325357,
+    "designation": "CUSAS 01, 049",
+    "museum_no": "CUNES 51-01-110",
+    "period": "Uruk III",
+    "provenience": "unknown",
+    "condition": "complete, slightly damaged",
+    "surface_preserved_percent": 100,
+    "dimensions_mm": {
+      "height": 61,
+      "width": 65,
+      "thickness": 33
+    },
+    "sealed": true,
+    "genre_summary": "sheep/goat account with DA~a PA~a rubric"
+  },
+  "current_inscription": {
+    "id": 2303105,
+    "is_latest": true,
+    "language": "qpc"
+  },
+  "primary_publication": {
+    "author": "Monaco",
+    "year": 2007,
+    "series": "CUSAS 1",
+    "number": 49
+  },
+  "source_urls": {
+    "artifact": "https://cdli.earth/artifacts/325357",
+    "artifact_json": "https://cdli.earth/artifacts/325357?format=json",
+    "atf": "https://cdli.earth/artifacts/325357/inscription/atf",
+    "publication": "https://cdli.earth/publications/113714"
+  },
+  "local_evidence": {
+    "atf": "P325357_current.atf",
+    "photo": {
+      "file": "P325357_photo.jpg",
+      "sha256": "5f6ce41b4c517e5666d89cf76a4eebd10a9a193c043b2017c47f37aaa469fc36"
+    },
+    "detail_photo": {
+      "file": "P325357_detail.jpg",
+      "sha256": "12e6f0886c21c85f33e159430e56249aeedfb0223858f31255318ad2188c9870"
+    }
+  },
+  "scope_note": "This file records selected fields needed for the audit. The live CDLI artifact record remains authoritative."
+}
