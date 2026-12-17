@@ -1,0 +1,433 @@
+{
+  "schema": "ars-sacra-v1",
+  "date": "2026-12-17",
+  "passages": [
+    {
+      "id": "EZK-21-26",
+      "corpus": "Nevi’im",
+      "ref": "Ezekiel 21:26 (Hebrew); 21:21 in many English editions",
+      "hebrew": "רָאָה בַּכָּבֵד",
+      "translation": "He examined the liver.",
+      "source": "https://www.sefaria.org/Ezekiel.21.26",
+      "context": "The Babylonian king consults arrows, teraphim and liver at a fork in the road. This describes a practice, not its endorsement.",
+      "operation": "direct textual counterpart to extispicy",
+      "edition": "Selected normalized Hebrew excerpts where supplied; independent working translations, not diplomatic manuscript transcriptions."
+    },
+    {
+      "id": "LEV-3-4",
+      "corpus": "Torah",
+      "ref": "Leviticus 3:3–5",
+      "hebrew": "וְאֵת שְׁתֵּי הַכְּלָיֹת",
+      "translation": "And the two kidneys.",
+      "source": "https://www.sefaria.org/Leviticus.3.3-5",
+      "context": "Specified visceral fat, kidneys and the appendage on the liver are separated in a sacrificial procedure.",
+      "operation": "anatomical partition",
+      "edition": "Selected normalized Hebrew excerpts where supplied; independent working translations, not diplomatic manuscript transcriptions."
+    },
+    {
+      "id": "LEV-11-3",
+      "corpus": "Torah",
+      "ref": "Leviticus 11:3",
+      "hebrew": "מַפְרֶסֶת פַּרְסָה וְשֹׁסַעַת שֶׁסַע פְּרָסֹת מַעֲלַת גֵּרָה",
+      "translation": "Having a divided hoof, with a cleft in the hoofs, and bringing up the cud.",
+      "source": "https://www.sefaria.org/Leviticus.11.3",
+      "context": "The land-animal rule combines hoof morphology and rumination; other provisions remain distinct.",
+      "operation": "conjunctive predicate",
+      "edition": "Selected normalized Hebrew excerpts where supplied; independent working translations, not diplomatic manuscript transcriptions."
+    },
+    {
+      "id": "EX-28-30",
+      "corpus": "Torah",
+      "ref": "Exodus 28:30",
+      "hebrew": "חֹשֶׁן הַמִּשְׁפָּט",
+      "translation": "Breastpiece of judgment.",
+      "source": "https://www.sefaria.org/Exodus.28.30",
+      "context": "The Urim and Thummim are placed in the breastpiece; their physical operation is not specified.",
+      "operation": "ritual inquiry",
+      "edition": "Selected normalized Hebrew excerpts where supplied; independent working translations, not diplomatic manuscript transcriptions."
+    },
+    {
+      "id": "NUM-27-21",
+      "corpus": "Torah",
+      "ref": "Numbers 27:21",
+      "hebrew": "",
+      "translation": "",
+      "source": "https://www.sefaria.org/Numbers.27.21",
+      "context": "Joshua is to seek judgment through Eleazar and the Urim.",
+      "operation": "authorized inquiry",
+      "edition": "Selected normalized Hebrew excerpts where supplied; independent working translations, not diplomatic manuscript transcriptions."
+    },
+    {
+      "id": "DEUT-18",
+      "corpus": "Torah",
+      "ref": "Deuteronomy 18:9–22",
+      "hebrew": "",
+      "translation": "",
+      "source": "https://www.sefaria.org/Deuteronomy.18.9-22",
+      "context": "Distinguishes prohibited divinatory practices from prophecy and its evaluation.",
+      "operation": "distinct admissibility rules",
+      "edition": "Selected normalized Hebrew excerpts where supplied; independent working translations, not diplomatic manuscript transcriptions."
+    },
+    {
+      "id": "HUL-3-1",
+      "corpus": "Mishnah",
+      "ref": "Chullin 3:1",
+      "hebrew": "נִטַּל הַכָּבֵד וְלֹא נִשְׁתַּיֵּר הֵימֶנּוּ כְלוּם",
+      "translation": "The liver was removed and nothing of it remained.",
+      "source": "https://www.sefaria.org/Mishnah_Chullin.3.1",
+      "context": "Complete liver loss is among the listed terefah findings; the text also records disagreements over other lesions.",
+      "operation": "anatomical classification",
+      "edition": "Selected normalized Hebrew excerpts where supplied; independent working translations, not diplomatic manuscript transcriptions."
+    },
+    {
+      "id": "HUL-3-2",
+      "corpus": "Mishnah",
+      "ref": "Chullin 3:2",
+      "hebrew": "",
+      "translation": "",
+      "source": "https://www.sefaria.org/Mishnah_Chullin.3.2",
+      "context": "Contrasting findings classified as permitted within the stated rules.",
+      "operation": "contrasting classification",
+      "edition": "Selected normalized Hebrew excerpts where supplied; independent working translations, not diplomatic manuscript transcriptions."
+    },
+    {
+      "id": "TAM-4",
+      "corpus": "Mishnah",
+      "ref": "Tamid 4",
+      "hebrew": "",
+      "translation": "",
+      "source": "https://www.sefaria.org/Mishnah_Tamid.4",
+      "context": "Order and anatomical division of the daily offering.",
+      "operation": "procedural sequence",
+      "edition": "Selected normalized Hebrew excerpts where supplied; independent working translations, not diplomatic manuscript transcriptions."
+    },
+    {
+      "id": "YOM-7-5",
+      "corpus": "Mishnah",
+      "ref": "Yoma 7:5",
+      "hebrew": "",
+      "translation": "",
+      "source": "https://www.sefaria.org/Mishnah_Yoma.7.5",
+      "context": "Specifies high-priestly garments and who may consult Urim and Thummim.",
+      "operation": "role-conditioned inquiry",
+      "edition": "Selected normalized Hebrew excerpts where supplied; independent working translations, not diplomatic manuscript transcriptions."
+    },
+    {
+      "id": "SOT-9-12",
+      "corpus": "Mishnah",
+      "ref": "Sotah 9:12",
+      "hebrew": "",
+      "translation": "",
+      "source": "https://www.sefaria.org/Mishnah_Sotah.9.12",
+      "context": "Records cessation of Urim and Thummim after the earlier prophets.",
+      "operation": "historical discontinuity",
+      "edition": "Selected normalized Hebrew excerpts where supplied; independent working translations, not diplomatic manuscript transcriptions."
+    },
+    {
+      "id": "DAN-2-6",
+      "corpus": "Ketuvim",
+      "ref": "Daniel 2; 4; 5; 6",
+      "hebrew": "",
+      "translation": "",
+      "source": "https://www.sefaria.org/Daniel.2",
+      "context": "Royal dreams, interpretations and the court of Babylon; Daniel 6 describes the lions’ den under Darius.",
+      "operation": "scripture and Kilian visual interpretation",
+      "edition": "Selected normalized Hebrew excerpts where supplied; independent working translations, not diplomatic manuscript transcriptions."
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "V01",
+      "shelfmark": "Vat. ebr. 66",
+      "title": "Sifra / Torat Kohanim",
+      "institution": "Vatican Apostolic Library",
+      "source": "https://digi.vatlib.it/view/MSS_Vat.ebr.66/0001",
+      "alternate": "https://digi.ub.uni-heidelberg.de/diglit/bav_vat_ebr_66",
+      "task": "Levitical exegesis; locate passages on Lev 3 and 11. Catalogue-level identification; exact folios not collated.",
+      "status": "institutional locator / folio collation pending",
+      "rights": "Institutional image terms apply; no new facsimile mirrored."
+    },
+    {
+      "id": "V02",
+      "shelfmark": "Vat. ebr. 121",
+      "title": "Babylonian Talmud / Chullin lead",
+      "institution": "Vatican Apostolic Library",
+      "source": "https://digi.vatlib.it/view/MSS_Vat.ebr.121",
+      "alternate": "",
+      "task": "Locate Chullin 42a onward; verify extent and folios in catalogue.",
+      "status": "institutional locator / folio collation pending",
+      "rights": "Institutional image terms apply; no new facsimile mirrored."
+    },
+    {
+      "id": "V03",
+      "shelfmark": "Vat. ebr. 122",
+      "title": "Babylonian Talmud / Chullin lead",
+      "institution": "Vatican Apostolic Library",
+      "source": "https://digi.vatlib.it/view/MSS_Vat.ebr.122",
+      "alternate": "",
+      "task": "Locate Chullin chapter 3; exact folios pending.",
+      "status": "institutional locator / folio collation pending",
+      "rights": "Institutional image terms apply; no new facsimile mirrored."
+    },
+    {
+      "id": "V04",
+      "shelfmark": "Vat. ebr. 123",
+      "title": "Babylonian Talmud / Chullin lead",
+      "institution": "Vatican Apostolic Library",
+      "source": "https://digi.vatlib.it/view/MSS_Vat.ebr.123",
+      "alternate": "",
+      "task": "Comparative catalogue lead; scope requires verification.",
+      "status": "institutional locator / folio collation pending",
+      "rights": "Institutional image terms apply; no new facsimile mirrored."
+    },
+    {
+      "id": "V05",
+      "shelfmark": "Neofiti 1",
+      "title": "Aramaic Pentateuch",
+      "institution": "Vatican Apostolic Library",
+      "source": "https://digi.vatlib.it/view/MSS_Neofiti.1",
+      "alternate": "",
+      "task": "Compare Lev 3, 11 and Deut 18; no Aramaic readings yet extracted.",
+      "status": "institutional locator / folio collation pending",
+      "rights": "Institutional image terms apply; no new facsimile mirrored."
+    },
+    {
+      "id": "V06",
+      "shelfmark": "Vat. gr. 1209",
+      "title": "Codex Vaticanus",
+      "institution": "Vatican Apostolic Library",
+      "source": "https://digi.vatlib.it/view/MSS_Vat.gr.1209",
+      "alternate": "https://spotlight.vatlib.it/greek-paleography/catalog/Vat_gr_1209",
+      "task": "Greek scripture; locate Leviticus and Ezekiel passages.",
+      "status": "institutional locator / folio collation pending",
+      "rights": "Institutional image terms apply; no new facsimile mirrored."
+    },
+    {
+      "id": "M01",
+      "shelfmark": "Kaufmann A.50",
+      "title": "Mishnah",
+      "institution": "Hungarian Academy of Sciences",
+      "source": "https://real-ms.mtak.hu/274/",
+      "alternate": "",
+      "task": "Collate Chullin 3, Yoma 7, Sotah 9 and Tamid 4; manuscript differs from modern editions.",
+      "status": "institutional locator / folio collation pending",
+      "rights": "Institutional image terms apply; no new facsimile mirrored."
+    },
+    {
+      "id": "M02",
+      "shelfmark": "Parma 3173 / De Rossi 138",
+      "title": "Mishnah",
+      "institution": "Biblioteca Palatina",
+      "source": "https://allographica.eu/corpus/manoscritto/view?id=29",
+      "alternate": "",
+      "task": "Comparative Mishnah witness; verify folio references.",
+      "status": "institutional locator / folio collation pending",
+      "rights": "Institutional image terms apply; no new facsimile mirrored."
+    },
+    {
+      "id": "M03",
+      "shelfmark": "4Q26a / 4QLeviticus e",
+      "title": "Leviticus fragment lead",
+      "institution": "Israel Antiquities Authority",
+      "source": "https://www.deadseascrolls.org.il/",
+      "alternate": "",
+      "task": "Locate surviving Lev 3 fragments via catalogue before transcribing.",
+      "status": "institutional locator / folio collation pending",
+      "rights": "Institutional image terms apply; no new facsimile mirrored."
+    },
+    {
+      "id": "M04",
+      "shelfmark": "B19a",
+      "title": "Leningrad Codex",
+      "institution": "National Library of Russia",
+      "source": "https://expositions.nlr.ru/eng/ex_manus/firkovich/catalog.php",
+      "alternate": "",
+      "task": "Hebrew biblical witness; exact folio alignment pending.",
+      "status": "institutional locator / folio collation pending",
+      "rights": "Institutional image terms apply; no new facsimile mirrored."
+    }
+  ],
+  "plates": [
+    {
+      "id": "P01",
+      "title": "Philipp Kilian · Martin Geier",
+      "locator": "1667 book-context impression; compare HAB A 7531",
+      "source": "https://www.portraitindex.de/documents/obj/33421545",
+      "alternate": "https://portraits.hab.de/werk/6361/mirador",
+      "analysis": "Daniel at court and in the lions’ den. Inspect each impression separately; no assertion that the HAB impression is the identical 1667 state."
+    },
+    {
+      "id": "P02",
+      "title": "Lucas Kilian / Johann Remmelin · Catoptrum microcosmicum",
+      "locator": "1613 plates; authorized 1619 edition",
+      "source": "https://wellcomecollection.org/works/yf2buxfa",
+      "alternate": "https://sdrc.lib.uiowa.edu/exhibits/imaging/remmelin/about.htm",
+      "analysis": "Layered anatomical disclosure; distinguish draughtsman, engraver and publisher by edition."
+    },
+    {
+      "id": "P03",
+      "title": "Philipp Andreas Kilian / Johann Michael Wagner · Picturae Chalcographicae",
+      "locator": "1758 · NGA 2009.80.1 · 1 engraved title + 129 illustrations",
+      "source": "https://www.nga.gov/artworks/149506-picturae-chalcographicae-historiam-veteris-et-novi-testamenti",
+      "alternate": "",
+      "analysis": "Scriptural visual instruction; plate-by-plate subject identification remains pending."
+    },
+    {
+      "id": "P04",
+      "title": "Kilian workshop · Atlas Marianus",
+      "locator": "1657–1659 · digitized edition BSB bsb11092999",
+      "source": "https://www.digitale-sammlungen.de/en/details/bsb11092999",
+      "alternate": "https://nicholaskouns-create.github.io/Kiliani/rome-engravers.html",
+      "analysis": "Roman Jesuit review of Gumppenberg’s project is documented; not a papal commission."
+    },
+    {
+      "id": "P05",
+      "title": "Wolfgang Kilian · Roman Breviary",
+      "locator": "1647 · Braidense catalogue lead",
+      "source": "https://nicholaskouns-create.github.io/Kiliani/rome-engravers.html",
+      "alternate": "",
+      "analysis": "Liturgical visual instruction; inspect signed leaf *10v."
+    },
+    {
+      "id": "P06",
+      "title": "Bartholomäus Kilian II · Abbot Bernhard",
+      "locator": "1662 · NGA 1950.14.189",
+      "source": "https://www.nga.gov/artworks/37827-bernhard-abbot-monastery-saint-udalric-and-afra-augsburg",
+      "alternate": "",
+      "analysis": "Institutional portrait and religious office."
+    }
+  ],
+  "doctrine": [
+    {
+      "ref": "CCC 2099–2100",
+      "title": "Sacrifice",
+      "summary": "Outward offering and spiritual sacrifice in Catholic teaching.",
+      "source": "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_one/article_1/ii_him_only_shall_you_serve.html"
+    },
+    {
+      "ref": "CCC 2115–2117",
+      "title": "Divination",
+      "summary": "Rejects divination; distinguishes trust in providence from attempts to unveil the future.",
+      "source": "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_one/article_1/iii_you_shall_have_no_other_gods_before_me.html"
+    },
+    {
+      "ref": "CCC 1096",
+      "title": "Jewish and Christian liturgy",
+      "summary": "Study of living Jewish worship can deepen Christian understanding.",
+      "source": "https://www.vatican.va/content/catechism/en/part_two/section_one/chapter_one/article_1/iii_the_holy_spirit_and_the_church_in_the_liturgy.index.html"
+    },
+    {
+      "ref": "CCC 1145–1162",
+      "title": "Sacred signs and images",
+      "summary": "Section 1160 connects Christian images and scriptural communication.",
+      "source": "https://www.vatican.va/content/catechism/en/part_two/section_one/chapter_two/article_1/ii_how_is_the_liturgy_celebrated.html"
+    },
+    {
+      "ref": "Nostra aetate §4",
+      "title": "Jewish–Christian relationship",
+      "summary": "Shared scriptural heritage; rejects antisemitism.",
+      "source": "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651028_nostra-aetate_en.html"
+    },
+    {
+      "ref": "Pontifical Biblical Commission (2001)",
+      "title": "Jewish sacred scriptures",
+      "summary": "Jewish scriptures and their interpretation in the Christian Bible; Ratzinger preface.",
+      "source": "https://press.vatican.va/roman_curia/congregations/cfaith/pcb_documents/rc_con_cfaith_doc_20020212_popolo-ebraico_en.html"
+    }
+  ],
+  "lexicon": [
+    [
+      "Liver",
+      "kabattu (Akkadian)",
+      "כבד · kāvēd",
+      "hepatic term to collate",
+      "ἧπαρ · hēpar",
+      "iecur"
+    ],
+    [
+      "Kidney",
+      "kalītu",
+      "כליה · kilyāh",
+      "to collate",
+      "νεφρός · nephros",
+      "ren"
+    ],
+    [
+      "Heart",
+      "libbu (heart/interior)",
+      "לב · lēv",
+      "to collate",
+      "καρδία · kardia",
+      "cor"
+    ],
+    [
+      "Judgment",
+      "dīnu",
+      "משפט · mišpāṭ",
+      "to collate",
+      "κρίσις · krisis",
+      "iudicium"
+    ],
+    [
+      "Sign",
+      "ittu",
+      "אות · ʾôt",
+      "to collate",
+      "σημεῖον · sēmeion",
+      "signum"
+    ]
+  ],
+  "databases": [
+    [
+      "DigiVatLib",
+      "https://digi.vatlib.it/",
+      "Manuscripts and IIIF; link native-resolution images subject to rights."
+    ],
+    [
+      "Sefaria API",
+      "https://developers.sefaria.org/reference/get-v3-texts",
+      "Edition-level metadata and licensing; selected Hebrew excerpts local."
+    ],
+    [
+      "Sefaria Export",
+      "https://github.com/Sefaria/Sefaria-Export",
+      "Reusable editions subject to per-text licensing."
+    ],
+    [
+      "CAL",
+      "https://cal.huc.edu/",
+      "Aramaic lexical and textual concordance."
+    ],
+    [
+      "ePSD2",
+      "https://oracc.museum.upenn.edu/epsd2/",
+      "Sumerian lexical research."
+    ],
+    [
+      "CDLI",
+      "https://cdli.earth/",
+      "Mesopotamian objects and inscriptions."
+    ],
+    [
+      "Ktiv",
+      "https://www.nli.org.il/en/discover/manuscripts/hebrew-manuscripts",
+      "Hebrew manuscript discovery."
+    ],
+    [
+      "NGA open data",
+      "https://github.com/NationalGalleryOfArt/opendata",
+      "Collection metadata and image rights."
+    ],
+    [
+      "Vatican Prints Cabinet",
+      "https://www.vaticanlibrary.va/en/prints-cabinet.html",
+      "Search object-level Kilian print holdings."
+    ],
+    [
+      "ARSI",
+      "https://arsi.jesuits.global/en/archival-holdings/",
+      "Jesuit correspondence; institution distinct from Vatican Apostolic Archive."
+    ]
+  ],
+  "scope": "Comparative operations, not a single direct transmission chain. Normalized short ancient text excerpts; no folio-level collation or newly mirrored manuscript images."
+}

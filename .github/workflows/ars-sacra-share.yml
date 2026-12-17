@@ -1,0 +1,37 @@
+name: Ars Sacra Spectral Folio v5
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build_ars_sacra_share.py'
+      - 'scripts/spectral_folio_texts/ars-sacra-v5.json'
+      - '.github/workflows/ars-sacra-share.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y fonts-dejavu-core fonts-dejavu-extra libcairo2
+      - run: python -m pip install cairocffi Pillow fonttools
+      - run: python validation/humanities/ars_sacra_transport.py
+      - run: python scripts/build_ars_sacra_share.py
+      - name: Commit card and attach metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add website/assets/share/sf-v5-ars-sacra.png website/interfaces/ars-sacra/index.html website/share-cards/all/index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Render Ars Sacra Spectral Folio v5 share card"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+          gh workflow run pages.yml --ref main
