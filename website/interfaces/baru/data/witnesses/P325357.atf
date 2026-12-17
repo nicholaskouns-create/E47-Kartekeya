@@ -1,0 +1,25 @@
+&P325357 = CUSAS 01, 049
+#atf: lang qpc
+@tablet
+@obverse
+@column 1
+1. 1(N01) , U8
+2. 3(N14) , UDUNITA~a
+3. 1(N01) , UDUNITA~a SZE3
+4. 1(N14) 1(N01) , [...]
+@column 2
+1. 2(N01) , NUN~b
+2. 4(N14) 5(N01) , MASZ2
+@column 3
+1. 9(N01) , U8
+2. 1(N01) , UDUNITA~a
+3. 9(N01) , UD5~a
+4. 1(N01) , MASZ2
+5. 1(N14) , SZU GI
+6. 9(N01)# , [...]
+@reverse
+@column 1
+1. 3(N14) 9(N01) , 1(N57) UDU~a
+2. 1(N34) 3(N14) , GURUSZDA~a |DU8~cxUDU~a| DA~a PA~a
+@left
+1. 2(N34) 9(N01) , LAGAB~b UDU~a

@@ -1,0 +1,25 @@
+name: BĀRÛ open-access facsimiles
+on:
+  push:
+    paths:
+      - 'Humanities/babylonian/extispicy/acquire_open_assets.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python Humanities/babylonian/extispicy/acquire_open_assets.py
+      - name: Commit retrieved open-access images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add website/interfaces/baru/data/images/met-* website/interfaces/baru/data/witnesses/met-*
+          git diff --cached --quiet && exit 0
+          git commit -m "Archive Met public-domain cuneiform facsimiles with SHA-256 receipts"
+          git push
