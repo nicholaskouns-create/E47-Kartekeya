@@ -1,0 +1,461 @@
+{
+  "schema": "baru-critical-dossier-v1",
+  "date": "2026-12-17",
+  "criteria": [
+    "Object identity, institution, date and provenience",
+    "Witness type, original image, rights and attribution",
+    "Transliteration, translation and editorial variants",
+    "Exact arithmetic and independent reconstruction",
+    "Historical interpretation, formal analogy and external prediction distinguished",
+    "Correction lineage preserved"
+  ],
+  "artifacts": [
+    {
+      "id": "P325352",
+      "title": "CUSAS 1, 47 · livestock account",
+      "period": "Uruk III, c. 3200–3000 BCE",
+      "collection": "Cornell, CUNES 51-01-105; provenience uncertain; 81 × 54 × 18 mm",
+      "url": "https://cdli.earth/artifacts/325352",
+      "witnesses": [
+        [
+          "Photograph",
+          "https://cdli.earth/artifacts/325352/reader/163741"
+        ],
+        [
+          "Detail",
+          "https://cdli.earth/artifacts/325352/reader/163742"
+        ]
+      ],
+      "text": "data/witnesses/P325352.atf",
+      "rights": "© Cornell via CDLI",
+      "analysis": "41 gross; 2 X-marked; 39 reconstructed; reverse sums 16+6+17 and 9+7+6+8+9."
+    },
+    {
+      "id": "P325357",
+      "title": "CUSAS 1, 49 · livestock account",
+      "period": "Uruk III",
+      "url": "https://cdli.earth/artifacts/325357",
+      "witnesses": [
+        [
+          "Original Drive photograph",
+          "https://drive.google.com/file/d/13OKUy4jBv65nbrN4TL1dZqFbIr0hDfJM/view"
+        ],
+        [
+          "Original Drive detail",
+          "https://drive.google.com/file/d/14LiSadu2U_ZByREBeKSSVjuhW1X2-mBe/view"
+        ]
+      ],
+      "text": "data/witnesses/P325357.atf",
+      "rights": "CDLI institutional rights; public republication not established",
+      "analysis": "43,47,39 obverse columns; 39,90,129 controls; failed 43=39 alignment retained. Drive source snapshot; current CDLI record not retrieved."
+    },
+    {
+      "id": "P386351",
+      "title": "AO 19829 · Mari liver model",
+      "period": "Old Babylonian, c. 1900–1600 BCE",
+      "collection": "Louvre; Mari",
+      "url": "https://cdli.earth/artifacts/386351",
+      "witnesses": [
+        [
+          "Photographic detail",
+          "https://cdli.earth/artifacts/386351/reader/177841"
+        ],
+        [
+          "Museum record",
+          "https://collections.louvre.fr/en/ark:/53355/cl010144556"
+        ]
+      ],
+      "text": "data/witnesses/P386351.atf",
+      "rights": "© Louvre via CDLI",
+      "analysis": "Conditional omen protasis; anatomical model."
+    },
+    {
+      "id": "BM97877",
+      "title": "Intestinal coil model · scorpion",
+      "period": "Old Babylonian",
+      "url": "https://blogs.soas.ac.uk/soashistoryblog/2021/05/06/ibrahim-elias-gejou-and-old-babylonian-omens/",
+      "rights": "British Museum image via SOAS",
+      "analysis": "Coil morphology interpreted in Sargon omen tradition."
+    },
+    {
+      "id": "BM116624",
+      "title": "Intestinal coil model · Huwawa",
+      "period": "Old Babylonian",
+      "url": "https://blogs.soas.ac.uk/soashistoryblog/2021/05/06/ibrahim-elias-gejou-and-old-babylonian-omens/",
+      "rights": "British Museum image via SOAS",
+      "analysis": "Complementary morphology witness."
+    },
+    {
+      "id": "P255048",
+      "title": "YBC 7289 · square diagonal",
+      "period": "Old Babylonian",
+      "url": "https://cdli.earth/artifacts/255048",
+      "analysis": "1;24,51,10 approximates √2; a specific ancient algorithm is not directly inscribed."
+    },
+    {
+      "id": "P130460",
+      "title": "Plimpton 322 · mathematical table",
+      "period": "Old Babylonian",
+      "url": "https://cdli.earth/artifacts/130460",
+      "analysis": "Author’s errata: Columbia GC 322, not YBC 7289."
+    },
+    {
+      "id": "P325160",
+      "title": "DA–PA micro-corpus candidate",
+      "url": "https://cdli.earth/artifacts/325160",
+      "analysis": "Notion Administrative Genome candidate; individual collation pending."
+    },
+    {
+      "id": "P325221",
+      "title": "DA–PA micro-corpus candidate",
+      "url": "https://cdli.earth/artifacts/325221",
+      "analysis": "Notion Administrative Genome candidate; individual collation pending."
+    },
+    {
+      "id": "P325347",
+      "title": "DA–PA micro-corpus candidate",
+      "url": "https://cdli.earth/artifacts/325347",
+      "analysis": "Notion Administrative Genome candidate; individual collation pending."
+    },
+    {
+      "id": "P325358",
+      "title": "DA–PA micro-corpus candidate",
+      "url": "https://cdli.earth/artifacts/325358",
+      "analysis": "Notion Administrative Genome candidate; individual collation pending."
+    },
+    {
+      "id": "P325491",
+      "title": "DA–PA micro-corpus candidate",
+      "url": "https://cdli.earth/artifacts/325491",
+      "analysis": "Notion Administrative Genome candidate; individual collation pending."
+    },
+    {
+      "id": "P416403",
+      "title": "Ur III comparative candidate · Me to Logos",
+      "url": "https://cdli.earth/artifacts/416403",
+      "analysis": "Identifier recovered from author monograph; independent collation pending."
+    },
+    {
+      "id": "P202193",
+      "title": "Ur III comparative candidate · Me to Logos",
+      "url": "https://cdli.earth/artifacts/202193",
+      "analysis": "Identifier recovered from author monograph; independent collation pending."
+    },
+    {
+      "id": "P108780",
+      "title": "Ur III comparative candidate · Me to Logos",
+      "url": "https://cdli.earth/artifacts/108780",
+      "analysis": "Identifier recovered from author monograph; independent collation pending."
+    },
+    {
+      "id": "P416438",
+      "title": "Ur III comparative candidate · Me to Logos",
+      "url": "https://cdli.earth/artifacts/416438",
+      "analysis": "Identifier recovered from author monograph; independent collation pending."
+    },
+    {
+      "id": "P131607",
+      "title": "Ur III comparative candidate · Me to Logos",
+      "url": "https://cdli.earth/artifacts/131607",
+      "analysis": "Identifier recovered from author monograph; independent collation pending."
+    },
+    {
+      "id": "P324172",
+      "title": "Ur III comparative candidate · Me to Logos",
+      "url": "https://cdli.earth/artifacts/324172",
+      "analysis": "Identifier recovered from author monograph; independent collation pending."
+    },
+    {
+      "id": "P138092",
+      "title": "Ur III comparative candidate · Me to Logos",
+      "url": "https://cdli.earth/artifacts/138092",
+      "analysis": "Identifier recovered from author monograph; independent collation pending."
+    },
+    {
+      "id": "P144579",
+      "title": "Ur III comparative candidate · Me to Logos",
+      "url": "https://cdli.earth/artifacts/144579",
+      "analysis": "Identifier recovered from author monograph; independent collation pending."
+    },
+    {
+      "id": "P377016",
+      "title": "Ur III comparative candidate · Me to Logos",
+      "url": "https://cdli.earth/artifacts/377016",
+      "analysis": "Identifier recovered from author monograph; independent collation pending."
+    },
+    {
+      "id": "P332239",
+      "title": "Ur III comparative candidate · Me to Logos",
+      "url": "https://cdli.earth/artifacts/332239",
+      "analysis": "Identifier recovered from author monograph; independent collation pending."
+    },
+    {
+      "id": "MET327384",
+      "title": "Barley and emmer account · Met 1988.433.2",
+      "period": "Jemdet Nasr, c. 3100–2900 BCE",
+      "collection": "Met; probably Uruk",
+      "url": "https://www.metmuseum.org/art/collection/search/327384",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/327384/1315127/main-image",
+      "localImage": "data/images/met-327384.jpg",
+      "rights": "Public domain / CC0",
+      "analysis": "Comparative witness, not the Cornell tablet."
+    },
+    {
+      "id": "MET329081",
+      "title": "Barley distribution with seal · Met 1988.433.1",
+      "period": "Jemdet Nasr, c. 3100–2900 BCE",
+      "collection": "Met; probably Uruk",
+      "url": "https://www.metmuseum.org/art/collection/search/329081",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/329081/717141/main-image",
+      "localImage": "data/images/met-329081.jpg",
+      "rights": "Public domain / CC0",
+      "analysis": "Comparative witness for layout and seal."
+    }
+  ],
+  "papers": [
+    {
+      "title": "The Grammar of Invariance: From Uruk Administrative Reconciliations to Machine-Checked Spectral Kernels",
+      "category": "Uruk",
+      "url": "https://docs.google.com/document/d/1WGWAb8YcwXhecBPuvAYYtkb7mbBelF3Xv-4Gtq3_udI/edit",
+      "local": "data/papers/grammar-of-invariance.txt"
+    },
+    {
+      "title": "Babylonian Mathematics Exhibit — Discrete Identities, Operational Grammars, and Credentialed Citizenship",
+      "category": "Mathematics",
+      "url": "https://docs.google.com/document/d/1BwjxHyV4T3fbNEUXhqFxloHPo5zym3qfszYbNm4VqpY/edit",
+      "local": "data/papers/babylonian-exhibit.txt"
+    },
+    {
+      "title": "Tablets Errata Claude",
+      "category": "Errata",
+      "url": "https://docs.google.com/document/d/1FRqTnWmo9RurXSPgudZ4frIIXpm2Xor3BEPMUxpVGYg/edit",
+      "local": "data/papers/tablet-errata.txt"
+    },
+    {
+      "title": "From Me to Logos — Sumerian High Speech and Durable Civilization",
+      "category": "Sumerian",
+      "url": "https://docs.google.com/document/d/1bRuJALd3k9q0PwMYLhhXyX1Q7fprKVeAwYqHeJv8TAY/edit",
+      "local": "data/papers/me-to-logos.txt"
+    },
+    {
+      "title": "Accordant_Algebra_Recursive_Spectral_Continuity_Primer",
+      "category": "Formalism",
+      "url": "https://docs.google.com/document/d/1q1EqIMRV6fBE16eFE757LTDnhRF6yixX5f7Hp1EXxZI/edit",
+      "local": "data/papers/accordant-primer.txt"
+    },
+    {
+      "title": "UDU39 Attractor Theorem — P325352 Projector Proof",
+      "category": "Uruk",
+      "url": "https://docs.google.com/document/d/189loqQrx_vTQJGkSYKPOk4jbf92xuS9Ngs8mYpoqix8/edit",
+      "local": "data/papers/udu39.txt"
+    },
+    {
+      "title": "P325357 — Source-Critical Follow-Up",
+      "category": "Uruk",
+      "url": "https://docs.google.com/document/d/1vzw1pe2L_ZOGGulGPllS4PavTpQfYYN22TQIxM-sSf4/edit",
+      "local": "data/papers/p325357-follow-up.txt"
+    },
+    {
+      "title": "The Cybernetic State: A Formal Proof of Recursive Error-Correction in Old Babylonian Administrative Architecture",
+      "category": "Administration",
+      "url": "https://docs.google.com/document/d/1H4pJuaIBLBxaxkzz3go64hg0treRz-daZWj4eoDK27g/edit",
+      "local": "data/papers/cybernetic-state.txt"
+    },
+    {
+      "title": "P325352 — Administrative Identity (PDF)",
+      "category": "Uruk",
+      "url": "https://drive.google.com/file/d/1JI2uHnkoq14821uMkgwIGWDk3LI3mgSG/view"
+    },
+    {
+      "title": "P325357 Closure Audit 002 (PDF)",
+      "category": "Uruk",
+      "url": "https://drive.google.com/file/d/1lVgEA9JPu4E8ePhbviyWRSjFgT7utWcl/view"
+    },
+    {
+      "title": "Old Babylonian Mathematics — Reconstructed Codex",
+      "category": "Mathematics",
+      "url": "https://docs.google.com/document/d/1wZcW8wiQeqTKuQ06qV4TrhXAPEDf5a4sLvNSHxAxRmQ/edit"
+    },
+    {
+      "title": "Babylonian Nonlinear Projector",
+      "category": "Formalism",
+      "url": "https://docs.google.com/document/d/1k05nFUpJvCpdeEHRZJMUHM8w-VBYLsJuOzlIZIotl2U/edit"
+    },
+    {
+      "title": "Discrete Spectral–Babylonian Formalism",
+      "category": "Formalism",
+      "url": "https://docs.google.com/document/d/1NB0jW4m1fNEhXrV0ByOCvYx_3ipLrhequEa4UqW3CsE/edit"
+    },
+    {
+      "title": "Sumerian Pantheon",
+      "category": "Sumerian",
+      "url": "https://drive.google.com/file/d/1aBegiO8G7I7ozI5ofVmRxRVuI65tpkOL/view"
+    },
+    {
+      "title": "Babylonian Me as Spectral Operators",
+      "category": "Formalism",
+      "url": "https://docs.google.com/document/d/1DMXxWngVCKiEFSdHoKWG3maseALZa2D4pOHYyev316w/edit"
+    },
+    {
+      "title": "Isomorphic Parity Proof",
+      "category": "Extispicy",
+      "url": "https://docs.google.com/document/d/1jS3DvGdVvPBPY8Kv2r3KdWhuwqHEtFwTL6vst41T_dI/edit"
+    }
+  ],
+  "decks": [
+    {
+      "title": "Babylonian Mathematics — Ten Tablets, Ten Ideas",
+      "url": "https://docs.google.com/presentation/d/1bWgB2vL2-Bcb7vhB598_fzR3D8_mfYRK/edit",
+      "format": "PowerPoint"
+    },
+    {
+      "title": "Babylonian Plates 19–27 (Deck 3)",
+      "url": "https://docs.google.com/presentation/d/1fNsOHirahKajLb2W93LHhelxTsnCn0DKo7PuDNJ7ltw/edit",
+      "format": "Google Slides · 9 slides; no text titles"
+    },
+    {
+      "title": "Babylonian Plates 19–27",
+      "url": "https://docs.google.com/presentation/d/1M9yz7OirGg8ZvKR71cFyY0qTmuIkENmn/edit",
+      "format": "PowerPoint"
+    },
+    {
+      "title": "Stone to Sky — Editorial",
+      "url": "https://docs.google.com/presentation/d/1oR4_UqhiiaQEcMjLtRJAfIA5P2yHcIEY/edit",
+      "format": "PowerPoint"
+    },
+    {
+      "title": "Invariant Grammar Slide Deck",
+      "url": "https://docs.google.com/presentation/d/1UO2h5L6zrhpUhcSkZPQdECGjgJoI2LOb/edit",
+      "format": "PowerPoint"
+    },
+    {
+      "title": "Invariant Grammar Slide Deck",
+      "url": "https://docs.google.com/presentation/d/1mVyw7ne0l6cPPtOo9BbiRy1TxKn-SEAvbwuhUUKZyLA/edit",
+      "format": "Google Slides"
+    },
+    {
+      "title": "Babylonian Plates 10–18 — print-ready",
+      "url": "https://drive.google.com/file/d/1LIX_FovUhDCnfTVBOgsYLu25N7nY-CR4/view",
+      "format": "PDF"
+    },
+    {
+      "title": "Stone to Sky — 12-page editorial",
+      "url": "https://drive.google.com/file/d/12h3rdCKtqI4QDeVty3ReNvOWHXLMNMIk/view",
+      "format": "PDF"
+    },
+    {
+      "title": "Babylonian Slide Plates 1–18",
+      "url": "https://docs.google.com/document/d/1B51Rr7Zte_tC2NPvUBWyaJmktGq21k3h_fSxMUu_vXw/edit",
+      "format": "Drive document"
+    },
+    {
+      "title": "Errata to Plates 1–18",
+      "url": "https://drive.google.com/file/d/1mt47WSem7aDK8SsLQy8A2Kpydo1IvOV9/view",
+      "format": "JPEG · original research graphic",
+      "local": "data/images/errata-plates-1-18.jpg"
+    }
+  ],
+  "notion": [
+    {
+      "title": "Administrative Genome Project",
+      "url": "https://app.notion.com/p/3b446094fd308139b2f7e98d3bde2209"
+    },
+    {
+      "title": "UDU39 Attractor",
+      "url": "https://app.notion.com/p/3ef46094fd3081c1acc8c09a2827d8ed"
+    },
+    {
+      "title": "P325357 Closure Audit 002",
+      "url": "https://app.notion.com/p/3ba46094fd30816483fbfeb83ebcfc33"
+    },
+    {
+      "title": "Babylonian Mathematics",
+      "url": "https://app.notion.com/p/3a046094fd3081b6baa6c312f5bec490"
+    },
+    {
+      "title": "From Me to Logos",
+      "url": "https://app.notion.com/p/3b846094fd30816e86b7e7ad3c959165"
+    },
+    {
+      "title": "Visual Plate Atlas",
+      "url": "https://app.notion.com/p/3a046094fd3081d6b955d73b35954d20"
+    },
+    {
+      "title": "Candidate Tablets",
+      "url": "https://app.notion.com/p/3b446094fd30811e8aa1c27ab23b90df"
+    },
+    {
+      "title": "Scribal Formalism",
+      "url": "https://app.notion.com/p/3b646094fd30816aa16bec35fdf68c86"
+    }
+  ],
+  "databases": [
+    {
+      "name": "CDLI",
+      "scope": "Catalogue, photographs, ATF",
+      "url": "https://cdli.earth",
+      "download": "https://github.com/cdli-gh/data",
+      "rights": "Text reuse per CDLI terms; image rights vary"
+    },
+    {
+      "name": "ORACC · SAA 4",
+      "scope": "Royal queries and extispicy reports",
+      "url": "https://oracc.museum.upenn.edu/saao/saa04/",
+      "download": "https://oracc.museum.upenn.edu/json/",
+      "rights": "Project-specific terms; ORACC JSON open data"
+    },
+    {
+      "name": "ePSD2",
+      "scope": "Sumerian lexicon and signs",
+      "url": "https://oracc.museum.upenn.edu/epsd2/",
+      "download": "https://oracc.museum.upenn.edu/json/",
+      "rights": "Project-specific terms"
+    },
+    {
+      "name": "ETCSL",
+      "scope": "Sumerian literary compositions",
+      "url": "https://etcsl.orinst.ox.ac.uk/",
+      "download": "https://oracc.museum.upenn.edu/compass/downloads/2_4_Data_Acquisition_ETCSL.html",
+      "rights": "Oxford editions / ORACC derivatives"
+    },
+    {
+      "name": "Met Open Access",
+      "scope": "Public-domain images and object metadata",
+      "url": "https://www.metmuseum.org/art/collection",
+      "download": "https://metmuseum.github.io/",
+      "rights": "CC0 on open access objects"
+    },
+    {
+      "name": "Yale Babylonian Collection",
+      "scope": "Mathematical objects and digitization",
+      "url": "https://babylonian-collection.yale.edu/highlights",
+      "download": "https://peabody.yale.edu/about/terms-of-use",
+      "rights": "Object-specific rights"
+    },
+    {
+      "name": "Uruk Text-Fabric",
+      "scope": "Early cuneiform machine corpus",
+      "url": "https://github.com/Nino-cunei/uruk",
+      "download": "https://github.com/Nino-cunei/uruk",
+      "rights": "MIT software; source data separately attributed"
+    }
+  ],
+  "bibliography": [
+    [
+      "Monaco, The Cornell University Archaic Tablets (2007), CUSAS 1",
+      "https://cdli.earth/artifacts/325352"
+    ],
+    [
+      "Rutten, Trente-deux modèles de foies en argile (1938), RA 35",
+      "https://cdli.earth/artifacts/386351"
+    ],
+    [
+      "Fowler & Robson, Square Root Approximations in Old Babylonian Mathematics (1998)",
+      "https://doi.org/10.1006/hmat.1998.2209"
+    ],
+    [
+      "CDLI terms of use",
+      "https://cdli.earth/terms-of-use"
+    ]
+  ]
+}
