@@ -1,0 +1,11 @@
+{
+  "id": "HUL-3-1",
+  "corpus": "Mishnah",
+  "ref": "Chullin 3:1",
+  "hebrew": "נִטַּל הַכָּבֵד וְלֹא נִשְׁתַּיֵּר הֵימֶנּוּ כְלוּם",
+  "translation": "The liver was removed and nothing of it remained.",
+  "source": "https://www.sefaria.org/Mishnah_Chullin.3.1",
+  "context": "Complete liver loss is among the listed terefah findings; the text also records disagreements over other lesions.",
+  "operation": "anatomical classification",
+  "edition": "Selected normalized Hebrew excerpts where supplied; independent working translations, not diplomatic manuscript transcriptions."
+}
