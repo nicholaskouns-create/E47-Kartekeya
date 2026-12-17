@@ -1,0 +1,15 @@
+Archival transcription of original research; source claims preserved, not an independent critical edition.
+P325357 — Source-Critical Follow-Up
+https://docs.google.com/document/d/1vzw1pe2L_ZOGGulGPllS4PavTpQfYYN22TQIxM-sSf4/edit
+Retrieved 2026-12-17; paragraph text only, without original figure assets.
+
+P325357 — Source-Critical Follow-Up
+Certified boundary: Audit 002 remains certified to available evidence. The arithmetic and matrix closure are not under review:
+[ (c_1,c_2,c_3)=(43,47,39),\qquad Ax=(39,90,129)^T. ]
+Pending work:
+Obtain a lawful scan of Monaco 2007, CUSAS 1 no. 49, including the hand copy and commentary.
+Collate all 15 cases against it, emphasizing o.i.4 and o.iii.6.
+Obtain independent review by a qualified proto-cuneiform specialist, including the readings NUNb, SZE3, SZU GI, LAGABb, and N57/N34.
+Record any source-derived correction as a separately versioned amendment without overwriting Audit 002 or its preserved failure lineage.
+Completion criterion: Monaco collation and written independent review permit the stronger designation “independently philologically certified source-critical edition.”
+Until then, nothing mathematical is blocked; only the stronger philological designation remains pending.

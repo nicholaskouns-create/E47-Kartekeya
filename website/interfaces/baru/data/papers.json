@@ -1,0 +1,50 @@
+[
+  {
+    "title": "The Grammar of Invariance: From Uruk Administrative Reconciliations to Machine-Checked Spectral Kernels",
+    "category": "Uruk",
+    "url": "https://docs.google.com/document/d/1WGWAb8YcwXhecBPuvAYYtkb7mbBelF3Xv-4Gtq3_udI/edit",
+    "local": "data/papers/grammar-of-invariance.txt"
+  },
+  {
+    "title": "Babylonian Mathematics Exhibit — Discrete Identities, Operational Grammars, and Credentialed Citizenship",
+    "category": "Mathematics",
+    "url": "https://docs.google.com/document/d/1BwjxHyV4T3fbNEUXhqFxloHPo5zym3qfszYbNm4VqpY/edit",
+    "local": "data/papers/babylonian-exhibit.txt"
+  },
+  {
+    "title": "Tablets Errata Claude",
+    "category": "Errata",
+    "url": "https://docs.google.com/document/d/1FRqTnWmo9RurXSPgudZ4frIIXpm2Xor3BEPMUxpVGYg/edit",
+    "local": "data/papers/tablet-errata.txt"
+  },
+  {
+    "title": "From Me to Logos — Sumerian High Speech and Durable Civilization",
+    "category": "Sumerian",
+    "url": "https://docs.google.com/document/d/1bRuJALd3k9q0PwMYLhhXyX1Q7fprKVeAwYqHeJv8TAY/edit",
+    "local": "data/papers/me-to-logos.txt"
+  },
+  {
+    "title": "Accordant_Algebra_Recursive_Spectral_Continuity_Primer",
+    "category": "Formalism",
+    "url": "https://docs.google.com/document/d/1q1EqIMRV6fBE16eFE757LTDnhRF6yixX5f7Hp1EXxZI/edit",
+    "local": "data/papers/accordant-primer.txt"
+  },
+  {
+    "title": "UDU39 Attractor Theorem — P325352 Projector Proof",
+    "category": "Uruk",
+    "url": "https://docs.google.com/document/d/189loqQrx_vTQJGkSYKPOk4jbf92xuS9Ngs8mYpoqix8/edit",
+    "local": "data/papers/udu39.txt"
+  },
+  {
+    "title": "P325357 — Source-Critical Follow-Up",
+    "category": "Uruk",
+    "url": "https://docs.google.com/document/d/1vzw1pe2L_ZOGGulGPllS4PavTpQfYYN22TQIxM-sSf4/edit",
+    "local": "data/papers/p325357-follow-up.txt"
+  },
+  {
+    "title": "The Cybernetic State: A Formal Proof of Recursive Error-Correction in Old Babylonian Administrative Architecture",
+    "category": "Administration",
+    "url": "https://docs.google.com/document/d/1H4pJuaIBLBxaxkzz3go64hg0treRz-daZWj4eoDK27g/edit",
+    "local": "data/papers/cybernetic-state.txt"
+  }
+]
