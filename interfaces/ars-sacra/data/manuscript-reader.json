@@ -1,0 +1,324 @@
+{
+  "schema": "ars-sacra-reader-v1",
+  "date": "2026-12-17",
+  "editionNotice": "Selected normalized ancient-language excerpts; Greek from Rahlfs 1935 online edition, Hebrew from Sefaria displayed ancient text. English working glosses. No diplomatic Vatican readings yet established. Ellipses mark omitted excerpt text.",
+  "witnesses": [
+    {
+      "id": "H14",
+      "shelf": "Vat. ebr. 14",
+      "lang": "Hebrew",
+      "work": "Pentateuch",
+      "range": "Leviticus ff. 113r–143v (published codicological description; verse-level location not established).",
+      "source": "https://www.degruyterbrill.com/document/doi/10.1515/9783110417920-006/html",
+      "viewer": "https://digi.vatlib.it/view/MSS_Vat.ebr.14",
+      "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.14/manifest.json",
+      "manifestConfirmed": false,
+      "rights": "Images copyright Biblioteca Apostolica Vaticana; institutional viewer for study. No public image mirror or inline reproduction."
+    },
+    {
+      "id": "H1",
+      "shelf": "Urb. ebr. 1",
+      "lang": "Hebrew / Aramaic",
+      "work": "Volterra Bible, 1294",
+      "range": "Complete Bible; exact verses pending.",
+      "source": "https://www.vaticanlibrary.va/moduli/201810en.pdf",
+      "viewer": "https://digi.vatlib.it/view/MSS_Urb.ebr.1",
+      "manifest": "https://digi.vatlib.it/iiif/MSS_Urb.ebr.1/manifest.json",
+      "manifestConfirmed": false,
+      "rights": "Images copyright Biblioteca Apostolica Vaticana; institutional viewer for study. No public image mirror or inline reproduction."
+    },
+    {
+      "id": "G1209",
+      "shelf": "Vat. gr. 1209",
+      "lang": "Greek",
+      "work": "Codex Vaticanus, fourth century",
+      "range": "Leviticus pp. 99–137; Ezekiel pp. 1143–1206; Daniel pp. 1206–1234. Printed page labels, not digital image ordinals.",
+      "source": "https://digi.vatlib.it/view/MSS_Vat.gr.1209/0713?ling=en",
+      "viewer": "https://digi.vatlib.it/view/MSS_Vat.gr.1209",
+      "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.1209/manifest.json",
+      "manifestConfirmed": true,
+      "rights": "Images copyright Biblioteca Apostolica Vaticana; institutional viewer for study. No public image mirror or inline reproduction."
+    },
+    {
+      "id": "S66",
+      "shelf": "Vat. ebr. 66",
+      "lang": "Hebrew",
+      "work": "Sifra, late ninth to mid-tenth century",
+      "range": "Levitical exegesis; exact passage folio pending.",
+      "source": "https://digi.vatlib.it/view/MSS_Vat.ebr.66/0001",
+      "viewer": "https://digi.vatlib.it/view/MSS_Vat.ebr.66",
+      "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.66/manifest.json",
+      "manifestConfirmed": true,
+      "rights": "Images copyright Biblioteca Apostolica Vaticana; institutional viewer for study. No public image mirror or inline reproduction."
+    },
+    {
+      "id": "S31",
+      "shelf": "Vat. ebr. 31",
+      "lang": "Hebrew",
+      "work": "Sifra, dated 1072/73 in Richler catalogue",
+      "range": "Comparative rabbinic witness; exact folio pending.",
+      "source": "https://www.academia.edu/39207581/Benjamin_Richler_ed_Catalogue_of_the_Hebrew_Manuscripts_in_the_Vatican_Library_Vatican_City_Biblioteca_Apostolica_Vaticana_2008_",
+      "viewer": "https://digi.vatlib.it/view/MSS_Vat.ebr.31",
+      "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.31/manifest.json",
+      "manifestConfirmed": false,
+      "rights": "Images copyright Biblioteca Apostolica Vaticana; institutional viewer for study. No public image mirror or inline reproduction."
+    },
+    {
+      "id": "T121",
+      "shelf": "Vat. ebr. 121",
+      "lang": "Hebrew / Aramaic",
+      "work": "Babylonian Talmud, Chullin candidate",
+      "range": "Locate Chullin 42a and 54b; verify tractate extent in catalogue and manuscript.",
+      "source": "https://digi.vatlib.it/view/MSS_Vat.ebr.121",
+      "viewer": "https://digi.vatlib.it/view/MSS_Vat.ebr.121",
+      "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.121/manifest.json",
+      "manifestConfirmed": false,
+      "rights": "Images copyright Biblioteca Apostolica Vaticana; institutional viewer for study. No public image mirror or inline reproduction."
+    },
+    {
+      "id": "T122",
+      "shelf": "Vat. ebr. 122",
+      "lang": "Hebrew / Aramaic",
+      "work": "Babylonian Talmud, Chullin candidate",
+      "range": "Locate Chullin 42a and 54b; verify tractate extent in catalogue and manuscript.",
+      "source": "https://digi.vatlib.it/view/MSS_Vat.ebr.122",
+      "viewer": "https://digi.vatlib.it/view/MSS_Vat.ebr.122",
+      "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.122/manifest.json",
+      "manifestConfirmed": false,
+      "rights": "Images copyright Biblioteca Apostolica Vaticana; institutional viewer for study. No public image mirror or inline reproduction."
+    },
+    {
+      "id": "N1",
+      "shelf": "Neofiti 1",
+      "lang": "Aramaic",
+      "work": "Palestinian Targum of the Pentateuch",
+      "range": "Leviticus 3 and 11; folio and reading pending.",
+      "source": "https://digi.vatlib.it/view/MSS_Neofiti.1",
+      "viewer": "https://digi.vatlib.it/view/MSS_Neofiti.1",
+      "manifest": "https://digi.vatlib.it/iiif/MSS_Neofiti.1/manifest.json",
+      "manifestConfirmed": false,
+      "rights": "Images copyright Biblioteca Apostolica Vaticana; institutional viewer for study. No public image mirror or inline reproduction."
+    }
+  ],
+  "passages": [
+    {
+      "id": "EZK-21-26",
+      "ref": "Ezekiel 21:26 (Hebrew/LXX); 21:21 in many English editions",
+      "type": "Scriptural description of divination",
+      "he": "רָאָה בַּכָּבֵד",
+      "gr": "ἡπατοσκοπήσασθαι ἐκ δεξιῶν αὐτοῦ",
+      "gloss": "He examined the liver / to inspect the liver on his right.",
+      "hs": "https://www.sefaria.org/Ezekiel.21.26",
+      "gs": "https://openscriptorium.org/rahlfs-lxx/ezekiel/21",
+      "w": [
+        "H1",
+        "G1209"
+      ],
+      "notes": [
+        "Greek uses a specialized hepatoscopy verb rather than the Hebrew general verb of seeing plus organ noun.",
+        "The Greek right-side phrase is an edition-level alignment observation; determine its attachment and manuscript attestation before assigning a variant.",
+        "Royal inquiry is narrative evidence, not a diagnostic or dietary rule."
+      ],
+      "lex": [
+        [
+          "כבד",
+          "ἡπατοσκοπέω",
+          "Liver examination",
+          "Verb encodes organ and action; not a one-to-one lexical equivalence."
+        ]
+      ],
+      "links": [
+        [
+          "BĀRÛ · royal inquiry",
+          "../baru/"
+        ],
+        [
+          "ORACC P240299",
+          "https://oracc.museum.upenn.edu/saao/saa04/P240299"
+        ]
+      ]
+    },
+    {
+      "id": "LEV-3-4",
+      "ref": "Leviticus 3:4",
+      "type": "Sacrificial anatomical partition",
+      "he": "שְׁתֵּי הַכְּלָיֹת … הַיֹּתֶרֶת עַל־הַכָּבֵד",
+      "gr": "τοὺς δύο νεφροὺς … τὸν λοβὸν τὸν ἐπὶ τοῦ ἥπατος",
+      "gloss": "The two kidneys … the appendage/lobe upon the liver.",
+      "hs": "https://www.sefaria.org/Leviticus.3.4",
+      "gs": "https://www.thekoinebible.com/text/rahlfs/leviticus/03.html",
+      "w": [
+        "H14",
+        "H1",
+        "G1209",
+        "S66",
+        "S31",
+        "N1"
+      ],
+      "notes": [
+        "Ellipses are editorial excerpt boundaries, not lacunae.",
+        "Hebrew yoteret and Greek lobos should not be equated automatically with a particular modern anatomical lobe. Rashi also interprets the structure as a membrane and discusses removal of a small part of the liver.",
+        "Sifra and Targum are exegetical or translation witnesses, not variant readings of the Hebrew Bible itself."
+      ],
+      "lex": [
+        [
+          "כְּלָיוֹת",
+          "νεφροί",
+          "Kidneys",
+          "Dual/plural pair."
+        ],
+        [
+          "יֹתֶרֶת",
+          "λοβός",
+          "Appendage/lobe",
+          "Anatomical identification remains interpretively open."
+        ],
+        [
+          "כָּבֵד",
+          "ἧπαρ",
+          "Liver",
+          "Shared organ referent."
+        ]
+      ],
+      "links": [
+        [
+          "Rashi on Leviticus 3:4",
+          "https://www.sefaria.org/Rashi_on_Leviticus.3.4"
+        ],
+        [
+          "Kilian anatomical plates",
+          "https://sdrc.lib.uiowa.edu/exhibits/imaging/remmelin/about.htm"
+        ]
+      ]
+    },
+    {
+      "id": "LEV-11-3",
+      "ref": "Leviticus 11:3",
+      "type": "Conjunctive classification",
+      "he": "מַפְרֶסֶת פַּרְסָה וְשֹׁסַעַת שֶׁסַע פְּרָסֹת מַעֲלַת גֵּרָה",
+      "gr": "διχηλοῦν ὁπλὴν καὶ ὀνυχιστῆρας ὀνυχίζον δύο χηλῶν καὶ ἀνάγον μηρυκισμὸν",
+      "gloss": "Dividing the hoof, cleaving its claws, and bringing up cud.",
+      "hs": "https://www.sefaria.org/Leviticus.11.3",
+      "gs": "https://www.thekoinebible.com/text/rahlfs/leviticus/11.html",
+      "w": [
+        "H14",
+        "H1",
+        "G1209",
+        "S66",
+        "S31",
+        "N1"
+      ],
+      "notes": [
+        "Model the stated land-animal criteria as H ∧ R (hoof configuration and rumination); not an exhaustive dietary-law classifier.",
+        "Greek expands the hoof morphology using several terms; do not infer distinct independent anatomical predicates without philological analysis.",
+        "Do not retroject modern zoological taxonomy onto the ancient categories."
+      ],
+      "lex": [
+        [
+          "פַּרְסָה",
+          "ὁπλή",
+          "Hoof",
+          "Morphological feature."
+        ],
+        [
+          "גֵּרָה",
+          "μηρυκισμός",
+          "Cud / rumination",
+          "Observed behavioral feature."
+        ]
+      ],
+      "links": [
+        [
+          "Ars Sacra formalism",
+          "./#formalism"
+        ]
+      ]
+    },
+    {
+      "id": "HUL-3-1",
+      "ref": "Mishnah Chullin 3:1",
+      "type": "Lesion classification",
+      "he": "נִטַּל הַכָּבֵד וְלֹא נִשְׁתַּיֵּר הֵימֶנּוּ כְלוּם",
+      "gr": null,
+      "gloss": "The liver was removed and nothing remained of it.",
+      "hs": "https://www.sefaria.org/Mishnah_Chullin.3.1",
+      "gs": null,
+      "w": [
+        "T121",
+        "T122"
+      ],
+      "notes": [
+        "This is a normalized Mishnah excerpt; Talmud manuscripts may transmit the Mishnah in a different textual setting.",
+        "The lesion predicate concerns ritual dietary classification, not prognosis or a modern veterinary criterion.",
+        "Pair with Chullin 3:2 to preserve the distinction between complete loss and a retained remnant."
+      ],
+      "lex": [
+        [
+          "כָּבֵד",
+          "—",
+          "Liver",
+          "Whole organ loss in this clause."
+        ],
+        [
+          "טְרֵפָה",
+          "—",
+          "Terefah",
+          "Legal category; not a medical diagnosis."
+        ]
+      ],
+      "links": [
+        [
+          "Talmud Chullin 42a",
+          "https://www.sefaria.org/Chullin.42a"
+        ],
+        [
+          "Kaufmann A.50 · comparative Mishnah",
+          "https://real-ms.mtak.hu/274/"
+        ]
+      ]
+    },
+    {
+      "id": "HUL-3-2",
+      "ref": "Mishnah Chullin 3:2",
+      "type": "Contrasting lesion classification",
+      "he": "נִטְּלָה הַכָּבֵד וְנִשְׁתַּיֵּר הֵימֶנָּה כַזַּיִת",
+      "gr": null,
+      "gloss": "The liver was removed and an olive-sized portion remained.",
+      "hs": "https://www.sefaria.org/Mishnah_Chullin.3.2",
+      "gs": null,
+      "w": [
+        "T121",
+        "T122"
+      ],
+      "notes": [
+        "The stated remnant is an olive-sized amount, not an assigned modern volume or mass.",
+        "The contrasting clause is not a proof that every smaller remnant has the opposite classification; the full legal discussion includes conditions and other findings.",
+        "Compare the Talmudic interpretation separately; no Greek biblical equivalent is asserted."
+      ],
+      "lex": [
+        [
+          "כַזַּיִת",
+          "—",
+          "Olive-sized measure",
+          "Qualitative historical legal measure."
+        ],
+        [
+          "נִשְׁתַּיֵּר",
+          "—",
+          "Remained",
+          "Residual tissue condition."
+        ]
+      ],
+      "links": [
+        [
+          "Talmud Chullin 54b",
+          "https://www.sefaria.org/Chullin.54b"
+        ],
+        [
+          "Kaufmann A.50",
+          "https://real-ms.mtak.hu/274/"
+        ]
+      ]
+    }
+  ]
+}
