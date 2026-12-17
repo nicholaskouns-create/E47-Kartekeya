@@ -1,0 +1,40 @@
+{
+  "schema": "e47.uruk.case-ledger.v1",
+  "artifact_id": "P325357",
+  "designation": "CUSAS 01, 049",
+  "museum_no": "CUNES 51-01-110",
+  "source": {
+    "authority": "CDLI",
+    "atf_url": "https://cdli.earth/artifacts/325357/inscription/atf",
+    "current_inscription_id": 2303105,
+    "retrieved_at_utc": "2026-08-12T01:50:09Z",
+    "local_atf": "../evidence/cdli/P325357_current.atf"
+  },
+  "numerical_sign_values": {
+    "N01": 1,
+    "N14": 10,
+    "N34": 60
+  },
+  "cases": [
+    {"id":"o.i.1","surface":"obverse","column":1,"line":1,"numeral":"1(N01)","value":1,"object":"U8","reading_status":"ATF_CLEAR"},
+    {"id":"o.i.2","surface":"obverse","column":1,"line":2,"numeral":"3(N14)","value":30,"object":"UDUNITA~a","reading_status":"ATF_CLEAR"},
+    {"id":"o.i.3","surface":"obverse","column":1,"line":3,"numeral":"1(N01)","value":1,"object":"UDUNITA~a SZE3","reading_status":"ATF_CLEAR"},
+    {"id":"o.i.4","surface":"obverse","column":1,"line":4,"numeral":"1(N14) 1(N01)","value":11,"object":"[...]","reading_status":"NUMERAL_CLEAR_OBJECT_LOST"},
+    {"id":"o.ii.1","surface":"obverse","column":2,"line":1,"numeral":"2(N01)","value":2,"object":"NUN~b","reading_status":"ATF_CLEAR"},
+    {"id":"o.ii.2","surface":"obverse","column":2,"line":2,"numeral":"4(N14) 5(N01)","value":45,"object":"MASZ2","reading_status":"ATF_CLEAR"},
+    {"id":"o.iii.1","surface":"obverse","column":3,"line":1,"numeral":"9(N01)","value":9,"object":"U8","reading_status":"ATF_CLEAR"},
+    {"id":"o.iii.2","surface":"obverse","column":3,"line":2,"numeral":"1(N01)","value":1,"object":"UDUNITA~a","reading_status":"ATF_CLEAR"},
+    {"id":"o.iii.3","surface":"obverse","column":3,"line":3,"numeral":"9(N01)","value":9,"object":"UD5~a","reading_status":"ATF_CLEAR"},
+    {"id":"o.iii.4","surface":"obverse","column":3,"line":4,"numeral":"1(N01)","value":1,"object":"MASZ2","reading_status":"ATF_CLEAR"},
+    {"id":"o.iii.5","surface":"obverse","column":3,"line":5,"numeral":"1(N14)","value":10,"object":"SZU GI","reading_status":"ATF_CLEAR"},
+    {"id":"o.iii.6","surface":"obverse","column":3,"line":6,"numeral":"9(N01)#","value":9,"object":"[...]","reading_status":"NUMERAL_DAMAGED_ATF_READS_9_OBJECT_LOST"},
+    {"id":"r.i.1","surface":"reverse","column":1,"line":1,"numeral":"3(N14) 9(N01)","value":39,"object":"1(N57) UDU~a","reading_status":"ATF_CLEAR"},
+    {"id":"r.i.2","surface":"reverse","column":1,"line":2,"numeral":"1(N34) 3(N14)","value":90,"object":"GURUSZDA~a |DU8~cxUDU~a| DA~a PA~a","reading_status":"ATF_CLEAR"},
+    {"id":"l.1","surface":"left","column":null,"line":1,"numeral":"2(N34) 9(N01)","value":129,"object":"LAGAB~b UDU~a","reading_status":"ATF_CLEAR"}
+  ],
+  "model_policy": {
+    "state_vector": "Define x only after all 12 obverse cases are reconstructed, in tablet order.",
+    "aggregation": "Define B from physical column membership, then R from the three explicit reverse/left control totals; A=RB.",
+    "projector": "No exclusion or filtering rule is evidenced; P is intentionally undefined and is not used."
+  }
+}
