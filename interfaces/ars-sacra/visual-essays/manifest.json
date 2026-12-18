@@ -1,0 +1,136 @@
+{
+  "title": "The Sculptor’s Ledger · From clay to copper to code",
+  "subject": "Digital Humanities",
+  "genre": "Visual essay / mathematical-artistic diptych",
+  "author": "Nicholas Shane Kouns",
+  "catalogued": "2026-12-18",
+  "provenance": "Supplied contemporary illustrations. Decorative 1920 imprint and dated marginalia are not verified publication provenance. Sculptor ledger is an artistic construction, not an excavated artifact or verified ancient translation.",
+  "assets": [
+    {
+      "file": "assets/affine-diptych.webp",
+      "width": 1536,
+      "height": 502,
+      "bytes": 130032,
+      "sha256": "17e741a3fe2735ad092693674772abedc9d8799f2fadad5db4273663cd78145c",
+      "role": "contemporary supplied visual essay, unchanged"
+    },
+    {
+      "file": "assets/affine-stacked.webp",
+      "width": 1024,
+      "height": 1395,
+      "bytes": 240458,
+      "sha256": "fa6552d49d0cb9c2657d7bbef5ddcc635da10af4d26441d97886177dcefa7eae",
+      "role": "contemporary supplied visual essay, unchanged"
+    },
+    {
+      "file": "assets/kernel-diptych-alt.webp",
+      "width": 1284,
+      "height": 837,
+      "bytes": 184576,
+      "sha256": "eec9831f13cb5d0a87ab97b11050fadf4d8252d5f732cdc6d76da695fe19ba74",
+      "role": "contemporary supplied visual essay, unchanged"
+    },
+    {
+      "file": "assets/kernel-diptych.webp",
+      "width": 1536,
+      "height": 986,
+      "bytes": 260416,
+      "sha256": "1a4032a4b49c81197db36dc9d51394f20a4f35de82e3d35c71a58db75cad6ff3",
+      "role": "contemporary supplied visual essay, unchanged"
+    },
+    {
+      "file": "assets/sculptors-ledger.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 236024,
+      "sha256": "806d64d80bac60b5d164c5c56a237bd351dc3558e827f44a3cc7ad4ed334b905",
+      "role": "contemporary supplied visual essay, unchanged"
+    },
+    {
+      "file": "assets/share.jpg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 161075,
+      "sha256": "4a971a4464b069cfc3a531b61dc2186907e27926ccbee440c9eef8a5ee7cb7c8",
+      "role": "share-card"
+    },
+    {
+      "file": "assets/kilian-1613.jpg",
+      "width": 843,
+      "height": 1245,
+      "bytes": 651396,
+      "sha256": "c327ca7e376ca6a7deda7cc6d618a0fe7cd3b514f0ad9c719c2cd051c802958b",
+      "role": "Historical witness, institutional public-domain image downloaded from Art Institute of Chicago IIIF"
+    }
+  ],
+  "historical_witnesses": [
+    {
+      "title": "First Vision, from Mirrors of the Microcosm",
+      "artist": "Lucas Kilian",
+      "date": "1613",
+      "accession": "1944.521",
+      "institution": "Art Institute of Chicago",
+      "rights": "Public domain",
+      "source": "https://www.artic.edu/artworks/51195",
+      "metadata": "https://api.artic.edu/api/v1/artworks/51195",
+      "iiif": "https://www.artic.edu/iiif/2/fe2cf84a-ab75-c64f-9623-beac2069774e/full/1686,/0/default.jpg"
+    },
+    {
+      "title": "VAT 8389",
+      "role": "Historical reference for displayed affine problem; not independently collated here"
+    },
+    {
+      "title": "P109319",
+      "role": "Historical administrative tablet; displayed plate is interpretive; no new collation",
+      "source": "https://cdli.earth/artifacts/109319"
+    }
+  ],
+  "formal_receipt": {
+    "carrier_dimension": 125,
+    "casimir_values": [
+      0,
+      2,
+      6,
+      12,
+      20,
+      30,
+      42
+    ],
+    "eigenspace_dimensions": [
+      1,
+      9,
+      25,
+      28,
+      27,
+      22,
+      13
+    ],
+    "selector_values": [
+      180,
+      112,
+      0,
+      -108,
+      -140,
+      0,
+      432
+    ],
+    "positive_operator_values": [
+      32400,
+      12544,
+      0,
+      11664,
+      19600,
+      0,
+      186624
+    ],
+    "kernel_rank": 47,
+    "rank_fraction": "47/125",
+    "maximum_A_eigenvalue": 186624,
+    "strict_step_interval": "0 < epsilon < 2/186624",
+    "vat_8389_displayed_equations_solution": [
+      1200,
+      600
+    ],
+    "checks": "Exact integer and rational arithmetic; all assertions passed."
+  }
+}
