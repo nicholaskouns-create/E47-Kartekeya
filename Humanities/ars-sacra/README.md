@@ -8,3 +8,8 @@ Local catalogue: `website/interfaces/ars-sacra/data/catalogue.json`. Twelve sour
 Exact theorem: D_i F_i = I implies T_jk T_ij = T_ik for T_ij = F_j D_i; P_i = F_i D_i is idempotent. Orthogonality holds with isometric encoders and adjoint decoders. The Python example uses finite synthetic signed coordinate injections; it does not prove historical semantic fidelity. Run `python validation/humanities/ars_sacra_transport.py`.
 
 The page inherits BĀRÛ's unchanged local Kiliani CSS and the City Spectral Folio stylesheet. The card is produced by the existing v5 renderer. Manuscript collation and print identification remain independent research instruments.
+
+
+## Domus David · connected research
+
+[Domus David — Bloodline, Anointing and the Transmission of Sacred Kingship](https://nicholaskouns-create.github.io/Kiliani/domus-david.html) · [Typed relation graph and source register](https://nicholaskouns-create.github.io/Kiliani/assets/domus-david.json). Canonical Abrahamic, Judahite and Benjaminite traditions are compared with Babylonian kings, exile and restoration under Cyrus. Nimrod is a bounded royal-city motif rather than an identified historical ruler. The shared transport identity is used only for explicitly selected relations; no unsupported pedigree is merged.

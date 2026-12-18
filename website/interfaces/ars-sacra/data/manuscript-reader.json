@@ -320,5 +320,67 @@
         ]
       ]
     }
-  ]
+  ],
+  "domus_david": {
+    "article": "https://nicholaskouns-create.github.io/Kiliani/domus-david.html",
+    "source_register": "https://nicholaskouns-create.github.io/Kiliani/assets/domus-david.json",
+    "scope": "Canonical geneaology, dynastic succession and royal-city motifs",
+    "witnesses": [
+      {
+        "id": "DD01",
+        "shelfmark": "Vat. gr. 1209",
+        "title": "Greek Bible",
+        "locus": "Genesis 10–12; 1 Chronicles pp. 484–521; Matthew pp.1235–1277; Luke pp.1304–1349; Romans pp.1445–1461",
+        "viewer": "https://digi.vatlib.it/view/MSS_Vat.gr.1209",
+        "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.1209/manifest.json"
+      },
+      {
+        "id": "DD02",
+        "shelfmark": "Vat. gr. 150",
+        "title": "Eusebius, Historia Ecclesiastica",
+        "locus": "ff. 2–120v; locate chapters I.7 and III.19–20 by collation",
+        "viewer": "https://digi.vatlib.it/view/MSS_Vat.gr.150",
+        "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.150/manifest.json"
+      },
+      {
+        "id": "DD03",
+        "shelfmark": "Vat. ebr. 468",
+        "title": "Hebrew Bible",
+        "locus": "Genesis, Chronicles, Ezra; verse-level folios pending",
+        "viewer": "https://digi.vatlib.it/view/MSS_Vat.ebr.468",
+        "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.468/manifest.json"
+      },
+      {
+        "id": "DD04",
+        "shelfmark": "Vat. lat. 48",
+        "title": "Latin Bible",
+        "locus": "Kings ff. 155r–222v; Chronicles ff. 222v–257v; Ezra ff. 257v–272r",
+        "viewer": "https://digi.vatlib.it/view/MSS_Vat.lat.48",
+        "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.lat.48/manifest.json"
+      },
+      {
+        "id": "DD05",
+        "shelfmark": "Reg. lat. 637",
+        "title": "Frankish royal genealogy",
+        "locus": "ff. 80v–81r; work dated 840–869",
+        "viewer": "https://digi.vatlib.it/view/MSS_Reg.lat.637",
+        "manifest": "https://digi.vatlib.it/iiif/MSS_Reg.lat.637/manifest.json"
+      },
+      {
+        "id": "DD06",
+        "shelfmark": "Vat. lat. 8565",
+        "title": "Passio maior Kiliani; Vita Burchardi",
+        "locus": "pp. 366–375 and 375–380",
+        "viewer": "https://digi.vatlib.it/view/MSS_Vat.lat.8565",
+        "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.lat.8565/manifest.json"
+      },
+      {
+        "id": "DD07",
+        "shelfmark": "ÖNB Cod.449",
+        "title": "Codex epistolaris Carolinus",
+        "locus": "Papal letters 739–791; locate Davidic appellations",
+        "viewer": "http://manuscripta.at/?ID=9819"
+      }
+    ]
+  }
 }
