@@ -62,3 +62,13 @@ theory.
 The runtime references `OPENAI_API_KEY` only as a server environment variable.
 Raw secret material is prohibited from source, contract JSON, database rows,
 logs, Notion, Drive, and browser code.
+
+## Concordia · Lex Conservationis
+
+Independent finite-state extension, not a runtime governance change. Let P = P47 ⊗ (I − Πcollision), Q = I − P, and H = PH0P + QH0Q for Hermitian H0. Then [H,P]=0 and exp(−itH/ℏ) preserves ran P. The joint positive operator K² ⊗ I + μ I ⊗ Πcollision has kernel ran P for μ>0.
+
+Local Python receipt (seed 47, μ=11664, four geographic states, two excluded, ℏ=1, 101 samples over [0,20]): dimension 500, rank 94, commutator and Hermiticity residuals 0, maximum leakage 6.032586395090686e−29, maximum collision probability 3.7659226571809463e−29, unprotected maximum 0.5496199197890077, normalization error 3.3306690738754696e−15. Finite configuration membership is not continuous trajectory certification. Lean/Coq scalar sources were not compiler-certified.
+
+Moving smooth constant-rank projector: H(t)=PH0P+QH0Q+iℏ[Ṗ,P]; [H,P]=iℏṖ, hence U(t)P(0)U(t)†=P(t). Analytical extension, not yet simulated.
+
+[Existing web surface](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/coherence-runtime/#concordia).
