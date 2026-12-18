@@ -13,3 +13,7 @@ The page inherits BĀRÛ's unchanged local Kiliani CSS and the City Spectral Fol
 ## Domus David · connected research
 
 [Domus David — Bloodline, Anointing and the Transmission of Sacred Kingship](https://nicholaskouns-create.github.io/Kiliani/domus-david.html) · [Typed relation graph and source register](https://nicholaskouns-create.github.io/Kiliani/assets/domus-david.json). Canonical Abrahamic, Judahite and Benjaminite traditions are compared with Babylonian kings, exile and restoration under Cyrus. Nimrod is a bounded royal-city motif rather than an identified historical ruler. The shared transport identity is used only for explicitly selected relations; no unsupported pedigree is merged.
+
+## Related provenance study
+
+[Patrimonium · Restitutio Iuris](https://nicholaskouns-create.github.io/Kiliani/patrimonium.html#restitutio) follows rights and institutions through archival instruments; cultural-object provenance is an independent comparison.
