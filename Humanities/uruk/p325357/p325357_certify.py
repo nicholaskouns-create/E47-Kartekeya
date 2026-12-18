@@ -8,6 +8,7 @@ projector because the source supplies no exclusion rule.
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 from datetime import datetime, timezone
@@ -16,12 +17,21 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent
-LEDGER_PATH = ROOT / "p325357_cases.json"
-ATF_PATH = ROOT.parent / "evidence" / "cdli" / "P325357_current.atf"
-FAILED_CERT_PATH = (
-    ROOT.parent
-    / "evidence"
-    / "P325357_Audit_Certificate_URUK-P325357-AUDIT-001.json"
+# Retain the original curation layout when the complete evidence bundle is
+# present; otherwise read the byte-identical public dossier assets in this repo.
+LEGACY_INPUTS = (
+    ROOT / "p325357_cases.json",
+    ROOT.parent / "evidence" / "cdli" / "P325357_current.atf",
+    ROOT.parent / "evidence" / "P325357_Audit_Certificate_URUK-P325357-AUDIT-001.json",
+)
+WITNESSES = ROOT.parents[2] / "website" / "interfaces" / "baru" / "data" / "witnesses"
+REPOSITORY_INPUTS = (
+    WITNESSES / "P325357_case_ledger.json",
+    WITNESSES / "P325357.atf",
+    WITNESSES / "URUK-P325357-AUDIT-001_PRESERVED.json",
+)
+LEDGER_PATH, ATF_PATH, FAILED_CERT_PATH = (
+    LEGACY_INPUTS if all(p.is_file() for p in LEGACY_INPUTS) else REPOSITORY_INPUTS
 )
 OUTPUT_PATH = ROOT / "P325357_Certification_URUK-P325357-AUDIT-002.json"
 
@@ -78,7 +88,10 @@ def check(name: str, actual, expected) -> dict:
     }
 
 
-def main() -> int:
+def main(output_path: Path = OUTPUT_PATH) -> int:
+    missing = [str(p) for p in (LEDGER_PATH, ATF_PATH, FAILED_CERT_PATH) if not p.is_file()]
+    if missing:
+        raise SystemExit("Required source evidence is missing:\n" + "\n".join(missing))
     ledger = json.loads(LEDGER_PATH.read_text(encoding="utf-8"))
     failed = json.loads(FAILED_CERT_PATH.read_text(encoding="utf-8"))
     cases = ledger["cases"]
@@ -178,7 +191,7 @@ def main() -> int:
         },
     }
 
-    OUTPUT_PATH.write_text(
+    output_path.write_text(
         json.dumps(certificate, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
@@ -188,10 +201,13 @@ def main() -> int:
         "column_totals": column_totals,
         "control_totals": reconstructed_controls,
         "matrix_identity_pass": reconstructed_controls == expected_controls,
-        "output": str(OUTPUT_PATH),
+        "output": str(output_path),
     }, indent=2))
     return 0 if arithmetic_pass else 1
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=OUTPUT_PATH,
+                        help="Write the regenerated certificate to this path.")
+    raise SystemExit(main(parser.parse_args().output))
