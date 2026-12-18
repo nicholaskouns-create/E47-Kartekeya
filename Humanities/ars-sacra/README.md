@@ -17,3 +17,7 @@ The page inherits BĀRÛ's unchanged local Kiliani CSS and the City Spectral Fol
 ## Related provenance study
 
 [Patrimonium · Restitutio Iuris](https://nicholaskouns-create.github.io/Kiliani/patrimonium.html#restitutio) follows rights and institutions through archival instruments; cultural-object provenance is an independent comparison.
+
+## Digital Humanities · Visual Essays
+
+[The Sculptor’s Ledger — From Clay to Copper to Code](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/ars-sacra/visual-essays/) is a distinct illustrated collection linked to [Songs From the Ruins](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/nexus/songs/) without altering the poetry corpus. Five contemporary supplied plates are preserved unchanged; the historical comparison is Lucas Kilian's First Vision (1613), Art Institute of Chicago accession 1944.521, public domain. [Manifest and arithmetic receipt](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/ars-sacra/visual-essays/manifest.json). The mathematical diptych’s positive-semidefinite correction is explicitly documented.
