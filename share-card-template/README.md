@@ -1,0 +1,5 @@
+# Repository-native social cards
+
+Agent reproduction instructions: use existing page CSS and Spectral Folio palette. Generate 1200×630 PNG locally using Pillow or SVG plus `rsvg-convert -w 1200 -h 630 input.svg -o social-preview.png`. Preserve SVG or Python source beside PNG. No paid image generation is required. Place assets under `website/` beside the target page. Set absolute `og:image`, `twitter:image`, `twitter:card=summary_large_image`, title and description in the target HTML. Commit source, PNG and metadata to main using authorized GitHub access. Existing `.github/workflows/pages.yml` publishes website/ to gh-pages; inspect workflow status and verify public HTML and PNG HTTP responses. Report commit and live verification separately. Do not replace existing architecture or require manual user uploads when direct write tools are available.
+
+E47 card: K=(C−6I)(C−30I); rank 47 of 125; Ωc=0.376; exact contraction ratio 15/17. Preserve mathematical notation and distinguish defined lock threshold from proved contraction.
