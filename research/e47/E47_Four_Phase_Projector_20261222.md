@@ -30,7 +30,7 @@ Only J = 2 and J = 5 leave remainder 3. The formula is the average ¼ Σₖ i^(�
 4. **Four is the fewest.** Among averages over n equally spaced phases of C/2, n = 1, 2 and 3 fail and n = 4 succeeds.
 5. **The reflection comes with it:** 2P₄₇ − I = ½(−I + iU − U² − iU³).
 
-The cost of building U on hardware is separate and is not counted here.
+The cost on hardware is counted in [E₄₇ as an explicit quantum circuit](E47_Native_Quantum_Projection_20261222.md). Machine-checked: [Coq](https://github.com/nicholaskouns-create/Identity/blob/main/formal/e47/E47FourPhase.v) and [Lean](https://github.com/nicholaskouns-create/Identity/blob/main/formal/e47/E47FourPhase.lean).
 
 ## Exact projection in descending order
 

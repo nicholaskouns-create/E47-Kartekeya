@@ -1,0 +1,90 @@
+{
+ "date": "2026-12-22",
+ "force_field": "amber14-all + GBn2, OpenMM 8.6.1, Reference platform",
+ "units": "kJ/mol/nm^2",
+ "tolerance": 1e-06,
+ "cg": "worst of 20 random right-hand sides",
+ "runs": [
+  {
+   "name": "ubiquitin 1-17 (hairpin)",
+   "residues": 17,
+   "atoms": 287,
+   "dim": 861,
+   "maxforce": 0.251747,
+   "asym": 8e-06,
+   "negative": 0,
+   "lmin": 8.246063,
+   "lmax": 1513434.727498,
+   "R": 183534.221068,
+   "r": 855,
+   "positive": 855,
+   "fixed": 1267810,
+   "cheb": 3108,
+   "cg": 1755,
+   "decades": [
+    0,
+    1,
+    10,
+    43,
+    92,
+    295,
+    366,
+    48
+   ]
+  },
+  {
+   "name": "ubiquitin 23-34 (helix)",
+   "residues": 12,
+   "atoms": 206,
+   "dim": 618,
+   "maxforce": 0.769241,
+   "asym": 1.8e-05,
+   "negative": 0,
+   "lmin": 12.488355,
+   "lmax": 1504120.554594,
+   "R": 120441.844755,
+   "r": 612,
+   "positive": 612,
+   "fixed": 831983,
+   "cheb": 2518,
+   "cg": 1392,
+   "decades": [
+    0,
+    0,
+    9,
+    35,
+    60,
+    210,
+    259,
+    39
+   ]
+  },
+  {
+   "name": "crambin 1EJG",
+   "residues": 46,
+   "atoms": 642,
+   "dim": 1926,
+   "maxforce": 0.527206,
+   "asym": 4.5e-05,
+   "negative": 0,
+   "lmin": 8.167819,
+   "lmax": 1510805.795344,
+   "R": 184970.519663,
+   "r": 1920,
+   "positive": 1920,
+   "fixed": 1277732,
+   "cheb": 3120,
+   "cg": 2070,
+   "decades": [
+    0,
+    1,
+    14,
+    86,
+    205,
+    666,
+    819,
+    129
+   ]
+  }
+ ]
+}

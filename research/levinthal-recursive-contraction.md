@@ -40,3 +40,6 @@ Conclusion: exponential configuration cardinality does not imply exponential con
 
 ## Interactive visualizer
 [02 FOLD · Levinthal’s paradox, resolved by spectral depth](https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/levinthal/): the depth law D(δ), a live contraction against the q*ⁿ bound, exact first-passage times for the golf-course and biased landscapes, and measured fast folders.
+
+## ℛ for real protein structures
+[Bound, measurements, data and code](levinthal/README.md), 22 December 2026: ℛ ≤ d·N²/2 for every contact network (proved); ℛ ≈ 0.41·N^1.05 across 16 proteins (computed).
