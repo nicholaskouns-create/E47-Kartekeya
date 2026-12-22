@@ -100,8 +100,16 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add website/data/city-clock-reconciliation-latest.json
           if ! git diff --cached --quiet; then
-            git commit -m "City clock: append observed reconciliation state [skip ci]"
-            git push
+            receipt=website/data/city-clock-reconciliation-latest.json
+            cp "$receipt" /tmp/city-clock-receipt.json
+            for attempt in 1 2 3 4; do
+              git diff --cached --quiet || git commit -m "City clock: append observed reconciliation state [skip ci]"
+              git push && break
+              test "$attempt" = 4 && exit 1
+              git fetch origin main && git reset --hard origin/main
+              cp /tmp/city-clock-receipt.json "$receipt"
+              git add "$receipt"
+            done
           fi
       - name: Surface unresolved CI failures
         if: always()
