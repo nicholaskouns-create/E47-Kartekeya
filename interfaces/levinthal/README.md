@@ -13,6 +13,6 @@ The Levinthal visualizer of lab 02 FOLD. InvariFold remains the protein cinema.
 
 Everything is computed in the browser in double precision. The eigenvalue routine (Householder + implicit QL) and the first-passage formula were cross-checked against NumPy to 10⁻¹⁴.
 
-Evidence: E0 for the depth law and the E₄₇ constants; E1 for the computed spectra, depths and first-passage times; E3 for the cited folding times (Davis et al. 2012; Qiu et al. 2002; Kubelka et al. 2008). The Gō fold is a model, and the presets set N only. This is a sufficient-condition resolution of the combinatorial paradox, not a proof of global molecular convergence.
+Evidence: E0 for the depth law and the E₄₇ constants; E1 for the computed spectra, depths and first-passage times; E3 for the cited folding times (Davis et al. 2012; Qiu et al. 2002; Kubelka et al. 2008). The Gō fold is a model, and the presets set N only. The measured ℛ of real structures is in `research/levinthal/` (E1), with the bound ℛ ≤ d·N²/2 (E0). This is a sufficient-condition resolution of the combinatorial paradox, not a proof of global molecular convergence.
 
 Share card: `website/assets/og/interfaces-levinthal.jpg` (1200 × 630), rendered from the page’s own ledger code.

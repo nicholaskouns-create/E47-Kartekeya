@@ -189,6 +189,10 @@
   <div class="formula"><div>P₄₇ = ¼ (I + iU − U² − iU³)</div><div>J ∈ E₄₇  ⇔  J(J + 1) ≡ 6 (mod 8)</div></div>
   <p class="note">On spin J, <span class="math">U = i<sup>T</sup></span> with <span class="math">T = J(J + 1)/2</span> = 0, 1, 3, 6, 10, 15, 21. Only 3 and 15 leave remainder 3 on division by 4: J = 2 and J = 5. <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/E47_Four_Phase_Projector_20261222.md">Proof and exact check</a></p>
   <p class="note">The five exact steps never expand a vector when taken from the largest <span class="math">λₖ</span> to the smallest. The residual falls 0.9375, 0.6, 0.2429, 0.0170, 0.</p>
+  <h3 id="circuit">As a quantum circuit</h3>
+  <p>Write J in binary. The two sectors of <span class="math">E₄₇</span> are the alternating strings, <span class="math">2 = 010</span> and <span class="math">5 = 101</span>. With J in a register, one Toffoli gate flags them.</p>
+  <div class="formula"><div>J = abc:  J ∈ E₄₇  ⇔  (a ⊕ b)(b ⊕ c) = 1</div><div>|ψ⟩|0⟩ ↦ P₄₇|ψ⟩|0⟩ + Q₇₈|ψ⟩|1⟩</div></div>
+  <p class="note">The full circuit, with the Clebsch–Gordan basis change, compiles to 8 qubits and 14,650 CNOT gates. In simulation it matches <span class="math">P₄₇</span> to 10⁻¹³. Almost all of the cost is the basis change; the flag takes 12. The count is an upper bound. No hardware run. <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/e47/E47_Native_Quantum_Projection_20261222.md">Proofs, counts and code</a></p>
 </section>
 
 <section class="card" id="verdict" aria-labelledby="ver-h">
@@ -199,14 +203,18 @@
     <div><h4 style="color:var(--cyan)">E1 · COMPUTED HERE</h4><p>Laplacian spectra, depths, first-passage times and the live contraction, in double precision in your browser, from a seeded coil.</p></div>
     <div><h4 style="color:var(--bronze)">E3 · CITED</h4><p>Measured folding times of CLN025, Trp-cage and the villin subdomain HP-35.</p></div>
   </div>
+  <h3 id="real-proteins">Real proteins</h3>
+  <p>For the contact network of any chain with N residues and at most d contacts each, <span class="math">ℛ ≤ d·N²/2</span>. Conformations grow exponentially with N; the depth of this contraction cannot.</p>
+  <p>Across 16 proteins of 46 to 597 residues, the measured spread follows <span class="math">ℛ ≈ 0.41·N<sup>1.05 ± 0.13</sup></span>. With every atom and a real force field, crambin gives <span class="math">ℛ ≈ 185,000</span>, set by the stiffness of its bonds.</p>
+  <p class="note">Proteins do not share the clustering of <span class="math">E₄₇</span>: every nonzero eigenvalue is distinct. All of this is relaxation near a known native structure. <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/research/levinthal/README.md">Proof, data and code</a></p>
   <h3>Not claimed</h3>
   <ul class="plain">
     <li>That a real force field is globally convex. Real landscapes are nonlinear and have barriers; the theorem applies near a regular point and on convex basins.</li>
-    <li>An operator, or a value of ℛ, for any specific protein. The 2D Gō fold is a model, and the presets set N only.</li>
+    <li>A folding operator for any specific protein. The 2D Gō fold is a model, the presets set N only, and the measured ℛ describes the native structure.</li>
     <li>A 47-dimensional molecular kernel or a biological 0.376 threshold.</li>
   </ul>
   <h3>Open</h3>
-  <p>Measure ℛ for real proteins: build Markov state models for a family of increasing length, take the nonzero spectrum of each rate matrix, and fit ℛ(N).</p>
+  <p>Measure ℛ for folding itself: build Markov state models for a family of increasing length, take the nonzero spectrum of each rate matrix, and fit ℛ(N).</p>
   <h3>Sources</h3>
   <ol class="refs">
     <li>C. Levinthal, “How to fold graciously,” in <i>Mössbauer Spectroscopy in Biological Systems</i>, University of Illinois (1969).</li>
