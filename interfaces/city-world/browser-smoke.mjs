@@ -26,7 +26,7 @@ const template=JSON.parse(fs.readFileSync(path.join(dir,'measured-heightfield-ex
 assert.equal(template.procedural,true,'example is visibly synthetic');
 
 const failurePage=fs.readFileSync(path.join(dir,'failures/index.html'),'utf8');
-const failureJS=[...failurePage.matchAll(/<script type="module">([\\s\\S]*?)<\\/script>/g)];
+const failureJS=[...failurePage.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)];
 assert.equal(failureJS.length,1,'single failure observatory module');
 {
  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'city-failure-smoke-'));
