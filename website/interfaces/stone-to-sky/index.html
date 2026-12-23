@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stone to Sky · an exhibition by Nicholas Shane Kouns</title>
+<meta name="description" content="Eight rooms on counting, keeping time and checking, from a sheep ledger five thousand years old to the 47 states that survive a filter. Every figure is drawn from its own numbers.">
+<link rel="canonical" href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/stone-to-sky/">
+<meta name="theme-color" content="#103b3c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Mathematical City">
+<meta property="og:title" content="Stone to Sky">
+<meta property="og:description" content="Eight rooms on counting, keeping time and checking, from a sheep ledger five thousand years old to the 47 states that survive a filter.">
+<meta property="og:url" content="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/stone-to-sky/">
+<meta property="og:image" content="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/stone-to-sky/share-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Forty-one dots in eleven groups, one group of two crossed out, beside the title Stone to Sky.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stone to Sky">
+<meta name="twitter:description" content="Eight rooms on counting, keeping time and checking.">
+<meta name="twitter:image" content="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/stone-to-sky/share-card.png">
+<meta name="twitter:image:alt" content="Forty-one dots in eleven groups, one group of two crossed out, beside the title Stone to Sky.">
+<link rel="icon" href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/invariant-truth/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../spectral-folio.css">
+<style>
+:root{--paper:#f6f4ed;--ink:#152727;--soft:#3d534e;--teal:#103b3c;--mint:#99f4cc;--apricot:#ffad68;--blue:#8fb7d9;--rule:#b5c0b7;--deep:#07605c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.58 var(--sf-sans)}
+h1,h2,h3{margin:0;line-height:1.08}p{margin:0 0 14px;max-width:62ch}
+.wrap{width:min(1180px,100% - 36px);margin:0 auto}
+header.top{padding:clamp(44px,9vw,104px) 0 40px}
+h1{font-size:clamp(56px,13vw,148px);line-height:.92}
+.top .lead{font-size:clamp(19px,2.4vw,25px);line-height:1.42;max-width:34ch;margin:26px 0 8px}
+.top .by{color:var(--soft)}
+.rooms{display:flex;flex-wrap:wrap;gap:0 22px;border-top:1px solid var(--rule);padding:8px 0 0;margin:34px 0 0;list-style:none}
+.rooms a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}.rooms a:hover{text-decoration:underline}
+.room{padding:clamp(48px,8vw,92px) 0;scroll-margin-top:0}
+.room h2{font-size:clamp(34px,6vw,64px);margin-bottom:16px}
+.dark{background:var(--teal);color:#f1efe6}.dark .note{color:#c6d8d0}.dark a{color:var(--mint)}
+.note{font-size:15px;color:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;align-items:start}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{font-family:var(--sf-sans)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+button{min-height:44px;padding:8px 16px;font-size:16px;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit}
+button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.dark button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#152727}
+label{display:block;margin:12px 0 0}label output{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;min-height:44px;margin:0}
+.big{font:400 clamp(30px,5vw,50px)/1.1 var(--sf-serif);margin:0 0 6px;letter-spacing:-.02em}
+#ledger .dot{transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .4s}
+@media(prefers-reduced-motion:reduce){#ledger .dot{transition:none}html{scroll-behavior:auto}}
+.tablets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 34px;margin-top:34px}
+@media(max-width:900px){.tablets{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.tablets{grid-template-columns:minmax(0,1fr)}}
+.tablets figure{margin:0}.tablets svg{aspect-ratio:3/2;border-bottom:1px solid var(--rule);margin-bottom:14px}
+.tablets h3{font-size:25px;margin-bottom:6px}.tablets p{font-size:16px;margin-bottom:6px}.tablets .note{font-size:14px;margin:0}
+.radix{width:100%;border-collapse:collapse;margin-top:14px}.radix th,.radix td{text-align:left;padding:13px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+.radix th{font-weight:400;width:34%;padding-right:12px}.radix td{font:400 clamp(19px,3vw,27px)/1.3 var(--sf-serif);overflow-wrap:anywhere}.radix i{font-style:normal;text-decoration:overline;text-decoration-thickness:2px}
+.frac{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:18px}.frac label{margin:0}.frac input{display:block;width:104px;min-height:44px;font-size:19px;padding:6px 10px;border:1px solid var(--ink);background:#fff;color:var(--ink)}
+.layers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}@media(max-width:560px){.layers{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px}}
+.layer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}.layer button{min-height:0;aspect-ratio:1;padding:0;border:0;border-radius:2px;background:#cfd8cf}
+.layer button:hover{background:var(--blue)}.layer button[aria-pressed=true]{background:var(--deep)}.layers small{display:block;margin-top:6px;color:var(--soft);font-size:14px}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 48px;margin:26px 0}@media(max-width:640px){.pairs{grid-template-columns:minmax(0,1fr)}}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px;list-style:none;padding:0;margin:20px 0 0}.next li{border-top:1px solid #3b6462;padding:14px 0}.next a{font:400 23px/1.2 var(--sf-serif)}.next span{display:block;font-size:15px;color:#c6d8d0;margin-top:3px}
+.sources{padding:48px 0 110px}.sources a{color:var(--deep)}.sources li{margin-bottom:8px;max-width:75ch}
+</style>
+</head>
+<body>
+<div class="sf-imprint"><span>Nicholas Kouns</span><a href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/spectral-folio/">App Collection ↗</a></div>
+<main>
+<header class="top"><div class="wrap">
+<h1>Stone to Sky</h1>
+<p class="lead">Five thousand years of counting, keeping time and checking the count, in eight rooms.</p>
+<p class="by">An exhibition by Nicholas Shane Kouns. Made for fun, at night, in a hospital call room. For all ages to explore.</p>
+<ol class="rooms"><li><a href="#ledger-room">1 The ledger</a></li><li><a href="#tablets">2 Nine tablets</a></li><li><a href="#dial">3 The dial</a></li><li><a href="#tongues">4 One number, many tongues</a></li><li><a href="#five">5 A city of fives</a></li><li><a href="#survives">6 What survives</a></li><li><a href="#leaf">7 The leaf</a></li><li><a href="#sky">8 Sky</a></li></ol>
+</div></header>
+
+<section class="room dark" id="ledger-room"><div class="wrap split">
+<div><h2>The ledger</h2>
+<p>A clay tablet from about 3200–3000 BCE lists sheep and goats in eleven entries. They add to 41. One entry, two ewes, is marked with an X.</p>
+<p>On the back, someone counted again without those two and got 39. Then they grouped the 39 in two different ways, and both came to the same total.</p>
+<p>That is a check. If either grouping had disagreed, the scribe would have known something was wrong.</p>
+<div class="seg" role="group" aria-label="How to group the animals"><button type="button" data-g="0" aria-pressed="true">Eleven entries</button><button type="button" data-g="1" aria-pressed="false">Take out the X</button><button type="button" data-g="2" aria-pressed="false">Three groups</button><button type="button" data-g="3" aria-pressed="false">Five groups</button></div>
+<p class="note">CUSAS 1, 47 (P325352), Uruk III. Cornell University. Where it was found is not recorded. The entries follow the reading in <a href="../udu39-attractor/">the ledger study</a>.</p></div>
+<div><p class="big" id="ledger-sum" aria-live="polite">41 animals</p><svg id="ledger" viewBox="0 0 640 400" role="img" aria-label="Forty-one animals as dots, regrouped by the buttons"></svg></div>
+</div></section>
+
+<section class="room" id="tablets"><div class="wrap">
+<h2>Nine tablets</h2>
+<p>Each one answers a practical question. None of them writes an equation. The drawings are modern and show the idea, not the clay.</p>
+<div class="tablets" id="tab"></div>
+</div></section>
+
+<section class="room dark" id="dial"><div class="wrap split">
+<div><h2>The dial</h2>
+<p>A sundial is a calculator with one moving part, and the part is the sky. The stick points at the celestial pole. The hour lines do the rest.</p>
+<p>Move the dial north or south and the lines spread or close, because the angle of each line depends on latitude. Only at the pole would they be even.</p>
+<label>Latitude <output id="lat-o"></output><input type="range" id="lat" min="5" max="85" value="32.5" step="0.5"></label>
+<label>Sun time <output id="hr-o"></output><input type="range" id="hr" min="6.25" max="17.75" value="9.5" step="0.25"></label>
+<p class="note">Flat dial in the northern hemisphere: tan θ = sin(latitude) · tan(15° × hours from noon). It opens at Babylon, 32.5° N. A dial shows sun time, which runs up to about 16 minutes ahead of or behind the clock through the year.</p></div>
+<div><p class="big" id="dial-r" aria-live="polite"></p><svg id="dialsvg" viewBox="0 0 640 400" role="img" aria-label="A flat sundial seen from above, with its hour lines and the shadow"></svg></div>
+</div></section>
+
+<section class="room" id="tongues"><div class="wrap split">
+<div><h2>One number, many tongues</h2>
+<p>Write a fraction in another people’s numerals and it can change from endless to exact. A third never ends in tens. In twelves it is one digit.</p>
+<p>The value does not move. Only the writing does. A fraction ends in a base when every prime in its denominator also divides that base, which is why sixty, divisible by 2, 3 and 5, was such a good choice.</p>
+<div class="frac"><label>Top<input id="p" type="number" min="1" max="9999" value="47" inputmode="numeric"></label><label>Bottom<input id="q" type="number" min="2" max="9999" value="125" inputmode="numeric"></label></div>
+<div class="seg"><button type="button" data-f="1/3">⅓</button><button type="button" data-f="1/7">1⁄7</button><button type="button" data-f="1/8">⅛</button><button type="button" data-f="47/125">47⁄125</button></div></div>
+<div><p class="big" id="fr"></p><table class="radix"><tbody id="rx"></tbody></table><p class="note">A line over digits means they repeat forever. In twenties and sixties each place is written as an ordinary number, with commas between places.</p></div>
+</div></section>
+
+<section class="room" id="five" style="background:#e9ece3"><div class="wrap split">
+<div><h2>A city of fives</h2>
+<p>Take a cube five steps long, five wide and five deep. It has 125 rooms. Three digits from 0 to 4 name every room, and no two rooms share a name.</p>
+<p>Read those digits as a number in base five and you get its place in line, from 0 to 124. Tap any room.</p>
+<p class="big" id="addr" aria-live="polite"></p><p id="addr-w"></p>
+<p>It opens on room 142, which is number 47. And 47⁄125 written in fives is 0.142.</p>
+<p class="note">Stack 1, 5, 25, 125 and 625 blocks and you have 781. In base five that is 11111.</p></div>
+<div class="layers" id="layers"></div>
+</div></section>
+
+<section class="room" id="survives"><div class="wrap">
+<h2>What survives</h2>
+<p>Three spinning things, each with five possible states, give the same 125 combinations. Quantum mechanics sorts them by total spin into seven families. Now apply a filter that leaves two of the families untouched and shrinks the rest, again and again.</p>
+<div class="split" style="margin-top:30px"><div><p class="big" id="sv" aria-live="polite"></p><label>Times filtered <output id="n-o"></output><input type="range" id="n" min="0" max="60" value="0"></label>
+<p>Two families remain, of 25 and 22. That is where 47 comes from. It is not put in by hand; it is what is left.</p>
+<p class="note">C is the total-spin operator, with values J(J + 1). K = (C − 6)(C − 30), and each step is 1 − K²/99144. The bars show how much of each family is left; the slowest shrink by 15/17 a step.</p></div>
+<svg id="spec" viewBox="0 0 640 380" role="img" aria-label="Seven families of states with sizes 1, 9, 25, 28, 27, 22 and 13. Filtering leaves only the third and sixth."></svg></div>
+<h3 style="font-size:32px;margin:56px 0 12px">Trade the three places</h3>
+<p>The three spins can swap seats in six ways. Some states do not notice. Some flip sign. The rest get mixed among themselves.</p>
+<div class="pairs" id="sym"></div>
+<p class="note">Inside the 47 there is nothing at all that flips sign, and exactly five states that do not notice. The 5 × 5 × 5 cube you can turn in your hands lives on the same 125 places, but its layer turns are different moves from these six swaps.</p>
+</div></section>
+
+<section class="room dark" id="leaf"><div class="wrap split">
+<div><h2>The leaf</h2>
+<p>A leaf keeps books too. Every atom that goes in comes out again, and the light has to pay for the sugar.</p>
+<p>Six carbon dioxide and six water become one sugar and six oxygen. At the least, that takes about eight photons of red light for each oxygen, or 48.</p>
+<p class="note">Forty-eight photons at 680 nm carry 8,444 kJ per mole of glucose. The sugar holds 2,870. That gives 34%, a ceiling for this simple account. Real leaves in real sun store far less. The sum is textbook chemistry; checking it this way is the exhibit.</p></div>
+<div><p class="big" style="margin-bottom:22px">34% of the light, at best</p><svg id="leafsvg" viewBox="0 0 640 430" role="img" aria-label="Carbon, hydrogen and oxygen balance on both sides: 6, 12 and 18. Of 48 photons, the energy of about 16 is stored."></svg></div>
+</div></section>
+
+<section class="room dark" id="sky" style="border-top:1px solid #3b6462"><div class="wrap">
+<h2>Sky</h2>
+<div class="pairs"><div><p class="big">41 − 2 = 39</p><p>A scribe counts the flock, takes out what is marked, and proves the rest twice.</p></div><div><p class="big">125 − 78 = 47</p><p>A filter counts the states, takes out what cannot last, and the rest stays put.</p></div></div>
+<p>Count, filter, check. The two are not the same mathematics, and nobody in Uruk was doing quantum mechanics. It is a likeness of habit: write down everything, say plainly what you removed, and leave a way for someone else to catch your mistake.</p>
+<p>The hard part, then and now, is saying why the marked ones should go.</p>
+<h3 style="font-size:32px;margin:52px 0 0">Keep walking</h3>
+<ul class="next">
+<li><a href="../udu39-attractor/">The sheep ledger, in full</a><span>Every entry and both totals</span></li>
+<li><a href="../baru/">BĀRÛ</a><span>The geometry of Babylonian divination</span></li>
+<li><a href="https://nicholaskouns-create.github.io/quantum-clock/">Quantum Clock</a><span>Time as a working instrument</span></li>
+<li><a href="../city-125/">City 125</a><span>Walk the 5 × 5 × 5 grid</span></li>
+<li><a href="../levinthal/">Levinthal’s paradox</a><span>The same filter, and how proteins fold</span></li>
+<li><a href="https://nicholaskouns-create.github.io/ars-vivendi/">Ars Vivendi</a><span>Poems, photographs and piano</span></li>
+</ul></div></section>
+
+<section class="sources"><div class="wrap"><h2 style="font-size:34px;margin-bottom:16px">Sources</h2>
+<ul>
+<li>S. F. Monaco, <em>The Cornell University Archaic Tablets</em>, CUSAS 1 (2007), no. 47. Museum number CUNES 51-01-105.</li>
+<li>D. F. Mansfield, on <a href="https://www.unsw.edu.au/news/2021/08/australian-mathematician-reveals-world-s-oldest-example-of-appli">Si.427 and Plimpton 322</a>, UNSW (2021).</li>
+<li>W. Heimpel, <a href="https://cdli.earth/articles/cdlj/2004-1">“AO 7667 and the Meaning of ba-an-gi4,”</a> CDLJ 2004:1. The averaged reading shown here is E. Robson’s, as he reports it.</li>
+<li>CDLJ 2005:2 §2.1, on <a href="https://cdli.mpiwg-berlin.mpg.de/artifacts/218053">CMAA 016-C0005</a>.</li>
+<li>Drawn from the author’s presentations and notes of 2026: Stone to Sky, Ten Tablets, Clock-Based Mathematics, Invariant Grammar and Sexagesimal Mathematics, The Base5 Monograph, E47 Explained, Spectra, Professor’s Cube, and Photosynthesis from First Principles.</li>
+</ul></div></section>
+</main>
+<script>
+(()=>{const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',el=(p,t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;p.append(e);return e};
+// 1 ledger
+const E=[5,6,4,1,3,3,6,2,2,7,2],X=8,dots=[],L=$('ledger'),lab=el(L,'g',{});
+E.forEach((c,i)=>{for(let k=0;k<c;k++)dots.push([i,el(L,'circle',{class:'dot',r:11,fill:i==X?'#ffad68':'#99f4cc'})])});
+const cross=el(L,'g',{stroke:'#ffad68','stroke-width':3});
+const mode=g=>{lab.replaceChildren();cross.replaceChildren();const groups=g<2?E:g==2?[16,6,17]:[9,7,6,8,9];let live=dots.filter(d=>g<2||d[0]!=X),k=0;
+ const cols=g<2?4:groups.length,w=640/cols,per=g<2?4:g==2?4:3;
+ groups.forEach((c,i)=>{const col=i%cols,row=Math.floor(i/cols),x0=col*w+(g<2?16:g==2?34:16),y0=g<2?22+row*132:30;
+  for(let j=0;j<c;j++){const d=live[k++][1],x=x0+(j%per)*31,y=y0+Math.floor(j/per)*31;d.style.transform=`translate(${x}px,${y}px)`;d.style.opacity=g==1&&i==X?.35:1}
+  if(g<2&&i==X){const a=x0-12,b=x0+43,p=y0-12,q=y0+12;for(const l of [[a,p,b,q],[a,q,b,p]])el(cross,'line',{x1:l[0],y1:l[1],x2:l[2],y2:l[3]})}
+  el(lab,'text',{x:x0-10,y:g<2?y0+(Math.ceil(c/per)*31)+10:y0+Math.ceil(17/per)*31+(g==2?26:26),fill:'#f1efe6','font-size':22},c)});
+ dots.filter(d=>g>1&&d[0]==X).forEach(d=>d[1].style.opacity=0);
+ $('ledger-sum').textContent=['41 animals','41 − 2 = 39','16 + 6 + 17 = 39','9 + 7 + 6 + 8 + 9 = 39'][g];
+ document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==g))};
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>mode(+b.dataset.g));mode(0);
+// 2 tablets
+const T='#103b3c',A='#c8692b',f='font-size="15" fill="#152727"',ln=(a,b,c,d,s=T,w=2)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${s}" stroke-width="${w}"/>`,tx=(x,y,s,m='middle',z=15)=>`<text x="${x}" y="${y}" text-anchor="${m}" font-size="${z}" fill="#152727">${s}</text>`,rc=(x,y,w,h,fl='none',s=T)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fl}" stroke="${s}" stroke-width="2"/>`;
+const tabs=[
+['Corner to corner','How far is it across a square? A side of 30 gives a diagonal of 42;25,35. The multiplier, 1;24,51,10, is the square root of two to within one part in two million.','YBC 7289, Old Babylonian. Yale.',`<path d="M150 20L230 100L150 180L70 100Z" fill="none" stroke="${T}" stroke-width="2"/>`+ln(70,100,230,100,A,3)+ln(150,20,150,180)+tx(157,93,'42;25,35','start')+tx(92,52,'30')],
+['A table of right angles','Fifteen rows of whole numbers that make perfect corners. This is the first: 119² + 120² = 169². What the table was for is still argued.','Plimpton 322, Old Babylonian. Columbia.',`<path d="M80 165V46H200Z" transform="translate(0,0)" fill="none"/><path d="M85 165L205 165L85 46Z" fill="#dfe9e1" stroke="${T}" stroke-width="2"/>`+rc(85,151,14,14)+tx(145,186,'120')+tx(64,110,'119')+tx(166,98,'169')],
+['The field that was split','A surveyor’s plan of land being divided, with boundaries set square by exact triangles such as 5, 12, 13.','Si.427, from Sippar, Old Babylonian. Istanbul.',rc(50,40,204,120)+ln(172,40,172,160,A,3)+`<path d="M50 160L254 160L254 75Z" fill="#dfe9e1" stroke="${T}" stroke-width="2"/>`+ln(172,40,172,160,A,3)+tx(150,182,'12')+tx(270,125,'5')+tx(120,112,'13')],
+['The missing corner','A square and its side together make ¾. How long is the side? Cut the strip in two, fold it round, fill the corner. The answer is ½.','BM 13901, Old Babylonian. British Museum.',rc(80,30,90,90,'#dfe9e1')+rc(170,30,48,90)+rc(80,120,90,48)+rc(170,120,48,48,'#ffad68',A)+tx(125,80,'x²')+tx(194,80,'½ x')+tx(125,149,'½ x')+tx(194,149,'¼')],
+['The wall that leans in','A wall is thick at the foot and thin at the top. Take the average, 0;17,30, and it is as easy as a straight one. This is one published reading of the tablet.','AO 7667, from Umma, about 2040 BCE. Louvre.',`<path d="M75 165H225L163 40H138Z" fill="#dfe9e1" stroke="${T}" stroke-width="2"/>`+ln(106,102,194,102,A,3)+tx(150,186,'0;30')+tx(150,30,'0;05')+tx(236,107,'0;17,30','middle')],
+['The side you do not know','A strip of land 540 rods long has to cover one <i>iku</i>, which is 100 square rods. How wide is it? Divide: 5⁄27 of a rod, a little over two cubits.','CMAA 016-C0005, Old Akkadian. California Museum of Ancient Art.',rc(24,86,252,26,'#dfe9e1')+tx(150,72,'540')+tx(150,104,'100')+ln(284,86,284,112,A,3)+tx(284,134,'?')],
+['Never divide again','Dividing by 8 is the same as multiplying by 0;07,30. So keep a table. Seven is missing from it, because one seventh never ends in sixties.','Reciprocal tables, Old Babylonian. Many collections.',[['2','0;30'],['3','0;20'],['4','0;15'],['5','0;12'],['6','0;10'],['7','—'],['8','0;07,30'],['9','0;06,40']].map((r,i)=>tx(70+(i>3)*120,48+(i%4)*36,r[0],'end',18)+tx(88+(i>3)*120,48+(i%4)*36,r[1],'start',18)).join('')],
+['What makes a promise count','Students copied model contracts, an adoption and the sale of an orchard, until they knew by heart what a valid one must contain.','Model contracts from the schools of Larsa, Old Babylonian.',['who','what','on what terms','sworn by whom'].map((s,i)=>rc(66,26+i*40,24,24,'#dfe9e1')+`<path d="M71 ${38+i*40}l6 7 9-14" fill="none" stroke="${A}" stroke-width="3"/>`+tx(104,44+i*40,s,'start',17)).join('')],
+['What goes in, what comes out','Barley and malt go to the brewer. So much beer must come back. The account is only finished when the two sides agree.','Brewing accounts from Girsu and elsewhere.',rc(30,50,70,40,'#dfe9e1')+tx(65,75,'barley')+rc(30,110,70,40,'#dfe9e1')+tx(65,135,'malt')+ln(100,70,196,98)+ln(100,130,196,102)+rc(196,76,76,48,'#ffad68',A)+tx(234,105,'beer')]];
+$('tab').innerHTML=tabs.map(t=>`<figure><svg viewBox="0 0 300 200" role="img" aria-label="${t[0]}">${t[3]}</svg><h3>${t[0]}</h3><p>${t[1]}</p><p class="note">${t[2]}</p></figure>`).join('');
+// 3 dial
+const R=Math.PI/180,ang=(p,h)=>Math.atan2(Math.sin(p*R)*Math.sin(15*(h-12)*R),Math.cos(15*(h-12)*R));
+const hm=h=>{const a=Math.floor(h),m=Math.round((h-a)*60);return ((a+11)%12+1)+':'+String(m).padStart(2,'0')+(a<12?' am':' pm')};
+const dial=()=>{const s=$('dialsvg'),p=+$('lat').value,h=+$('hr').value,cx=320,cy=348,r=290;s.replaceChildren();
+ el(s,'path',{d:`M${cx-r} ${cy}A${r} ${r} 0 0 1 ${cx+r} ${cy}Z`,fill:'#1a4a4a'});
+ for(let k=6;k<=18;k++){const a=ang(p,k),x=cx+Math.sin(a)*r,y=cy-Math.cos(a)*r;el(s,'line',{x1:cx,y1:cy,x2:x,y2:y,stroke:'#7fa59d','stroke-width':1.4});el(s,'text',{x:cx+Math.sin(a)*(r+17),y:cy-Math.cos(a)*(r+17)+(k==6||k==18?20:6),fill:'#f1efe6','font-size':19,'text-anchor':'middle'},(k+11)%12+1)}
+ const a=ang(p,h);el(s,'path',{d:`M${cx-5*Math.cos(a)} ${cy-5*Math.sin(a)}L${cx+Math.sin(a)*(r-14)} ${cy-Math.cos(a)*(r-14)}L${cx+5*Math.cos(a)} ${cy+5*Math.sin(a)}Z`,fill:'#ffad68'});el(s,'circle',{cx,cy,r:7,fill:'#ffad68'});
+ $('lat-o').textContent=p+'° N';$('hr-o').textContent=hm(h);$('dial-r').textContent=hm(h)+', by the sun'};
+$('lat').oninput=$('hr').oninput=dial;dial();
+// 4 radix
+const gcd=(a,b)=>b?gcd(b,a%b):a,exp=(p,q,b)=>{let r=p%q,seen=new Map,d=[];while(r&&!seen.has(r)&&d.length<400){seen.set(r,d.length);r*=b;d.push(Math.floor(r/q));r%=q}return[Math.floor(p/q),d,r?seen.has(r)?seen.get(r):-2:-1]};
+const whole=(n,b)=>{let o=[];do{o.unshift(n%b);n=Math.floor(n/b)}while(n);return o};
+const radix=()=>{let p=Math.floor(+$('p').value),q=Math.floor(+$('q').value);if(!(p>0&&q>1&&p<1e4&&q<1e4)){$('fr').textContent='Whole numbers from 1 to 9999, please';$('rx').innerHTML='';return}const g=gcd(p,q);$('fr').textContent=(p/g)+' ⁄ '+(q/g);p/=g;q/=g;
+ $('rx').innerHTML=[[10,'Tens, ours'],[12,'Twelves, the clock face'],[5,'Fives, one hand'],[20,'Twenties, the Maya'],[60,'Sixties, Babylon']].map(([b,n])=>{const [w,d,c]=exp(p,q,b),big=b>12,g=v=>big?(b==60?String(v).padStart(2,'0'):v):'0123456789↊↋'[v],j=big?',':'',max=big?7:18;
+  let W=whole(w,b).map((v,i)=>big&&!i?v:g(v)).join(j),t;if(c==-1&&d.length<=max)t=d.map(g).join(j);else if(c>=0&&d.length<=max)t=d.slice(0,c).map(g).join(j)+(c&&big?',':'')+'<i>'+d.slice(c).map(g).join(j)+'</i>';else t=d.slice(0,max).map(g).join(j)+'…';
+  return `<tr><th scope="row">${n}</th><td>${W}${t?(big?';':'.')+t:''}</td></tr>`}).join('')};
+$('p').oninput=$('q').oninput=radix;document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{[$('p').value,$('q').value]=b.dataset.f.split('/');radix()});radix();
+// 5 fives
+const La=$('layers'),cells=[];for(let x=0;x<5;x++){const w=document.createElement('div'),g=document.createElement('div');g.className='layer';for(let y=0;y<5;y++)for(let z=0;z<5;z++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Room '+x+y+z);b.setAttribute('aria-pressed','false');const i=25*x+5*y+z;b.onclick=()=>pick(x,y,z);cells[i]=b;g.append(b)}const s=document.createElement('small');s.textContent='Floor '+x;w.append(g,s);La.append(w)}
+const pick=(x,y,z)=>{const i=25*x+5*y+z;cells.forEach((c,j)=>c.setAttribute('aria-pressed',i==j));$('addr').textContent='Room '+x+y+z;$('addr-w').textContent=`25 × ${x} + 5 × ${y} + ${z} = ${i}`};pick(1,4,2);
+// 6 spectrum
+const S=[[0,1,180],[1,9,112],[2,25,0],[3,28,-108],[4,27,-140],[5,22,0],[6,13,432]],spec=()=>{const s=$('spec'),n=+$('n').value;s.replaceChildren();let tot=0;S.forEach(([J,d,m],i)=>{const k=Math.abs(1-m*m/99144)**n,x=14+i*90,h=d*10,keep=!m;tot+=d*k*k;el(s,'rect',{x,y:320-h,width:62,height:h,fill:'none',stroke:'#b5c0b7'});el(s,'rect',{x,y:320-h*k,width:62,height:h*k,fill:keep?'#07605c':'#c8692b'});el(s,'text',{x:x+31,y:310-h,'text-anchor':'middle','font-size':20,fill:'#152727'},d);el(s,'text',{x:x+31,y:346,'text-anchor':'middle','font-size':17,fill:'#3d534e'},(i?'':'spin ')+J)});$('n-o').textContent=n;$('sv').textContent=n?'47 kept, the rest at '+((15/17)**n*100<.1?'under 0.1':((15/17)**n*100).toFixed(n<9?0:1))+'% or less':'125 states'};$('n').oninput=spec;spec();
+$('sym').innerHTML=[['All 125',35,10,80],['The 47',5,0,42]].map(([t,a,b,c])=>{const N=a+b+c,w=v=>v/N*400;return `<div><h3 style="font-size:24px;margin-bottom:10px">${t}</h3><svg viewBox="0 0 400 42" role="img" aria-label="${a} unchanged, ${b} flip sign, ${c} mixed"><rect width="${w(a)}" height="42" fill="#07605c"/><rect x="${w(a)}" width="${w(b)}" height="42" fill="#c8692b"/><rect x="${w(a+b)}" width="${w(c)}" height="42" fill="#b5c0b7"/></svg><p style="margin-top:10px">${a} do not notice, ${b||'none'} flip${b?'':'s'} sign, ${c} get mixed.</p></div>`}).join('');
+// 7 leaf
+{const s=$('leafsvg');[['carbon',6,'#99f4cc'],['hydrogen',12,'#8fb7d9'],['oxygen',18,'#ffad68']].forEach(([n,c,f],r)=>{const y=52+r*52;el(s,'text',{x:0,y:y+6,fill:'#f1efe6','font-size':18},n);for(const o of [96,384]){for(let i=0;i<c;i++)el(s,'circle',{cx:o+(i%9)*22,cy:y-9+Math.floor(i/9)*20+(c<10?10:0),r:7.5,fill:f})}el(s,'text',{x:312,y:y+6,fill:'#f1efe6','font-size':22,'text-anchor':'middle'},'=')});
+el(s,'text',{x:88,y:16,fill:'#c6d8d0','font-size':16},'6 CO₂ + 6 H₂O');el(s,'text',{x:376,y:16,fill:'#c6d8d0','font-size':16},'C₆H₁₂O₆ + 6 O₂');
+el(s,'text',{x:0,y:246,fill:'#f1efe6','font-size':18},'48 photons of red light');for(let i=0;i<48;i++){const x=(i%16)*40+16,y=278+Math.floor(i/16)*40;el(s,'circle',{cx:x,cy:y,r:12,fill:'none',stroke:'#ffad68','stroke-width':1.6});if(i<16)el(s,'circle',{cx:x,cy:y,r:12,fill:'#ffad68'})}
+el(s,'text',{x:0,y:416,fill:'#c6d8d0','font-size':16},'Filled: the energy of about 16 is stored in the sugar.')}
+})();
+</script>
+</body></html>
