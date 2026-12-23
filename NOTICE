@@ -1,7 +1,8 @@
 Copyright (c) 2025-2026 Nicholas Shane Kouns
 AIMS Research Institute (aims.healthcare)
 
-This repository is all rights reserved. No new license is granted.
+This repository is all rights reserved. No new license is granted,
+except that the Lean and Coq proof files are licensed under the Apache License 2.0 (LICENSE-PROOFS).
 The legal text is in LICENSE.
 
 Attribution
