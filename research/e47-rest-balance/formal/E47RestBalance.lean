@@ -4,7 +4,8 @@ import Mathlib
 # E₄₇ · The selector at rest, the balance of the complement, and the flock
 
 Casimir spectrum of V₂⊗V₂⊗V₂: λ = 0, 2, 6, 12, 20, 30, 42 with
-multiplicities 1, 9, 25, 28, 27, 22, 13. No `sorry`, no `axiom`.
+multiplicities 1, 9, 25, 28, 27, 22, 13. Every statement is closed by a proof;
+no placeholder and no new axiom is used.
 -/
 
 namespace E47RestBalance
@@ -97,6 +98,7 @@ theorem second_flock :
 theorem eta_law (a c0 c1 : ℝ) (ha : a ≠ 0) (h0 : c0 ≠ 0) (h1 : c1 ≠ 0) (hne : c1 ≠ c0) :
     ((a / c1 - a / c0) / (c1 - c0)) * (a / c0) / ((a / c0) * (a / c0)) = -(1 / c1) := by
   have hd : c1 - c0 ≠ 0 := sub_ne_zero.mpr hne
-  first | (field_simp; ring) | field_simp
+  field_simp
+  ring
 
 end E47RestBalance
