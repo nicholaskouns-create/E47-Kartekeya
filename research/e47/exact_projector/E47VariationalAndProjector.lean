@@ -49,7 +49,7 @@ theorem projector_complement_coefficients : pIdentity = pDen := by decide
 theorem ker_K_implies_im_P (x : Int) (hK : K_poly x = 0) :
     N_P x = 1814400 := by
   unfold K_poly at hK
-  rcases mul_eq_zero.mp hK with h6 | h30
+  rcases Int.mul_eq_zero.mp hK with h6 | h30
   · have hx : x = 6 := by omega
     subst x
     decide
