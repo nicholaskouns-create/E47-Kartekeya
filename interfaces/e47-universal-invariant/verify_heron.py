@@ -44,8 +44,8 @@ P=np.diag((np.diag(A)==0).astype(float))
 PW=W@P@W.conj().T
 assert np.linalg.norm(PW@PW-PW,ord=2)<1e-12
 result=dict(casimir_spectrum=SPECTRUM,protected_rank=47,carrier_dimension=125,c=int(c),
-            gamma_optimal="15/17",heron_steps_below_1e-13=h_step,
-            richardson_steps_below_1e-13=r_step,
+            gamma_optimal="15/17",**{"heron_steps_below_1e-13":h_step,
+            "richardson_steps_below_1e-13":r_step},
             max_heron_conjugation_residual_fro=cov_err,heron_history=history,
             matrix_inverse_cost_included=False,quantum_circuit_executed=False,
             random_unitary_test="linear algebra conjugation check",
