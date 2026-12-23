@@ -1,0 +1,124 @@
+{
+ "title": "E47 · The selector at rest, the balance of the complement, and the flock",
+ "passed": 21,
+ "total": 21,
+ "checks": [
+  {
+   "name": "Σd = 125, Σλd = 2250, Σλ²d = 58500",
+   "pass": true
+  },
+  {
+   "name": "μ = 18, σ² = 144, μ ∓ σ = 6, 30",
+   "pass": true
+  },
+  {
+   "name": "τ(K) = 0: Σ d(λ−6)(λ−30) = 0",
+   "pass": true
+  },
+  {
+   "name": "trace-free constraint: only real stationary points (∓σ, ±σ)",
+   "pass": true
+  },
+  {
+   "name": "J = 2σ² = 288 at the rest point",
+   "pass": true
+  },
+  {
+   "name": "Ky Fan uniqueness margin: 47 zeros of K², next value 11664",
+   "pass": true
+  },
+  {
+   "name": "least squares differs: m₃ = 1008, Gauss nodes 9 and 34",
+   "pass": true
+  },
+  {
+   "name": "balance: outer +6804 = −(inner −6804)",
+   "pass": true
+  },
+  {
+   "name": "complement count Σd = 78 and Σλd = 1440",
+   "pass": true
+  },
+  {
+   "name": "each single hidden sector is returned by the balance",
+   "pass": true
+  },
+  {
+   "name": "any three hidden sectors recovered exactly: 35/35",
+   "pass": true
+  },
+  {
+   "name": "four hidden: the system has rank 3 in all 35 cases",
+   "pass": true
+  },
+  {
+   "name": "a second flock (7,1,31,26) at λ = 0,2,12,20 has the same three totals",
+   "pass": true
+  },
+  {
+   "name": "tr P₄₇ = 47 and K P₄₇ = 0",
+   "pass": true
+  },
+  {
+   "name": "Ky Fan: tr(K²P₄₇) = 0 < tr(K²P) for 200 random rank-47 P",
+   "pass": true
+  },
+  {
+   "name": "forced split for T = I − ε*K²: Px exact, Qx ≤ ρⁿ",
+   "pass": true
+  },
+  {
+   "name": "forced split for T = e^{−K²/11664}: Px exact, Qx ≤ ρⁿ",
+   "pass": true
+  },
+  {
+   "name": "forced split for T = B = (78/125)I + (47/125)P: Px exact, Qx ≤ ρⁿ",
+   "pass": true
+  },
+  {
+   "name": "η law: I·C = a and η = N/I² = −1/Cₙ₊₁ along the flow",
+   "pass": true
+  },
+  {
+   "name": "E[η₀] = −62/23 exactly, from Beta(47,78)",
+   "pass": true
+  },
+  {
+   "name": "n = 240 is the first step with (15/17)ⁿ < 10⁻¹³",
+   "pass": true
+  }
+ ],
+ "invariants": {
+  "moments": [
+   125,
+   2250,
+   58500
+  ],
+  "mu": 18,
+  "sigma": 12,
+  "trace_K": 0,
+  "rest_point": [
+   6,
+   30
+  ],
+  "J_at_rest": 288,
+  "gauss_nodes": [
+   9,
+   34
+  ],
+  "m3": 1008,
+  "balance": [
+   6804,
+   -6804
+  ],
+  "flock_recoverable": 3,
+  "flock_witness": {
+   "0": 7,
+   "2": 1,
+   "12": 31,
+   "20": 26
+  },
+  "eta_mean_start": "-62/23",
+  "steps_to_1e-13": 240
+ }
+}

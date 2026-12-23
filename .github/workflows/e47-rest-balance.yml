@@ -1,0 +1,60 @@
+name: E47 rest and balance · Python, Lean and Coq
+on:
+  push:
+    paths:
+      - 'research/e47-rest-balance/**'
+      - '.github/workflows/e47-rest-balance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy sympy
+      - name: Exact and operator validation
+        run: OPENBLAS_NUM_THREADS=1 python research/e47-rest-balance/validation/validate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e47-rest-balance-python
+          path: research/e47-rest-balance/validation/results.json
+  coq:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq, compile and print assumptions
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y coq
+          coqc --version
+          cd research/e47-rest-balance/formal
+          coqc -q E47RestBalance.v
+          printf 'Require Import E47RestBalance.\nPrint Assumptions selector_at_rest.\nPrint Assumptions flock_unique.\nPrint Assumptions eta_law.\nPrint Assumptions trace_K_zero.\nPrint Assumptions balance.\nPrint Assumptions second_flock.\n' > /tmp/assumptions.v
+          coqc -R . "" /tmp/assumptions.v
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare Lean/Mathlib project
+        run: |
+          mkdir rest-lean
+          cp research/e47-rest-balance/formal/E47RestBalance.lean rest-lean/
+          printf '%s\n' leanprover/lean4:v4.35.0 > rest-lean/lean-toolchain
+          printf '%s\n' 'name = "e47_rest_balance"' 'version = "0.1.0"' '[[require]]' 'name = "mathlib"' 'scope = "leanprover-community"' 'rev = "v4.35.0"' > rest-lean/lakefile.toml
+      - name: Install Lean and compile
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.35.0
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd rest-lean
+          lake update
+          lake exe cache get
+          lake env lean E47RestBalance.lean
+          ! grep -nE '\bsorry\b|^\s*axiom\b' E47RestBalance.lean
