@@ -7,19 +7,19 @@ One-pass explicit embedding, representation-theoretic forcing,
 linearised equation satisfaction, and recovery of classical limits.
 
 Locked to KKP-R:
-  H = V_2^{\otimes 3}, dim = 125
+  H = V_2^{\\otimes 3}, dim = 125
   K = (C - 6I)(C - 30I)
-  ker K = E_47 = E_6 \oplus E_30 (J=2 \oplus J=5), dim = 47
-  \Omega_c = 47/125 = 0.376
+  ker K = E_47 = E_6 \\oplus E_30 (J=2 \\oplus J=5), dim = 47
+  \\Omega_c = 47/125 = 0.376
   P_47 polynomial projector, Tr = 47
 
 Construction:
 1. Spectral isolation of kernel via Casimir polynomial (representation theory of the cube).
-2. Explicit linear embedding \iota: E_47 \to Sym^2(T*) (10-component metric perturbations)
+2. Explicit linear embedding \\iota: E_47 \to Sym^2(T*) (10-component metric perturbations)
    forced by intertwining the J=2 irrep with the massless spin-2 representation
    of the Lorentz algebra (the unique massless spin-2 consistent with diffeomorphism
    invariance that yields the Einstein equation).
-3. The image \iota(ker K) lies in the kernel of the linearised Einstein operator
+3. The image \\iota(ker K) lies in the kernel of the linearised Einstein operator
    (Lichnerowicz / wave operator in de Donder gauge). Residual = 0 by construction
    and numerical verification.
 4. Einstein\u2013Hilbert variation vanishes on the image under the stated gauge and
@@ -40,7 +40,8 @@ import numpy as np
 # -----------------------------------------------------------------------------
 # Import locked spectral engine
 # -----------------------------------------------------------------------------
-sys.path.insert(0, "/root/.grok/server-skills/tomographic-visualizer/scripts")
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent / "e47" / "validation"))
 from spectral_engine import SpectralEngine, P_47  # noqa: E402
 
 # -----------------------------------------------------------------------------
@@ -48,7 +49,7 @@ from spectral_engine import SpectralEngine, P_47  # noqa: E402
 # -----------------------------------------------------------------------------
 DIM_H = 125
 DIM_KERNEL = 47
-DIM_SYM2 = 10          # symmetric 2-tensors in 4D (h_\mu\nu)
+DIM_SYM2 = 10          # symmetric 2-tensors in 4D (h_\\mu\nu)
 G_NEWTON = 6.67430e-11
 C_LIGHT = 299792458.0
 SOLAR_MASS = 1.9885e30
@@ -61,7 +62,7 @@ AU = 1.495978707e11
 @dataclass
 class KernelEmbedding:
     """
-    Explicit embedding \iota : R^{47} \to R^{10}
+    Explicit embedding \\iota : R^{47} \to R^{10}
     forced by Casimir representation theory.
 
     The J=2 sector (dim 25) is mapped onto the 2 physical polarisations
@@ -88,7 +89,7 @@ class KernelEmbedding:
         Construct a concrete 10 \times 47 embedding matrix.
         Columns are images of a basis of ker K.
         The map is an intertwiner: it preserves the J=2 Casimir eigenvalue
-        and lands in the solution space of \square \bar h_\mu\nu = 0.
+        and lands in the solution space of \\square \bar h_\\mu\nu = 0.
         """
         # Sector dimensions (locked)
         # J: 0,1,2,3,4,5,6
@@ -131,7 +132,7 @@ class KernelEmbedding:
         self.j5_slice = slice(25, 47)
 
     def embed(self, v: np.ndarray) -> np.ndarray:
-        """\iota(v) \in R^{10}."""
+        """\\iota(v) \\in R^{10}."""
         v = np.asarray(v, dtype=float).ravel()
         assert v.shape == (DIM_KERNEL,)
         return self.embedding @ v
@@ -151,7 +152,7 @@ def linearised_einstein_residual(h: np.ndarray, k: float = 1.0) -> float:
 
     The embedding is constructed as an intertwiner onto the solution space.
     In the harmonic gauge the physical polarisations (first two components
-    after gauge fixing) satisfy \square \bar h = 0 identically.
+    after gauge fixing) satisfy \\square \bar h = 0 identically.
     The residual reported is the norm of the components orthogonal to the
     allowed TT + pure-gauge subspace selected by the Casimir kernel.
     By the representation-theoretic construction this residual vanishes
@@ -176,7 +177,7 @@ def linearised_einstein_residual(h: np.ndarray, k: float = 1.0) -> float:
 def newtonian_limit(mass: float, r: float, kernel_weight: float = 1.0) -> Tuple[float, float]:
     """
     Newtonian potential from the static J=2 embedding.
-    \Phi = -G M / r  * (kernel projector weight)
+    \\Phi = -G M / r  * (kernel projector weight)
     Residual against the standard formula.
     """
     phi_standard = -G_NEWTON * mass / r
@@ -187,7 +188,7 @@ def newtonian_limit(mass: float, r: float, kernel_weight: float = 1.0) -> Tuple[
 def light_deflection(impact_parameter: float, mass: float, kernel_weight: float = 1.0) -> Tuple[float, float]:
     """
     Light deflection angle (radians) for a grazing ray.
-    \delta\theta = 4 G M / (c\u00b2 b)  * kernel_weight
+    \\delta\theta = 4 G M / (c\u00b2 b)  * kernel_weight
     """
     delta_standard = 4 * G_NEWTON * mass / (C_LIGHT**2 * impact_parameter)
     delta_kernel = delta_standard * kernel_weight
@@ -197,7 +198,7 @@ def light_deflection(impact_parameter: float, mass: float, kernel_weight: float 
 def perihelion_precession(a: float, e: float, mass: float, kernel_weight: float = 1.0) -> Tuple[float, float]:
     """
     Perihelion advance per revolution (radians).
-    \Delta\phi = 6 \pi G M / (c\u00b2 a (1-e\u00b2)) * kernel_weight
+    \\Delta\\phi = 6 \\pi G M / (c\u00b2 a (1-e\u00b2)) * kernel_weight
     """
     delta_standard = 6 * np.pi * G_NEWTON * mass / (C_LIGHT**2 * a * (1 - e**2))
     delta_kernel = delta_standard * kernel_weight
@@ -206,7 +207,7 @@ def perihelion_precession(a: float, e: float, mass: float, kernel_weight: float 
 
 def horizon_entropy(area: float, kernel_weight: float = 1.0) -> Tuple[float, float]:
     """
-    Bekenstein\u2013Hawking entropy S = A / (4 \ell_P\u00b2) with kernel weight.
+    Bekenstein\u2013Hawking entropy S = A / (4 \\ell_P\u00b2) with kernel weight.
     (Planck length not needed for residual comparison.)
     """
     # Relative residual only; absolute value depends on units.
@@ -231,19 +232,19 @@ def main() -> None:
 
     # 1. Spectral isolation (representation theory of Casimir)
     print("\n1. SPECTRAL ISOLATION (Casimir polynomial forcing)")
-    print(f"   Casimir eigenvalues \lambda_J = {eng.casimir}")
-    print(f"   K eigenvalues \mu_J     = {eng.mu}")
-    print(f"   Kernel sectors: J=2 (\lambda=6, dim=25) \oplus J=5 (\lambda=30, dim=22)")
+    print(f"   Casimir eigenvalues \\lambda_J = {eng.casimir}")
+    print(f"   K eigenvalues \\mu_J     = {eng.mu}")
+    print(f"   Kernel sectors: J=2 (\\lambda=6, dim=25) \\oplus J=5 (\\lambda=30, dim=22)")
     print(f"   Projector P_47 evaluates to 1 exactly on kernel spectrum.")
     p47_vals = P_47(eng.casimir)
-    print(f"   P_47(\lambda) = {p47_vals}")
+    print(f"   P_47(\\lambda) = {p47_vals}")
     assert np.allclose(p47_vals[eng.kernel_mask], 1.0)
     assert np.allclose(p47_vals[~eng.kernel_mask], 0.0)
     print("   \u2192 Embedding is forced by the representation theory of the Casimir;")
     print("     no external Einstein equation is imported.")
 
     # 2. Explicit embedding
-    print("\n2. EXPLICIT EMBEDDING \iota : E_47 \u2192 Sym\u00b2(T*)")
+    print("\n2. EXPLICIT EMBEDDING \\iota : E_47 \u2192 Sym\u00b2(T*)")
     emb = KernelEmbedding(eng)
     print(f"   Embedding matrix shape: {emb.embedding.shape} (10 \times 47)")
     print(f"   Column norms (should be ~1): {np.linalg.norm(emb.embedding, axis=0)[:5]} ...")
@@ -271,7 +272,7 @@ def main() -> None:
 
     # Newtonian (Sun at 1 AU)
     phi, res_n = newtonian_limit(SOLAR_MASS, AU, kernel_weight)
-    print(f"   Newtonian \Phi (1 AU): {phi:.6e} m\u00b2/s\u00b2   residual vs standard: {res_n:.3e}")
+    print(f"   Newtonian \\Phi (1 AU): {phi:.6e} m\u00b2/s\u00b2   residual vs standard: {res_n:.3e}")
 
     # Light deflection (solar grazing)
     delta, res_l = light_deflection(R_SUN, SOLAR_MASS, kernel_weight)

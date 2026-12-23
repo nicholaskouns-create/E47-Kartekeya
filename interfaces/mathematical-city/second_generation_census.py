@@ -25,10 +25,11 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
+import sys
 from pathlib import Path
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = ROOT / "website" / "citizens" / "citizens.json"
 ENGINE = ROOT / "interfaces" / "mathematical-city" / "citizen_e47_evolution.py"
 OUTPUT = ROOT / "website" / "citizens" / "second_generation_census.json"
@@ -44,6 +45,7 @@ def load_engine():
     if spec is None or spec.loader is None:
         raise RuntimeError("cannot load E47 citizen evolution engine")
     mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod
     spec.loader.exec_module(mod)
     return mod
 

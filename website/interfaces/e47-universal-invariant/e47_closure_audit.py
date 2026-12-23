@@ -1,3 +1,5 @@
+from pathlib import Path as _Path
+_HERE = _Path(__file__).resolve().parent
 import numpy as np
 import sympy as s
 import json
@@ -24,4 +26,4 @@ errs=[float(np.linalg.norm(M.conj().T@M-np.eye(256),2)) for M in (U,W)]; assert 
 rng=np.random.default_rng(47); v=rng.normal(size=125)+1j*rng.normal(size=125); v/=np.linalg.norm(v); v=np.pad(v,(0,3)); w=v.copy()
 for _ in range(220): w=(U@np.r_[w,np.zeros(128)])[:128]
 res={'unitarity_errors':errs,'operator_error_220':float(np.linalg.norm(np.linalg.matrix_power(G,220)-P,2)),'exact_bound':(15/17)**220,'survival':float(np.vdot(w,w).real),'protected_overlap':float(np.vdot(v,P@v).real),'qiskit_synthesis':'not executed','physical_hardware':False}
-print(json.dumps(res,indent=2)); open('/mnt/data/e47_closure_audit.json','w').write(json.dumps(res,indent=2))
+print(json.dumps(res,indent=2)); open(str(_HERE / "e47_closure_audit.json"),'w').write(json.dumps(res,indent=2))
