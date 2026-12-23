@@ -69,3 +69,7 @@ The [moment dynamics](E47_Moment_Dynamics_Theorem.md) complete the picture. Acro
 - No physical identification is claimed.
 
 **One rule. One family. First proper member: 125 → 47.**
+
+---
+
+**Variational form (22 December 2026).** The selector is the unique real rest point of J(a,b) = (a−μ)² + (b−μ)² on the trace-free set τ[(C−a)(C−b)] = 0, and E₄₇ is its Ky Fan minimiser: [the selector at rest](../e47-rest-balance/README.md).
