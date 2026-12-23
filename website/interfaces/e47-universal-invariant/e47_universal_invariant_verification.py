@@ -129,7 +129,11 @@ def build_256_unitaries():
 
     # Construct 256x256 (8-qubit = 1 ancilla + 7 carrier) Sz.-Nagy unitary dilations
     I128 = np.eye(128, dtype=np.complex128)
-    D_128 = sqrtm(I128 - Gamma_128 @ Gamma_128)
+    # Take the defect from Gamma's own eigenbasis: sqrtm loses half the digits
+    # on the kernel, where I - Gamma^2 is singular.
+    g, V = np.linalg.eigh(Gamma_128)
+    Gamma_128 = (V * g) @ V.conj().T
+    D_128 = (V * np.sqrt(np.clip(1.0 - g * g, 0.0, None))) @ V.conj().T
     U_256 = np.block([
         [Gamma_128, D_128],
         [D_128, -Gamma_128],

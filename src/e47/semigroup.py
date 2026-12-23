@@ -70,6 +70,9 @@ class SemigroupValidation:
 def _as_square_matrix(matrix: ArrayLike, *, name: str) -> ComplexArray:
     """Convert an input to a finite square complex matrix."""
 
+    # QuTiP operators expose their dense array through .full().
+    if hasattr(matrix, "full"):
+        matrix = matrix.full()
     array = np.asarray(matrix, dtype=np.complex128)
 
     if array.ndim != 2:

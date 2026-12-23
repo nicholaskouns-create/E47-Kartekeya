@@ -198,7 +198,7 @@ def omega_monte_carlo(
 
     projections = []
     for _ in range(n_samples):
-        psi = qt.rand_ket(carrier_dim, dims=K.dims[0])
+        psi = qt.rand_ket(K.dims[0])
         contracted = propagator * psi
         projections.append(contracted.norm() ** 2)
 

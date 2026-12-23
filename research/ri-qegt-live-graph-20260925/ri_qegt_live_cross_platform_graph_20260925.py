@@ -117,4 +117,4 @@ print(json.dumps({
 "lambda_max":lm,"spectral_gap":float(w[w>tol].min()),"epsilon":eps,
 "rho_star":rho,"iterations":N,"convergence_residual":float(np.linalg.norm(x-P@x0)),
 "checks":checks,"pass_count":sum(checks.values()),"test_count":len(checks)
-},indent=2))
+},indent=2,default=lambda v: v.item()))

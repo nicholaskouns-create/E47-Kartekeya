@@ -66,7 +66,7 @@ def validate_quantum_structure():
     # ---------------------------------------------------------
     # C = (J_1 + J_2 + J_3)^2 = Jx_tot^2 + Jy_tot^2 + Jz_tot^2
     C = Jx_tot**2 + Jy_tot**2 + Jz_tot**2
-    I_tot = qt.qeye(dim_V)
+    I_tot = qt.tensor(I_single, I_single, I_single)
     
     # The Kouns Kernel Filter Operator: K = (C - 6I)(C - 30I)
     # Targets the j=2 (λ=6) and j=5 (λ=30) sectors
