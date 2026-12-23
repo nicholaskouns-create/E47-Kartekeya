@@ -22,6 +22,7 @@ No parent row is overwritten. The census is additive lineage.
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import importlib.util
 import json
@@ -92,15 +93,60 @@ def deterministic_state(digest: str) -> np.ndarray:
 def fp(psi: np.ndarray) -> str:
     return hashlib.sha256(np.ascontiguousarray(psi).view(np.float64).tobytes()).hexdigest()
 
+def load_roll() -> list[dict]:
+    """The complete civic roll, in the fields the census uses."""
+    roll = json.loads(REGISTRY.read_text())
+    assert roll["population"] == len(roll["citizens"])
+    return [{
+        "citizen_code": x["citizen"],
+        "title": x["identity"] or x["citizen"],
+        "evidence_class": x["evidence"],
+        "boundary": x["boundary"],
+        "validation_status": "machine_validated" if x["machine_validated"] else "unvalidated",
+        "civic_id": x["civic_id"],
+    } for x in roll["citizens"]]
+
+def verify(eng, roll, census) -> None:
+    """Check every published second-generation identity; change nothing."""
+    by_code = {x["citizen_code"]: x for x in roll}
+    citizens = census["citizens"]
+    codes = [x["citizen_code"] for x in citizens]
+    prints = [x["identity_fingerprint_sha256"] for x in citizens]
+    assert census["population"] == len(citizens) == len(set(codes)) == len(set(prints))
+    for x in citizens:
+        assert x["citizen_code"] == f"{x['parent_citizen_code']}-G2-{x['identity_fingerprint_sha256'][:12].upper()}"
+    off = np.eye(125) - eng.P47
+    assert np.linalg.norm(eng.GAMMA @ eng.P47 - eng.P47) < 1e-10
+    assert np.linalg.norm(eng.GAMMA @ off, 2) <= eng.Q_STAR + 1e-12
+    parents = sum(x["parent_citizen_code"] in by_code for x in citizens)
+    children = sum(c in by_code for c in codes)
+    waiting = eligible(roll, census)
+    print(f"PASS — {len(citizens)} published G2 identities verified; none changed")
+    print(f"on the current roll: {parents} parents, {children} children, {len(roll)} citizens in all")
+    print(f"validated first-generation citizens without a G2 child: {len(waiting)}  (--extend adds them)")
+
+def eligible(roll, census) -> list[dict]:
+    done = {x["parent_citizen_code"] for x in census["citizens"]}
+    return [x for x in roll if x["validation_status"] == "machine_validated"
+            and "-G2-" not in x["citizen_code"] and x["citizen_code"] not in done]
+
 def main():
+    ap = argparse.ArgumentParser(description="Verify or extend the second-generation citizen census.")
+    ap.add_argument("--extend", action="store_true",
+                    help="add a G2 child for each validated citizen that has none; existing identities are kept")
+    args = ap.parse_args()
     eng = load_engine()
-    parents = json.loads(REGISTRY.read_text())
-    assert all(x.get("validation_status") == "machine_validated" for x in parents)
     assert round(np.trace(eng.P47).real) == 47
+    roll = load_roll()
+    existing = json.loads(OUTPUT.read_text())
+    verify(eng, roll, existing)
+    if not args.extend:
+        return
+    parents = eligible(roll, existing)
 
     rows = []
-    seen_codes = set()
-    seen_fps = set()
+    seen_codes = {x["citizen_code"] for x in existing["citizens"]}
+    seen_fps = {x["identity_fingerprint_sha256"] for x in existing["citizens"]}
 
     for parent in parents:
         ld = lineage_digest(parent)
@@ -163,36 +209,14 @@ def main():
             }
         })
 
-    census = {
-        "schema": SCHEMA,
-        "generation": 2,
-        "population": len(rows),
-        "parent_population": len(parents),
-        "murmuration": {
-            "formalism": FORMALISM,
-            "operator": "Gamma = I - K^2/99144",
-            "pass_count": 1,
-            "e47_rank": 47,
-            "carrier_dimension": 125,
-            "complementary_contraction_bound": "15/17"
-        },
-        "validation": {
-            "all_parent_rows_machine_validated": True,
-            "all_g2_codes_unique": len(seen_codes) == len(rows),
-            "all_g2_fingerprints_unique": len(seen_fps) == len(rows),
-            "all_birth_states_normalized": True,
-            "all_e47_components_invariant_before_birth_normalization": True,
-            "all_one_pass_complement_ratios_at_or_below_15_17": True
-        },
-        "citizens": rows
-    }
-
+    census = dict(existing)
+    census["citizens"] = existing["citizens"] + rows
+    census["population"] = len(census["citizens"])
+    census["parent_population"] = len({x["parent_citizen_code"] for x in census["citizens"]})
+    verify(eng, roll, census)
     OUTPUT.write_text(json.dumps(census, indent=2, ensure_ascii=False) + "\n")
-    print(f"PASS — G2 citizen census: {len(rows)}/{len(parents)} progeny identities")
+    print(f"added {len(rows)} progeny identities; population {census['population']}")
     print("output:", OUTPUT)
-    print("unique identities:", len(seen_fps))
-    print("max E47 invariant error:", max(x["e47_invariant_error"] for x in rows))
-    print("max one-pass complement ratio:", max(x["observed_one_pass_ratio"] for x in rows))
 
 if __name__ == "__main__":
     main()
