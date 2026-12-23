@@ -1,15 +1,15 @@
 {
   "schema": "CITY-CLOCK-RECONCILIATION-RECEIPT-1.0",
-  "checked_at_utc": "2026-12-22T20:11:42.462Z",
+  "checked_at_utc": "2026-12-22T22:03:26.738Z",
   "schedule_clock": "UTC wall-time observation; not quantum proper time",
   "mathematical_clock": {
     "source": "Quantum Clock modsyncOrbit: z_(n+1)=z_n² mod 5875",
     "transient": 2,
     "period": 220,
-    "cycle_index": 36,
-    "residue": 5541,
+    "cycle_index": 38,
+    "residue": 4761,
     "crosscheck": "match-to-existing-quantum-clock",
-    "epoch_hour": 499436
+    "epoch_hour": 499438
   },
   "inputs": {
     "ledger": "website/data/city-clock-reconciliation-sources.json",
@@ -170,14 +170,14 @@
     "No Google Drive OAuth credentials stored in this workflow",
     "External runner artifact is distinct from browser clock and physical hardware"
   ],
-  "sha256": "f1b067c1e4014da9d0d6ca73a4656df8be783a4079eaf039bb78e813506b7a3f",
+  "sha256": "0b24518fc9a312dba33c489d86ebc5b2a1199a3896566d907d4d0550d6a8de4e",
   "ci": {
     "world": "success",
     "clock": "success",
     "terrain": "success",
     "formalism": "success",
     "node": "v22.24.0",
-    "github_sha": "09ba08463d1328e5416ebc39230ebb9e86d853da",
-    "github_run_id": "51158333716"
+    "github_sha": "b0b87442f51c8b55f3b0ebc54791e18e27da4fb8",
+    "github_run_id": "51181468848"
   }
 }
