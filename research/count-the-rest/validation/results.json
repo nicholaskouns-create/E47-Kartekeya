@@ -1,0 +1,43 @@
+{
+ "title": "Count the Rest",
+ "passed": 9,
+ "total": 9,
+ "checks": [
+  {
+   "name": "wires: (I-S)/2 and (I+S)/2 are complementary orthogonal projectors",
+   "pass": true
+  },
+  {
+   "name": "wires: heartbeat recovered under hum 1000 times larger, error below 1e-9",
+   "pass": true
+  },
+  {
+   "name": "wires: the check I+S does not see the heartbeat",
+   "pass": true
+  },
+  {
+   "name": "memory: 16 of 128 words pass all three checks, 7 = 4 + 3",
+   "pass": true
+  },
+  {
+   "name": "memory: 112 of 112 single breaks located and healed",
+   "pass": true
+  },
+  {
+   "name": "memory: the check reads only the damage, H(c + e) = He for all c, e",
+   "pass": true
+  },
+  {
+   "name": "Socorro: (I+R)/2 = diag(0,1) keeps one axis and I-R annihilates it",
+   "pass": true
+  },
+  {
+   "name": "Socorro: the wire swap is this reflection turned 45 degrees clockwise",
+   "pass": true
+  },
+  {
+   "name": "E47: K has rank 78 and kernel 47, 125 = 47 + 78",
+   "pass": true
+  }
+ ]
+}
