@@ -1,0 +1,29 @@
+{
+  "name": "PIP E47–MANTA",
+  "short_name": "PIP Embed",
+  "start_url": "../embed.html",
+  "scope": "../embed.html",
+  "display": "standalone",
+  "background_color": "#0c1719",
+  "theme_color": "#071428",
+  "icons": [
+    {
+      "src": "embed-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "embed-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "embed-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

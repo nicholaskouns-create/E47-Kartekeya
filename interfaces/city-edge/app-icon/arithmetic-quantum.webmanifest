@@ -1,0 +1,29 @@
+{
+  "name": "City EDGE · Arithmetic–Quantum Bridge",
+  "short_name": "EDGE Bridge",
+  "start_url": "../arithmetic-quantum.html",
+  "scope": "../arithmetic-quantum.html",
+  "display": "standalone",
+  "background_color": "#103b3c",
+  "theme_color": "#103b3c",
+  "icons": [
+    {
+      "src": "arithmetic-quantum-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "arithmetic-quantum-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "arithmetic-quantum-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
