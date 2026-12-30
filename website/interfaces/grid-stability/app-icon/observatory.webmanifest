@@ -1,0 +1,29 @@
+{
+  "name": "Grid Stability · Observed Dynamics",
+  "short_name": "Grid Dynamics",
+  "start_url": "../observatory.html",
+  "scope": "../observatory.html",
+  "display": "standalone",
+  "background_color": "#103b3c",
+  "theme_color": "#103b3c",
+  "icons": [
+    {
+      "src": "observatory-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "observatory-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "observatory-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

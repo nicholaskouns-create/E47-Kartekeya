@@ -1,0 +1,29 @@
+{
+  "name": "MANIFOLD · Eidolon HUD",
+  "short_name": "Eidolon HUD",
+  "start_url": "../eidolon.html",
+  "scope": "../eidolon.html",
+  "display": "standalone",
+  "background_color": "#0c1719",
+  "theme_color": "#0c1719",
+  "icons": [
+    {
+      "src": "eidolon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "eidolon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "eidolon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

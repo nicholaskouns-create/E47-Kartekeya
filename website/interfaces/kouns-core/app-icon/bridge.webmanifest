@@ -1,0 +1,29 @@
+{
+  "name": "E47 Field Bridge",
+  "short_name": "Field Bridge",
+  "start_url": "../bridge.html",
+  "scope": "../bridge.html",
+  "display": "standalone",
+  "background_color": "#103b3c",
+  "theme_color": "#07090b",
+  "icons": [
+    {
+      "src": "bridge-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "bridge-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "bridge-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

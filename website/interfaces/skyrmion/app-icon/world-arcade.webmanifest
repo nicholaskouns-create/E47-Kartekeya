@@ -1,0 +1,29 @@
+{
+  "name": "World Engine · Mathematical City",
+  "short_name": "World Engine",
+  "start_url": "../world-arcade.html",
+  "scope": "../world-arcade.html",
+  "display": "standalone",
+  "background_color": "#0c1719",
+  "theme_color": "#0c1719",
+  "icons": [
+    {
+      "src": "world-arcade-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "world-arcade-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "world-arcade-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

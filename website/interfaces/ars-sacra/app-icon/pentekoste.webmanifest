@@ -1,0 +1,29 @@
+{
+  "name": "PENTĒKOSTĒ · The geometry of sacred time",
+  "short_name": "PENTĒKOSTĒ",
+  "start_url": "../pentekoste.html",
+  "scope": "../pentekoste.html",
+  "display": "standalone",
+  "background_color": "#103b3c",
+  "theme_color": "#f6f4ed",
+  "icons": [
+    {
+      "src": "pentekoste-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "pentekoste-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "pentekoste-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
