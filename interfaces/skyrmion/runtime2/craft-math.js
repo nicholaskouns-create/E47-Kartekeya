@@ -22,6 +22,7 @@ export function craftMath(id){
    ['Lift',`L = q̄S Cᴸ · Cᴸ = (${a.CL0} + ${a.CLa} α̃ + 0.72uₚ) max(0,cos α)²`],
    ['Drag',`D = q̄S Cᴰ · Cᴰ = ${a.CD0} + ${a.k} Cᴸ² + 0.04β² + 1.2sin²α`],
    ['Pitch',`Cₘ = ${a.Cm0} + (${a.Cma})α̃ − (${a.CmDe})uₚ − 8ωᵧc/(2V)`],
+   ['Yaw',`Cₙ = ${a.CnBeta}β + (${a.Cnr})ωᵣb/(2V) + ${a.CnDr}uᵣ`],
    ['Pitch feedback',`uₚ,target = uₚ,trim + ${v.fcs.pitchGain} A uₚ,pilot − ${v.fcs.pitchDamp} ωᵧ`],
    ['Thrust',thrustMath[v.propulsion]],...common
   ],note:`Reduced simulation coefficients. α̃ is limited to ±${v.limits.alpha} rad; A is dynamic-pressure control scaling. Positive pilot pitch is nose-up (δₑ = −uₚ). Trim balances lift, thrust, weight and pitch moment.`,sources:[['Flight equations','./runtime2/conventional-model.js'],['Aircraft coefficients','./runtime2/vehicle-registry.js'],['Rigid-body integrator','./runtime2/physics-6dof.js']]};
