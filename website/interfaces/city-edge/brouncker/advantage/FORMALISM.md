@@ -14,7 +14,7 @@ tₖ=Iₖ/2ᵏ; t₀=1; tₖ₊₁=(k+1)tₖ/(2k+3).
 
 0<tₖ₊₁/tₖ<1/2 ⇒ 0<π−Lₙ<4tₙ₊₁ ≤ 2·2⁻ⁿ.
 
-Compiled in [QuinaryPi.lean](QuinaryPi.lean) (Lean 4.35, core library) and [QuinaryPi.v](QuinaryPi.v) (Coq 8.18, QArith), in exact rationals: 0<tₖ₊₁<tₖ/2; tₖ·(2k+1)!!=k!; Lₙ strictly increasing and Uₙ strictly decreasing; nested brackets [Lₘ,Uₘ]⊆[Lₙ,Uₙ] for m≥n; Lₘ<Uₙ for every m and n; the tail bound Lₘ−Lₙ<4tₙ₊₁; Uₙ−Lₙ=4tₙ₊₁; and 4tₙ₊₁·2ⁿ≤2. Every Coq theorem is closed under the global context; the Lean theorems use only propext, Classical.choice and Quot.sound. The identification 2∑tₖ=π is the integral argument above and is not compiled.
+Compiled in [QuinaryPi.lean](QuinaryPi.lean) (Lean 4.35, core library) and [QuinaryPi.v](QuinaryPi.v) (Coq 8.18, QArith), in exact rationals: 0<tₖ₊₁<tₖ/2; tₖ·(2k+1)!!=k!; Lₙ strictly increasing and Uₙ strictly decreasing; nested brackets [Lₘ,Uₘ]⊆[Lₙ,Uₙ] for m≥n; Lₘ<Uₙ for every m and n; the tail bound Lₘ−Lₙ<4tₙ₊₁; Uₙ−Lₙ=4tₙ₊₁; and 4tₙ₊₁·2ⁿ≤2. Every Coq theorem is closed under the global context; the Lean theorems use only propext, Classical.choice and Quot.sound. The identification 2∑tₖ=π is compiled in [QuinaryPiLimit.v](../nested/QuinaryPiLimit.v) (Coq 8.18, standard library Reals), with Lₙ<π<Uₙ for every n; it uses the standard library's classical real-number axioms.
 
 All finite bounds are reduced rational numbers. The QVM extension performs the exact fraction recurrence entirely through linked-symbol base-five arithmetic; JS host controls and the numerical estimation panel are separate.
 
