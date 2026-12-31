@@ -52,7 +52,8 @@ if(root){
   };group.appendChild(b);});root.appendChild(group);
  }
 }
-loadCraftMath();syncButtons();
+loadCraftMath();if(mathPanel)mathPanel.hidden=true; // closed on arrival; CRAFT MATH opens it
+syncButtons();
 let drag=false,stickRoll=0,stickPitch=0,keys={};
 function setStick(px,py){if(!stick)return;const r=stick.getBoundingClientRect(),dx=Math.max(-1,Math.min(1,(px-r.left-r.width/2)/(r.width*.34))),dy=Math.max(-1,Math.min(1,(py-r.top-r.height/2)/(r.height*.34)));stickRoll=dx;stickPitch=-dy;if(knob)knob.style.transform=`translate(${dx*32}px,${dy*32}px)`;}
 stick?.addEventListener('pointerdown',e=>{drag=true;stick.setPointerCapture(e.pointerId);setStick(e.clientX,e.clientY)});stick?.addEventListener('pointermove',e=>{if(drag)setStick(e.clientX,e.clientY)});for(const n of ['pointerup','pointercancel'])stick?.addEventListener(n,()=>{drag=false;stickRoll=stickPitch=0;if(knob)knob.style.transform='none'});
