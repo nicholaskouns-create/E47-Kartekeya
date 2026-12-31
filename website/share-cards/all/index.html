@@ -1361,7 +1361,7 @@ footer a{color:var(--body)}
 ]</script>
 <script>
 {
-  const IMG = '../../assets/og/', HREF = i => '../..' + i.route;
+  const IMG = '../../assets/og/', HREF = i => i.route.startsWith('/external/') ? i.url : '../..' + i.route;
   const items = JSON.parse(document.getElementById('data').textContent);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const slug = g => 'g-' + g.toLowerCase().replace(/[^a-z0-9]+/g, '-');

@@ -99,7 +99,7 @@ async function boot(){
   $('#substrateFilters').innerHTML='<button data-substrate="all">ALL SUBSTRATES</button>'+data.substrates.map(x=>`<button data-substrate="${esc(x.id)}">${esc(x.label)}</button>`).join('');
   $('#substrateGrid').innerHTML=data.substrates.map(x=>`<a class="substrate" href="${esc(x.url)}"><b>${esc(x.label)}</b><small>${esc(x.note)}</small><em>${esc(x.role)}</em></a>`).join('');
   $('#packets').innerHTML=data.packets.map(p=>`<article class="packet"><span class="tag">${esc(p.evidence.join(' + '))}</span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><div class="packet-links">${p.surfaces.map(s=>`<a href="${esc(s.url)}">${esc(s.label)} · ${esc(s.substrate)} ↗</a>`).join('')}</div></article>`).join('');
-  $('#machine').innerHTML=Object.entries(data.machine).map(([k,v])=>`<div><b>${esc(k)}</b> · <a href="${esc(v)}">${esc(v)}</a></div>`).join('');
+  $('#machine').innerHTML=Object.entries(data.machine).flatMap(([k,v])=>v&&typeof v==='object'?Object.entries(v).map(([n,u])=>[k+' · '+n,u]):[[k,v]]).map(([k,v])=>`<div><b>${esc(k)}</b> · <a href="${esc(v)}">${esc(v)}</a></div>`).join('');
   $('#intentFilters').addEventListener('click',e=>{if(e.target.dataset.intent){activeIntent=e.target.dataset.intent;history.replaceState(null,'','#'+activeIntent);render()}});
   $('#substrateFilters').addEventListener('click',e=>{if(e.target.dataset.substrate){activeSubstrate=e.target.dataset.substrate;render()}});
   $('#q').addEventListener('input',()=>{const p=new URLSearchParams(location.search);const v=$('#q').value.trim();if(v)p.set('q',v);else p.delete('q');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+'#'+activeIntent);render()});
