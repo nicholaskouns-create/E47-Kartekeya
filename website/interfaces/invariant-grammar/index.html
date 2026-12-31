@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Invariant Grammar, proved · Nicholas Kouns</title>
+<meta name="description" content="A small formal language whose sentences keep their meaning when the letters or the space change. Checked in Coq.">
+<meta name="author" content="Nicholas Shane Kouns, DO · AIMS Research Institute">
+<link rel="canonical" href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/invariant-grammar/">
+<link rel="icon" type="image/svg+xml" href="../../assets/share/favicon.svg">
+<meta property="og:title" content="Invariant Grammar, proved"><meta property="og:description" content="Change the letters, change the space, and the meaning stays. Checked in Coq."><meta property="og:type" content="website"><meta property="og:url" content="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/invariant-grammar/">
+<style>:root{color-scheme:light}body{margin:auto;max-width:760px;padding:1.5rem 1.2rem 4rem;background:#f6f4ed;color:#152727;font:17px/1.6 Georgia,serif}h1{font-size:clamp(2rem,7vw,3rem);line-height:1.12;font-weight:500}h2{margin-top:2.2rem;font-weight:500;line-height:1.25}a{color:#07605c}.say{font-size:1.25rem;line-height:1.45;border-left:3px solid #07605c;padding-left:1rem;margin:1.5rem 0}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:.55rem .6rem .55rem 0;border-bottom:1px solid #c9cdc4;vertical-align:top}th{font-weight:600}.g{font-size:1.35rem;white-space:nowrap}li{margin:.45rem 0}</style>
+<link rel="stylesheet" href="../../spectral-folio.css"></head><body>
+<div class="sf-imprint"><span>Nicholas Kouns</span><a href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/spectral-folio/">App Collection ↗</a></div>
+<main><h1>Invariant Grammar, proved</h1>
+<p>Nicholas Shane Kouns, DO · AIMS Research Institute · 31 December 2026</p>
+<p class="say">A well-formed sentence keeps its meaning when its symbols are renamed or its space is re-expressed.</p>
+<p>That is now a theorem, accepted by the Coq proof checker. A true statement stays true. A number stays the same number.</p>
+<h2>The sentence</h2>
+<table><tr><th>Symbol</th><th>What it says</th></tr>
+<tr><td class="g">Σ</td><td>Everything possible: 125 states</td></tr>
+<tr><td class="g">K</td><td>The law: (C − 6)(C − 30)</td></tr>
+<tr><td class="g">Ψ</td><td>What the law annihilates, and so what survives</td></tr>
+<tr><td class="g">Γ</td><td>One step: I − K²/99144</td></tr>
+<tr><td class="g">Λ</td><td>Where repeated steps settle, at rate 15/17</td></tr>
+<tr><td class="g">Ω</td><td>The share that survives: 47/125</td></tr>
+<tr><td class="g">𝓘</td><td>The reading. If a continuous reading is unchanged by Γ, it depends only on Λ</td></tr></table>
+<p>Coq reads this sentence, finds it well formed, and proves it true. By the theorem, it is then true in every re-expression.</p>
+<h2>Tried on real changes</h2><ul>
+<li><b>New letters.</b> Greek letters were swapped for Latin ones. The sentence underneath is identical.</li>
+<li><b>New space.</b> The space was mirrored so that a kept state mixes with a lost one. The sentence stayed true.</li>
+<li><b>A different subject.</b> π is written with the same “settles” clause: Lₙ closes in on π.</li></ul>
+<h2>What the conditions are for</h2><ul>
+<li>A re-expression must be reversible and keep sums, scaling and lengths. Stretching the space can change what a sentence says.</li>
+<li>Each letter needs one job. Give one letter two jobs and the sentence changes.</li>
+<li>Malformed sentences are rejected.</li></ul>
+<h2>What is known and what is new</h2>
+<p>The heart of the theorem is known. It is a form of John Reynolds’ abstraction theorem (1983). Robert Atkey, Patricia Johann and Andrew Kennedy carried that idea to geometric transformations in <a href="https://cs.appstate.edu/johannp/popl13.pdf">Abstraction and Invariance for Algebraically Indexed Types</a> (2013), and Atkey connected it to Noether’s theorem in <a href="https://doi.org/10.1145/2535838.2535867">From Parametricity to Conservation Laws</a> (2014).</p>
+<p>What belongs to this work is the grammar, and the E₄₇ and π sentences written in it. The rule that selects 47 of 125 has its own paper: <a href="https://doi.org/10.5281/zenodo.25579297">Moment selection in tensor powers of SU(2) representations</a>.</p>
+<h2>Where it stops</h2>
+<p>The E₄₇ sentence starts from the seven levels and how many states each one holds. Deriving those from three spin-2 systems is proved separately. Memory 𝓜 and renewal Σ′ are not yet in the language.</p>
+<h2>Check it yourself</h2>
+<p><a href="InvariantGrammar.v">InvariantGrammar.v</a> · <a href="Sentences.v">Sentences.v</a> · <a href="QuinaryPiLimit.v">QuinaryPiLimit.v</a></p>
+<p>With Coq 8.18, compile the first, then the third, then the second. No step is skipped. The proofs rest only on the standard library’s axioms for real numbers and functions.</p>
+<p>Related: <a href="../invariant-truth/">The Invariant Truth of Recursive Transformation</a> · <a href="../city-edge/brouncker/nested/">Nested integer π</a> · <a href="https://nicholaskouns-create.github.io/how-i-got-to-47/">How I Got to 47</a></p>
+<p>Made by Nicholas Kouns, with Claude.</p></main></body></html>
