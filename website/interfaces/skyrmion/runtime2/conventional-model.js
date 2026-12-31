@@ -31,7 +31,7 @@ export class ConventionalFlightModel{
   const [p,q,r]=state.omegaBody;
   const Cl=a.Clp*p*b/(2*V)+a.ClDa*ctl.roll;
   const Cm=a.Cm0+a.Cma*al-a.CmDe*ctl.pitch+(a.Cmq??-8)*q*c/(2*V);
-  const Cn=a.Cnr*r*b/(2*V)+a.CnDr*ctl.yaw;
+  const Cn=(a.CnBeta??0)*beta+a.Cnr*r*b/(2*V)+a.CnDr*ctl.yaw; // CnBeta > 0 turns the nose into the wind
   return {forceBody:[-D*ca+L*sa,Y,-D*sa-L*ca],momentBody:[qbar*S*b*Cl,qbar*S*c*Cm,qbar*S*b*Cn],alpha,beta,qbar,mach:V/world.speedOfSound};
  }
  trim(state,world,heading=0){
