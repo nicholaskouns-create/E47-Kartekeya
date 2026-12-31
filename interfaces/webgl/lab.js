@@ -78,6 +78,7 @@ key.castShadow = true;
 key.shadow.mapSize.set(1024, 1024);
 key.position.set(6, 10, 4);
 scene.add(key);
+const fill = new THREE.DirectionalLight(0x9fb4b0, 0.35);
 fill.position.set(-8, -2, -6);
 scene.add(fill);
 const ground = new THREE.Mesh(
