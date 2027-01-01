@@ -21,10 +21,10 @@ Definition H : Mat := [4;0;0;0;0; 0;2;0;0;0; 0;0;0;0;0; 0;0;0;-2;0; 0;0;0;0;-4].
 Definition E : Mat := [0;4;0;0;0; 0;0;3;0;0; 0;0;0;2;0; 0;0;0;0;1; 0;0;0;0;0].
 Definition F : Mat := [0;0;0;0;0; 1;0;0;0;0; 0;2;0;0;0; 0;0;3;0;0; 0;0;0;4;0].
 Theorem su2_brackets : br H E = scale 2 E /\ br H F = scale (-2) F /\ br E F = H.
-Proof. vm_compute. repeat split. Qed.
+Proof. lazy. repeat split. Qed.
 (* 4C = H^2 + 2H + 4FE, and C = j(j+1) = 6 at j = 2 *)
 Theorem spin2_casimir : add (add (mul H H) (scale 2 H)) (scale 4 (mul F E)) = scale 24 Id.
-Proof. vm_compute. reflexivity. Qed.
+Proof. lazy. reflexivity. Qed.
 
 Definition nodes : list Z := [0;2;6;12;20;30;42].
 Definition mult  : list Z := [1;9;25;28;27;22;13].
@@ -64,12 +64,12 @@ Definition ALPHA (P e p i : string) : raw :=
                                   (minus1 (V e @ V i) (V P @ (V e @ V i))))))).
 Definition anames := ["Λ"; "e"; "π"]. Definition atypes := [Op; Ix ~> St; Num].
 Definition alpha_core : core atypes Num.
-Proof. let o := eval vm_compute in (parse anames atypes (ALPHA "Λ" "e" "π" "i")) in
+Proof. let o := eval lazy in (parse anames atypes (ALPHA "Λ" "e" "π" "i")) in
        match o with Some (existT _ _ ?e) => exact e end. Defined.
 Theorem ALPHA_well_formed : parse anames atypes (ALPHA "Λ" "e" "π" "i") = Some (existT _ Num alpha_core).
-Proof. vm_compute. reflexivity. Qed.
+Proof. lazy. reflexivity. Qed.
 Theorem ALPHA_latin : parse ["P"; "b"; "p"] atypes (ALPHA "P" "b" "p" "m") = Some (existT _ Num alpha_core).
-Proof. vm_compute. reflexivity. Qed.
+Proof. lazy. reflexivity. Qed.
 
 (* ================= 4. ITS VALUE ================= *)
 Lemma diag_entry : forall d n, (n < 125)%nat -> sip W (frame n) (diag d (frame n)) = d n.
@@ -84,8 +84,18 @@ Proof.
   - intros k Hk. rewrite at_diag. unfold at_, frame. destruct bool_dec as [p|p].
     + cbn [proj1_sig]. destruct (Nat.eqb_spec k n); subst; lra. + apply Nat.ltb_lt in Hk. congruence.
 Qed.
+(* the kept states, counted in integers so that small machines and browsers can check it *)
+Definition keepz (n : nat) : Z := if ((10 <=? n) && (n <? 35) || (90 <=? n) && (n <? 112))%nat then 1%Z else 0%Z.
+Fixpoint zsum (n : nat) (f : nat -> Z) : Z := match n with O => 0%Z | S k => (zsum k f + f k)%Z end.
+Lemma rsum_zsum : forall n, rsum n keep = IZR (zsum n keepz).
+Proof.
+  induction n as [|n IH]; [reflexivity|]. cbn [rsum zsum]. rewrite plus_IZR, IH. f_equal.
+  unfold keep, keepz. destruct ((10 <=? n) && (n <? 35) || (90 <=? n) && (n <? 112))%nat; reflexivity.
+Qed.
+Lemma keep_count : zsum 125 keepz = 47%Z.
+Proof. lazy. reflexivity. Qed.
 Lemma keep_total : rsum 125 keep = 47.
-Proof. rewrite <- share_value. symmetry. apply rsum_ext. intros k Hk. now apply diag_entry. Qed.
+Proof. rewrite rsum_zsum, keep_count. reflexivity. Qed.
 Lemma rsum_affine : forall n c f, rsum n (fun k => 1 + c * (1 - f k)) = INR n + c * (INR n - rsum n f).
 Proof. induction n; intros; [simpl; ring|]. cbn [rsum]. rewrite IHn, S_INR. ring. Qed.
 Lemma INR_125 : INR 125 = 125.
