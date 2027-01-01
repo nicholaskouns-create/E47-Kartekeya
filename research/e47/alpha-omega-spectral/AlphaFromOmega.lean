@@ -56,12 +56,16 @@ theorem maxwell (z : ℝ) (hz : 0 < z) : ((z⁻¹) / (4 * π))⁻¹ = 4 * π * z
   have h : π ≠ 0 := pi_ne_zero
   have h' : z ≠ 0 := hz.ne'
   field_simp
+  ring
 
 /-! ## 5. The stationary radius -/
 theorem stationary_radius (r w : ℝ) (hr : 0 < r) (h : 1 - 1 / r ^ 2 + w = 0) : r ^ 2 * (1 + w) = 1 := by
   have h' : w = 1 / r ^ 2 - 1 := by linarith
   have hr' : r ≠ 0 := hr.ne'
-  rw [h']; field_simp; ring
+  rw [h']; field_simp
 
+#print axioms volume_SU2
+#print axioms maxwell
+#print axioms stationary_radius
 #print axioms alpha_from_omega
 end AlphaFromOmega
