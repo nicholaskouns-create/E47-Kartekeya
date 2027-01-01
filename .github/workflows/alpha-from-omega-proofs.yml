@@ -1,0 +1,52 @@
+name: Alpha from Omega — Lean with Mathlib, Lean core and Coq
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/e47/alpha-omega-spectral/AlphaFromOmega*'
+      - 'website/interfaces/invariant-grammar/*.v'
+      - '.github/workflows/alpha-from-omega-proofs.yml'
+  pull_request:
+    paths:
+      - 'research/e47/alpha-omega-spectral/AlphaFromOmega*'
+      - 'website/interfaces/invariant-grammar/*.v'
+      - '.github/workflows/alpha-from-omega-proofs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  SRC: research/e47/alpha-omega-spectral
+jobs:
+  lean:
+    name: Lean 4.19 with Mathlib
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean and fetch the prebuilt Mathlib
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.19.0
+          export PATH="$HOME/.elan/bin:$PATH"
+          git clone --depth 1 -b v4.19.0 https://github.com/leanprover-community/mathlib4 /tmp/mathlib
+          cd /tmp/mathlib && lake exe cache get
+      - name: Compile both Lean files
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean "$SRC/AlphaFromOmegaCore.lean"
+          file="$PWD/$SRC/AlphaFromOmega.lean"
+          cd /tmp/mathlib && lake env lean "$file" | tee /tmp/lean.log
+          ! grep -q sorryAx /tmp/lean.log
+  coq:
+    name: Coq, with the invariant grammar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=5 update && sudo apt-get -o Acquire::Retries=5 install -y coq
+          mkdir /tmp/v && cp website/interfaces/invariant-grammar/{InvariantGrammar,QuinaryPiLimit,Sentences}.v "$SRC/AlphaFromOmega.v" /tmp/v/
+          cd /tmp/v && for f in InvariantGrammar QuinaryPiLimit Sentences AlphaFromOmega; do coqc -q $f.v; done
