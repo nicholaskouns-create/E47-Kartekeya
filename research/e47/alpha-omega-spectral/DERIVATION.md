@@ -136,4 +136,16 @@ For the volume reading with w ≡ 0, the same shift is eₛfπ raised by 0.7730%
 
 Results: key `variational_route` in [validation_results.json](validation_results.json).
 
+## 11. Alpha as a sentence (31 December 2026)
+
+**Lie algebra.** On V₂ take H = diag(4,2,0,−2,−4), F v_k = (k+1)v_{k+1}, E v_{k+1} = (4−k)v_k. Then [H,E]=2E, [H,F]=−2F, [E,F]=H, and C = H²/4 + H/2 + FE is an integer matrix on V₂⊗V₂⊗V₂. The seven traces Tr Cᵏ give the multiplicities, mean 18 and variance 144, so μ∓σ = 6 and 30.
+
+**Volume.** V(x) = 2π(x − sin x cos x) has V′ = 4π sin²x, V(0)=0 and V(π)=2π². This is Vol(SU(2)) by class angle, so the geometric factor belongs to the same group as the carrier.
+
+**Coupling.** 4πTr 𝒵 = Σᵢ⟨eᵢ,(I + (2π²/125)(I−P))eᵢ⟩ = 125 + 2π²(1−Ω꜀).
+
+**Grammar.** ALPHA(Λ,e,π) := Σ_(i<125) ⟨eᵢ, eᵢ + (2π²/125)(eᵢ − Λeᵢ)⟩ has free symbols Λ : St→St, e : Ix→St, π : Num, and type Num. Coq proves that it is well formed (`ALPHA_well_formed`), has value 125 + 156π²/125 (`ALPHA_value`), and keeps that value under every renaming and every re-expression (`ALPHA_everywhere`, from `number_survives`).
+
+**Status.** Proved: every step above. Defined: 𝒵 and the closure α⁻¹ = 4πTr 𝒵. Open: 𝒵, the radius power and w′ from the action.
+
 Σ → Γ → Λ → Ψ → Ω꜀ → 𝒵 → α

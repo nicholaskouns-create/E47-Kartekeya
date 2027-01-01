@@ -1,0 +1,215 @@
+{
+ "title": "Alpha from Omega",
+ "checks": [
+  {
+   "section": "I. Lie algebra (exact)",
+   "check": "[H,E]=2E, [H,F]=-2F, [E,F]=H on V2",
+   "pass": true,
+   "value": ""
+  },
+  {
+   "section": "I. Lie algebra (exact)",
+   "check": "the same brackets on V2 x V2 x V2, dim 125",
+   "pass": true,
+   "value": ""
+  },
+  {
+   "section": "I. Lie algebra (exact)",
+   "check": "C = H^2/4 + H/2 + FE is an integer matrix",
+   "pass": true,
+   "value": ""
+  },
+  {
+   "section": "I. Lie algebra (exact)",
+   "check": "C is central: [C,H]=[C,E]=[C,F]=0",
+   "pass": true,
+   "value": ""
+  },
+  {
+   "section": "I. Lie algebra (exact)",
+   "check": "prod (C - j(j+1)) = 0 for j = 0..6",
+   "pass": true,
+   "value": ""
+  },
+  {
+   "section": "I. Lie algebra (exact)",
+   "check": "multiplicities from the seven traces Tr C^k",
+   "pass": true,
+   "value": "[1, 9, 25, 28, 27, 22, 13]"
+  },
+  {
+   "section": "I. Lie algebra (exact)",
+   "check": "mean of C",
+   "pass": true,
+   "value": "18"
+  },
+  {
+   "section": "I. Lie algebra (exact)",
+   "check": "variance of C",
+   "pass": true,
+   "value": "144"
+  },
+  {
+   "section": "I. Lie algebra (exact)",
+   "check": "selector mu -/+ sigma",
+   "pass": true,
+   "value": "6 and 30"
+  },
+  {
+   "section": "I. Lie algebra (exact)",
+   "check": "P = p(C) is idempotent: N^2 = 1814400 N",
+   "pass": true,
+   "value": ""
+  },
+  {
+   "section": "I. Lie algebra (exact)",
+   "check": "K P = 0",
+   "pass": true,
+   "value": ""
+  },
+  {
+   "section": "I. Lie algebra (exact)",
+   "check": "rank P = Tr P",
+   "pass": true,
+   "value": "47"
+  },
+  {
+   "section": "I. Lie algebra (exact)",
+   "check": "Omega_c",
+   "pass": true,
+   "value": "47/125"
+  },
+  {
+   "section": "I. Lie algebra (exact)",
+   "check": "K^2 on the complement: smallest and largest",
+   "pass": true,
+   "value": "(11664, 186624)"
+  },
+  {
+   "section": "I. Lie algebra (exact)",
+   "check": "contraction rate (kappa-1)/(kappa+1)",
+   "pass": true,
+   "value": "15/17"
+  },
+  {
+   "section": "II. Geometry of the group SU(2) = S3 (exact)",
+   "check": "Vol(S3) by the Weyl class-angle integral",
+   "pass": true,
+   "value": "2*pi**2"
+  },
+  {
+   "section": "II. Geometry of the group SU(2) = S3 (exact)",
+   "check": "Skyrme gradient integral",
+   "pass": true,
+   "value": "12 pi^2 R"
+  },
+  {
+   "section": "II. Geometry of the group SU(2) = S3 (exact)",
+   "check": "Skyrme quartic integral",
+   "pass": true,
+   "value": "6 pi^2 / R"
+  },
+  {
+   "section": "II. Geometry of the group SU(2) = S3 (exact)",
+   "check": "winding number",
+   "pass": true,
+   "value": "1"
+  },
+  {
+   "section": "III. Coupling (exact; no measured input)",
+   "check": "4 pi Tr Z = 125 + 156 pi^2/125",
+   "pass": true,
+   "value": "156*pi**2/125 + 125"
+  },
+  {
+   "section": "III. Coupling (exact; no measured input)",
+   "check": "equal to 125 + Vol(S3)(1 - Omega_c)",
+   "pass": true,
+   "value": ""
+  },
+  {
+   "section": "III. Coupling (exact; no measured input)",
+   "check": "L = -(z/4)F^2, unit charge: e^2 = 1/z, 1/alpha = 4 pi z",
+   "pass": true,
+   "value": ""
+  },
+  {
+   "section": "III. Coupling (exact; no measured input)",
+   "check": "numerical value",
+   "pass": true,
+   "value": "137.317266292559519556305444768"
+  },
+  {
+   "section": "IV. Variation (exact)",
+   "check": "stationary Skyrme radius",
+   "pass": true,
+   "value": "sqrt(B/A)"
+  },
+  {
+   "section": "IV. Variation (exact)",
+   "check": "1 - 1/r0^2 + w' = 0 at r0 = (1+w')^(-1/2)",
+   "pass": true,
+   "value": ""
+  },
+  {
+   "section": "IV. Variation (exact)",
+   "check": "1/alpha = 125 + (156 pi^2/125)(1+w')^(-3/2)",
+   "pass": true,
+   "value": ""
+  },
+  {
+   "section": "IV. Variation (exact)",
+   "check": "strictly decreasing in w'",
+   "pass": true,
+   "value": ""
+  },
+  {
+   "section": "V. Invariant grammar: ALPHA as a sentence",
+   "check": "ALPHA is well formed, of type Num",
+   "pass": true,
+   "value": ""
+  },
+  {
+   "section": "V. Invariant grammar: ALPHA as a sentence",
+   "check": "Greek and Latin letters parse to the same core",
+   "pass": true,
+   "value": ""
+  },
+  {
+   "section": "V. Invariant grammar: ALPHA as a sentence",
+   "check": "malformed control: Λ applied to Λ is rejected",
+   "pass": true,
+   "value": ""
+  },
+  {
+   "section": "V. Invariant grammar: ALPHA as a sentence",
+   "check": "its meaning on the 125 states",
+   "pass": true,
+   "value": "137.317266292560"
+  },
+  {
+   "section": "V. Invariant grammar: ALPHA as a sentence",
+   "check": "unchanged in 20 random re-expressions, renamed",
+   "pass": true,
+   "value": "max deviation 2.8e-14"
+  },
+  {
+   "section": "V. Invariant grammar: ALPHA as a sentence",
+   "check": "control: a stretch, which is not a re-expression, changes it",
+   "pass": true,
+   "value": ""
+  },
+  {
+   "section": "VI. Comparison with CODATA 2022 (first use of the measured value)",
+   "check": "inserting that w' returns the measured value",
+   "pass": true,
+   "value": ""
+  }
+ ],
+ "passed": 34,
+ "total": 34,
+ "candidate_alpha_inverse": "137.3172662925595195563054",
+ "codata_2022": "137.035999177(21)",
+ "relative_difference_percent": "0.205250530699",
+ "w_prime_inferred": "0.015519158061425203591"
+}
