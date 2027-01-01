@@ -1,9 +1,9 @@
 Alpha from Omega · Coq and Lean receipt
-generated (UTC): 2027-01-01T00:21:41Z
+generated (UTC): 2027-01-01T01:25:10Z
 
 The Coq Proof Assistant, version 8.18.0
-sha256: d9f0a534bbc2b74fe09b7d49d129866b736b9721a05505bf845077372f2483c0  AlphaFromOmega.v
-results: 21, none admitted
+sha256: df535a2b2a894b1fa23e8e01546bd2def832bbaa1e7d5f791f46707c74cd76fc  AlphaFromOmega.v
+results: 23, none admitted
 axioms used:
   ClassicalDedekindReals.sig_forall_dec
   ClassicalDedekindReals.sig_not_dec
