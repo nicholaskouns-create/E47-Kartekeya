@@ -1,0 +1,36 @@
+{
+ "certificate_code": "MC-E47-ALPHA-FROM-OMEGA-GRAMMAR-20261231-001",
+ "title": "Alpha from Omega: the coupling as a sentence of the invariant grammar (Python, Coq, Lean)",
+ "environment": {
+  "python": "34 checks: exact integers and rationals, SymPy, mpmath, float64 grammar evaluator",
+  "coq": "8.18.0, 21 results, none admitted",
+  "lean": "4.19.0 core, 12 results, no imports",
+  "script": "research/e47/alpha-omega-spectral/alpha_from_omega.py",
+  "rebuild": "research/e47/alpha-omega-spectral/alpha_from_omega_receipts.sh",
+  "sha256": {
+   "alpha_from_omega.py": "ba1b3a087028f09c2d6c4d3a49f3c1edd3989b3d2d571cdf787f9a76d051485f",
+   "AlphaFromOmega.v": "d9f0a534bbc2b74fe09b7d49d129866b736b9721a05505bf845077372f2483c0",
+   "AlphaFromOmegaCore.lean": "54f36894004c981d0605d62e9461ae7681eef4019f4b550308cf7fe554986a06"
+  }
+ },
+ "residuals": {
+  "re_expression_max_deviation": 2.8e-14
+ },
+ "result": {
+  "passed": 34,
+  "total": 34,
+  "alpha_inverse": "137.3172662925595195563054",
+  "formula": "125 + 156 pi^2/125",
+  "codata_2022": "137.035999177(21)",
+  "relative_difference_percent": "0.205250530699",
+  "defined": [
+   "response Z",
+   "closure alpha^-1 = 4 pi Tr Z"
+  ],
+  "open": [
+   "Z, the radius power 3 and w' from the action"
+  ]
+ },
+ "valid": true,
+ "evidence_class": "E1"
+}

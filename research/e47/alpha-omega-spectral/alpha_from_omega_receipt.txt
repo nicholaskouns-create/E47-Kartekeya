@@ -1,0 +1,52 @@
+
+I. Lie algebra (exact)
+  [pass] [H,E]=2E, [H,F]=-2F, [E,F]=H on V2
+  [pass] the same brackets on V2 x V2 x V2, dim 125
+  [pass] C = H^2/4 + H/2 + FE is an integer matrix
+  [pass] C is central: [C,H]=[C,E]=[C,F]=0
+  [pass] prod (C - j(j+1)) = 0 for j = 0..6
+  [pass] multiplicities from the seven traces Tr C^k  = [1, 9, 25, 28, 27, 22, 13]
+  [pass] mean of C  = 18
+  [pass] variance of C  = 144
+  [pass] selector mu -/+ sigma  = 6 and 30
+  [pass] P = p(C) is idempotent: N^2 = 1814400 N
+  [pass] K P = 0
+  [pass] rank P = Tr P  = 47
+  [pass] Omega_c  = 47/125
+  [pass] K^2 on the complement: smallest and largest  = (11664, 186624)
+  [pass] contraction rate (kappa-1)/(kappa+1)  = 15/17
+
+II. Geometry of the group SU(2) = S3 (exact)
+  [pass] Vol(S3) by the Weyl class-angle integral  = 2*pi**2
+  [pass] Skyrme gradient integral  = 12 pi^2 R
+  [pass] Skyrme quartic integral  = 6 pi^2 / R
+  [pass] winding number  = 1
+
+III. Coupling (exact; no measured input)
+  [pass] 4 pi Tr Z = 125 + 156 pi^2/125  = 156*pi**2/125 + 125
+  [pass] equal to 125 + Vol(S3)(1 - Omega_c)
+  [pass] L = -(z/4)F^2, unit charge: e^2 = 1/z, 1/alpha = 4 pi z
+  [pass] numerical value  = 137.317266292559519556305444768
+
+IV. Variation (exact)
+  [pass] stationary Skyrme radius  = sqrt(B/A)
+  [pass] 1 - 1/r0^2 + w' = 0 at r0 = (1+w')^(-1/2)
+  [pass] 1/alpha = 125 + (156 pi^2/125)(1+w')^(-3/2)
+  [pass] strictly decreasing in w'
+
+V. Invariant grammar: ALPHA as a sentence
+  [pass] ALPHA is well formed, of type Num
+  [pass] Greek and Latin letters parse to the same core
+  [pass] malformed control: Λ applied to Λ is rejected
+  [pass] its meaning on the 125 states  = 137.317266292560
+  [pass] unchanged in 20 random re-expressions, renamed  = max deviation 2.8e-14
+  [pass] control: a stretch, which is not a re-expression, changes it
+
+VI. Comparison with CODATA 2022 (first use of the measured value)
+  candidate 1/alpha  137.3172662925595
+  measured  1/alpha  137.035999177
+  relative difference 0.20525053 %
+  w' that would close it (inferred, not predicted)  0.0155191580614252
+  [pass] inserting that w' returns the measured value
+
+34 of 34 checks pass

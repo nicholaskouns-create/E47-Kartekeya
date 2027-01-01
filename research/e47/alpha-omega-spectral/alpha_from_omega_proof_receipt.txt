@@ -1,0 +1,17 @@
+Alpha from Omega · Coq and Lean receipt
+generated (UTC): 2027-01-01T00:21:41Z
+
+The Coq Proof Assistant, version 8.18.0
+sha256: d9f0a534bbc2b74fe09b7d49d129866b736b9721a05505bf845077372f2483c0  AlphaFromOmega.v
+results: 21, none admitted
+axioms used:
+  ClassicalDedekindReals.sig_forall_dec
+  ClassicalDedekindReals.sig_not_dec
+  functional_extensionality_dep
+
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+sha256: 54f36894004c981d0605d62e9461ae7681eef4019f4b550308cf7fe554986a06  AlphaFromOmegaCore.lean
+results: 12, none left open
+'AlphaFromOmegaCore.census' does not depend on any axioms
+'AlphaFromOmegaCore.spin2_casimir' does not depend on any axioms
+'AlphaFromOmegaCore.two_sector' depends on axioms: [propext, Quot.sound]
